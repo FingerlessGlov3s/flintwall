@@ -10,7 +10,7 @@
 # DOCS_TOOLS (default /var/cache/fw-docs-tools). Nothing else is fetched. The build fails closed: a different tool
 # version, a missing file, a page the box's own policy would refuse (an inline script or style, a load from another
 # host) or an address from the root of the host stops it. The same bytes come out every time: both tools are
-# deterministic, files are compressed with no name or time in them, and every file's time is the build's.
+# deterministic given the order of the files it is shown (see the search index below), files are compressed with no name or time in them, and every file's time is the build's.
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -67,12 +67,27 @@ get_tool pagefind "$PAGEFIND_VERSION" --version "$PAGEFIND_VERSION" "$PF_URL" "$
 
 EPOCH=${SOURCE_DATE_EPOCH:?set SOURCE_DATE_EPOCH: a file's time is the build's}
 W=$(mktemp -d)
-trap 'rm -rf "$W"' EXIT
+trap 'umount "$W/idx" 2>/dev/null; rm -rf "$W"' EXIT
 # A copy, so the build writes nothing into the tree it was given (Hugo makes resources/ and a lock file).
 mkdir -p "$W/site"
 (cd "$SITE" && tar -cf - --exclude=public --exclude=resources --exclude=.hugo_build.lock .) | tar -xf - -C "$W/site"
 HUGO_PARAMS_VERSION=$VERSION hugo --source "$W/site" --destination "$W/out" --baseURL "/docs/$VERSION/" --minify --panicOnWarning --quiet
-pagefind --site "$W/out" --quiet >/dev/null
+# Pagefind numbers the pages, and so lays out its index, in the order the file system lists the HTML files in, and
+# does not sort them. ext4 lists a directory by a hash that is seeded per file system, so two builders made
+# different indexes (REL-BUILD-1: 26 index chunks differed between two builds of one commit, the rest of the site
+# was the same), and a tmpfs lists by creation order, which Hugo's parallel writes don't fix. So the site is copied,
+# in sorted order, to a tmpfs made here, where the listing is the order of creation, and indexed there. This needs
+# root and GNU tar, as the build already does. test/ci/docs-fs-repro.sh builds on file systems with different
+# orders and fails if the results differ.
+[ "$(id -u)" = 0 ] || die "needs root: the search index is built on a tmpfs, as the file system's own order changes it"
+tar --version 2>/dev/null | grep -q 'GNU tar' || die "needs GNU tar (--sort=name), for the search index's order"
+mkdir -p "$W/idx"
+mount -t tmpfs -o size=1g tmpfs "$W/idx" || die "can't mount a tmpfs for the search index"
+(cd "$W/out" && tar --sort=name --format=gnu -cf - .) | tar -xf - -C "$W/idx"
+pagefind --site "$W/idx" --quiet >/dev/null
+rm -rf "$W/out/pagefind"
+cp -a "$W/idx/pagefind" "$W/out/pagefind"
+umount "$W/idx"
 [ -f "$W/out/index.html" ] && [ -f "$W/out/pagefind/pagefind-entry.json" ] || die "the build made no site or no search index"
 
 # What the box does not serve or the site does not use: the host-root files, and the indexer's other front ends (the
