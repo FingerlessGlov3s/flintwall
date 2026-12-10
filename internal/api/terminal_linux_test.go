@@ -59,6 +59,27 @@ func newTermSock(t *testing.T, bearer ...func(string, netip.Addr, string) (commi
 	}
 	w := newWebSockTuned(t, b, func(o *commit.Options) { o.ShellHomeBase = homes })
 	w.Engine.SetTerminal(prog, 0)
+	// Each terminal ends in the background once its socket closes (a test's own cleanups close them), and
+	// it writes the box's state and audit as it goes: the box's directory is removed only after every
+	// terminal that started has written its end. Cleanups run last first, so this runs before that removal.
+	t.Cleanup(func() {
+		count := func(event string) int {
+			n := 0
+			for _, e := range w.Audit() {
+				if e.Event == event {
+					n++
+				}
+			}
+			return n
+		}
+		for deadline := time.Now().Add(10 * time.Second); count("terminal.end") < count("terminal.start"); {
+			if time.Now().After(deadline) {
+				t.Errorf("%d terminals started and %d ended within 10 s of the test's end", count("terminal.start"), count("terminal.end"))
+				return
+			}
+			time.Sleep(10 * time.Millisecond)
+		}
+	})
 	return w
 }
 
