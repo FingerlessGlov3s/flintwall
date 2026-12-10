@@ -149,13 +149,11 @@ main() {
 	}
 
 	trap 'echo "vm-build-guest: stopped by a signal" >&2' TERM
-	stage sync sync_tree || return $?
-	stage ours ours || return $?
-	stage docs docs || return $?
-	stage rootfs rootfs || return $?
-	stage zbm zbm || return $?
-	stage installer installer || return $?
-	stage release release || return $?
+	# STAGES, from the env file, names the stages to run (default all): a VM-only check of one stage.
+	want() { case " ${STAGES:-sync ours docs rootfs zbm installer release} " in *" $1 "*) return 0 ;; esac; return 1; }
+	for st in sync_tree:sync ours:ours docs:docs rootfs:rootfs zbm:zbm installer:installer release:release; do
+		if want "${st#*:}"; then stage "${st#*:}" "${st%%:*}" || return $?; fi
+	done
 	echo ok >/root/main.ok
 }
 

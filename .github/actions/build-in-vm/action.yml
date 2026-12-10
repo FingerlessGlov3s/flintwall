@@ -16,6 +16,9 @@ inputs:
   copy-outputs:
     description: Keep the built files, not only their hashes
     default: 'true'
+  stages:
+    description: The stages to run, by name (default all of them)
+    default: ''
   free-disk:
     description: Remove the runner's preinstalled toolchains first
     default: 'false'
@@ -87,13 +90,15 @@ runs:
           VM_IDLE_MINUTES: '15'
           COPY_OUTPUTS: ${{ inputs.copy-outputs == 'true' && '1' || '0' }}
           UPDATE_MANIFEST: ${{ inputs.update-manifest }}
+          STAGES: ${{ inputs.stages }}
         shell: bash
         run: |
           GUEST_ENV="VERSION='0.1.0'
           SOURCE_DATE_EPOCH='$(git log -1 --format=%ct)'
           GIT_COMMIT='$GITHUB_SHA'
           COPY_OUTPUTS='$COPY_OUTPUTS'
-          UPDATE_MANIFEST='$UPDATE_MANIFEST'"
+          UPDATE_MANIFEST='$UPDATE_MANIFEST'
+          STAGES='$STAGES'"
           export GUEST_ENV
           start=$(date +%s)
           sh test/ci/vm-test.sh prepare

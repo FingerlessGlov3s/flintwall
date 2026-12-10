@@ -13,7 +13,7 @@ on:
       mode:
         description: image builds the image twice and compares; pagefind-test builds the docs site several times under thread settings; docs-fs-test builds it on file systems with different directory orders
         type: choice
-        options: [image, pagefind-test, docs-fs-test, fetch-test]
+        options: [image, pagefind-test, docs-fs-test, fetch-test, vm-ours-test]
         default: image
       copy_outputs:
         description: Keep the built files (rootfs tar, boot menu, installer, ISO, USB image, .fwi) as artefacts, not only their hashes
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   key:
-    if: inputs.mode == 'image'
+    if: inputs.mode == 'image' || inputs.mode == 'vm-ours-test'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -232,3 +232,20 @@ jobs:
             done
           done | tee "$RUNNER_TEMP/fetch.log"
           { echo '### Fetches from gitlab.nic.cz'; echo '```'; cat "$RUNNER_TEMP/fetch.log"; echo '```'; } >>"$GITHUB_STEP_SUMMARY"
+
+  # One VM, only the stages that failed in run 48674721031 (our own packages, then the docs site): the builder VM
+  # and its network, without a build pair.
+  vm-ours-test:
+    needs: key
+    if: inputs.mode == 'vm-ours-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-in-vm
+        with:
+          build: vm-ours
+          stages: sync ours docs
+          copy-outputs: 'false'

@@ -100,17 +100,7 @@ install_builder_packages() {
 	# fetches come from Alpine's GitHub mirror, at the same pinned commit. Where they come from doesn't
 	# matter to what is built: the build scripts check every file against image/build/supply.pins.
 	realwget=$(command -v wget) || die "no wget"
-	cat >/usr/local/bin/wget <<-EOF
-#!/bin/sh
-for a; do
-	shift
-	case \$a in
-	https://gitlab.alpinelinux.org/alpine/aports/-/raw/*) a=https://raw.githubusercontent.com/alpinelinux/aports/\${a#https://gitlab.alpinelinux.org/alpine/aports/-/raw/} ;;
-	esac
-	set -- "\$@" "\$a"
-done
-exec $realwget "\$@"
-EOF
+	sed "s|^: \"\${REAL_WGET:?}\"|REAL_WGET=$realwget|" "$SRC/test/ci/wget-shim.sh" >/usr/local/bin/wget
 	chmod 755 /usr/local/bin/wget
 	rm -rf /var/cache/apk/*
 }
