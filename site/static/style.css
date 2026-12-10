@@ -1,0 +1,125 @@
+/* One stylesheet, system fonts, light and dark palettes defined once as custom properties. */
+:root {
+  color-scheme: light dark;
+  --bg:#fff; --bg-side:#f6f8fa; --fg:#1b1f24; --muted:#4a5460; --line:#d0d7de;
+  --accent:#0a58ad; --code:#eef1f4; --hl:#d7e7fb; --focus:#0a58ad; --th:#eef1f4;
+  --m-get:#0a58ad; --m-post:#1a7f37; --m-patch:#8a5a00; --m-put:#8250df; --m-delete:#cf222e;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --side-w:17rem; --toc-w:14rem; --max:92rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1318; --bg-side:#141a21; --fg:#e6e9ed; --muted:#a3adb8; --line:#2c333b;
+    --accent:#7ebcf8; --code:#1b222b; --hl:#244567; --focus:#7ebcf8; --th:#1b222b;
+    --m-get:#7ebcf8; --m-post:#56d364; --m-patch:#e3b341; --m-put:#d2a8ff; --m-delete:#ff7b72;
+  }
+}
+/* Pagefind's search UI, themed through its own custom properties. */
+:root {
+  --pf-text:var(--fg); --pf-text-secondary:var(--muted); --pf-text-muted:var(--muted);
+  --pf-background:var(--bg); --pf-border:var(--line); --pf-border-focus:var(--muted);
+  --pf-hover:var(--bg-side); --pf-skeleton:var(--code); --pf-skeleton-shine:var(--line);
+  --pf-mark:var(--fg); --pf-outline-focus:var(--focus); --pf-font:var(--font);
+  --pf-result-title-font-size:1.05rem; --pf-result-excerpt-font-size:.95rem;
+  --pf-summary-font-size:.9rem; --pf-input-height:2.5rem;
+}
+.pf-result-excerpt mark, .pf-heading-excerpt mark, .pf-searchbox-result-excerpt mark {
+  background:var(--hl) !important; border-radius:2px; padding:0 .1em;
+}
+
+* { box-sizing:border-box; }
+/* The scrollbar is always there, so the page does not shift sideways between short and long pages. */
+html { scroll-padding-top:1rem; overflow-y:scroll; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font); }
+a { color:var(--accent); }
+:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+header.site { border-bottom:1px solid var(--line); }
+.bar { max-width:var(--max); margin:0 auto; padding:.6rem 1rem; display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; align-items:center; }
+.brand { font-weight:700; font-size:1.15rem; color:var(--fg); text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; }
+.brand .mark { width:1.6rem; height:1.6rem; flex:none; }
+header.site nav { display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+header.site nav a { text-decoration:none; }
+header.site nav a:hover { text-decoration:underline; }
+.hsearch { margin-left:auto; display:flex; gap:.4rem; }
+.hsearch input, .filter { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--muted); border-radius:6px; padding:.3rem .6rem; min-width:0; }
+.hsearch button, .navbtn { font:inherit; color:var(--fg); background:var(--bg-side); border:1px solid var(--muted); border-radius:6px; padding:.3rem .8rem; cursor:pointer; }
+.navbtn { display:none; }
+
+.layout { max-width:var(--max); margin:0 auto; padding:0 1rem; display:grid; grid-template-columns:var(--side-w) minmax(0,1fr) var(--toc-w); gap:0 2rem; align-items:start; }
+.layout > main { grid-column:2; grid-row:1; min-width:0; padding:1.5rem 0 4rem; overflow-wrap:anywhere; }
+.layout > .side { grid-column:1; grid-row:1; }
+.layout > .toc { grid-column:3; grid-row:1; }
+main > h1:first-child { margin-top:0; }
+
+.side { position:sticky; top:0; max-height:100vh; overflow-y:auto; padding:1.25rem .75rem 2rem 0; font-size:.93rem; }
+.filter { width:100%; margin-bottom:.75rem; }
+.tree ul { list-style:none; margin:0; padding:0; }
+.tree ul ul { margin-left:.6rem; padding-left:.6rem; border-left:1px solid var(--line); }
+.tree li { margin:.1rem 0; }
+.tree a { display:inline-block; padding:.1rem .3rem; border-radius:4px; text-decoration:none; color:var(--fg); overflow-wrap:anywhere; }
+.tree a:hover { background:var(--code); }
+.tree a[aria-current="page"] { background:var(--hl); font-weight:600; }
+.tree li { position:relative; }
+.tree li > a { margin-left:1.5rem; }
+.tree summary { cursor:pointer; list-style:none; position:absolute; left:0; top:0; width:1.5rem; height:1.5rem; border-radius:4px; display:flex; align-items:center; justify-content:center; }
+.tree summary::-webkit-details-marker { display:none; }
+.tree summary::before { content:""; width:.4rem; height:.4rem; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg); }
+.tree details[open] > summary::before { transform:rotate(45deg); }
+.tree summary:hover { background:var(--code); }
+.tree > ul > li:has(> details) > a { font-weight:600; }
+
+.toc { position:sticky; top:0; max-height:100vh; overflow-y:auto; padding:1.5rem 0 2rem; font-size:.9rem; }
+.toc h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 .5rem; }
+.toc ul { list-style:none; margin:0; padding-left:.8rem; }
+.toc > nav > ul { padding-left:0; }
+.toc a { text-decoration:none; display:block; padding:.1rem 0; overflow-wrap:anywhere; }
+.toc a:hover { text-decoration:underline; }
+
+/* Tables sit in a box (the render hook in layouts/_markup) that scrolls inside itself when a table truly
+   cannot fit, with its left edge in view. Cells break between words only, and inside code only at a
+   separator (the hook puts a break opportunity after each one). The columns that hold prose have a
+   width worth reading; a Method column and a Field column keep to one line. */
+.tablewrap { overflow-x:auto; max-width:100%; margin:1rem 0; }
+table { border-collapse:collapse; width:100%; }
+th, td { border:1px solid var(--line); padding:.3rem .6rem; text-align:left; vertical-align:top; overflow-wrap:normal; word-break:normal; }
+td code { white-space:normal; }
+.c-method, .c-field { white-space:nowrap; }
+.c-method { width:1%; }
+.fields td:target { background:color-mix(in srgb, var(--accent) 14%, transparent); }
+.fields td[id] { scroll-margin-top:4.5rem; }
+.fields .c-field code { white-space:nowrap; }
+.fields .c-type { min-width:10rem; max-width:17rem; }
+.fields .c-default { max-width:11rem; }
+.fields .c-changing-it { white-space:nowrap; }
+.fields .c-notes, .c-what-it-does, .c-message, .c-what-it-is, .c-meaning, .c-usual-meaning { min-width:15rem; }
+.c-path { min-width:12rem; }
+/* A method is a coloured label, so a column of them can be scanned. */
+td.c-method code { font-weight:700; font-size:.8rem; letter-spacing:.03em; padding:.12em .5em; border:1px solid currentColor; background:transparent; border-radius:4px; }
+.m-get code { color:var(--m-get); } .m-post code { color:var(--m-post); } .m-patch code { color:var(--m-patch); }
+.m-put code { color:var(--m-put); } .m-delete code { color:var(--m-delete); }
+/* Required and fixed-after-creation are small labels in the Notes of a field. */
+.fields td strong { display:inline-block; font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; line-height:1.4; padding:0 .4em; margin-right:.3em; border:1px solid var(--accent); color:var(--accent); border-radius:3px; }
+.fields td strong + strong { border-color:var(--muted); color:var(--muted); }
+th { background:var(--th); }
+code { font-family:var(--mono); font-size:.9em; background:var(--code); padding:.1em .3em; border-radius:3px; }
+pre { background:var(--code); border:1px solid var(--line); padding:.75rem; overflow-x:auto; border-radius:6px; }
+pre code { padding:0; background:none; }
+.children { columns:2 16rem; padding-left:1.2rem; }
+footer { border-top:1px solid var(--line); color:var(--muted); padding:1rem; text-align:center; font-size:.9rem; }
+
+@media (max-width: 72rem) {
+  .layout { grid-template-columns:var(--side-w) minmax(0,1fr); }
+  .layout > .toc { display:none; }
+}
+@media (max-width: 48rem) {
+  .layout { grid-template-columns:minmax(0,1fr); }
+  .layout > .side, .layout > main { grid-column:1; grid-row:auto; }
+  .side { position:static; max-height:none; padding:1rem 0; border-bottom:1px solid var(--line); }
+  .js .navbtn { display:inline-block; }
+  .js .side { display:none; }
+  .navopen .side { display:block; }
+  .hsearch { margin-left:0; width:100%; }
+  .hsearch input { flex:1; }
+}

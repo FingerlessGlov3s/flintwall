@@ -1,0 +1,64 @@
+04:53:04.710  * Stopping sshd ... [ ok ]
+04:53:04.751  * Stopping busybox syslog ... [ ok ]
+04:53:04.892  * Unmounting loop devices
+04:53:04.894  * Unmounting filesystems
+04:53:04.913  *   Unmounting /config ... [ ok ]
+04:53:04.917  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+04:53:04.920  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+04:53:04.923  *   Unmounting /var/log ... [ ok ]
+04:53:04.926  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+04:53:04.930  *   Unmounting /var/tmp ... [ ok ]
+04:53:04.933  *   Unmounting /tmp ... [ ok ]
+04:53:05.004  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+04:53:05.030  * Stopping busybox mdev ... [ ok ]
+04:53:05.581  * Terminating remaining processes ...
+04:53:08.417 [=3h0
+04:53:11.641 BdsDxe: loading Boot0008 "Flintwall trial" from HD(1,GPT,5ABF5BDE-0099-4A4D-A2AB-C3C67E771326,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:53:11.656 BdsDxe: starting Boot0008 "Flintwall trial" from HD(1,GPT,5ABF5BDE-0099-4A4D-A2AB-C3C67E771326,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:53:13.733 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 60 s, stop_on_reboot 0
+04:53:13.737  ...
+04:53:14.501 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 3 seconds
+04:53:15.511 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+04:53:16.521 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+04:53:17.510 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0 ...
+04:53:20.096 Alpine Init 3.14.1-r0
+04:53:20.135  * Loading boot drivers: [    1.736486] spl: loading out-of-tree module taints kernel.
+04:53:21.697 ok.
+04:53:21.730  * Mounting root: [    3.331199] SCSI subsystem initialized
+04:53:22.599 ok.
+04:53:22.645    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+04:53:22.652  * /proc is already mounted
+04:53:22.660  * Mounting /run ... [ ok ]
+04:53:22.662  * /run/openrc: creating directory
+04:53:22.665  * /run/lock: creating directory
+04:53:22.665  * /run/lock: correcting owner
+04:53:22.864  * Caching service dependencies ... [ ok ]
+04:53:22.881  * Remounting devtmpfs on /dev ... [ ok ]
+04:53:22.888  * Mounting /dev/mqueue ... [ ok ]
+04:53:22.927  * Mounting security filesystem ... [ ok ]
+04:53:22.931  * Mounting debug filesystem ... [ ok ]
+04:53:22.934  * Mounting trace filesystem ... [ ok ]
+04:53:22.938  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+04:53:22.973  * Mounting efivarfs filesystem ... [ ok ]
+04:53:22.979  * Mounting bpf filesystem ... [ ok ]
+04:53:23.017  * Trial boot: watchdog left running, unfed, until the health check
+04:53:23.064  * Loading modules ... [ ok ]
+04:53:23.076  * Starting busybox mdev ... [ ok ]
+04:53:23.238  * Scanning hardware for mdev ... [ ok ]
+04:53:23.265  * Checking local filesystems  ... [ ok ]
+04:53:23.286  * Remounting filesystems ... [ ok ]
+04:53:23.305  * Mounting local filesystems ... [ ok ]
+04:53:23.322  * Configuring kernel parameters ... [ ok ]
+04:53:23.382  * Mounting datasets ... [ ok ]
+04:53:23.403  * / is not writable; unable to clean up underlying /run
+04:53:23.406  * Creating user login records ... [ ok ]
+04:53:23.425  * Setting hostname to flintwall from /etc/hostname ... [ ok ]
+04:53:23.450  * Loading modules ... [ ok ]
+04:53:23.474  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+04:53:23.493  * Starting busybox syslog ... [ ok ]
+04:53:23.544  * Configuring eth0 ... [ ok ]
+04:53:23.574  * Starting sshd ... [ ok ]
+04:53:23.599 flintwall: trial of zroot/ROOT/fw-1.1.0: health check starting, 4.95 s since kernel start
+04:53:23.725 flintwall login: flintwall: trial of zroot/ROOT/fw-1.1.0: PASSED, committed, bootfs=zroot/ROOT/fw-1.1.0
+04:53:18.441 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.1.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 spl.spl_hostid=0x0f1157a1
+04:53:18.752 [    0.586563] LSM: initializing lsm=lockdown,capability,landlock,yama

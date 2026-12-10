@@ -1,0 +1,118 @@
+/* Lists, special windows, narrow and wide screens. Loaded last. */
+
+/* A computed (status) column is marked by an underline on its header; italic is kept for a value that is a default or unset. */
+.fw-col-status { font-style: normal; box-shadow: inset 0 -2px 0 var(--fw-accent-soft); }
+.fw-derived { font-style: normal; color: var(--fw-text-2); }
+
+/* Flag words (routes) are marks like the letters. */
+.fw-flagwords { display: inline-flex; gap: 3px; margin-inline-start: 4px; }
+.fw-flagword { font-size: 0.8em; padding: 0 4px; }
+
+/* The empty state names the list and offers Add. */
+.fw-empty-add { display: inline-flex; align-items: center; gap: var(--fw-sp-3, 12px); }
+.fw-readonly { margin-inline-start: 8px; }
+.fw-map-help { margin: 0; padding: 6px 12px; flex: none; }
+
+/* The simulator: Source beside Destination in a wide window, stacked in a narrow one (as the rule form's pair is). */
+.fw-sim-form { display: flex; flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: var(--fw-sp-3); container-type: inline-size; }
+.fw-sim-pair { display: flex; flex-direction: column; gap: var(--fw-sp-3); min-width: 0; }
+.fw-sim-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 6px 10px 8px; border: 1px solid var(--fw-border-soft); border-radius: var(--fw-radius, 4px); }
+.fw-sim-side > legend { padding: 0 4px; font-weight: 600; color: var(--fw-heading, inherit); }
+.fw-sim-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; }
+.fw-sim-options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; }
+.fw-sim-side .fw-sim-addr { flex: 1 1 14rem; min-width: 12rem; }
+@container (min-width: 44em) {
+  .fw-sim-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+/* The dashboard: a severity chip on each alarm line, temperatures one sensor a row, tables no wider than they need. */
+/* One size for every severity: a fixed width and height, never shrunk by the flex line it sits in, so Warning, Error and
+   Critical line up (A-5441). */
+.fw-sev { display: inline-block; box-sizing: border-box; flex: none; width: 6em; height: 1.7em; line-height: calc(1.7em - 2px); text-align: center; white-space: nowrap; overflow: hidden; padding: 0; border: 1px solid currentColor; border-radius: 3px; font-size: 0.85em; font-weight: 600; }
+.fw-sev-info { color: var(--fw-text-2); }
+.fw-sev-warning { color: var(--fw-warn); background: var(--fw-warn-bg); }
+.fw-sev-error, .fw-sev-critical { color: var(--fw-bad); }
+.fw-sev-critical { font-weight: 700; }
+.fw-dash-list { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 4px; }
+.fw-dash-list li { display: flex; align-items: baseline; gap: 6px; }
+.fw-dash-list .fw-linkbtn { min-height: 24px; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.fw-dash-table caption { text-align: start; color: var(--fw-text-2); padding: 4px 6px 2px; }
+.fw-dash-table { width: auto; }
+.fw-dash-table td:first-child { width: 1%; }
+.fw-dash-table td { padding: 1px 10px 1px 6px; }
+
+/* The Firewall window: the search on its own row, the view options on another, each wrapping rather than cut. */
+.fw-toolbar.fw-fw-search, .fw-toolbar.fw-fw-options { height: auto; min-height: 34px; flex-wrap: wrap; row-gap: 4px; padding-top: 2px; padding-bottom: 2px; }
+.fw-fw-search .fw-search { flex: 1 1 18rem; min-width: 12rem; }
+
+/* The System log: the filters in one bar, the time and live controls in another, both wrapping when narrow. */
+.fw-log-bars { flex: none; }
+.fw-logwin .fw-log-bars .fw-toolbar { height: auto; min-height: 34px; flex-wrap: wrap; row-gap: 4px; padding-top: 2px; padding-bottom: 2px; }
+
+/* Under 900 px the left menu is behind the top bar's menu button, as on a phone: at 800 px it took a quarter of the width
+   and left the windows 600 px (A-5008). The phone rules (under 700 px) stay as they were. */
+@media (min-width: 700px) and (max-width: 899px) {
+  .fw-phone-only { display: inline-flex !important; }
+  .fw-menu, .fw-menu.fw-menu-hidden { display: none; }
+  .fw-menu-shown .fw-menu { display: flex; position: absolute; inset: 0 auto 0 0; width: min(320px, 86vw); z-index: 2000; box-shadow: var(--fw-shadow-active); }
+}
+
+/* The commit history: the time on one line, the message taking the room that is left, the pick column named. */
+.fw-hist-table th, .fw-hist-table td:nth-child(-n+3) { white-space: nowrap; }
+/* The message takes the room that is left and wraps between words (a word is only broken when it is longer than the
+   column); the author, source and status never break inside a word: one line, cut with an ellipsis when long, the whole
+   text on hover (A-5081). A column dragged to a width keeps to it (colresize). */
+.fw-hist-table td.fw-hist-message { overflow-wrap: break-word; min-width: 16em; width: 100%; }
+.fw-hist-table td.fw-hist-author, .fw-hist-table td.fw-hist-source, .fw-hist-table td.fw-hist-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fw-hist-table td.fw-hist-author { max-width: 14em; }
+.fw-hist-table td.fw-hist-source { max-width: 20em; }
+.fw-hist-table td.fw-hist-status { max-width: 24em; min-width: 6em; }
+.fw-hist-table.fw-resized td.fw-hist-message { width: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A narrow history window (A-5150): the table fits the pane, it never scrolls the pane sideways. Below 40rem of pane every column
+   gets a share of it (widths a person dragged to are not used while it is narrow, and come back when the window widens), the
+   cells cut with an ellipsis and the message wraps. */
+.fw-hist-body { container-type: inline-size; }
+.fw-hist-who { display: none; }
+@container (max-width: 40rem) {
+  .fw-hist-table, .fw-hist-table.fw-resized { table-layout: fixed; width: 100% !important; min-width: 0 !important; }
+  .fw-hist-table th, .fw-hist-table td { overflow: hidden; text-overflow: ellipsis; }
+  /* Author and source leave their columns for a line under the message, so the message has the room (A-5193). */
+  .fw-hist-table th:nth-child(4), .fw-hist-table th:nth-child(5), .fw-hist-table td.fw-hist-author, .fw-hist-table td.fw-hist-source { display: none; }
+  .fw-hist-table th:nth-child(1) { width: 21% !important; }
+  .fw-hist-table th:nth-child(2) { width: 11% !important; }
+  .fw-hist-table th:nth-child(3) { width: 24% !important; }
+  .fw-hist-table th:nth-child(6) { width: 28% !important; }
+  .fw-hist-table th:nth-child(7) { width: 16% !important; }
+  .fw-hist-who { display: block; }
+  /* The time takes two lines, date then time, rather than be cut. */
+  .fw-hist-table td:nth-child(3) { white-space: normal; overflow-wrap: normal; }
+  .fw-hist-table td.fw-hist-message, .fw-hist-table.fw-resized td.fw-hist-message { white-space: normal; overflow-wrap: anywhere; min-width: 0; width: auto; }
+  .fw-hist-table td.fw-hist-author, .fw-hist-table td.fw-hist-source, .fw-hist-table td.fw-hist-status { max-width: none; min-width: 0; }
+}
+
+/* The dashboard's cards: compact tables with their headers, numbers on the right, and gauges.
+   Cards are 24 to 30 rem wide and sit at the start of the row, so the content stays near its labels at every width. */
+.fw-dash-table { width: auto; max-width: 100%; }
+.fw-dash-table th { text-align: start; font-weight: 600; color: var(--fw-text-2); padding: 1px 10px 2px 6px; border-bottom: 1px solid var(--fw-border-soft); white-space: nowrap; }
+.fw-dash-table th.fw-num, .fw-dash-table td.fw-num { text-align: end; font-variant-numeric: tabular-nums; }
+.fw-dash-table td:first-child { width: auto; }
+.fw-dash-wide .fw-dash-table { width: 100%; }
+.fw-dash-table .fw-rate-num { width: 1%; white-space: nowrap; }
+.fw-dash-table .fw-rate-bar { min-width: 4rem; padding-inline-end: 6px; }
+
+.fw-gauge { display: block; position: relative; width: 100%; min-width: 4rem; height: 8px; border: 1px solid var(--fw-text-2); border-radius: 4px; background: var(--fw-surface); overflow: hidden; box-sizing: border-box; }
+.fw-gauge-fill { display: block; height: 100%; background: var(--fw-accent); }
+.fw-gauge-warning .fw-gauge-fill { background: var(--fw-warn); }
+.fw-gauge-error .fw-gauge-fill { background: var(--fw-bad); }
+
+/* The system card: a two-column grid of names and values, then the temperatures beside it where there is room. */
+.fw-sys { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 20px; }
+.fw-dash-kv { display: grid; grid-template-columns: max-content max-content; gap: 3px 12px; margin: 0; align-items: baseline; }
+.fw-dash-kv dt { color: var(--fw-text-2); }
+.fw-dash-kv dd { margin: 0; min-width: 0; }
+.fw-dash-kv .fw-gauge-row { display: grid; grid-template-columns: 7rem auto; align-items: center; gap: 0 8px; }
+.fw-dash-kv .fw-gauge-row .fw-gauge-note { grid-column: 1 / -1; color: var(--fw-text-2); font-size: 0.88em; }
+.fw-dash-kv .fw-gauge-num { text-align: end; min-width: 3.2em; }
+.fw-sys .fw-dash-temps { flex: 0 1 auto; }
+/* In a wide card the bar takes what the other columns leave, so the source, count and rate stay together at the start. */
+.fw-dash-wide .fw-dash-table .fw-rate-bar { width: 100%; }

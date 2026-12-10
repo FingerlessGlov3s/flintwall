@@ -1,0 +1,120 @@
+1:FAIL: stored, read unmounted: exec, setuid and devices off, set locally by the installer: got '', expected 'exec off local;setuid off local;devices off local;'
+2:PASS: and it's mounted again: /var/lib/flintwall/staging
+3:PASS: mounted noexec from those
+4:PASS: mounted nosuid from those
+5:PASS: mounted nodev from those
+6:PASS: and holds 1 GiB at most: 1073741824
+7:--- 17:50:29 T-UPD-3: each refused file is refused with its code, and leaves nothing behind
+8:PASS: the control: the untampered file verifies
+9:FAIL: payload refused with E-UPDATE-PAYLOAD: 'E-UPDATE-PAYLOAD' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+12:FAIL: manifest refused with E-UPDATE-SIG: 'E-UPDATE-SIG' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+15:FAIL: slot refused with E-UPDATE-SIG: 'E-UPDATE-SIG' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+18:FAIL: magic refused with E-UPDATE-FORMAT: 'E-UPDATE-FORMAT' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+21:FAIL: format2 refused with E-UPDATE-FORMAT: 'E-UPDATE-FORMAT' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+24:FAIL: truncated refused with E-UPDATE-PAYLOAD: 'E-UPDATE-PAYLOAD' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+27:FAIL: wrongkey refused with E-UPDATE-KEY: 'E-UPDATE-KEY' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+30:FAIL: stable refused with E-UPDATE-KEY: 'E-UPDATE-KEY' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+33:FAIL: no dataset was made or left: got '', expected 'zroot
+50:PASS: no BootNext: 
+52:FAIL: BootOrder unchanged: got '', expected '0004,0000,0001,0002,0003,0005,0006,0007,0008,0009,000A,000B'
+53:--- 17:50:32 a migration the new version can't do stops the install before anything is armed
+55:FAIL: refused with E-UPDATE-MIGRATION: 'E-UPDATE-MIGRATION' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+57:FAIL: nothing left behind: got '', expPASS: T-UPD-1, a kernel panic: back on 1.0.0 by itself, 54 s after the reboot
+58:PASS: T-UPD-1, a kernel panic: marked failed: failed
+59:PASS: T-UPD-1, a kernel panic: the alarm says why
+60:PASS: T-UPD-1, a kernel panic: the trial's entry is out of BootOrder
+61:PASS: T-UPD-1, a kernel panic: no BootNext left: 
+62:PASS: T-UPD-1, a kernel panic: bootfs unmoved: zroot/ROOT/fw-1.0.0
+63:PASS: T-UPD-1, a kernel panic: TRIAL.EFI boots the normal menu now: 
+64:PASS: T-UPD-1, a kernel panic: history has it
+65:--- 17:51:27 T-UPD-1, a hang in early boot
+66:PASS: T-UPD-1, a hang in early boot: armed on the trial entry: 000C
+67:PASS: T-UPD-1, a hang in early boot: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+68:PASS: T-UPD-1, a hang in early boot: back on 1.0.0 by itself, 156 s after the reboot
+69:PASS: T-UPD-1, a hang in early boot: marked failed: failed
+70:PASS: T-UPD-1, a hang in early boot: the alarm says why
+71:PASS: T-UPD-1, a hang in early boot: the trial's entry is out of BootOrder
+72:PASS: T-UPD-1, a hang in early boot: no BootNext left: 
+73:PASS: T-UPD-1, a hang in early boot: bootfs unmoved: zroot/ROOT/fw-1.0.0
+76:PASS: T-UPD-1, a hang in early boot: TRIAL.EFI boots the normal menu now: 
+78:FAIL: T-UPD-1, a hang in early boot: history has it: '"result": "failed"' isn't in ''
+80:FAIL: T-UPD-1, a hang in early boot: removing fw-1.1.1-hang
+81:--- 17:54:12 T-UPD-1, a health check that hangs
+84:FAIL: T-UPD-1, a health check that hangs: nothing armed: ssh: connect to host 203.0.113.11 port 22: Connection refused
+85:--- 17:54:12 T-UPD-1, no kernel
+88:FAIL: T-UPD-1, no kernel: nothing armed: ssh: connect to host 203.0.113.11 port 22: Connection refused
+89:--- 17:54:12 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+93:FAIL: pending, chosen as bootfs: the box didn't answer before the reboot
+94:PASS: booted the pending version by bootfs
+95:FAIL: not committed: got 'committed', expected 'pending'
+96:PASS: fed as a normal boot: 2
+97:PASS: no health check ran: 
+98:--- 17:55:40 the control: the good release commits
+99:FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+100:PASS: committed: committed
+101:FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+102:PASS: the trial's entry is out of BootOrder (T-UPD-12)
+103:PASS: one watchdog feeder after the hand-over: 2
+104:PASS: module loading sealed: 1
+105:PASS: history: committed
+106:PASS: the counter is the release's
+107:PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T17:56:06.102582874Z (T-UPD-18 in a VM)
+108:PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+109:PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+110:PASS: the new config is a clone of the old one's update snapshot
+111:FAIL: the root is the image's, checked against @image: got 'Cannot diff an unmounted snapshot: operation not applicable to datasets of this type', expected ''
+112:FAIL: the root is the image's: nothing written since @image: got '8192', expected '0'
+113:--- 17:57:52 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+114:PASS: counter 1 below 2: refused
+115:PASS: with force, a check passes
+116:PASS: the counter is still 2: 2
+117:--- 17:57:57 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+118:FAIL: activate with no trial needs nothing armed
+119:PASS: back on 1.0.0 through a trial
+120:PASS: 1.0.0 committed again: zroot/ROOT/fw-1.0.0
+121:PASS: the counter stays 2: 2
+122:PASS: 1.0.0 runs its own config: zroot/data/config-fw-1.0.0
+123:--- 17:58:25 T-UPD-17: retention, with keep 1
+124:FAIL: keep 1 removes nothing more with one previous version: got 'removed fw-1.1.0', expected ''
+126:FAIL: 1.1.0 is still there: got '', expected 'zroot/ROOT/fw-1.1.0'
+167:--- 17:50:32 T-UPD-1, a kernel panic
+170:FAIL: T-UPD-1, a kernel panic: nothing armed: ssh: connect to host 203.0.113.11 port 22: Connection refused
+171:--- 17:50:32 T-UPD-1, a hang in early boot
+174:FAIL: T-UPD-1, a hang in early boot: nothing armed: ssh: connect to host 203.0.113.11 port 22: Connection refused
+175:--- 17:50:32 T-UPD-1, a health check that hangs
+178:FAIL: T-UPD-1, a health check that hangs: nothing armed: ssh: connect to host 203.0.113.11 port 22: Connection refused
+179:--- 17:50:33 T-UPD-1, no kernel
+182:FAIL: T-UPD-1, no kernel: nothing armed: ssh: connect to host 203.0.113.11 port 22: Connection refused
+183:--- 17:50:33 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+187:FAIL: pending, chosen as bootfs: the box didn't answer before the reboot
+189:FAIL: not on fw-1.1.0: 
+191:FAIL: not committed: got '', expected 'pending'
+192:PASS: fed as a normal boot: 2
+193:PASS: no health check ran: 
+194:--- 17:54:38 the control: the good release commits
+195:PASS: on the trial of 1.1.0
+196:PASS: committed: committed
+197:PASS: bootfs is the new version: zroot/ROOT/fw-1.1.0
+198:PASS: the trial's entry is out of BootOrder (T-UPD-12)
+199:PASS: one watchdog feeder after the hand-over: 2
+200:PASS: module loading sealed: 1
+201:PASS: history: committed
+202:PASS: the counter is the release's
+203:PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T17:55:05.251063072Z (T-UPD-18 in a VM)
+204:PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+205:PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+207:FAIL: the new config is a clone of the old one's update snapshot: 'zroot/data/config-fw-1.0.0@update-fw-1.1.0' isn't in ''
+209:PASS: the root is the image's, checked against @image: 
+211:FAIL: the root is the image's: nothing written since @image: got '', expected '0'
+212:--- 17:55:13 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+214:FAIL: counter 1 below 2: refused: 'E-UPDATE-COUNTER' isn't in 'ssh: connect to host 203.0.113.11 port 22: Connection refused'
+215:PASS: with force, a check passes
+217:FAIL: the counter is still 2: got '', expected '2'
+218:--- 17:55:13 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+219:PASS: back on 1.0.0 through a trial
+220:PASS: 1.0.0 committed again: zroot/ROOT/fw-1.0.0
+221:PASS: the counter stays 2: 2
+222:PASS: 1.0.0 runs its own config: zroot/data/config-fw-1.0.0
+223:--- 17:55:41 T-UPD-17: retention, with keep 1
+224:FAIL: keep 1 removes nothing more with one previous version: got 'removed fw-1.1.1-hang', expected ''
+225:PASS: 1.1.0 is still there: zroot/ROOT/fw-1.1.0

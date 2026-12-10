@@ -1,0 +1,7 @@
+{
+  "schema-version": 6,
+  "objects": {
+    "/system/identity": [{"id": "singleton", "fields": {"name": "golden-minimal"}}],
+    "/interface/ethernet": [{"id": "01J0000000000000000000E001", "fields": {"default-name": "eth0"}}]
+  }
+}

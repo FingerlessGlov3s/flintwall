@@ -1,0 +1,218 @@
+[
+  {
+    "variant": "antd",
+    "deltaPx": 120,
+    "results": [
+      {
+        "medianFps": 125,
+        "p5Fps": 62.5,
+        "worstMs": 24,
+        "frames": 682,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 33480,
+        "csp": 0
+      },
+      {
+        "medianFps": 125,
+        "p5Fps": 62.5,
+        "worstMs": 23.1,
+        "frames": 682,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 33720,
+        "csp": 0
+      },
+      {
+        "medianFps": 125,
+        "p5Fps": 62.5,
+        "worstMs": 16.1,
+        "frames": 696,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 33720,
+        "csp": 0
+      }
+    ]
+  },
+  {
+    "variant": "antd",
+    "deltaPx": 600,
+    "results": [
+      {
+        "medianFps": 125,
+        "p5Fps": 62.5,
+        "worstMs": 24,
+        "frames": 702,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 153600,
+        "csp": 0
+      },
+      {
+        "medianFps": 125,
+        "p5Fps": 62.9,
+        "worstMs": 40,
+        "frames": 703,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 148800,
+        "csp": 0
+      },
+      {
+        "medianFps": 125,
+        "p5Fps": 62.5,
+        "worstMs": 24.1,
+        "frames": 694,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 164400,
+        "csp": 0
+      }
+    ]
+  },
+  {
+    "variant": "antd-tanstack",
+    "deltaPx": 120,
+    "results": [
+      {
+        "medianFps": 125,
+        "p5Fps": 123.5,
+        "worstMs": 16.1,
+        "frames": 760,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 45600,
+        "csp": 0
+      },
+      {
+        "medianFps": 125,
+        "p5Fps": 123.5,
+        "worstMs": 16.4,
+        "frames": 764,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 45840,
+        "csp": 0
+      },
+      {
+        "medianFps": 135.1,
+        "p5Fps": 123.5,
+        "worstMs": 16,
+        "frames": 784,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 46920,
+        "csp": 0
+      }
+    ]
+  },
+  {
+    "variant": "antd-tanstack",
+    "deltaPx": 600,
+    "results": [
+      {
+        "medianFps": 135.1,
+        "p5Fps": 123.5,
+        "worstMs": 16.1,
+        "frames": 788,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 234600,
+        "csp": 0
+      },
+      {
+        "medianFps": 137,
+        "p5Fps": 125,
+        "worstMs": 21.8,
+        "frames": 788,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 235200,
+        "csp": 0
+      },
+      {
+        "medianFps": 137,
+        "p5Fps": 125,
+        "worstMs": 22.2,
+        "frames": 794,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 237000,
+        "csp": 0
+      }
+    ]
+  },
+  {
+    "variant": "mantine",
+    "deltaPx": 120,
+    "results": [
+      {
+        "medianFps": 137,
+        "p5Fps": 125,
+        "worstMs": 15.1,
+        "frames": 809,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 48480,
+        "csp": 0
+      },
+      {
+        "medianFps": 137,
+        "p5Fps": 125,
+        "worstMs": 14.9,
+        "frames": 809,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 48480,
+        "csp": 0
+      },
+      {
+        "medianFps": 133.3,
+        "p5Fps": 123.5,
+        "worstMs": 16,
+        "frames": 786,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 47160,
+        "csp": 0
+      }
+    ]
+  },
+  {
+    "variant": "mantine",
+    "deltaPx": 600,
+    "results": [
+      {
+        "medianFps": 125,
+        "p5Fps": 123.5,
+        "worstMs": 16.1,
+        "frames": 741,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 222600,
+        "csp": 0
+      },
+      {
+        "medianFps": 125,
+        "p5Fps": 123.5,
+        "worstMs": 24.1,
+        "frames": 743,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 222000,
+        "csp": 0
+      },
+      {
+        "medianFps": 137,
+        "p5Fps": 123.5,
+        "worstMs": 16,
+        "frames": 790,
+        "blankFrames": 0,
+        "worstGapPx": 0,
+        "scrolled": 235800,
+        "csp": 0
+      }
+    ]
+  }
+]

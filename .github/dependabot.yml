@@ -1,0 +1,43 @@
+# Weekly updates, minor and patch moves grouped into one pull request per ecosystem; a major move is its own
+# pull request. A Go minor release, a Rust minor release and a new kernel series are never routine: see
+# .claude/skills/flintwall-deps-update/SKILL.md and docs/spec/09-updates.md before merging a toolchain move.
+#
+# Not listed on purpose: third_party/go-l2tp (a patched copy, its go.mod stays as upstream wrote it) and the
+# test/spikes modules (records of a past result).
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      go-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: gomod
+    directory: /test/mcpconform
+    schedule:
+      interval: weekly
+    groups:
+      go-mcpconform-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /ui
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule:
+      interval: weekly
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

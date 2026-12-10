@@ -1,0 +1,68 @@
+Subject: Free an OSPF neighbor's BFD request before the neighbor itself
+
+What it fixes: a use after free, and a segmentation fault in ev_postpone()
+(lib/event.c:155, inlined ev_get_list()), when an OSPF neighbor with a BFD
+request goes away: on every stop of an OSPF protocol (or of BIRD) with BFD
+sessions, and on every neighbor down with BFD (the far side of a stop, a
+dead interval, an interface going down). ospf_neighbor_new() allocates the
+neighbor in its own pool first, and ospf_neigh_update_bfd() later allocates
+the BFD request reference in the same pool. A pool frees its resources in
+the order they were allocated (pool_free() in lib/resource.c), so the
+neighbor's memory goes first, and then bfd_request_ref_free() calls
+callback_cancel() on n->bfd_notify, inside the freed neighbor. Whether that
+crashes depends on what the allocator has done with the memory by then.
+
+The fix gives the request a pool of its own, made inside the neighbor's
+pool before the neighbor is allocated, so it is freed first on both paths:
+rp_free(n->pool) in ospf_neigh_down(), and the protocol's whole pool at its
+stop. Nothing else changes: the request is still freed with rfree() when BFD
+is turned off on the interface.
+
+How it was found: lab crashes at offset 0x3ac19 of bird 3.4.0, then valgrind
+on two BIRDs with OSPFv2 and OSPFv3 and BFD, one stopped with SIGTERM:
+"Invalid read of size 8 at ev_get_list (event.h:63) by ev_postpone
+(event.c:155) by bfd_request_ref_free (bfd.c:867) by pool_free", "424 bytes
+inside a block of size 504 free'd by pool_free", from both proto_notify_state()
+(the stopped side) and ospf_neigh_down() (the side that lost its neighbor).
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1.
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-23, checked at thread-next and
+stable-v3.4 (proto/ospf/neighbor.c still allocates the request in n->pool).
+
+---
+--- a/proto/ospf/neighbor.c
++++ b/proto/ospf/neighbor.c
+@@ -82,9 +82,13 @@
+ {
+   struct ospf_proto *p = ifa->oa->po;
+   struct pool *pool = rp_new(p->p.pool, proto_domain(&p->p), "OSPF Neighbor");
++  /* A pool frees its resources in the order they were allocated, and freeing the BFD
++   * request cancels n->bfd_notify. So the request lives in a pool made before n. */
++  struct pool *bfd_pool = rp_new(pool, proto_domain(&p->p), "OSPF Neighbor BFD");
+   struct ospf_neighbor *n = mb_allocz(pool, sizeof(struct ospf_neighbor));
+ 
+   n->pool = pool;
++  n->bfd_pool = bfd_pool;
+   n->ifa = ifa;
+   add_tail(&ifa->neigh_list, NODE n);
+   n->state = NEIGHBOR_DOWN;
+@@ -781,7 +785,7 @@
+   struct ospf_proto *p = n->ifa->oa->po;
+ 
+   if (use_bfd && !n->bfd_req)
+-    n->bfd_req = bfd_request_session(n->pool, n->ip, n->ifa->addr->ip,
++    n->bfd_req = bfd_request_session(n->bfd_pool, n->ip, n->ifa->addr->ip,
+ 				     n->ifa->iface, p->p.vrf,
+ 				     &n->bfd_notify, NULL);
+ 
+--- a/proto/ospf/ospf.h
++++ b/proto/ospf/ospf.h
+@@ -408,6 +408,7 @@
+   timer *ackd_timer;		/* Delayed ack timer */
+   timer *gr_timer;		/* Graceful restart timer, non-NULL only if gr_active */
+   struct bfd_request_ref *bfd_req;	/* BFD request, if BFD is used */
++  pool *bfd_pool;		/* Holds bfd_req; first in pool, so freed before the neighbor */
+   callback bfd_notify;		/* BFD notification callback */
+   void *ldd_buffer;		/* Last database description packet */
+   u32 ldd_bsize;		/* Buffer size for ldd_buffer */

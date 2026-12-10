@@ -1,0 +1,9 @@
+151:2026-11-07T17:59:20Z watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+159:2026-11-07T18:00:03Z watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+162:2026-11-07T18:00:34Z ALARM: this version's sshd refuses /var/lib/flintwall/ssh/sshd_config, written by another version: /var/lib/flintwall/ssh/sshd_config line 13: unsupported PerSourcePenalties keyword invaliduser:5s. Starting from th
+179:262253:17:58:25.470 [    8.816194] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+198:262312:17:58:54.398   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504887808 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 memhp_default_state=online 
+221:262425:17:59:22.144 [    6.050703] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+236:262532:18:00:06.446 [   10.040033] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+243:262615:18:00:37.875 [    5.811162] flintwall: ALARM: this version's sshd refuses /var/lib/flintwall/ssh/sshd_config, written by another version: /var/lib/flintwall/ssh/sshd_config line 13: unsupported PerSourcePenalties keyword invalidu
+250:262626:18:00:40.847 [    8.784810] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet

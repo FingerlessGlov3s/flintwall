@@ -1,0 +1,20 @@
+# The tools the docs site is built with. A build refuses any other version (build.sh), so a move is
+# a deliberate change: edit the pin, rebuild, read the diff of the output. Hugo is one Go binary
+# (extended edition not needed: there is no Sass). Pagefind is a single binary that indexes the built
+# site for the client-side search; no server and no Node at build time.
+HUGO_VERSION=0.170.0
+PAGEFIND_VERSION=1.6.0
+
+# Where a release build fetches them, and the SHA-256 it must see before it unpacks them (DOCS-PINS-1).
+# Both come from the projects' own release pages (github.com/gohugoio/hugo and github.com/Pagefind/pagefind),
+# read on 2026-11-17: Hugo's from its published checksums file, Pagefind's from its published .sha256 files,
+# and each checked by hashing the download. Linux builds only; a build on another system installs the
+# versions above by hand.
+HUGO_LINUX_AMD64_URL=https://github.com/gohugoio/hugo/releases/download/v0.170.0/hugo_0.170.0_linux-amd64.tar.gz
+HUGO_LINUX_AMD64_SHA256=0930754ec22ad2dd1a252f8c31a5e57faccc9d15f1c3d381ddafcb96eeb8aef0
+HUGO_LINUX_ARM64_URL=https://github.com/gohugoio/hugo/releases/download/v0.170.0/hugo_0.170.0_linux-arm64.tar.gz
+HUGO_LINUX_ARM64_SHA256=4ec3acd12ac17dbffb34fa453d3630dc0926a2314c8cd4964a550cfa9a4dbc73
+PAGEFIND_LINUX_AMD64_URL=https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz
+PAGEFIND_LINUX_AMD64_SHA256=004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2
+PAGEFIND_LINUX_ARM64_URL=https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-aarch64-unknown-linux-musl.tar.gz
+PAGEFIND_LINUX_ARM64_SHA256=ad286f25e3109a2c6c740bb46998f75e1eae93df41f64c4699f0c2bc8db101ce

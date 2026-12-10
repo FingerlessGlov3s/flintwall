@@ -1,0 +1,27 @@
+#!/bin/sh
+# One console login, for ever: getty-loop <speed> <device> [<line>]. fw-consoles starts one per console.
+# line is the command line's parity, data bits and flow control for a serial port, such as e7r (A-2430).
+# getty sets the port to 8N1 each time it opens it, so console-login puts the rest back before it asks for a name.
+# getty runs Flintwall's login program, which checks a user's password against the login cache, and
+# starts the CLI as that user (A-125). A serial port's TERM is /system/console serial-terminal, which
+# the core writes to the console file (A-184). Read each time, so a change applies at the next login.
+while :; do
+	term=vt100
+	case "$2" in
+	tty[0-9]*) ;;
+	*)
+		t=$(sed -n 's/^SERIAL_TERM=//p' /run/flintwall/console.env 2>/dev/null)
+		case "$t" in vt100 | vt102 | xterm) term=$t ;; esac
+		;;
+	esac
+	hw=
+	case "$3" in *r) hw=-h ;; esac
+	FW_LINE=${3:--}
+	FW_STOP=$(tr ' ' '\n' </proc/cmdline | sed -n 's/^flintwall\.stopbits=//p' | tail -n 1)
+	case "$2" in tty[0-9]*) FW_LINE=- FW_STOP=1 ;; esac
+	export FW_LINE FW_STOP=${FW_STOP:-1}
+	# -i: no issue file. The login program shows the login screen itself, with the core's state as it is
+	# when a name is asked (A-845).
+	/sbin/getty -L $hw -i -n -l /usr/libexec/flintwall/console-login "$1" "$2" "$term"
+	sleep 1
+done

@@ -1,0 +1,15 @@
+#!/bin/sh
+# SSH during the install, for a box with no console, when the answer file asks for it. Keys only.
+set -e
+mkdir -p /run/flintwall/ssh /var/empty
+ssh-keygen -q -t ed25519 -N '' -C '' -f /run/flintwall/ssh/installer_host_key
+cat >/run/flintwall/ssh/sshd_config <<CONF
+HostKey /run/flintwall/ssh/installer_host_key
+AuthorizedKeysFile /run/flintwall/ssh/authorized_keys
+PasswordAuthentication no
+PermitRootLogin prohibit-password
+StrictModes no
+UsePAM no
+CONF
+# The image's sshd is built with PAM. The installer's needs none: it takes the answer file's keys only.
+exec /usr/sbin/sshd.pam -f /run/flintwall/ssh/sshd_config

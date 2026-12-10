@@ -1,0 +1,1 @@
+/firewall/ip-database set provider=file file=/root/tp/country.mmdb asn-file=/root/tp/asn.mmdb

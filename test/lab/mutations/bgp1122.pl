@@ -1,0 +1,32 @@
+# Break checks for the BGP auto source address. The unit ones run anywhere:
+# MUTATIONS=bgp1122 perl test/lab/mutate.pl. The ones marked lab need VM=root@<address> and run-net-tests.sh's SSH and SCP.
+[
+ { name => "an auto peer's source address is not written", file => "internal/bird/conf/bgp.go", unit => "./internal/bird/conf",
+   from => 'w("source address %s;", src.Unmap())', to => '_ = src',
+   test => 'TestAutoLocalAddressWritesTheKernelsSource' },
+ { name => "an explicit local address also gets the kernel's source", file => "internal/bird/conf/bgp.go", unit => "./internal/bird/conf",
+   from => 'if la := p.get("local-address").Str(); (la == "auto" || la == "") && g.in.AutoSource != nil', to => 'if la := p.get("local-address").Str(); (la == "auto" || la != "auto") && g.in.AutoSource != nil',
+   test => 'TestAutoLocalAddressWritesTheKernelsSource' },
+ { name => "a neighbour on an interface gets a source address", file => "internal/bird/conf/bgp.go", unit => "./internal/bird/conf",
+   from => 'addr.IsValid() && dev == "" &&', to => 'addr.IsValid() &&',
+   test => 'TestAutoLocalAddressWritesTheKernelsSource' },
+ { name => "a lost route drops the applied source address", file => "internal/recon/bird/filtertest.go", unit => "./internal/recon/bird",
+   from => 'a, _ := netip.ParseAddr(prev[n.String()])', to => 'a := netip.Addr{}; _ = prev',
+   test => 'TestAutoSourceFollowsTheKernel' },
+ { name => "a changed source address is never noticed", file => "internal/recon/bird/run.go", unit => "./internal/recon/bird",
+   from => 'if cur := s.o.AutoSource(a); cur.IsValid() && cur.String() != was {', to => 'if cur := s.o.AutoSource(a); false && cur.IsValid() && cur.String() != was {',
+   test => 'TestAutoSourceFollowsTheKernel' },
+ { name => "an unchanged source address asks for a reconcile", file => "internal/recon/bird/run.go", unit => "./internal/recon/bird",
+   from => 'cur.IsValid() && cur.String() != was {', to => 'cur.IsValid() && (cur.String() != was || was != "") {',
+   test => 'TestAutoSourceFollowsTheKernel' },
+ { name => "a lost route is taken as a change", file => "internal/recon/bird/run.go", unit => "./internal/recon/bird",
+   from => 'cur.IsValid() && cur.String() != was {', to => 'cur.String() != was {',
+   test => 'TestAutoSourceFollowsTheKernel' },
+ { name => "lab: the kernel's source is not asked for", file => "cmd/flintwalld/main.go",
+   from => 'AutoSource: netdev.RouteSource,', to => '',
+   test => 'TestBGPAutoSource' },
+ # A-2833: the default of tx-size-warning is 2M.
+ { name => "the default tx-size-warning is back at 64M", file => "internal/schema/routing/bgp.go", unit => "./internal/recon/bird",
+   from => '"2M", flap, gSession, "Raise the bgp-tx-queue', to => '"64M", flap, gSession, "Raise the bgp-tx-queue',
+   test => 'TestTxQueueWarning$' },
+]

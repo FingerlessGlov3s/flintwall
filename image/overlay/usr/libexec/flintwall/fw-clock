@@ -1,0 +1,73 @@
+#!/bin/sh
+# The clock floor (the box's clock is never earlier than the image's build time or the last time the
+# core saw). A box with no RTC, or a dead battery, starts in 1970 or 2000, before every certificate's
+# notBefore, so NTS, DNSSEC, the update index and ACME all fail until a plain source answers.
+#
+#   fw-clock floor    at boot: step the clock up to the floor if it is behind, and record why
+#   fw-clock stamp    write the clock to the stamp (the core does this hourly; shutdown does it once), but only
+#                     when the core has found the clock to be right this boot
+#   fw-clock decide NOW BUILD STAMP HAVE_RTC    print "<epoch> <source>" and change nothing
+#
+# The clock is never moved backwards. The record, /run/flintwall/clock-source, says rtc, floor or
+# none, and the core reads it as time-source-at-boot.
+MANIFEST=${FW_CLOCK_MANIFEST:-/usr/share/flintwall/manifest}
+STAMP=${FW_CLOCK_STAMP:-/var/lib/flintwall/clock-stamp}
+RECORD=${FW_CLOCK_RECORD:-/run/flintwall/clock-source}
+RTC=${FW_CLOCK_RTC:-/dev/rtc0}
+# Made by the core once this boot's clock has been checked: the time client synchronised, or an operator set it.
+TRUSTED=${FW_CLOCK_TRUSTED:-/run/flintwall/clock-trusted}
+
+num() { case $1 in '' | *[!0-9]*) echo 0 ;; *) echo "$1" ;; esac; }
+
+# decide NOW BUILD STAMP HAVE_RTC: the later of build and stamp is the floor.
+decide() {
+	now=$(num "$1"); build=$(num "$2"); stamp=$(num "$3"); rtc=$4
+	floor=$build
+	[ "$stamp" -gt "$floor" ] && floor=$stamp
+	if [ "$now" -lt "$floor" ]; then
+		echo "$floor floor"
+	elif [ "$rtc" = 1 ]; then
+		echo "$now rtc"
+	else
+		echo "$now none"
+	fi
+}
+
+case ${1:-} in
+decide) decide "$2" "$3" "$4" "$5" ;;
+floor)
+	build=$(sed -n 's/^built=//p' "$MANIFEST" 2>/dev/null)
+	stamp=
+	[ -r "$STAMP" ] && stamp=$(cat "$STAMP" 2>/dev/null)
+	have=0
+	[ -e "$RTC" ] && have=1
+	set -- $(decide "$(date -u +%s)" "$build" "$stamp" "$have")
+	# A second run, once the state dataset is there, may only raise the floor, never lower the record.
+	if [ "$2" = floor ]; then
+		date -u -s "@$1" >/dev/null 2>&1 || {
+			echo "<3>flintwall: ALARM: could not step the clock to the floor" >/dev/kmsg 2>/dev/null
+			exit 1
+		}
+		echo "<4>flintwall: the clock was behind the image's build time or the last stamp: stepped to $(date -u -d "@$1" +%FT%TZ)" >/dev/kmsg 2>/dev/null
+		mkdir -p "$(dirname "$RECORD")" && echo floor >"$RECORD"
+	elif [ ! -s "$RECORD" ]; then
+		mkdir -p "$(dirname "$RECORD")" && echo "$2" >"$RECORD"
+	fi
+	;;
+stamp)
+	[ -d "$(dirname "$STAMP")" ] || exit 0
+	# A clock nothing has checked (a hardware clock that came up wrong) is never recorded, or it would be put
+	# back at every boot after the clock and the operator have been put right.
+	[ -e "$TRUSTED" ] || exit 0
+	t=$(date -u +%s)
+	# Only forward here: the core lowers a stamp that synchronised time shows was wrong.
+	old=$(num "$(cat "$STAMP" 2>/dev/null)")
+	if [ "$t" -gt "$old" ]; then
+		echo "$t" >"$STAMP.new" && mv "$STAMP.new" "$STAMP"
+	fi
+	;;
+*)
+	echo "usage: fw-clock floor | stamp | decide NOW BUILD STAMP HAVE_RTC" >&2
+	exit 2
+	;;
+esac

@@ -1,0 +1,241 @@
+17:49:51.124  * Remounting devtmpfs on /dev ... [ ok ]
+17:49:51.132  * Mounting /dev/mqueue ... [ ok ]
+17:49:51.150  * Mounting security filesystem ... [ ok ]
+17:49:51.153  * Mounting debug filesystem ... [ ok ]
+17:49:51.160  * Mounting trace filesystem ... [ ok ]
+17:49:51.164  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+17:49:51.206  * Mounting efivarfs filesystem ... [ ok ]
+17:49:51.212  * Mounting bpf filesystem ... [ ok ]
+17:49:51.230  * Early setup ... [ ok ]
+17:49:51.242  * Starting busybox mdev ... [ ok ]
+17:49:51.454  * Scanning hardware for mdev ... [ ok ]
+17:49:51.621  * Loading hardware drivers ... [ ok ]
+17:49:51.651  * Checking local filesystems  ... [ ok ]
+17:49:51.672  * Remounting filesystems ... [ ok ]
+17:49:51.692  * Mounting local filesystems ... [ ok ]
+17:49:51.711  * Configuring kernel parameters ... [ ok ]
+17:49:51.791  * Mounting datasets .../usr/libexec/rc/sh/openrc-run.sh: line 25: can't open /var/lib/flintwall/boot-running: no such file
+17:49:51.821  [ ok ]
+17:49:51.841  * / is not writable; unable to clean up underlying /run
+17:49:51.846  * Creating user login records ... [ ok ]
+17:49:52.054  * Loading modules ... [ ok ]
+17:49:52.101  * Bringing up the management port ...[    4.659978] flintwall: management port eth0: IPv4 203.0.113.11/24, IPv6 none
+17:49:52.102  [ ok ]
+17:49:52.292  * Starting watchdog ...[    4.852308] it87_wdt: no device
+17:49:52.378 [    4.936217] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:49:52.379  [ ok ]
+17:49:52.396  * Setting hostname to fw-disks from /etc/hostname ... [ ok ]
+17:49:52.414  * Seeding random number generator ... * Saving 256 bits of creditable seed for next boot
+17:49:52.432  [ ok ]
+17:49:52.452  * Loading modules ... [ ok ]
+17:49:52.476  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+17:49:52.494  * Starting busybox syslog ... [ ok ]
+17:49:52.524  * Starting sshd ... [ ok ]
+17:49:52.583  * Starting flintwalld ... [ ok ]
+17:49:53.642 [    6.200696] flintwall: the core took over the firewall, 1 s after it started
+17:49:53.667  * Sealing module loading ...[    6.226432] flintwall: module loading sealed, 72 modules loaded
+17:49:53.668  [ ok ]
+17:49:53.690  * Starting console logins ... [ ok ]
+17:49:53.709  * Saving random number generator seed ... * Seeding 256 bits and crediting
+17:49:53.710  * Saving 256 bits of creditable seed for next boot
+17:49:53.712  [ ok ]
+17:49:56.218 [    8.777937] reboot: Power down
+17:49:56.614 [serial disconnected]
+17:50:03.000 ===== install by serial: /dev/sda =====
+17:50:04.337 [serial connected]
+17:50:07.354 [=3h00
+17:50:11.753 BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+17:50:11.804 BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+17:50:12.652 [    0.507133] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:12.654 [    0.508932] shpchp 0000:05:01.0: Slot initialization failed
+17:50:12.661 [    0.516502] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:12.663 [    0.518223] shpchp 0000:05:02.0: Slot initialization failed
+17:50:12.670 [    0.525564] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:12.672 [    0.527274] shpchp 0000:05:03.0: Slot initialization failed
+17:50:12.680 [    0.534947] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:12.681 [    0.536670] shpchp 0000:05:04.0: Slot initialization failed
+17:50:13.075 [    0.930585] flintwall-install: starting, kernel 6.18.60-0-lts
+17:50:13.076 flintwall-install: starting, kernel 6.18.60-0-lts
+17:50:13.264 [    1.120078] sd 0:0:0:0: Power-on or device reset occurred
+17:50:13.671 [    1.526350] block sr0: the capability attribute has been deprecated.
+17:50:13.751 [    1.606846] spl: loading out-of-tree module taints kernel.
+17:50:14.503 [    2.359150] zfs: module license 'CDDL' taints kernel.
+17:50:14.504 [    2.360093] Disabling lock debugging due to kernel taint
+17:50:14.505 [    2.361054] zfs: module license taints kernel.
+17:50:15.505 [    3.360904] it87_wdt: no device
+17:50:15.578 [    3.432701] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:50:15.580 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:50:15.582 [    3.437172] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:50:15.584 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:50:15.618 flintwall-install: answer file found on /dev/sr1
+17:50:15.619   $ /usr/libexec/flintwall/net-apply /run/flintwall/net.conf
+17:50:15.629 [    3.484343] flintwall: management port eth0: IPv4 203.0.113.11/24, IPv6 none
+17:50:15.630 flintwall-install: [17:50:14] preflight
+17:50:18.643 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:50:18.644 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:50:19.227 flintwall-install: [17:50:18] partitioning /dev/sda
+17:50:19.228   $ zpool labelclear -f /dev/sda2
+17:50:19.230 failed to open /dev/sda2: No such file or directory
+17:50:19.231   $ sgdisk --zap-all /dev/sda
+17:50:19.235 Creating new GPT entries in memory.
+17:50:20.268 GPT data structures destroyed! You may now partition the disk using fdisk or
+17:50:20.268 other utilities.
+17:50:20.270   $ sgdisk -n 1:1M:+512M -t 1:EF00 -c 1:ESP -n 2:0:0 -t 2:BF00 -c 2:zroot /dev/sda
+17:50:20.274 Creating new GPT entries in memory.
+17:50:21.293 The operation has completed successfully.
+17:50:21.294   $ zpool labelclear -f /dev/sda2
+17:50:21.301 failed to clear label for /dev/sda2
+17:50:21.303   $ mkfs.vfat -F 32 -n FLINTWALL /dev/sda1
+17:50:21.340 flintwall-install: [17:50:20] creating the pool
+17:50:21.345   $ zpool create -f -R /mnt/target -m none -o cachefile=none -o ashift=12 -o autotrim=on -o compatibility=openzfs-2.3-linux -O compression=lz4 -O atime=off -O xattr=sa -O acltype=posixacl -O dnodesize=auto zroot /dev/sda2
+17:50:21.399 flintwall-install: [17:50:20] creating datasets
+17:50:21.403   $ zfs create -o mountpoint=none zroot/ROOT
+17:50:21.430   $ zfs create -o mountpoint=none zroot/data
+17:50:21.460   $ zfs create -o canmount=noauto -o mountpoint=/config zroot/data/config-fw-1.0.0
+17:50:21.486   $ zfs create -o mountpoint=/var/log -o compression=zstd -o quota=805306368 -o sync=disabled zroot/data/log
+17:50:21.531   $ zfs create -o mountpoint=/var/lib/flintwall zroot/data/state
+17:50:21.559   $ zfs create -o mountpoint=/var/lib/flintwall/metrics -o quota=512M zroot/data/metrics
+17:50:21.596   $ zfs create -o mountpoint=/var/lib/flintwall/ip-database -o com.sun:auto-snapshot=false zroot/data/ip-database
+17:50:21.625   $ zfs create -o mountpoint=none -o canmount=off -o refreservation=512M zroot/reserved
+17:50:21.667   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504881152 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 flintwall.pool=5386375397385933729 zro
+17:50:21.679   $ zfs set org.zfsbootmenu:rootprefix=root=ZFS= zroot/ROOT
+17:50:21.693 flintwall-install: [17:50:20] installing the boot environment fw-1.0.0
+17:50:21.694   $ zfs create -o canmount=noauto -o mountpoint=/ zroot/ROOT/fw-1.0.0
+17:50:21.724   $ mount -t zfs -o zfsutil zroot/ROOT/fw-1.0.0 /mnt/be
+17:50:21.727   $ tar -xpf /usr/share/flintwall/payload/rootfs.tar -C /mnt/be
+17:50:21.905   $ umount /mnt/be
+17:50:21.998   $ zfs set readonly=on zroot/ROOT/fw-1.0.0
+17:50:22.011   $ zpool set bootfs=zroot/ROOT/fw-1.0.0 zroot
+17:50:22.028 flintwall-install: [17:50:20] writing this box's own settings
+17:50:22.028   $ zfs mount zroot/data/config-fw-1.0.0
+17:50:22.039   $ ssh-keygen -q -t ed25519 -N  -C  -f /mnt/target/var/lib/flintwall/ssh/ssh_host_ed25519_key
+17:50:22.045 flintwall-install: [17:50:20] writing EFI partitions
+17:50:22.046   $ mount -t vfat /dev/sda1 /mnt/esp
+17:50:22.049 [    9.903940] FAT-fs (sda1): utf8 is not a recommended IO charset for FAT filesystems, filesystem will be case sensitive!
+17:50:22.263   $ sync
+17:50:22.370   $ umount /mnt/esp
+17:50:22.411 flintwall-install: [17:50:21] setting boot entries
+17:50:22.458   $ efibootmgr -q -c -d /dev/sda -p 1 -L Flintwall -l \EFI\ZBM\ZFSBOOTMENU.EFI
+17:50:22.518   $ efibootmgr -q -o 0004,0002,0003,0000,0001
+17:50:22.531 flintwall-install: [17:50:21] checking what was written
+17:50:22.553   $ mount -t vfat -o ro /dev/sda1 /mnt/esp
+17:50:22.557 [   10.411715] FAT-fs (sda1): utf8 is not a recommended IO charset for FAT filesystems, filesystem will be case sensitive!
+17:50:22.685   $ umount /mnt/esp
+17:50:22.734 flintwall-install: installed in 3 s
+17:50:22.735   $ sync
+17:50:22.737   $ zfs unmount -a
+17:50:22.756   $ zpool export zroot
+17:50:22.790 flintwall-install: ---------------------------------------------------------
+17:50:22.791 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:50:22.794 flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+17:50:22.797 flintwall-install: SSH host key: 256 SHA256:RbsaFt2M64j2WCnY1k7w/U6RTntMMK+wUhMGOvfYAsc no comment (ED25519)
+17:50:22.801 flintwall-install: Log in as root with your key. No password works until one is set
+17:50:22.803 flintwall-install: ---------------------------------------------------------
+17:50:22.804 flintwall-install: DONE
+17:50:22.814 [   10.669772] reboot: Power down
+17:50:23.208 [serial disconnected]
+17:50:26.000 ===== one disk, no serial, by its name =====
+17:50:27.721 [serial connected]
+17:50:30.566 [=3h00
+17:50:34.563 BdsDxe: loading Boot0004 "Flintwall" from HD(1,GPT,2BA7482E-1D36-4BEB-9393-834E5B81F01D,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+17:50:34.581 BdsDxe: starting Boot0004 "Flintwall" from HD(1,GPT,2BA7482E-1D36-4BEB-9393-834E5B81F01D,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+17:50:35.411 [    0.511967] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:35.413 [    0.513671] shpchp 0000:05:01.0: Slot initialization failed
+17:50:35.421 [    0.521148] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:35.422 [    0.522889] shpchp 0000:05:02.0: Slot initialization failed
+17:50:35.430 [    0.530561] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:35.432 [    0.532308] shpchp 0000:05:03.0: Slot initialization failed
+17:50:35.439 [    0.539444] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:35.440 [    0.541161] shpchp 0000:05:04.0: Slot initialization failed
+17:50:37.898 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:50:38.004 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:50:38.154  ...
+17:50:38.778 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:50:39.788 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:50:40.798 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:50:41.806 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:50:42.816 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:50:43.830 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:50:45.346 [    0.861568] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:45.348 [    0.864014] shpchp 0000:05:01.0: Slot initialization failed
+17:50:45.357 [    0.872755] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:45.358 [    0.874440] shpchp 0000:05:02.0: Slot initialization failed
+17:50:45.367 [    0.883214] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:45.369 [    0.885197] shpchp 0000:05:03.0: Slot initialization failed
+17:50:45.378 [    0.894046] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:45.379 [    0.895768] shpchp 0000:05:04.0: Slot initialization failed
+17:50:45.520 [    1.037199] Alpine Init 3.14.1-r0
+17:50:45.521 Alpine Init 3.14[    1.038152] Loading boot drivers...
+17:50:45.521 .1-r0
+17:50:45.559  * Loading boot drivers: [    1.075900] spl: loading out-of-tree module taints kernel.
+17:50:46.298 [    1.814856] zfs: module license 'CDDL' taints kernel.
+17:50:46.299 [    1.815824] Disabling lock debugging due to kernel taint
+17:50:46.300 [    1.816821] zfs: module license taints kernel.
+17:50:47.138 [    2.655204] Loading boot drivers: ok.
+17:50:47.138 ok.
+17:50:47.140 [    2.657258] Mounting root...
+17:50:47.588  * Mounting root: [    3.104785] sd 6:0:0:0: Power-on or device reset occurred
+17:50:47.816 [    3.333142] Mounting root: ok.
+17:50:47.816 ok.
+17:50:47.857    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+17:50:47.864  * /proc is already mounted
+17:50:47.872  * Mounting /run ... [ ok ]
+17:50:47.873  * /run/openrc: creating directory
+17:50:47.876  * /run/lock: creating directory
+17:50:47.877  * /run/lock: correcting owner
+17:50:48.070  * Caching service dependencies ... [ ok ]
+17:50:48.086  * Remounting devtmpfs on /dev ... [ ok ]
+17:50:48.094  * Mounting /dev/mqueue ... [ ok ]
+17:50:48.110  * Mounting security filesystem ... [ ok ]
+17:50:48.114  * Mounting debug filesystem ... [ ok ]
+17:50:48.117  * Mounting trace filesystem ... [ ok ]
+17:50:48.120  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+17:50:48.152  * Mounting efivarfs filesystem ... [ ok ]
+17:50:48.158  * Mounting bpf filesystem ... [ ok ]
+17:50:48.175  * Early setup ... [ ok ]
+17:50:48.187  * Starting busybox mdev ... [ ok ]
+17:50:48.337  * Scanning hardware for mdev ... [ ok ]
+17:50:48.501  * Loading hardware drivers ... [ ok ]
+17:50:48.539  * Checking local filesystems  ... [ ok ]
+17:50:48.559  * Remounting filesystems ... [ ok ]
+17:50:48.578  * Mounting local filesystems ... [ ok ]
+17:50:48.596  * Configuring kernel parameters ... [ ok ]
+17:50:48.671  * Mounting datasets .../usr/libexec/rc/sh/openrc-run.sh: line 25: can't open /var/lib/flintwall/boot-running: no such file
+17:50:48.699  [ ok ]
+17:50:48.719  * / is not writable; unable to clean up underlying /run
+17:50:48.724  * Creating user login records ... [ ok ]
+17:50:48.930  * Loading modules ... [ ok ]
+17:50:48.977  * Bringing up the management port ...[    4.493258] flintwall: management port eth0: IPv4 203.0.113.11/24, IPv6 none
+17:50:48.978  [ ok ]
+17:50:49.175  * Starting watchdog ...[    4.691933] it87_wdt: no device
+17:50:49.259 [    4.774865] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:50:49.260  [ ok ]
+17:50:49.277  * Setting hostname to fw-disks from /etc/hostname ... [ ok ]
+17:50:49.296  * Seeding random number generator ... * Saving 256 bits of creditable seed for next boot
+17:50:49.312  [ ok ]
+17:50:49.332  * Loading modules ... [ ok ]
+17:50:49.357  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+17:50:49.376  * Starting busybox syslog ... [ ok ]
+17:50:49.405  * Starting sshd ... [ ok ]
+17:50:49.465  * Starting flintwalld ... [ ok ]
+17:50:50.532 [    6.048185] flintwall: the core took over the firewall, 1 s after it started
+17:50:50.556  * Sealing module loading ...[    6.072924] flintwall: module loading sealed, 72 modules loaded
+17:50:50.557  [ ok ]
+17:50:50.580  * Starting console logins ... [ ok ]
+17:50:50.600  * Saving random number generator seed ... * Seeding 256 bits and crediting
+17:50:50.601  * Saving 256 bits of creditable seed for next boot
+17:50:50.602  [ ok ]
+17:50:53.140 [    8.656575] reboot: Power down
+17:50:53.530 [serial disconnected]
+17:51:08.000 ===== install: first config =====
+17:51:09.879 [serial connected]
+17:51:14.387 [=3h00
+17:51:18.793 BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+17:51:18.845 BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+17:51:19.743 [    0.560341] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:19.745 [    0.562143] shpchp 0000:05:01.0: Slot initialization failed
+17:51:19.752 [    0.569406] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:19.754 [    0.571169] shpchp 0000:05:02.0: Slot initialization failed
+17:51:19.761 [    0.578260] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:19.762 [    0.579887] shpchp 0000:05:03.0: Slot initialization failed
+17:51:19.771 [    0.587655] shpchp 0000:05:04.0: pci_hp_register failed with error -16

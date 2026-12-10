@@ -1,0 +1,13 @@
+<header class="site" data-pagefind-ignore>
+  <div class="bar">
+    <button type="button" class="navbtn" aria-controls="side" aria-expanded="false">Menu</button>
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "mark.html" . }}<span>Flintwall</span></a>
+    <nav aria-label="Sections">
+      {{ range site.Menus.main }}{{ if ne .Name "Search" }}<a href="{{ .Page.RelPermalink }}">{{ .Name }}</a>{{ end }}{{ end }}
+    </nav>
+    <form class="hsearch" role="search" action="{{ "search/" | relURL }}" method="get">
+      <input type="search" name="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>

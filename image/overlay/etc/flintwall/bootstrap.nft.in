@@ -1,0 +1,37 @@
+# The firewall from the moment the management port comes up until the core has really taken over, on
+# every boot: everything denied, except management on that port. The core removes this table once its
+# own has loaded, and if the core never does, this is what stays. @IF@ is the management port's name.
+destroy table inet flintwall_bootstrap
+table inet flintwall_bootstrap {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iif "lo" accept
+		ct state established,related accept
+		ct state invalid drop
+		iifname "@IF@" tcp dport 22 accept
+		iifname "@IF@" icmp type { echo-request, destination-unreachable, time-exceeded } accept
+		# Path MTU and echo, or IPv6 doesn't work at all
+		iifname "@IF@" icmpv6 type { echo-request, destination-unreachable, packet-too-big, time-exceeded, parameter-problem } accept
+		# Neighbour discovery, which is only ever sent with a hop limit of 255
+		iifname "@IF@" icmpv6 type { nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } ip6 hoplimit 255 accept
+		# Multicast listener queries and reports: a switch that snoops stops delivering the solicited-node
+		# group to a port whose box doesn't answer queries, and then neighbours can't resolve it
+		iifname "@IF@" ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } accept
+		# Replies to the DHCP clients, for when the management address comes from a server
+		iifname "@IF@" udp sport 67 udp dport 68 accept
+		iifname "@IF@" ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept
+	}
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+	# The helper users reach nothing, as in the core's table (the same uids: internal/compile/nft/addon.go).
+	# The login helper is the one that runs in this state, on SSH's behalf, and speaks local sockets only.
+	chain output {
+		type filter hook output priority filter; policy accept;
+		meta skuid 992 drop
+		meta skuid 989 drop
+		meta skuid 988 drop
+		meta skuid 950 drop
+		meta skuid 107 drop
+	}
+}

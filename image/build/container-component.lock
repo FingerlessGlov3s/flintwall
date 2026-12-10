@@ -1,0 +1,24 @@
+# The versions the containers component is built with: the libraries linked statically into the
+# runtime, the compiler and the Go toolchain, the last as the finished flintwall-ctr records it (A-2835). One name-version per line. Written on two builders
+# (2026-11-22; the go line moved to go1.27.4 on 2026-11-26 and libseccomp to 2.6.2 on 2026-12-08, each on one builder, every other line unchanged) with UPDATE_MANIFEST=1 sh build-container-component.sh, which wrote the same lock on both; a
+# new one is taken on purpose, after comparing the two builders' (A-2251). An empty lock stops the build.
+argp-standalone-1.5.0-r1
+autoconf-2.73-r0
+automake-1.18.1-r1
+binutils-2.45.1-r1
+gcc-15.2.0-r5
+go-go1.27.4
+json-c-0.18-r1
+json-c-dev-0.18-r1
+libcap-dev-2.78-r0
+libcap-static-2.78-r0
+libseccomp-dev-2.6.2-r0
+libseccomp-static-2.6.2-r0
+libtool-2.6.0-r1
+make-4.4.1-r4
+musl-1.2.6-r3
+musl-dev-1.2.6-r3
+patch-2.8.1-r0
+yajl-2.1.0-r9
+yajl-dev-2.1.0-r9
+yajl-static-2.1.0-r9

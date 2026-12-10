@@ -1,0 +1,16 @@
+{{ define "head" }}
+<link href="{{ "pagefind/pagefind-component-ui.css" | relURL }}" rel="stylesheet">
+<script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
+<script src="{{ "search.js" | relURL }}" defer></script>
+{{ end }}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<div data-pagefind-ignore>
+<pagefind-config base-url="{{ site.Home.RelPermalink }}" bundle-path="{{ "pagefind/" | relURL }}" show-sub-results></pagefind-config>
+<pagefind-input placeholder="Search the docs" autofocus></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+<noscript><p>Search needs JavaScript. It runs in your browser and sends nothing anywhere.</p></noscript>
+</div>
+{{ end }}

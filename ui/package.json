@@ -1,0 +1,45 @@
+{
+  "name": "flintwall-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The Flintwall web UI. Built here, embedded in the web process from internal/web/ui. See docs/spec/06-webui.md.",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@ant-design/cssinjs": "2.1.2",
+    "@ant-design/icons": "6.3.4",
+    "@tanstack/react-table": "9.3.1",
+    "@tanstack/react-virtual": "3.14.26",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "antd": "6.7.0",
+    "flag-icons": "7.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-rnd": "10.5.3",
+    "uplot": "1.6.32"
+  },
+  "devDependencies": {
+    "@ant-design/static-style-extract": "2.1.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "axe-core": "4.14.0",
+    "playwright-core": "1.64.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.1.0"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-antd-theme.cjs",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "tour": "node e2e/tour.mjs"
+  }
+}

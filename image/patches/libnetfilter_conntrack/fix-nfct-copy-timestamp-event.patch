@@ -1,0 +1,43 @@
+Subject: Copy ATTR_TIMESTAMP_EVENT in nfct_copy()
+
+What it fixes: nfct_copy() asserts that every attribute set on the source has a
+handler in copy_attr_array. ATTR_TIMESTAMP_EVENT was added to the parser and the
+getters, in 7e416f3, but not to that array. So when the kernel sends
+CTA_TIMESTAMP_EVENT, which it does with nf_conntrack_timestamp=1, an update
+copied with NFCT_CP_META or NFCT_CP_ALL aborts the program. conntrackd does that
+in cache_update(), so it dies. Run as a daemon, it logs nothing first.
+
+How it was found: conntrackd vanished from a machine with timestamps on. gdb
+gave "Assertion failed: copy_attr_array[i] (api.c: nfct_copy: 1321)". It lived
+with timestamps off. Comparing the attribute enum with the array shows this is
+the only conntrack attribute missing.
+
+Against: libnetfilter_conntrack 1.1.1, the tarball, applied with patch -p1. It
+also applies to upstream's git at a88a640.
+Licence: GPL-2.0-or-later, as libnetfilter_conntrack's.
+Upstream-Status: not fixed as of 2026-11-05, checked at a88a640 (2026-06-10).
+
+---
+--- a/src/conntrack/copy.c
++++ b/src/conntrack/copy.c
+@@ -460,6 +460,12 @@
+ 	dest->timestamp.stop = orig->timestamp.stop;
+ }
+ 
++static void copy_attr_timestamp_event(struct nf_conntrack *dest,
++				      const struct nf_conntrack *orig)
++{
++	dest->timestamp_event = orig->timestamp_event;
++}
++
+ static void copy_attr_help_info(struct nf_conntrack *dest,
+ 				const struct nf_conntrack *orig)
+ {
+@@ -584,6 +590,7 @@
+ 	[ATTR_SECCTX]			= copy_attr_secctx,
+ 	[ATTR_TIMESTAMP_START]		= copy_attr_timestamp_start,
+ 	[ATTR_TIMESTAMP_STOP]		= copy_attr_timestamp_stop,
++	[ATTR_TIMESTAMP_EVENT]		= copy_attr_timestamp_event,
+ 	[ATTR_HELPER_INFO]		= copy_attr_help_info,
+ 	[ATTR_CONNLABELS]		= copy_attr_connlabels,
+ 	[ATTR_CONNLABELS_MASK]		= copy_attr_connlabels_mask,

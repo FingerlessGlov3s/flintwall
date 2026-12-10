@@ -1,0 +1,39 @@
+#!/bin/sh
+# The spike's version of the health check in docs/spec/09-updates.md. Prints each result, and exits
+# 0 only if all pass. The real one also covers the firewall, forwarding and the running commit.
+. /usr/sbin/fw-common
+rc=0
+check() { # check <name> <command...>
+	name=$1
+	shift
+	if "$@" >/dev/null 2>&1; then
+		echo "ok   $name"
+	else
+		echo "FAIL $name"
+		rc=1
+	fi
+}
+pool_ok() {
+	h=$(zpool list -H -o health "$POOL")
+	[ "$h" = ONLINE ] || [ "$h" = DEGRADED ]
+}
+mounted() { mountpoint -q "$1" && touch "$1/.write-test" && rm "$1/.write-test"; }
+root_ro() { awk '$2 == "/" { print $4 }' /proc/mounts | grep -q '^ro'; }
+config_ok() { grep -q '^schema=1$' /config/flintwall.conf; }
+ssh_listening() { grep -q ':0016 ' /proc/net/tcp; }
+
+check "pool healthy" pool_ok
+check "root read-only" root_ro
+check "/config mounted" mounted /config
+check "/var/log mounted" mounted /var/log
+check "state mounted" mounted /var/lib/flintwall/state
+check "metrics mounted" mounted /var/lib/flintwall/metrics
+check "config schema readable" config_ok
+check "management listening" ssh_listening
+# A version that can't drive the watchdog can't be protected by it, so it doesn't pass
+check "watchdog running" test -e /dev/watchdog
+if fault health-fail; then
+	echo "FAIL injected"
+	rc=1
+fi
+exit "$rc"

@@ -1,0 +1,64 @@
+{"variant":"antd","mode":"sped up","windows":2,"label":"start","tick":0,"heapMB":14.1,"nodes":1294,"listeners":266,"layoutObjects":1371,"docs":1,"workingSetMB":111,"privateMB":67.7}
+{"variant":"antd","mode":"sped up","windows":2,"label":"600 ticks","tick":600,"heapMB":19.4,"nodes":1338,"listeners":267,"layoutObjects":1418,"docs":1,"workingSetMB":168.5,"privateMB":123.4}
+{"variant":"antd","mode":"sped up","windows":2,"label":"1200 ticks","tick":1200,"heapMB":19.1,"nodes":1290,"listeners":266,"layoutObjects":1367,"docs":1,"workingSetMB":170,"privateMB":125}
+{"variant":"antd","mode":"sped up","windows":2,"label":"1800 ticks","tick":1800,"heapMB":19.2,"nodes":1290,"listeners":266,"layoutObjects":1367,"docs":1,"workingSetMB":172.8,"privateMB":127.4}
+{"variant":"antd","mode":"sped up","windows":2,"label":"2400 ticks","tick":2400,"heapMB":19.2,"nodes":1292,"listeners":266,"layoutObjects":1369,"docs":1,"workingSetMB":177.2,"privateMB":131.7}
+{"variant":"antd","mode":"sped up","windows":2,"label":"3000 ticks","tick":3000,"heapMB":20.3,"nodes":1344,"listeners":267,"layoutObjects":1424,"docs":1,"workingSetMB":176.9,"privateMB":131}
+{"variant":"antd","mode":"sped up","windows":2,"label":"3600 ticks","tick":3600,"heapMB":20.1,"nodes":1298,"listeners":266,"layoutObjects":1375,"docs":1,"workingSetMB":180,"privateMB":134}
+{"variant":"antd","mode":"sped up","windows":2,"label":"summary","elapsedS":57,"csp":0,"console":0,"errors":0}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"start","tick":0,"heapMB":12.8,"nodes":1253,"listeners":230,"layoutObjects":1458,"docs":1,"workingSetMB":103.1,"privateMB":59.6}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"600 ticks","tick":600,"heapMB":17.2,"nodes":1383,"listeners":230,"layoutObjects":1618,"docs":1,"workingSetMB":160.9,"privateMB":115.1}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"1200 ticks","tick":1200,"heapMB":17.2,"nodes":1381,"listeners":230,"layoutObjects":1616,"docs":1,"workingSetMB":160.4,"privateMB":113.9}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"1800 ticks","tick":1800,"heapMB":17.2,"nodes":1389,"listeners":230,"layoutObjects":1624,"docs":1,"workingSetMB":172.3,"privateMB":126}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"2400 ticks","tick":2400,"heapMB":17.2,"nodes":1387,"listeners":230,"layoutObjects":1622,"docs":1,"workingSetMB":167.3,"privateMB":121.1}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"3000 ticks","tick":3000,"heapMB":17.2,"nodes":1371,"listeners":230,"layoutObjects":1606,"docs":1,"workingSetMB":171.8,"privateMB":125.2}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"3600 ticks","tick":3600,"heapMB":17.2,"nodes":1381,"listeners":230,"layoutObjects":1616,"docs":1,"workingSetMB":176.8,"privateMB":130.1}
+{"variant":"antd-tanstack","mode":"sped up","windows":2,"label":"summary","elapsedS":35,"csp":0,"console":0,"errors":0}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"start","tick":0,"heapMB":14.4,"nodes":1281,"listeners":241,"layoutObjects":1450,"docs":1,"workingSetMB":105.2,"privateMB":63.4}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"600 ticks","tick":600,"heapMB":18.7,"nodes":1411,"listeners":241,"layoutObjects":1610,"docs":1,"workingSetMB":155.1,"privateMB":110.6}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"1200 ticks","tick":1200,"heapMB":18.7,"nodes":1409,"listeners":241,"layoutObjects":1608,"docs":1,"workingSetMB":164.9,"privateMB":120.5}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"1800 ticks","tick":1800,"heapMB":18.7,"nodes":1417,"listeners":241,"layoutObjects":1616,"docs":1,"workingSetMB":165.3,"privateMB":120.8}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"2400 ticks","tick":2400,"heapMB":18.7,"nodes":1415,"listeners":241,"layoutObjects":1614,"docs":1,"workingSetMB":176.2,"privateMB":132.2}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"3000 ticks","tick":3000,"heapMB":18.7,"nodes":1399,"listeners":241,"layoutObjects":1598,"docs":1,"workingSetMB":177.6,"privateMB":133.2}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"3600 ticks","tick":3600,"heapMB":18.7,"nodes":1409,"listeners":241,"layoutObjects":1608,"docs":1,"workingSetMB":177.1,"privateMB":132.4}
+{"variant":"mantine","mode":"sped up","windows":2,"label":"summary","elapsedS":34,"csp":0,"console":0,"errors":0}
+{"variant":"antd","mode":"sped up","windows":20,"label":"start","tick":0,"heapMB":83,"nodes":18147,"listeners":1208,"layoutObjects":18735,"docs":1,"workingSetMB":240.5,"privateMB":194.8}
+{"variant":"antd","mode":"sped up","windows":20,"label":"600 ticks","tick":600,"heapMB":121.8,"nodes":18191,"listeners":1209,"layoutObjects":18782,"docs":1,"workingSetMB":313.2,"privateMB":267.7}
+{"variant":"antd","mode":"sped up","windows":20,"label":"1200 ticks","tick":1200,"heapMB":121.3,"nodes":18147,"listeners":1208,"layoutObjects":18735,"docs":1,"workingSetMB":326,"privateMB":279.8}
+{"variant":"antd","mode":"sped up","windows":20,"label":"1800 ticks","tick":1800,"heapMB":121.4,"nodes":18189,"listeners":1209,"layoutObjects":18780,"docs":1,"workingSetMB":334.5,"privateMB":288.3}
+{"variant":"antd","mode":"sped up","windows":20,"label":"2400 ticks","tick":2400,"heapMB":121.3,"nodes":18187,"listeners":1209,"layoutObjects":18778,"docs":1,"workingSetMB":333.6,"privateMB":286.7}
+{"variant":"antd","mode":"sped up","windows":20,"label":"3000 ticks","tick":3000,"heapMB":122.3,"nodes":18199,"listeners":1209,"layoutObjects":18790,"docs":1,"workingSetMB":341.8,"privateMB":295.7}
+{"variant":"antd","mode":"sped up","windows":20,"label":"3600 ticks","tick":3600,"heapMB":122.1,"nodes":18153,"listeners":1208,"layoutObjects":18741,"docs":1,"workingSetMB":346.7,"privateMB":300.3}
+{"variant":"antd","mode":"sped up","windows":20,"label":"summary","elapsedS":637,"csp":0,"console":0,"errors":0}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"start","tick":0,"heapMB":70.9,"nodes":18285,"listeners":470,"layoutObjects":21275,"docs":1,"workingSetMB":236.5,"privateMB":190.7}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"600 ticks","tick":600,"heapMB":175,"nodes":18369,"listeners":470,"layoutObjects":21379,"docs":1,"workingSetMB":425.2,"privateMB":381.7}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"1200 ticks","tick":1200,"heapMB":175.2,"nodes":18371,"listeners":473,"layoutObjects":21381,"docs":1,"workingSetMB":421.9,"privateMB":377.6}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"1800 ticks","tick":1800,"heapMB":175.2,"nodes":18379,"listeners":470,"layoutObjects":21389,"docs":1,"workingSetMB":424.7,"privateMB":379.9}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"2400 ticks","tick":2400,"heapMB":175.2,"nodes":18373,"listeners":470,"layoutObjects":21383,"docs":1,"workingSetMB":426.8,"privateMB":381.6}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"3000 ticks","tick":3000,"heapMB":175.2,"nodes":18359,"listeners":470,"layoutObjects":21369,"docs":1,"workingSetMB":430.3,"privateMB":385.3}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"3600 ticks","tick":3600,"heapMB":175.2,"nodes":18367,"listeners":470,"layoutObjects":21377,"docs":1,"workingSetMB":433.6,"privateMB":386.6}
+{"variant":"antd-tanstack","mode":"sped up","windows":20,"label":"summary","elapsedS":245,"csp":0,"console":0,"errors":0}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"start","tick":1,"heapMB":14.2,"nodes":1294,"listeners":266,"layoutObjects":1371,"docs":1,"workingSetMB":118.2,"privateMB":76.1}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"60s","tick":62,"heapMB":18.5,"nodes":1290,"listeners":266,"layoutObjects":1367,"docs":1,"workingSetMB":120.6,"privateMB":75.8}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"120s","tick":122,"heapMB":20.5,"nodes":1286,"listeners":266,"layoutObjects":1363,"docs":1,"workingSetMB":122.6,"privateMB":77.7}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"180s","tick":183,"heapMB":19.8,"nodes":1332,"listeners":267,"layoutObjects":1412,"docs":1,"workingSetMB":128.8,"privateMB":84.3}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"240s","tick":244,"heapMB":19.5,"nodes":1290,"listeners":266,"layoutObjects":1367,"docs":1,"workingSetMB":123.3,"privateMB":78.4}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"300s","tick":304,"heapMB":19.6,"nodes":1280,"listeners":266,"layoutObjects":1357,"docs":1,"workingSetMB":122,"privateMB":76.6}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"360s","tick":365,"heapMB":19.9,"nodes":1346,"listeners":267,"layoutObjects":1426,"docs":1,"workingSetMB":129.4,"privateMB":84.2}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"420s","tick":426,"heapMB":19.8,"nodes":1288,"listeners":266,"layoutObjects":1365,"docs":1,"workingSetMB":122.9,"privateMB":85}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"480s","tick":486,"heapMB":19.9,"nodes":1298,"listeners":266,"layoutObjects":1375,"docs":1,"workingSetMB":122.6,"privateMB":77.1}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"540s","tick":547,"heapMB":20.2,"nodes":1340,"listeners":267,"layoutObjects":1420,"docs":1,"workingSetMB":129.8,"privateMB":84.5}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"600s","tick":608,"heapMB":20.1,"nodes":1292,"listeners":266,"layoutObjects":1369,"docs":1,"workingSetMB":129.4,"privateMB":83.8}
+{"variant":"antd","mode":"real 600s","windows":2,"label":"summary","elapsedS":607,"csp":0,"console":0,"errors":0}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"start","tick":1,"heapMB":12.8,"nodes":1253,"listeners":230,"layoutObjects":1458,"docs":1,"workingSetMB":110.3,"privateMB":68.1}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"60s","tick":61,"heapMB":17,"nodes":1383,"listeners":230,"layoutObjects":1618,"docs":1,"workingSetMB":114.4,"privateMB":69.3}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"120s","tick":122,"heapMB":20.1,"nodes":1375,"listeners":230,"layoutObjects":1610,"docs":1,"workingSetMB":116.5,"privateMB":71.7}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"180s","tick":183,"heapMB":17.2,"nodes":1335,"listeners":230,"layoutObjects":1560,"docs":1,"workingSetMB":119.3,"privateMB":74.2}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"240s","tick":243,"heapMB":17,"nodes":1381,"listeners":230,"layoutObjects":1616,"docs":1,"workingSetMB":114.4,"privateMB":69.3}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"300s","tick":304,"heapMB":17.1,"nodes":1371,"listeners":230,"layoutObjects":1606,"docs":1,"workingSetMB":120.4,"privateMB":74.8}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"360s","tick":365,"heapMB":17.1,"nodes":1351,"listeners":230,"layoutObjects":1576,"docs":1,"workingSetMB":121.6,"privateMB":76}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"420s","tick":425,"heapMB":17.2,"nodes":1381,"listeners":230,"layoutObjects":1616,"docs":1,"workingSetMB":114.7,"privateMB":69}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"480s","tick":486,"heapMB":17.8,"nodes":1389,"listeners":230,"layoutObjects":1624,"docs":1,"workingSetMB":120.7,"privateMB":75.2}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"540s","tick":547,"heapMB":17.4,"nodes":1349,"listeners":230,"layoutObjects":1574,"docs":1,"workingSetMB":122.2,"privateMB":76.3}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"600s","tick":607,"heapMB":17.4,"nodes":1385,"listeners":230,"layoutObjects":1620,"docs":1,"workingSetMB":116.7,"privateMB":71}
+{"variant":"antd-tanstack","mode":"real 600s","windows":2,"label":"summary","elapsedS":607,"csp":0,"console":0,"errors":0}

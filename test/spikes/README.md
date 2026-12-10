@@ -1,0 +1,325 @@
+# M0 spikes
+
+Throwaway tests that answer the questions in [the roadmap](../../docs/spec/13-roadmap.md) before the design relies on them. This is not product code.
+
+Each test runs in network namespaces inside one disposable VM, so it can't touch a real network. Each one checks a positive control too, and fails if the control fails, because a broken probe would otherwise pass every deny test.
+
+## Running
+
+On a VM running Alpine with `linux-lts`, as root. [../lab/proxmox-vm.sh](../lab/proxmox-vm.sh) builds one on Proxmox.
+
+```sh
+apk add iproute2 iproute2-ss nftables iputils conntrack-tools
+sh 01-established-pin.sh
+sh 02-stateless-fib.sh
+sh 03-partial-reload.sh
+# From a dev machine: cd connlog && GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o ../connlog-bin
+# Copy it beside the scripts as ./connlog, then:
+sh 04-connection-log.sh
+apk add wireguard-tools-wg coreutils
+sh 05-wireguard-no-touch.sh
+sh 06-alias-scale.sh
+apk add ppp-daemon ppp-pppoe accel-ppp
+sh 07-pppoe.sh
+# Both need the connlog binary as well
+apk add tcpdump
+sh 10-ipv6.sh
+sh 11-mangle-log.sh
+apk add dhcpcd
+sh 12-ipv6-more.sh
+sh 13-return-path.sh
+apk add iperf3 jq
+sh 14-offload-ingress.sh
+```
+
+## Results
+
+| Spike | Question | Status |
+|---|---|---|
+| [01](01-established-pin.sh) | Does a moved flow leak with a plain established accept, and does the pin stop it, while same-zone failover keeps working? | **Passed.** 15 packets leaked without the pin, 0 with it, and 0% loss moving within a zone. IPv4 and ICMP only |
+| [02](02-stateless-fib.sh) | Does `fib daddr . mark oifname` at raw priority skip conntrack for exactly the right traffic? | **Passed.** 0 entries for the stateless pair, and 1 for the stateful control, in both directions. IPv4 only, not at line rate, and with no policy routing yet |
+| [03](03-partial-reload.sh) | Can chains be replaced atomically, keeping set contents, named counters and conntrack entries? | **Passed.** 20 reloads during traffic, with no loss and everything kept |
+| [04](04-connection-log.sh) | Can one record per connection hold zones, interfaces, rule, NAT rules and all addresses? | **Passed**, for outbound source NAT, a port forward, hairpin NAT with both kinds, and a denied connection. Cost at a high connection rate isn't measured |
+| [05](05-wireguard-no-touch.sh) | Does changing one peer leave the others alone, is an MTU change live, and do allowed addresses stay out of routing? | **Passed.** No loss on the other peer, its handshake and roamed endpoint unchanged, MTU live, no route from `0.0.0.0/0` |
+| [06](06-alias-scale.sh) | What do large aliases cost on 4 GB, and how should they update? | **Passed, and changed the design.** See below |
+| [Forwarding](forwarding/) | How fast does the reference box forward with the firewall, NAT, PPPoE and CAKE? | **Passed for normal packets.** See below |
+| [10](10-ipv6.sh) | Do the established pin, stateless pairs, connection log, NPTv6, Packet Too Big and aliases work on IPv6? | **Passed.** See below |
+| [11](11-mangle-log.sh) | Can a connection record say what mangle really did, and does clamping work both ways? On IPv4 and IPv6 | **Passed, and changed the design.** See below |
+| [12](12-ipv6-more.sh) | Partial reload, WireGuard and PPPoE on IPv6, and what an MTU under 1280 does | **Passed, with a design change.** See below |
+| [13](13-return-path.sh) | With two WANs, do replies leave by the WAN a connection came in on? On IPv4 and IPv6 | **Failure reproduced, fix passed, and added to the design.** See below |
+| [14](14-offload-ingress.sh) | Which interfaces does each offloaded flow use, readably, so a zone change ends only the moved interface's flows (A-2002)? On IPv4 and IPv6 | **Passed, and built (A-2104 to A-2106).** See below |
+| [Boot and revert](boot/) | ZFSBootMenu, trial boots, the watchdog and automatic revert, in a VM first | **Passed in a VM, with 14 design changes.** Real hardware is M1. See [RESULTS.md](boot/RESULTS.md) |
+| [07](07-pppoe.sh) | PPPoE status fields, reconnect speed, 1500 on a 1508 parent, MRRU, against a real concentrator (accel-ppp) | **Passed.** See below |
+| [08](08-l2tp-real-server.sh) | L2TP with go-l2tp against a real server: login, MTU, MRRU, IPv6, prefix delegation | **Passed.** See below |
+| [Alias speed](alias-speed/) | What's the fastest way to update a large alias, and why were difference updates slow? | **Passed, and changed the design.** See [its README](alias-speed/README.md) |
+| [Memory](memory/) | Does the full feature set fit on 4 GB, and is BIRD 3's memory acceptable? | **Passed, and found two bugs.** See [its README](memory/README.md) |
+| [UI](ui/) | 10,000 live rows, in both densities and themes, under a strict CSP | **Passed, with a change to large tables.** See [RESULTS.md](ui/RESULTS.md) |
+| [Hotplug](../../docs/design/platform-facts.md#what-a-vm-test-showed) | What does the kernel do with memory and CPUs added or removed in a VM? | **Found a gap.** With memory hotplug on in Proxmox, the VM runs on about 1 GiB, as the rest stays offline. Removing memory from a busy box is refused. Tested by hand, with no script |
+
+Run on Alpine 3.24.3 with `linux-lts` 6.18.60, in a 4 GB VM.
+
+**Found by running them:** `fwd` is a reserved word in nft, so the chain is named `forward`. A ruleset that fails to load now stops a test, since two checks had passed with no firewall loaded at all.
+
+### IPv6
+
+Spike 10 repeats the firewall designs on IPv6, in namespaces, using documentation addresses.
+
+| Check | Result |
+|---|---|
+| Established pin | 15 packets leaked without it, 0 with it, and no loss moving within a zone |
+| Stateless pair, to a host with no shared subnet and a link-local gateway | Works, with 0 conntrack entries against 1 for the stateful control |
+| Connection records | Right for NAT66 masquerade, a port forward, hairpin with both kinds, and no NAT, with addresses as `[addr]:port` |
+| ICMPv6 records | Plain addresses, with no ports, as `:0` would be false |
+| Denied records | Have their addresses. One attempt is one record, with a count. A denied port forward keeps the public address the client used |
+| NPTv6 | Hosts keep their host part in the new prefix, seen from the far end |
+| Packet Too Big, through NAT | Reaches the client. Without `related` it's dropped, and path MTU discovery silently fails, so the rule has to stay |
+| Aliases | A /128 member, a neighbouring address, an address in a /48, one outside, and an IPv4 rule not matching IPv6 |
+
+**Found by running it:** the first version reported all passed while denied records had no addresses, and while the MSS check only counted packets. Both now read the real values.
+
+**Spike 12 covers the rest of the M0 designs on IPv6:**
+
+| Check | Result |
+|---|---|
+| 20 chain reloads with IPv6 traffic | No loss. IPv6 set entries, counters and the conntrack entry all kept |
+| WireGuard, IPv6 inside and out | Works. A roamed endpoint reads back as `[addr]:port`. Changing one peer costs the other nothing |
+| `::/0` as an allowed address | Changes no route |
+| 1420 on a 1500 IPv6 underlay | Fits |
+| PPPoE: IPv6CP, router advertisement, default route over link-local | Works, including with no IPv4 on the session at all (`noip`) |
+| PPPoE: a 1500-byte IPv6 packet on a 1508 parent | Gets through, and 1501 is refused |
+| PPPoE: DHCPv6 prefix delegation | A /56 delegated, against accel-ppp. The /48 on a real L2TP server is in spike 08 |
+| Reconnect | IPv6 comes back. **The concentrator's pool gave a different /64 on each session,** so the design can't assume the address stays |
+
+**Found by running it:**
+
+- **An MTU under 1280 silently removes IPv6 from an interface, and raising it again doesn't bring the address back.** There's no error. A tunnel or PPP session with a low MTU would lose IPv6 until something re-adds it, so the reconciler has to (D-73).
+- **A concentrator can advertise a prefix that isn't for making addresses from.** accel-ppp's default sets only the on-link flag, so `ppp0` got a default route and no global address. Plenty of lines are like this, so a WAN with only a link-local address has to work, with the router using an address from its delegated prefix.
+- **`ip token` fails on PPP,** with "Device does not do neighbour discovery". A global address made from an advertisement uses the interface id from IPv6CP.
+
+**Not settled:** whether 1440 is too big on a real IPv6 path. Between namespaces it got through, as the sender fragments the outer packet, which hides the cost, so that test proves nothing either way. 1420 stays the default.
+
+**Required at M5, and done there:** extension headers before TCP, fragments, GeoIP and AS lookups of IPv6 addresses, and IPv6 in the forwarding runs, in [the network tests](../net/README.md#results). Real IPv6 country data is covered by the [alias speed](alias-speed/README.md) tests.
+
+### Mangle in connection records, and MSS clamping
+
+Spike 11 runs on IPv4 and IPv6. Each logged value is compared with a capture at the far end.
+
+| Check | Result |
+|---|---|
+| Clamp, as logged | `clamp-out mss 1460>1380` and `clamp-in reply mss 1460>1380` on IPv4, and 1440 to 1360 on IPv6, each matching the capture |
+| Client already at 1200 | Reaches the server unchanged, and the record says `mss 1200 unchanged` |
+| DSCP, TTL or hop limit, routing mark, connection mark | In one record, with the first two matching the capture. A control connection has a record with no mangle entry |
+| `rt mtu`, ordinary routing | Clamps both directions, as the kernel also looks up the route back to the sender |
+| `rt mtu`, small link only in a policy routing table | **The SYN is clamped, and the SYN-ACK isn't: 1460 on IPv4, 1440 on IPv6, on a 1420 link** |
+| A value from the interface's MTU, same routing | Clamps both directions |
+
+**So arriving packets are clamped using the interface's own MTU** (D-71). That's the VPN case.
+
+**Found by running it:** the kernel holds log messages for up to a second by default, to batch them: 1 s against 0.15 ms with `qthreshold 1`. Not measured: the cost at a high connection rate, or a live link. A first run also appeared to show `rt mtu` failing on ordinary routing on IPv6. That was the probe, as IPv6 prints one line per packet and it read the packet before.
+
+### Return path with two WANs
+
+The default route is on WAN1, and each ISP link drops sources that aren't its own, as a real ISP normally would. So a reply on the wrong WAN really fails, and a pass needs an answer from the right host. Which WAN carried it is counted from a capture on each link. Each row ran on IPv4 and IPv6 unless it says otherwise.
+
+| Check | Result |
+|---|---|
+| Port forward on WAN2, no fix | **Fails.** The reply left by WAN1 with WAN2's address |
+| Port forward on WAN2, pinned | Answered by the server, with 6 packets from WAN2's address on WAN2 and 0 on WAN1 |
+| Port forward on each WAN at once, to one server | Both held open, and neither crossed |
+| Routed public host behind WAN2, no NAT | Ping and TCP answered, with replies on WAN2 |
+| ICMP error for a closed port behind a port forward | Left by WAN2 |
+| Ping and TCP to the router on WAN2's address | Answered, with replies on WAN2 |
+| WireGuard listening on WAN2's address | Works when pinned. **Without it, IPv6 fails and IPv4 works,** as WireGuard answers IPv4 by the interface a packet arrived on |
+| A connection started on the LAN | Follows the default route, with no mark |
+| WAN2 dies with a server still sending | **6 packets leaked out WAN1 with no blackhole, 0 with one** |
+| Flow offload | IPv4: offloaded, and stayed on WAN2. **IPv6: the transfer worked and stayed on WAN2, but wasn't seen to be offloaded, so that part is unproven** |
+| A LAN numbered from WAN2's prefix | With no source rule it's dropped by WAN1's ISP. With rules it leaves by WAN2, and still reaches local networks |
+| Strict `rp_filter` on WAN2, IPv4 | Drops the first packet, so commit has to warn |
+
+**Found by running it:**
+
+- **Taking a link down removes its global IPv6 addresses, and bringing it up doesn't restore them,** unless `keep_addr_on_down=1`. That's already the catalogue's default, and this confirms it matters.
+- **Routes in a managed table go with the link,** so the reconciler has to restore them when it returns. A new connection only worked after that.
+- **Harness bug:** `tcpdump` needs `--immediate-mode` here. Without it, killing it loses what's still buffered in the kernel, so a correct design counted 0 packets. Spikes 10 and 11 now use it too, and still pass.
+
+Single runs, in namespaces. Not measured: any cost, or a real ISP. A port forward over a real VPN provider is for M9.
+
+### Alias scale
+
+On 4 GB, with separated /24s, so nothing merges.
+
+| Entries | Load | Memory | Replace whole set | Lost from allowed traffic | Blocked traffic let through |
+|---|---|---|---|---|---|
+| 10,000 | 74 ms | 1.4 MB | 80 ms | 0% | 0 |
+| 50,000 | 350 ms | 7.2 MB | 383 ms | 0% | 0 |
+| 100,000 | 1.5 s | 16 MB | 1.6 s | 0% | 0 |
+| 200,000 | 1.4 s | 30 MB | 1.6 s | 0% | 0 |
+| 400,000 | 2.9 s | 57 MB | 3.2 s | 0% | 0 |
+
+Applying a 1% difference, a delete and an add in one transaction, took 8 s at 50,000, 38 s at 100,000 and 176 s at 200,000, where it also failed with an error. Replacing whole was the answer at the time. The [alias speed tests](alias-speed/README.md) then found the cause, a bug and slowness in `nft`'s userspace, and that a difference through netlink takes 485 ms at 400,000. So that's now the method.
+
+### PPPoE
+
+| Check | Result |
+|---|---|
+| PPP MTU on a 1508 parent | 1500, with `Max-Payload: 1500` negotiated |
+| AC name, AC MAC | From pppd's `ACNAME` and `MACREMOTE`, matching the server's real MAC |
+| Session id | From `/proc/net/pppoe`, in network byte order, so `00000100` is session 1 |
+| Session up | About 63 ms against a local concentrator |
+| Link down noticed | 26 ms |
+| Silently dead far end noticed, with a 3 s echo limit | **9.5 s with pppd's defaults, 5 s with `lcp-restart 1` and `lcp-max-terminate 1`** |
+| MRRU | pppd asks for it, this server refused it (`ConfRej`), and the session came up without it |
+
+**Found by running it:** pppd won't run a hook from a directory that's group or world writable, and only says so in its own log. After failed echoes, pppd also spends several seconds retrying its goodbye to a peer that's gone, so those timers matter for reconnect speed.
+
+### L2TP
+
+Against a real ISP server, using go-l2tp's sample daemon and pppd.
+
+| Check | Result |
+|---|---|
+| Tunnel, session, CHAP login | Up in about 0.6 s |
+| MTU and MRU | 1460 requested and in effect |
+| IPv4 | Traffic flows through the tunnel |
+| IPv6 | IPv6CP up, a /48 delegated by DHCPv6, and traffic works from an address in it |
+| Server's identity | Host name, vendor and firmware are in its reply, so the AC name equivalent is available |
+| Reconnect after a clean stop | 3.6 s |
+| MRRU | pppd asks for it, this server refused it, and the session came up without it |
+
+**Found by running it:** L2TP nested inside the same ISP's PPPoE session didn't work: the control channel came up, but the server never saw PPP replies. It worked once routed over a different path, which is what the design's underlay pinning does. The identity fields were read from a capture here: go-l2tp doesn't expose them yet, so that needs the vendored patch.
+
+Also, the `l2tp` library builds without cgo. Only the sample daemon's pppd socket uses C, so Flintwall needs its own small version of that part. Not yet tested: a dead far end, and go-l2tp used as a library rather than through its daemon.
+
+### Forwarding
+
+On the reference box: i3-7100U, 3.9 GB, Intel I211 on `igb`, with 2 queues per port. Traffic crosses one physical 1 Gb/s port between VLANs, so it enters and leaves on the same cable, in full duplex. TCP, 4 flows, 12 s each way, with a PPPoE concentrator on the generator VM.
+
+| Scenario | Up | Down | Latency under load | CPU across all 4 threads |
+|---|---|---|---|---|
+| Routing only | 912 Mb/s | 913 Mb/s | 1.9 ms | 1.6% |
+| Firewall and NAT | 910 Mb/s | 907 Mb/s | 1.8 ms | 1.9% |
+| The same, with flow offload | 909 Mb/s | 911 Mb/s | 3.0 ms | 1.5% |
+| The same, with a 400,000-entry alias in the path | 909 Mb/s | 909 Mb/s | 2.0 ms | 2.0% |
+| PPPoE at MTU 1500, firewall and NAT | 848 Mb/s | 927 Mb/s | 1.6 ms | 6.7% |
+| **PPPoE, firewall, NAT and CAKE set to 100M up, 890M down** | **93 Mb/s** | **833 Mb/s** | **1.1 ms** | **12.6%** |
+
+So **the reference box can shape a line of about 900 Mb/s through PPPoE with CAKE**, with plenty of CPU left. That's about half of one core, as CAKE runs on one core per direction. The shaped rates are as expected: CAKE counts overhead, so TCP goodput sits below the configured rate.
+
+**Treat these with care:**
+- Single runs of large-packet TCP. **Small packets, the worst case for any firewall, aren't measured,** because `iperf3`'s UDP mode failed here. That needs a proper packet generator, and is on the list for M14.
+- The link limits the top rows, so they show the firewall isn't the bottleneck, not how far it could go.
+- CPU figures come from `/proc/stat`, whose sampling can undercount interrupt work, so read them as a guide.
+- Flow offload made no visible difference on this traffic, so it isn't needed at these speeds. It costs a bypass of rules and of CAKE on PPPoE, so it stays off by default.
+
+## SCALE-5: the join table (A-867)
+
+Go only (`internal/recon/fw/connlog_helper.go`, `connlog.go`). Nothing under `rust/` changed.
+
+- **Heap method.** `TestJoinTableHeap` builds a join frame of 80,000 connections over 11 distinct rule, NAT and interface names (half IPv4, half IPv6 by id), decodes it, runs `runtime.GC` three times and `debug.FreeOSMemory`, and reads `HeapAlloc` against a baseline taken the same way, with the table kept alive across the read. Old form (five strings a row) against the new (five ids over a shared list): 10.6 MB against 3.5 MB measured old-second, 14.9 MB against about 3.5 MB old-first, and the test fails unless the new is under half the old. This is the table alone; the cut in the whole core's 48 to 81 MB swing needs a box with 80,000 connections and was not measured (unverified).
+- **Release.** The table is nil a second after it was made, and a join frame arriving with no question out is not decoded. `TestJoinTableIsReleasedAfterUse` has the controls: kept inside the second and not asked for again, asked again after the release.
+- **Correctness.** `TestJoinTableRowsReadBackAsSent` reads every row back as sent (even ids IPv4 flows, odd IPv6; an absent id is still absent). `TestConnectionLogLinesUnchangedByJoinTable` has an IPv4 and an IPv6 record unchanged before and after a join. On a net VM: `TestLiveTableAgreesWithHistory` (the live table's rule and interfaces against the history, IPv4 and IPv6), `TestConnectionRecordsAgainstCaptures` (ipv4, ipv6) and `TestEndRecordsHaveBytes` (ipv4, ipv6) pass; `TestHelperFlows` skips by design.
+- **Break checks.** Each makes a test fail: no release (`TestJoinTableIsReleasedAfterUse`), no interning (`TestJoinTableRowsReadBackAsSent`, `TestJoinTableHeap`), decoding unasked answers (`TestJoinTableIsReleasedAfterUse`), swapped in/out ids (`TestJoinTableRowsReadBackAsSent`, `TestHelperFramesReachTheHistory`).
+- **Soak to run.** To see the whole-process effect: a box with 80,000 connections (the SCALE rounds' script), read the core's `/proc/<pid>/status` VmRSS and `GODEBUG=gctrace=1` heap at idle, after a connections view, and 5 s after it, with and without the change.
+
+
+## What reading every port's driver knobs costs a pass
+
+Dropped, no measurable gain worth the change. `Links.Actual` reads every ethernet and veth port's driver knobs with `readEth`. A scratch test (not kept) made 100 veth pairs in a fresh network namespace on a Linux 6.18 kernel and timed `readEth` three times over all 100: 27.9, 26.1 and 26.4 ms, about 0.27 ms a port. `readKnobs` alone was 17.7 ms for 100, the link-settings call 1.2 ms and the EEE netlink read 1.6 ms. That is 27 ms a pass at 100 container veths, with the pass every 30 s and on events; ioctls are microseconds each and the RTNL hold is a fraction of that. Reading only the ports whose row sets a knob would need a cache or a second read path, and status and `driver-refuses` need the knobs of every port, so the saving would cost "show the kernel's truth" for under 30 ms. Real NICs were not measured (none with many queues was to hand) (unverified); their ioctls cost more, but there are a handful of ports. IPv4 and IPv6 do not matter here.
+
+## 14: which interfaces an offloaded flow uses (A-2002)
+
+Run on a VM (4 vCPU, linux-lts 6.18.60, nftables 1.1.6, iperf3 3.x) with `sh 14-offload-ingress.sh`. An IPv6 stream needs up to 4 s to be offloaded, so the script waits that long.
+
+| Check | Result |
+|---|---|
+| 1. Can the kernel say a flow's devices? | No. `conntrack -L` shows `[OFFLOAD]` and no device; `nft list flowtable` shows the flowtable's devices, not its flows |
+| 2. A flowtable per interface? | No. A second flowtable in the table can't take `wan0`, which the first has: `Could not process rule: File exists` |
+| 3. A set keyed `ct id . ct original ip saddr . meta iif . meta oif` (and `ip6`), added to on its own line above `flow add` | Each of four flows (lan0 and lan1, both families) had one record, with conntrack's own id, naming its LAN interface and `wan0`; none named the other LAN interface (the control). Ports can't be in the key: `ct original proto-src` and `th sport` get no length in a `typeof` key, so an element can't be added ("Value 1 exceeds valid range 0-0") and listing one crashed nft (`concat_expr_msort_value` assertion) |
+| 7. Does a record live as long as its connection? | With `ct count over 0` in the element: a deleted connection's record went within 1 s, and the live flow's stayed, offloaded, for 20 s more (the control). No timeout needed |
+| 4. A full set | Size 1: the second flow was offloaded anyway, by the line below, and had no record. So the purge has to end a flow with no record |
+| 5. Cost, upper bound: offload off, every packet of an iperf3 stream through the line | IPv4 47.9 and 49.6 Gbit/s without it, 47.1 and 46.6 with it; IPv6 40.8 and 41.1 without, 38.6 and 37.3 with: 2 to 9% on the worst run, mostly 2 to 5%. Offloaded, a flow passes the line a packet or two before the flowtable takes it |
+| 6. Reading 65,536 records | 718 ms with `nft -j` and jq (928 ms on an earlier run); the kernel's slab grew 7.6 MB (10.2 MB on an earlier run), about 115 to 160 bytes a record, loaded by hand without the count |
+
+IPv4 and IPv6 for checks 3 to 5; check 7 on IPv4 only (the garbage collection is the set's, the same for both families' sets).
+
+## CPUFREQ-1: what the kernel does with cpufreq writes (A-2732)
+
+Run over ssh on physical hardware (i3-7100U, 4 threads, kernel 6.18.64, `intel_pstate` active). Everything was put back afterwards: min 400000, max 2400000 kHz, governor `powersave`, on all four cores. IPv4 and IPv6 do not apply, as nothing here touches the network.
+
+| Check | Result |
+|---|---|
+| What the box offers | Governors `performance` and `powersave`; energy preferences `default`, `performance`, `balance_performance`, `balance_power`, `power`; range 400000 to 2400000 kHz; `no_turbo` 0, but this CPU has no turbo state above 2.4 GHz; `cpuidle` `intel_idle` with the `menu` governor, states down to C10 (exit latency 890 us). All four cores on `powersave`, `balance_performance`, idling at 400 to 600 MHz |
+| `scaling_min_freq` = 2400000 | Accepted. All four cores read 2.40 GHz two seconds later with the governor still `powersave`, and fell to 400 to 600 MHz two seconds after it was put back |
+| `scaling_min_freq` = 3000000, above the hardware's maximum | Write exit 0. Read back min 2400000, max 2400000: cut to the maximum, silently |
+| min 1200000, then `scaling_max_freq` = 800000, below the minimum | Write exit 0. Read back min 800000, max 800000: the minimum was dragged down, silently |
+| `scaling_min_freq` = `abc` | Refused, `Invalid argument` (the only refusal) |
+
+So a successful write proves nothing, and the order the two limits are written in matters.
+
+Found by running the built code on the hardware (`cpu_hw_test.go`, T-CPU-4):
+
+| Check | Result |
+|---|---|
+| A write shows on every core late | After the code wrote 800 and 1200 MHz over a pinned 2400 MHz, cores read the old pinned values for up to 2.5 ms, in a different pattern each run, and then all four agreed. A read-back straight after the writes called a good write a mismatch in 3 of 5 runs. The read-back now waits up to 500 ms for agreement (A-2732) |
+| A governor change resets the energy preference | `performance` to `powersave` put `energy_performance_preference` back to `balance_performance` although the config did not mention it. It is written after the governor, so a config that sets it holds, and the status shows the kernel's value |
+| `scaling_cur_freq` of an idle core | A core pinned at 2400 MHz read 654 MHz while idle: it is an average over the time the core runs. With every core busy all four read 2399.9 to 2400.2 MHz in eight runs |
+| `no_turbo` | Reads 0 on the i3-7100U, which has no turbo state: its highest speed (2400 MHz) is its base speed (`base_frequency`). The status says turbo is not available when the two are equal, and "supported, enabled" only when the highest speed is above the base |
+| Virtual machine | Kernel 6.18.60 on a lab VM: no `cpufreq` at all, `cpuidle` present with driver `none` and governor `menu`. `supported` is no, W-CPU-1 twice, nothing written |
+
+The latency effect of each setting is not yet measured (unverified). IPv4 and IPv6 do not apply.
+
+### CPUFREQ-1, daemon and reboot (`phase.sh cpu-trial`, T-CPU-6)
+
+The built image as a trial on a clone of the physical box's system, with a fresh config and the watchdog returning the box to its installed system by itself; the installed system and its config were not touched. Every check passed:
+
+| Check | Result |
+|---|---|
+| Nothing configured | The kernel held what the installed system holds, `powersave`, 400 to 2400 MHz, `balance_performance`, on all four cores |
+| Status through the CLI | `supported`, driver `intel_pstate`, available governors, hardware range, per-core rows, idle driver `intel_idle`, turbo "not available" |
+| A governor the driver does not offer | Refused at commit with the catalogue's text; nothing written |
+| A minimum of 3 GHz | Refused at commit: "min-frequency 3GHz is outside this processor's 400MHz to 2.4GHz; pick a value inside it" |
+| `performance` with a minimum | Not committed until `W-CPU-2` is acknowledged, as specified |
+| `min-frequency` and `max-frequency` 2.4 GHz, `energy-preference` `performance` | Committed; every core read `powersave 2400000 2400000 performance` from the kernel; no mismatch |
+| After a reboot (the same trial armed again) | The first reconcile applied the same policy on every core |
+| `scaling_max_freq` of cpu2 written to 1.2 GHz behind the core's back | Put right by the periodic pass 2 to 5 s later (the alarm was not caught in between); every core back as configured |
+| Afterwards | The board reset by itself both times and was back on the installed system, whose policy was as it was; one boot environment left |
+
+### CPUFREQ-1, latency
+
+Round-trip time through the physical box (i3-7100U): a namespace on a second machine (i5-9500T, `performance` governor and energy preference, so its side adds no clock noise) pings a second namespace on another VLAN, the box forwarding between two VLANs on one 1 Gb/s port, so each packet crosses the same link twice. The box forwarded in a private namespace with an empty ruleset, so its own firewall was never touched and its cost is not in the numbers. IPv4 and IPv6 together, three spacings, each policy twice in the order A B C A B C so drift does not favour one; nothing lost in any run. A is the policy as found (`powersave`, 400 to 2400 MHz, `balance_performance`); B is `performance`, minimum 2400 MHz, energy preference `performance`; C is the energy preference `performance` alone.
+
+| Spacing, family | | mean ms | p50 | p99 | max |
+|---|---|---|---|---|---|
+| 10 ms, IPv4 (4000 pings) | A / B / C | 0.834 / 0.765 / 0.765 | 0.910 / 0.783 / 0.796 | 1.31 / 1.21 / 1.23 | 1.47 / 1.31 / 1.56 |
+| 10 ms, IPv6 | A / B / C | 0.829 / 0.776 / 0.758 | 0.885 / 0.796 / 0.782 | 1.35 / 1.22 / 1.21 | 1.48 / 1.29 / 1.73 |
+| 100 ms, IPv4 (1200) | A / B / C | 1.027 / 0.939 / 0.913 | 1.060 / 0.960 / 0.919 | 1.50 / 1.27 / 1.27 | 1.57 / 1.37 / 1.30 |
+| 100 ms, IPv6 | A / B / C | 1.023 / 0.943 / 0.919 | 1.050 / 0.982 / 0.927 | 1.50 / 1.28 / 1.28 | 1.64 / 1.37 / 1.30 |
+| 1 s, IPv4 (200) | A / B / C | 1.006 / 0.806 / 0.872 | 1.090 / 0.744 / 0.932 | 1.46 / 1.26 / 1.19 | 1.56 / 1.26 / 1.26 |
+| 1 s, IPv6 | A / B / C | 1.012 / 0.838 / 0.799 | 1.080 / 0.800 / 0.746 | 1.46 / 1.22 / 1.26 | 1.49 / 1.32 / 1.39 |
+
+Pinning the clock (B) or setting only the energy preference (C) takes about 0.07 to 0.2 ms (7 to 20%) off the mean and about 0.2 to 0.25 ms off the 99th percentile, the same in both families, and it helps most when packets are far apart. C gives nearly all of B's gain, so the energy preference is the cheap lever. The effect is small against a path of about 1 ms; the 1 s rows are noisy (B's two rounds averaged 0.874 and 0.739 ms on IPv4), so the gain there is not firmly sized. Not measured: throughput, load with the real firewall, and the power or heat cost of B.
+
+### CPUFREQ-1, break checks
+
+Break checks (`test/lab/mutate.pl`): ten mutations of the new code, all caught and none surviving: the limits written in the wrong order; a frequency above the hardware's maximum accepted; a minimum above the maximum the kernel holds accepted; a governor the driver does not offer accepted; an unset energy preference written; the read-back not waiting for the kernel; turbo reported on a processor with no turbo state; no alarm for a value the kernel changed; and the schema's two rules (a minimum above the maximum, and a minimum under `performance`). Every deny test has an accepted near-miss as its positive control. IPv6 does not apply: nothing in `/system/cpu` touches the network, said in the tests.
+
+### USB-TETHER-EMU: phones emulated over USB/IP
+
+A-3084. Alpine's `linux-lts` 6.18 has no USB gadget stack (`# CONFIG_USB_GADGET is not set`), so `dummy_hcd` and a configfs gadget aren't there, and Proxmox's API gives QEMU's `usb-net` (`netdev_add`, `args`) to root only. `vhci_hcd` (USB/IP) is a module, and accepts any connected stream socket for a port: a socketpair works, so a test program attaches with `<port> <fd> <devid> 3` to `/sys/devices/platform/vhci_hcd.0/attach` and speaks USB/IP on its end, with no TCP and no `usbip` tool. `test/net/usbphone` plays an RNDIS device (Android's `e0/01/03`), a CDC NCM device (NTB16) and an iPhone-style device (Apple's vendor id, configuration 1 with no network function, configuration 4 with `ff/fd/01`, the MAC and carrier requests, the NCM enable refused so `ipheth` keeps its legacy framing). Result on a net VM: each bound by the kernel's own driver at the first attempt, with IPv4 and IPv6 both ways through a TAP device; the iPhone-style device only after its configuration was selected. Detaching the port is an unplug: the netdev goes at once.
+
+## MCP-1: the official SDK client against our server (A-5600 to A-5608)
+
+Run with `go test -tags mcpconform -run TestConformanceOracle ./internal/mcp/ -count=1 -v`: the official Go SDK v1.9.1 client (module `test/mcpconform`, never in the image) against the real in-process stack (engine, API server, tokens, a front handler doing flintwall-web's job), over protocol version 2026-07-28. Passed.
+
+| Check | Result |
+|---|---|
+| Connect | The SDK tried `server/discover` first and connected with no fallback to `initialize`. It reads `serverInfo` from `_meta`; we also send it top level, which it ignores |
+| `tools/list` | All 28 tools parse, with annotations and schemas |
+| Reads, a staged change with an explicit candidate, a dry run, resources, prompts | As expected |
+| Confirmation (MRTR) | Accept with the box ticked lands the change. Decline, and accept without the box ticked, leave it staged. A client with no elicitation stages only |
+| `Mcp-Method` that disagrees with the body | `-32020` |
+| No token | 401. GET: 405 |
+| Wrong Content-Type, wrong Accept | 415 and 406. Our choice; the spec does not require them |
+| `-32602` | Sent with HTTP 200, and the SDK accepts that |
+
+Source address: the front handler uses `192.0.2.10`, IPv4 only; the IPv6 sources are covered by the unit tests (T-MCP-1 to T-MCP-3), not by the oracle. T-MCP-11 drives the same client against the real daemon on a net VM, on both families.

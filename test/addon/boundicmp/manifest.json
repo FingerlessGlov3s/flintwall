@@ -1,0 +1,26 @@
+{
+  "name": "boundicmp",
+  "version": "1.0.0",
+  "api-version": 1,
+  "publisher": "lab",
+  "description": "Tests ping sockets bound to one interface against the box's routing, on IPv4 and IPv6",
+  "license": "AGPL-3.0-or-later",
+  "processes": [{"name": "main", "binary": "bin/x86_64/boundicmp"}],
+  "capabilities": {
+    "read": ["/addon/boundicmp"],
+    "network": {
+      "bind-to-device": true,
+      "ping": true
+    }
+  },
+  "resources": {"memory-max": "32M", "pids-max": 32},
+  "objects": [
+    {"path": "", "kind": "singleton", "title": "Bound ICMP", "help": "What the test addon pings, and from where.",
+     "fields": [
+       {"name": "interfaces", "type": "list", "elem": "interface", "help": "The interfaces to bind each probe to, one probe a target from each."},
+       {"name": "target-v4", "type": "ip", "help": "The IPv4 target."},
+       {"name": "target-v6", "type": "ip", "help": "The IPv6 target."},
+       {"name": "interval", "type": "duration", "min": 1, "max": 3600, "help": "How often each interface is probed."}
+     ]}
+  ]
+}

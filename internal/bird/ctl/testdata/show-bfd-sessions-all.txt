@@ -1,0 +1,17 @@
+1020-bfd_main:
+ Address:              203.0.113.1
+   Interface:          ppp0
+   Session type:       Direct
+   Session state:      Up
+   Remote state:       Up
+   Last state change:  2026-11-07 11:30:02.000
+   Local diagnostic:   None
+   Remote diagnostic:  None
+   Local discriminator: 1234
+   Remote discriminator: 5678
+ Address:              203.0.113.5
+   Interface:          l2tp0
+   Session type:       Direct
+   Session state:      Down
+   Local diagnostic:   Control detection time expired
+0000 

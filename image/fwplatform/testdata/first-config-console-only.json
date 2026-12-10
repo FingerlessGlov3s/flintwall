@@ -1,0 +1,42 @@
+{
+	"format": "flintwall-first-config",
+	"rows": [
+		{
+			"path": "/system/identity",
+			"fields": {
+				"name": "fw-golden"
+			}
+		},
+		{
+			"path": "/ip/settings",
+			"fields": {
+				"forward": false
+			}
+		},
+		{
+			"path": "/ipv6/settings",
+			"fields": {
+				"forward": false
+			}
+		},
+		{
+			"path": "/system/user",
+			"fields": {
+				"allowed-address": [
+					"127.0.0.0/8",
+					"::1/128"
+				],
+				"group": "full",
+				"name": "admin",
+				"password-hash": "$argon2id$v=19$m=65536,t=3,p=4$Y1AfVLqMg0Y1itFQEeoyGQ$Dl05YG17BHYF7VOGAbhCocs8X7ZGKORIA709Iu9ruZ0"
+			}
+		},
+		{
+			"path": "/system/user/ssh-key",
+			"fields": {
+				"key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII8S/qt5WdidXY4gE9/Y59jmAHm5KUH3fPkVtkJ8OIRz operator@example",
+				"user": "admin"
+			}
+		}
+	]
+}

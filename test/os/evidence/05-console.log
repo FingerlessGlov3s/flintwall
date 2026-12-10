@@ -1,0 +1,57 @@
+PASS: unattended install finished in 17 s from power on
+PASS: first boot answers SSH
+--- 07:09:56 kernel messages reach both consoles, at the level the catalogue sets
+PASS: a warning reached serial
+PASS: a warning reached the display
+PASS: control: a debug message reached neither, serial
+PASS: control: a debug message reached neither, display
+PASS: and it did reach the kernel's log
+--- 07:09:59 what the box says its consoles are
+ttyS0                -W- (EC  p a)    4:64
+tty0                 -WU (E   p  )    4:1
+PASS: the kernel's console list has serial
+PASS: and the display
+PASS: speed on the serial port: 115200
+PASS: two login prompts running: 2
+--- 07:09:59 login on serial and on the display, with the network down
+PASS: control: the link is really down
+PASS: serial refuses a wrong password
+PASS: logged in on serial, and ran a command, network down
+PASS: the command typed on the display ran: 0
+PASS: and the kernel's copy of the screen has the prompt
+PASS: the serial command ran too: TOKEN42
+PASS: and the shell's prompt is on it
+--- 07:11:10 the boot menu: on serial when it's primary, and takes keys there
+PASS: the menu's countdown is on serial
+PASS: Escape on serial opened the menu
+07:11:25.240       [CTRL+S] snapshots   [CTRL+R] recovery shell    [CTRL+X] power menu
+07:11:25.244       [CTRL+E] edit kcl                               [CTRL+H] help
+07:11:25.292               zroot/ROOT/fw-1.0.0 (default, r/o) - vmlinuz-lts
+07:11:25.294 console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=5048
+07:11:25.296 1/2
+PASS: Enter on serial booted the default
+--- 07:11:33 changing the consoles: what it says, and then what happens
+Takes effect at the next reboot: kernel messages, the boot menu, and which consoles offer a login.
+PASS: it says when
+PASS: the command line changed, in the property
+PASS: the boot menu's own command line changed
+PASS: as it did in the fallback copy: 2
+PASS: nothing has changed yet: the running speed: 115200
+PASS: the menu has left serial, once display is primary
+PASS: the kernel took the new command line
+PASS: the serial port is at the new speed: 38400
+PASS: the login on serial is at the new speed
+--- 07:12:00 serial off: only the display has a login. The command line decides, and no image changes
+Takes effect at the next reboot: kernel messages, the boot menu, and which consoles offer a login.
+PASS: no serial on the command line
+PASS: one login prompt: 1
+PASS: and it's the display's
+--- 07:12:26 no local console at all is refused
+PASS: both consoles off is refused
+PASS: a bad speed is refused: fw-platform: serial "ttyS0,12345" should look like ttyS0,115200n8
+--- 07:12:26 back as it was
+Takes effect at the next reboot: kernel messages, the boot menu, and which consoles offer a login.
+PASS: two login prompts again: 2
+PASS: speed restored: 115200
+--- 07:12:52 not tested: safe mode's timer on serial, which arrives with the CLI in M6
+RESULT: all passed

@@ -1,0 +1,104 @@
+#!/sbin/openrc-run
+# The core daemon, in the default runlevel, after the boot's own services have brought up the
+# management port and SSH behind the fixed table. Nothing depends on it, so if it fails they're still
+# there. /var/lib/flintwall is the state dataset, which is where its defaults for the hostname and the
+# master key already point.
+#
+# It takes the firewall over from flintwall_bootstrap, whose table stays until the core's has loaded.
+# Until then, and if it never does, the fixed table is what's filtering. See 08-os-platform.md.
+#
+# It comes after flintwall-logd, and gives it its config, but doesn't need it: logging goes on with the
+# core stopped, and the core goes on with logging stopped (A-431, A-435).
+description="Flintwall core"
+
+supervisor=supervise-daemon
+command=/usr/libexec/flintwall/run-core
+# A test's conf.d can name something else. Nothing in the image does.
+#
+# Login (A-124, A-125): the login cache, the account files /etc links to, users' homes and sshd's
+# config are on the state dataset, so a stopped core leaves login as it last wrote it (A-300). The keys
+# helper runs as flintauth, whose group may read the cache's readable half (A-417). /ip/dns runs unbound
+# from the state dataset (A-252). The box's own resolv.conf stays with the boot's net-apply and the
+# management port's DHCP client, as the core takes no servers from DHCP yet (A-461).
+_fw_version=$(sed -n 's/^version=//p' /usr/share/flintwall/manifest 2>/dev/null)
+_fw_args="--root=/config --first-config=/config/bootstrap/first-config.json --ip-database-dir=/var/lib/flintwall/ip-database"
+_fw_args="$_fw_args --login-dir=/var/lib/flintwall/login --accounts-dir=/var/lib/flintwall/accounts"
+_fw_args="$_fw_args --accounts-base=/usr/share/flintwall/accounts --home-dir=/var/lib/flintwall/home"
+# The zone link and the clock stamp are where /etc/localtime and fw-clock look (A-1421, A-1422).
+_fw_args="$_fw_args --clock-dir=/var/lib/flintwall"
+_fw_args="$_fw_args --users-gid=2000 --socket-gid=2000 --helper-gid=950"
+_fw_args="$_fw_args --auth-helper=/usr/libexec/flintwall/flint-auth --auth-helper-user=flintauth"
+_fw_args="$_fw_args --sshd-config=/var/lib/flintwall/ssh/sshd_config --sshd-dir=/var/lib/flintwall/ssh"
+_fw_args="$_fw_args --sshd=/usr/sbin/sshd.pam --sshd-pid-file=/run/sshd.pid --sshd-log=/var/log/flintwall/log"
+_fw_args="$_fw_args --shell=/bin/bash --console-file=/run/flintwall/console.env --version=${_fw_version:-unknown}"
+_fw_args="$_fw_args --dns-dir=/var/lib/flintwall/dns --fw-platform=/usr/sbin/fw-platform --fw-update=/usr/sbin/fw-update --ha-state-dir=/var/lib/flintwall/ha --boot-conf=/config/bootstrap/boot.conf --management-conf=/config/bootstrap/net.conf --modules-allow=/etc/flintwall/modules.allow"
+# The NTS server's key is on a tmpfs, so it's never on disk (M7).
+_fw_args="$_fw_args --ntp-key-dir=/run/flintwall/ntp"
+_fw_args="$_fw_args --logd-socket=/run/flintwall/logd.sock --logd-kept=/var/lib/flintwall/logd/config.json"
+# The connection log (A-765): flintwall-connlog as flintconn, uid 992, with no capabilities, shipping
+# to logd's socket for it, which takes only connection records from that uid.
+_fw_args="$_fw_args --connection-log-helper=/usr/libexec/flintwall/flintwall-connlog --connection-log-user=992:992"
+_fw_args="$_fw_args --connection-log-logd-socket=/run/flintwall/logd-connlog.sock"
+# The web and API services (A-1531): flintwall-web as flintweb, uid 988, with no capabilities, given its
+# sockets by the core, which keeps its certificate and settings on a tmpfs only it reads.
+_fw_args="$_fw_args --web-sock=/run/flintwall/web.sock --web-dir=/run/flintwall/web --web-binary=/usr/libexec/flintwall/flintwall-web --web-user=988:988"
+# The ZFS fault agents' pid file (fw-zed), so the core says when they are not running.
+_fw_args="$_fw_args --zed-pidfile=/run/zed.pid"
+# The boot's steps on the consoles (A-845), once a boot: the file is on /run.
+_fw_args="$_fw_args --boot-steps=/run/flintwall/boot-steps"
+# Where an addon's package is put to install it: the state dataset's, not the per-version config under --root
+# (a package would be cloned and snapshotted with every update). Root's and closed; see state-dirs (A-1747).
+_fw_args="$_fw_args --addon-upload-dir=/var/lib/flintwall/upload/addon"
+# And a container's component bundle or image layout, likewise (A-1881).
+_fw_args="$_fw_args --container-upload-dir=/var/lib/flintwall/upload/container"
+# The note the core leaves before it ends itself on purpose, read by run-core.
+_fw_args="$_fw_args --restart-note=/run/flintwall/core-restart"
+command_args=${command_args:-$_fw_args}
+respawn_delay=2
+respawn_max=5
+respawn_period=120
+output_log=/var/log/flintwalld.log
+error_log=/var/log/flintwalld.log
+
+depend() {
+	after fw-mounts fw-modules fw-net fw-watchdog flintwall-logd
+}
+
+start_pre() {
+	. /usr/libexec/flintwall/common
+	checkpath -d -m 0755 /run/flintwall
+	# Its log goes to /run when /var/log can't be written to: supervise-daemon opens it before the
+	# core runs, and one it can't open ends the start, so the core would never come up.
+	output_log=$(service_log flintwalld.log)
+	error_log=$output_log
+	/usr/libexec/flintwall/core-prepare
+}
+
+# Starting says nothing about whether it took over, so this reads the kernel. It waits a little, so
+# that on a normal boot sealing comes after the core's firewall is in, which takes about a second. It
+# doesn't wait long, as the console logins and a reboot both wait for the runlevel: a core that fails
+# mustn't hold up the way in. The rest of the watch carries on in the background, and says how it ended.
+start_post() {
+	. /usr/libexec/flintwall/common
+	waited=0
+	while [ "$waited" -lt "${core_wait:-15}" ]; do
+		if [ -z "$(/usr/libexec/flintwall/core-state)" ]; then
+			fwlog "the core took over the firewall, $waited s after it started"
+			return 0
+		fi
+		sleep 1
+		waited=$((waited + 1))
+	done
+	(
+		while [ "$waited" -lt "${core_watch:-60}" ]; do
+			if [ -z "$(/usr/libexec/flintwall/core-state)" ]; then
+				fwlog "the core took over the firewall, $waited s after it started"
+				exit 0
+			fi
+			sleep 1
+			waited=$((waited + 1))
+		done
+		/usr/libexec/flintwall/core-state | while read -r line; do fwlog "ALARM: $line"; done
+	) </dev/null >/dev/null 2>&1 &
+	return 0
+}

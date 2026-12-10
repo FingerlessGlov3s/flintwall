@@ -1,0 +1,74 @@
+#!/sbin/openrc-run
+# A login on every console the command line names, at its speed. The command line is what
+# /system/console changes, in a ZFS property, so a new port or speed needs no new image.
+description="Console logins"
+
+depend() {
+	after fw-seal sshd fw-net
+}
+
+# Prints "<device> <speed> <line>" for each console= on the command line: line is the kernel's
+# parity, data bits and r (hardware flow control), such as e7r, or "-" when the argument has none.
+# The kernel takes nothing about stop bits, which is flintwall.stopbits and is read by the login.
+consoles() {
+	for arg in $(cat /proc/cmdline); do
+		case "$arg" in
+		console=tty0 | console=tty1) echo "tty1 38400" ;;
+		console=*,*)
+			dev=${arg#console=}
+			dev=${dev%%,*}
+			rate=${arg#*,}
+			line=$(echo "$rate" | sed 's/^[0-9]*//')
+			rate=$(echo "$rate" | sed 's/[^0-9].*//')
+			echo "$dev ${rate:-115200} ${line:--}"
+			;;
+		console=*) echo "${arg#console=} 115200" ;;
+		esac
+	done
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	# The boot steps the core hasn't shown (A-845): failed if it isn't running, waiting if it's still
+	# on its way, with what core-state says is in force under them. Nothing once it has shown its own.
+	/usr/libexec/flintwall/core-state | /usr/libexec/flintwall/flint-auth boot-steps /run/flintwall/boot-steps >/dev/null 2>&1
+	ebegin "Starting console logins"
+	consoles | while read -r dev rate line; do
+		# A USB adapter or CDC ACM device's port appears a moment after its driver loads (A-3053): wait for it.
+		case "$dev" in
+		ttyUSB[0-9]*|ttyACM[0-9]*)
+			n=0
+			while [ ! -e "/dev/$dev" ] && [ "$n" -lt 10 ]; do
+				sleep 1
+				n=$((n + 1))
+			done
+			;;
+		esac
+		# An alarm, not a warning line the consoles do not show: a box with no console has no way back.
+		[ -e "/dev/$dev" ] || {
+			fwlog "ALARM: console $dev is on the command line, but this machine has no such device, so there is no login on it"
+			continue
+		}
+		start-stop-daemon --start --quiet --background --make-pidfile --pidfile "/run/fw-console-$dev.pid" 			--exec /usr/libexec/flintwall/getty-loop -- "$rate" "$dev" "$line" ||
+			fwlog "ALARM: no login on $dev"
+	done
+	eend 0
+	return 0
+}
+
+stop() {
+	for pid in /run/fw-console-*.pid; do
+		[ -e "$pid" ] || continue
+		start-stop-daemon --stop --quiet --pidfile "$pid"
+		rm -f "$pid"
+	done
+	killall -q getty
+	# getty runs the login program in its place, which isn't getty any more, so the waiting logins go
+	# by name: a restart would otherwise leave two on one port, and at shutdown they'd hold the state
+	# dataset, which then can't be unmounted. Not by the console's device, which init and the
+	# shutdown itself have open.
+	for pid in $(pidof flint-auth); do
+		[ "$(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null)" = "/usr/libexec/flintwall/flint-auth login " ] && kill "$pid"
+	done
+	return 0
+}

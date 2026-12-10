@@ -1,0 +1,10 @@
+#%PAM-1.0
+# sshd's PAM, with the login cache as the only source of truth (A-125). The auth stage checks a
+# password with flint-auth, which refuses root's outright (A-412). The account stage runs for every
+# login, by key as well as by password: it holds each user to its group's login channels, and root to
+# /system/service/ssh root-login, recording each root login for the audit log (A-411, A-413).
+# Passwords are changed through Flintwall, never here.
+auth      required  pam_exec.so expose_authtok quiet /usr/libexec/flintwall/flint-auth pam
+account   required  pam_exec.so quiet /usr/libexec/flintwall/flint-auth pam
+password  required  pam_deny.so
+session   required  pam_permit.so

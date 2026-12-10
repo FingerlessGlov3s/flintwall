@@ -1,0 +1,40 @@
+# Break checks for the bound-ICMP test addon and what it found (A-779): test/addon/boundicmp and
+# test/net/boundicmp_linux_test.go. Run with MUTATIONS=boundicmp VM=... perl test/lab/mutate.pl
+my $b = "test/addon/boundicmp/bound";
+[
+ # Flintwall's: a lookup-only rule's blackhole after it.
+ { name => "a lookup-only rule has no blackhole after it", file => "internal/recon/netdev/rules.go", unit => "./internal/recon/netdev",
+   from => "\t\t\tif lookupOnly[r.ID] {\n\t\t\t\tbh := lookupOnlyBlackhole(x)", to => "\t\t\tif false {\n\t\t\t\tbh := lookupOnlyBlackhole(x)",
+   test => 'TestLookupOnlyEndsWithItsOwnBlackhole' },
+ { name => "a bound IPv6 socket walks past a kill switch", file => "internal/recon/netdev/rules.go",
+   from => "\t\t\tif lookupOnly[r.ID] {\n\t\t\t\tbh := lookupOnlyBlackhole(x)", to => "\t\t\tif false {\n\t\t\t\tbh := lookupOnlyBlackhole(x)",
+   test => '^TestBoundICMPKillSwitch$' },
+ { name => "the blackhole takes the lookup-only rule's own preference", file => "internal/recon/netdev/rules.go", unit => "./internal/recon/netdev",
+   from => "\tr.Pref++\n", to => "\n",
+   test => 'TestLookupOnlyEndsWithItsOwnBlackhole' },
+ { name => "a closed-up band isn't spaced again", file => "internal/recon/netdev/rules.go", unit => "./internal/recon/netdev",
+   from => "\t\tif !roomAfter(b.ids, got, lookupOnly) {\n\t\t\tgot = assignPrefs", to => "\t\tif false {\n\t\t\tgot = assignPrefs",
+   test => 'TestLookupOnlyEndsWithItsOwnBlackhole' },
+ # The probe's own: what makes its answers worth reading.
+ { name => "the probe's socket isn't bound", file => "$b/ping_linux.go",
+   from => "\tif p.Dev != \"\" {\n\t\tif err := unix.BindToDevice(fd, p.Dev)", to => "\tif false {\n\t\tif err := unix.BindToDevice(fd, p.Dev)",
+   test => '^TestBoundICMPWANDown$' },
+ { name => "the probe's LAN binding is lost", file => "$b/ping_linux.go",
+   from => "\tif p.Dev != \"\" {\n\t\tif err := unix.BindToDevice(fd, p.Dev)", to => "\tif false {\n\t\tif err := unix.BindToDevice(fd, p.Dev)",
+   test => '^TestBoundICMPLANRoute$' },
+ { name => "an ICMP error's offender read from the wrong place", file => "$b/echo.go", unit => "./$b",
+   from => 'e.Offender = netip.AddrFrom4([4]byte(sa[4:8]))', to => 'e.Offender = netip.AddrFrom4([4]byte(sa[0:4]))',
+   test => 'TestParseExtErr' },
+ { name => "an IPv6 offender read from the wrong place", file => "$b/echo.go", unit => "./$b",
+   from => 'e.Offender = netip.AddrFrom16([16]byte(sa[8:24]))', to => 'e.Offender = netip.AddrFrom16([16]byte(sa[4:20]))',
+   test => 'TestParseExtErr' },
+ { name => "an IPv6 echo sent as IPv4's", file => "$b/echo.go", unit => "./$b",
+   from => "\tif v6 {\n\t\tb[0] = echoRequest6", to => "\tif false {\n\t\tb[0] = echoRequest6",
+   test => 'TestBuildEcho' },
+ { name => "an IPv6 hop limit taken as an unreachable", file => "$b/echo.go", unit => "./$b",
+   from => '(r.Origin == "icmp6" && r.ICMPType == 3)', to => '(r.Origin == "icmp6" && r.ICMPType == 1)',
+   test => 'TestParseExtErr' },
+ { name => "the traceroute's hops aren't read", file => "$b/echo.go",
+   from => '(r.Origin == "icmp6" && r.ICMPType == 3)', to => '(r.Origin == "icmp6" && r.ICMPType == 1)',
+   test => '^TestBoundICMPLANRoute$' },
+]

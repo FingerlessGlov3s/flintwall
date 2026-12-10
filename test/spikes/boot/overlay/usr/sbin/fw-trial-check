@@ -1,0 +1,71 @@
+#!/bin/sh
+# What a boot does about trials. Runs in the background from the fw-trial service.
+#
+#   Running a boot environment marked org.flintwall:trial=pending: run the health check. A pass makes
+#   it permanent with zpool set bootfs. A failure marks it failed and reboots. Nothing permanent has
+#   changed, so firmware and ZFSBootMenu go back to the old version.
+#
+#   Running anything else: a boot environment still marked pending means its trial never finished.
+#   Mark it failed and raise the alarm.
+#
+# The property, not "root differs from bootfs", decides. Otherwise an operator picking an old
+# version from the menu would have that choice committed without asking.
+#
+# During a trial only this script feeds the watchdog. A separate feeder would keep the box alive
+# through a stuck health check, and the trial would never end.
+. /usr/sbin/fw-common
+. /etc/flintwall/boot.conf
+BE=$(current_be)
+STATE=$(zfs get -H -o value org.flintwall:trial "$BE" 2>/dev/null)
+
+if [ "$STATE" != pending ]; then
+	for other in $(zfs list -H -o name -d 1 "$POOL/ROOT" | tail -n +2); do
+		case "$(zfs get -H -o value org.flintwall:trial "$other")" in
+		pending)
+			zfs set org.flintwall:trial=failed "$other"
+			blog "ALARM: trial of $other did not complete, running $BE instead"
+			;;
+		failed-health)
+			zfs set org.flintwall:trial=failed "$other"
+			blog "ALARM: trial of $other failed its health check, running $BE instead"
+			;;
+		esac
+	done
+	seal_if_asked
+	exit 0
+fi
+
+blog "trial of $BE: health check starting, $(awk '{print $1}' /proc/uptime) s since kernel start"
+# Loading the driver stops the timer ZFSBootMenu started, so re-arm in the same breath
+wd_load && wd_poke
+seal_if_asked
+
+if fault hang-in-check; then
+	blog "fault: health check stuck, no more feeding"
+	while :; do sleep 3600; done
+fi
+
+elapsed=0
+while [ "$elapsed" -lt "$HEALTH_TIMEOUT" ]; do
+	if result=$(fw-health); then
+		echo "$result" >>/var/log/flintwall-boot.log
+		zpool set bootfs="$BE" "$POOL"
+		zfs set org.flintwall:trial=committed "$BE"
+		zpool sync "$POOL"
+		wd_feed_start
+		blog "trial of $BE: PASSED, committed, bootfs=$(zpool get -H -o value bootfs "$POOL")"
+		exit 0
+	fi
+	wd_poke
+	sleep 5
+	elapsed=$((elapsed + 5))
+done
+
+echo "$result" >>/var/log/flintwall-boot.log 2>/dev/null
+echo "$result" >/dev/console
+blog "trial of $BE: FAILED health check, rebooting to go back"
+# The old version sees this and raises the alarm
+zfs set org.flintwall:trial=failed-health "$BE"
+zpool sync "$POOL"
+# Forced: a clean shutdown stops the watchdog first, so a hang during shutdown would be stuck
+reboot -f

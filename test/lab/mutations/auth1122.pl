@@ -1,0 +1,28 @@
+# Break checks for the token user-admin permission, the audit "by" and the hostile-type reads. Run with
+# MUTATIONS=auth1122 perl test/lab/mutate.pl. Unit tests only, so no VM is needed.
+[
+ { name => "a token writes users without user-admin on its own row", file => "internal/commit/token.go", unit => "./internal/commit",
+   from => '|| a.Perms[PermUserAdmin]', to => '|| true',
+   test => 'TestTokenWithUserAdminManagesUsers' },
+ { name => "a token's scope is read with the group's user-admin clause", file => "internal/commit/token.go", unit => "./internal/commit",
+   from => '!scope.CheckRules(path, verb).Allowed', to => '!scope.Check(path, verb).Allowed',
+   test => 'TestTokenWithUserAdminManagesUsers' },
+ { name => "a token with user-admin is still refused a login edit", file => "internal/commit/groups.go", unit => "./internal/commit",
+   from => 'case !a.Can(PermUserAdmin) && path != system.TokenPath:', to => 'case path != system.TokenPath:',
+   test => 'TestTokenWithUserAdminManagesUsers|TestTokenCannotEditLoginFieldsInAConfig' },
+ { name => "a token without user-admin may edit a login in a config", file => "internal/commit/groups.go", unit => "./internal/commit",
+   from => 'case !a.Can(PermUserAdmin) && path != system.TokenPath:', to => 'case a.Can(PermUserAdmin) && path != system.TokenPath:',
+   test => 'TestTokenCannotEditLoginFieldsInAConfig' },
+ { name => "a refused login with no method says by with nothing", file => "internal/recon/accounts/accounts.go", unit => "./internal/commit",
+   from => 'if l.Method != "" {', to => 'if true {',
+   test => 'TestLoginsAudited' },
+ { name => "a principal may hold a control character or a Unicode space", file => "internal/schema/system/user.go", unit => "./internal/schema/all",
+   from => '^[^,\s"#\p{C}\p{Z}]+$', to => '^[^,\s"]+$',
+   test => 'TestQuotedFieldsKeepOutTheirBreakouts' },
+ { name => "the DoH endpoint may hold a double quote", file => "internal/schema/dns/dns.go", unit => "./internal/schema/all",
+   from => q{[A-Za-z0-9._~!$&'()*+,;=:@/-]*$`, "must be a path}, to => q{[A-Za-z0-9._~!$&'()*+,;=:@/"-]*$`, "must be a path},
+   test => 'TestQuotedFieldsKeepOutTheirBreakouts' },
+ { name => "a trust anchor may hold a backslash", file => "internal/schema/dns/dns.go", unit => "./internal/schema/all",
+   from => '(DS|DNSKEY) +[0-9 A-Za-z+/=]+$`', to => '(DS|DNSKEY) +[0-9 A-Za-z+/=\\\\]+$`',
+   test => 'TestQuotedFieldsKeepOutTheirBreakouts' },
+];

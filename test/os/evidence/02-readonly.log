@@ -1,0 +1,217 @@
+--- 13:37:31 the root can't be written, by every measure
+PASS: zfs says read-only, set locally, not overridden: on local
+PASS: mounted ro: ro
+PASS: can't write /x
+PASS: can't write /etc/x
+PASS: can't write /usr/x
+PASS: can't write /usr/sbin/x
+PASS: can't write /var/x
+PASS: can't write /root/x
+PASS: can't write /sbin/x
+PASS: control: can write /tmp/x
+PASS: control: can write /var/tmp/x
+PASS: control: can write /run/x
+PASS: control: can write /var/log/x
+PASS: control: can write /var/lib/flintwall/x
+PASS: control: can write /config/x
+PASS: control: can write /var/lib/flintwall/metrics/x
+PASS: control: can write /var/lib/flintwall/ip-database/x
+--- 13:37:35 each writable place is what it should be
+PASS: /var/log: zroot/data/log zfs
+PASS: /var/lib/flintwall: zroot/data/state zfs
+PASS: metrics: zroot/data/metrics zfs
+PASS: ip-database: zroot/data/ip-database zfs
+PASS: /config: zroot/data/config-fw-1.0.0 zfs
+--- 13:37:36 noexec: a copy of a program runs from where programs live, and nowhere writable
+PASS: control: the same program runs from /bin
+PASS: /run mount options
+PASS: refused to run a program from /run
+PASS: /tmp mount options
+PASS: refused to run a program from /tmp
+PASS: /var/tmp mount options
+PASS: refused to run a program from /var/tmp
+--- 13:37:38 A-453: the state, log and config datasets run nothing, honour no setuid bit, and open no device
+PASS: /var/lib/flintwall's dataset says exec, setuid, devices: off off off
+PASS: /var/lib/flintwall is mounted noexec
+PASS: /var/lib/flintwall is mounted nosuid
+PASS: /var/lib/flintwall is mounted nodev
+PASS: refused to run a program from /var/lib/flintwall
+PASS: /var/log's dataset says exec, setuid, devices: off off off
+PASS: /var/log is mounted noexec
+PASS: /var/log is mounted nosuid
+PASS: /var/log is mounted nodev
+PASS: refused to run a program from /var/log
+PASS: /config's dataset says exec, setuid, devices: off off off
+PASS: /config is mounted noexec
+PASS: /config is mounted nosuid
+PASS: /config is mounted nodev
+PASS: refused to run a program from /config
+PASS: control: /dev/null reads as a device: 0
+PASS: a device node on the state dataset can't be opened
+PASS: sshd restarts with /run noexec
+--- 13:37:43 state moved to the state dataset, in the image, as symlinks
+PASS: /var/lib/kea: /var/lib/flintwall/kea
+PASS: and it's on the dataset: zroot/data/state
+PASS: /var/lib/dhcpcd: /var/lib/flintwall/dhcpcd
+PASS: and it's on the dataset: zroot/data/state
+PASS: /var/lib/net-snmp: /var/lib/flintwall/net-snmp
+PASS: and it's on the dataset: zroot/data/state
+PASS: /var/lib/chrony: /var/lib/flintwall/chrony
+PASS: and it's on the dataset: zroot/data/state
+PASS: /var/lib/seedrng: /var/lib/flintwall/seedrng
+PASS: and it's on the dataset: zroot/data/state
+PASS: chrony's own directory keeps its owner: chrony
+PASS: host key is on the dataset, through /run: /var/lib/flintwall/ssh/ssh_host_ed25519_key
+--- 13:37:46 table names: a name written under /etc/iproute2 shows up in ip route, on both families
+PASS: it's a link to the state dataset: /var/lib/flintwall/iproute2
+PASS: control: with no name, ip shows the number
+PASS: IPv4: ip shows the name
+PASS: IPv6: ip shows the name
+PASS: and takes it
+PASS: it's on the dataset: zroot/data/state
+--- 13:37:48 daemons on their default config, one at a time: each must start, and each writes state
+ * Checking kea-dhcp4 configuration ... [ ok ]
+ * Starting kea-dhcp4 ... [ ok ]
+ * status: started
+total 1
+-rw-r-----    1 kea      kea            111 Nov 15 13:37 kea-leases4.csv
+running
+ * Stopping kea-dhcp4 ... [ ok ]
+PASS: kea-dhcp4 ran
+PASS: Kea's leases file is on the state dataset: kea-leases4.csv
+ * Starting chronyd ... [ ok ]
+running
+200 OK
+ * Stopping chronyd ... [ ok ]
+chrony.drift
+PASS: chrony ran
+PASS: chrony's user can write its directory
+NET-SNMP version 5.9.5.2
+Received TERM or STOP signal...  shutting down...
+.
+..
+snmpd.conf
+PASS: net-snmp complains of nothing read-only
+PASS: net-snmp saved its state on the dataset
+PASS: seedrng saved a seed: 0
+--- 13:38:09 what must survive a reboot does
+PASS: state survives: marker-on-state
+PASS: config survives: marker-on-config
+PASS: log survives: marker-on-log
+PASS: /tmp didn't
+PASS: /run didn't
+PASS: the SSH host key is the same: 256 SHA256:+QScNEICGcudmpcwuFIodWaTctIDEMWRyvXPNjUlClo no comment (ED25519)
+PASS: the random seed changed, as it should each boot
+--- 13:38:32 a clean shutdown says nothing is wrong
+PASS: shutdown reported no failure
+--- 13:38:33 shell history never goes to the shared /tmp
+PASS: history file: root's home is read-only, so a shell keeps none: /dev/null
+--- 13:38:33 links to files the user doesn't own are refused (fs.protected_hardlinks, fs.protected_symlinks)
+PASS: protected_hardlinks: 1
+PASS: protected_symlinks: 1
+PASS: hard link to a root-owned file, as nobody: refused: 1
+PASS: symlink made by daemon in a sticky directory owned by nobody, followed by root: refused: 1
+PASS: control: the same hard link works with protected_hardlinks=0: 0
+PASS: control: the same symlink is followed with protected_symlinks=0: 0
+PASS: the protection is back on: 1 1
+--- 13:38:35 the installed logd is the release profile (overflow checks on, stripped); the connection helper keeps overflow checks off (A-1267)
+PASS: logd has no symbol table: 0
+PASS: the connection helper has no symbol table: 0
+PASS: logd carries overflow-check panics: 1
+PASS: control: the connection helper does not: 0
+PASS: logd is a static program (no interpreter): 0
+--- 13:38:36 the core: running since boot, on this root
+PASS: it's running
+PASS: its socket is up: 0
+PASS: the box's master key is on the state dataset, where its default points: 0
+PASS: its store is in the config dataset: zroot/data/config-fw-1.0.0
+--- 13:38:37 the core's own table names reach the same place
+  "rev": 3
+}
+PASS: the core wrote the table's name
+PASS: and the file for its protocols
+PASS: and didn't log that it couldn't
+--- 13:38:39 A-33: a name set through the core lands on the state dataset, and the next boot starts with it
+{
+  "changed": true,
+  "id": "singleton",
+  "pending": 1
+}
+{
+  "status": "applied",
+  "latest": 3,
+  "rows": [
+    {
+      "path": "/system/identity",
+      "id": "singleton",
+      "op": "update",
+      "fields": [
+        {
+          "name": "name",
+          "old": "fw-from-usb",
+          "new": "fw-renamed",
+          "impact": "live"
+        }
+      ],
+      "impact": "live"
+    }
+  ],
+  "problems": [
+    {
+      "severity": "notice",
+      "code": "N-NTP-1",
+      "path": "/system/ntp/client",
+      "id": "singleton",
+      "field": "enabled",
+      "rule": "no-source",
+      "message": "no source: the clock runs free, and DNSSEC, NTS and certificates can fail with it. The ntp-no-source alarm stays up until there is one"
+    },
+    {
+      "severity": "notice",
+      "code": "N-SSH-1",
+      "path": "/system/service/ssh",
+      "id": "singleton",
+      "field": "password-auth",
+      "rule": "key-exists",
+      "message": "an administrator has a key now: turn passwords off, as D-77 recommends"
+    },
+    {
+      "severity": "notice",
+      "code": "N-SSH-2",
+      "path": "/system/service/ssh",
+      "id": "singleton",
+      "field": "root-login",
+      "rule": "on",
+      "message": "root can log in over SSH by key, from each key's allowed-from, while this is on: an alarm says so, and each root login is audited"
+    }
+  ],
+  "plan": [
+    {
+      "subsystem": "identity",
+      "kind": "update",
+      "object": "hostname",
+      "detail": "fw-from-usb to fw-renamed",
+      "impact": "live"
+    },
+    {
+      "subsystem": "logging",
+      "kind": "update",
+      "object": "flintwall-logd config",
+      "detail": "3 actions (memory=memory firewall=memory disk=disk), 3 rules, nflog group 0",
+      "impact": "live"
+    }
+  ],
+  "impact": {
+    "max": "live",
+    "count": {
+      "live": 2
+    }
+  },
+  "rev": 4
+}
+PASS: the kernel took the new name: fw-renamed
+PASS: the file holds it: fw-renamed
+PASS: the next boot has the name as well: fw-renamed
+}
+PASS: and back, for the tests after this: fw-test
+RESULT: all passed

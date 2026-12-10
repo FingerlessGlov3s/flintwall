@@ -1,0 +1,50 @@
+Subject: Don't read a socket that its rx hook has closed
+
+What it fixes: a segmentation fault in the I/O loop when a protocol's rx hook
+closes its own socket. sockets_fire() reads a socket while sk_read() returns
+1, and tests s->fast_rx after each read to decide whether to go on. sk_read()
+returns 1 after it has called the rx hook whatever the hook did, so when the
+hook closed the socket (sk_close() moves loop->sock_active on and frees it),
+s->fast_rx is read from freed memory. It is a crash when the page has gone
+back with the protocol's pool, as when a protocol restarts. RPKI does this:
+its rx hook closes the cache connection on an error PDU or a version it does
+not take, and a reconfigure that restarts an RPKI protocol (a cache's
+min-version changed) runs exactly that.
+
+The fix tests that the socket is still the loop's active one after the read,
+before reading s->fast_rx, as the loop already does before each read and after
+the loop ends.
+
+How it was found: the network lab's TestEveryRPKISetting (a cache's
+min-version changed, "these may restart: rpki cacheA") failed twice in two
+runs on 3.4.0-r104 with "bird: segfault ... error 4 in bird[c7975,...]" in the
+kernel log, on two VMs. With the package's debug file, c7975 is the
+"cmpl $0x0,0x98(%r14)" just after the call to sk_read() in sockets_fire()
+(io-loop.c:585), and 0x98 is fast_rx's offset in struct birdsock: the faulting
+address was the closed socket's fast_rx. The patch that went into -r104 with
+it (fix-krt-sync-metric) is not involved: it only moved what memory was where.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1
+after fix-socket-changed-overflow.patch (which also changes io-loop.c, earlier
+in the file).
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-25, checked at thread-next and
+stable-v3.4 (the read loop in sockets_fire() is unchanged).
+
+--- a/sysdep/unix/io-loop.c
++++ b/sysdep/unix/io-loop.c
+@@ -580,9 +580,12 @@
+ 	  loop->thread->sock_changed = 1;
+       }
+ 
+-      /* Read until task limit is up */
++      /* Read until task limit is up. The rx hook may close the socket and
++       * free it, and sk_read() returns 1 all the same: check that it is still
++       * the active socket before reading it again. */
+       if (read && (rev & POLLIN))
+-	while ((s == loop->sock_active) && s->rx_hook && sk_read(s, rev) && (s->fast_rx || task_still_in_limit()))
++	while ((s == loop->sock_active) && s->rx_hook && sk_read(s, rev) &&
++	       (s == loop->sock_active) && (s->fast_rx || task_still_in_limit()))
+ 	{
+ 	  ASSERT_DIE(!rcu_read_active());
+ 	}

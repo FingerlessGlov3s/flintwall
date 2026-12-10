@@ -1,0 +1,116 @@
+# The module allowlist in docs/spec/08-os-platform.md. prune-modules.sh keeps these and whatever they
+# depend on. A name that's built into the kernel is fine, and a name that doesn't exist fails the build.
+
+# Firewall core
+nf_tables
+nft_ct
+nft_nat
+nft_masq
+nft_redir
+nft_log
+nft_limit
+nft_quota
+nft_reject
+nft_reject_inet
+nft_fib
+nft_fib_inet
+nft_numgen
+nft_synproxy
+nft_flow_offload
+nft_connlimit
+nft_tproxy
+# Conntrack and NAT
+nf_conntrack
+nf_conntrack_netlink
+nf_nat
+nf_flow_table
+# nf_flow_table_inet: not in the spec, but an inet flowtable fails without it
+nf_flow_table_inet
+nfnetlink_log
+# Tunnels
+wireguard
+l2tp_core
+l2tp_netlink
+l2tp_ppp
+l2tp_ip
+gre
+ip_gre
+ipip
+sit
+vxlan
+tun
+# PPP
+ppp_generic
+pppoe
+pppox
+ppp_async
+ppp_mppe
+# Interfaces
+8021q
+bridge
+bonding
+dummy
+veth
+macvlan
+vrf
+ifb
+# Shaping
+sch_cake
+sch_fq_codel
+sch_htb
+sch_fq
+sch_ingress
+act_mirred
+cls_matchall
+cls_fw
+cls_u32
+# act_ctinfo: in the spec, but Alpine 6.18.60-lts does not build it. See RESULTS.md
+# TCP
+tcp_bbr
+# NICs
+igb
+igc
+e1000e
+ixgbe
+i40e
+r8169
+virtio_net
+# Storage
+zfs
+spl
+nvme
+ahci
+sd_mod
+usb_storage
+xhci_pci
+virtio_blk
+# Hardware
+iTCO_wdt
+i2c_i801
+tpm_tis
+tpm_crb
+coretemp
+
+# Not in the spec's list. The spike found the box needs these:
+# Without this, efibootmgr fails and no trial can be armed
+efivarfs
+# type nat chains: no NAT at all without it
+nft_chain_nat
+# Where the nft log expression sends things. A soft dependency, so nothing pulls it in
+nf_log_syslog
+# Keyboard for the console: the spec's "HDMI or VGA and a keyboard"
+usbhid
+hid_generic
+# iTCO_wdt appears through this on older chipsets, as on the VM's q35
+lpc_ich
+# Mounting the ESP, for the update path and mirror sync
+vfat
+nls_cp437
+nls_ascii
+nls_iso8859_1
+# The FAT driver's default iocharset. Mounting fails with EINVAL without it.
+nls_utf8
+# Virtual hardware, for tests only
+virtio_scsi
+i6300esb
+virtio_pci

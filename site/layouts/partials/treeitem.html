@@ -1,0 +1,21 @@
+{{/* One page or section in the tree; sections recurse. */}}
+{{ $n := .node }}{{ $cur := .cur }}
+{{ $isCur := $n.Eq $cur }}
+{{/* A reference object or group is shown by the last part of its path, since the tree above it already says the rest: as-path-list under /routing. A top-level one keeps its slash. The title is the tooltip, and the filter matches the title and the whole path. Other pages are shown by title. */}}
+{{ $path := or $n.Params.object (cond (eq $n.Params.group true) $n.Title "") }}
+{{ $label := $n.Title }}
+{{ if $path }}{{ $parts := split (strings.TrimPrefix "/" $path) "/" }}{{ $label = cond (eq (len $parts) 1) $path (index $parts (sub (len $parts) 1)) }}{{ end }}
+{{ $link := printf `<a href="%s" data-k="%s" title="%s"%s>%s</a>` $n.RelPermalink (lower (printf "%s %s %s" $n.Title $path $n.RelPermalink)) (htmlEscape $n.Title) (cond $isCur ` aria-current="page"` "") (htmlEscape $label) | safeHTML }}
+{{ if and $n.IsSection $n.Pages }}
+{{/* The link and the toggle are siblings: a summary is itself a control, and a link inside it is a control inside a control. The toggle is an empty summary with its own name, drawn as a chevron beside the link. */}}
+{{ $link }}
+<details{{ if or $isCur ($n.IsAncestor $cur) }} open{{ end }}>
+<summary aria-label="{{ htmlEscape $label }}: show or hide its pages"></summary>
+<ul>
+{{ $kids := sort $n.Pages "RelPermalink" }}{{ if $n.Params.ordered }}{{ $kids = $n.Pages.ByWeight }}{{ end }}
+{{ range $kids }}
+<li>{{ partial "treeitem.html" (dict "node" . "cur" $cur) }}</li>
+{{ end }}
+</ul>
+</details>
+{{ else }}{{ $link }}{{ end }}

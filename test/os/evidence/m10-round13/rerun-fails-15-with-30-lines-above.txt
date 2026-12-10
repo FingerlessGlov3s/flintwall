@@ -1,0 +1,64 @@
+=== line 143
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:32:16 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:33:18 the control: the good release commits
+PASS: on the trial of 1.1.0
+PASS: committed: committed
+PASS: bootfs is the new version: zroot/ROOT/fw-1.1.0-2
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:33:42.178200035Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+PASS: the root is the image's, checked against @image: 
+--- 19:33:58 written since @image: 8192 bytes
+PASS: the root is the image's: 8192 bytes written since @image, under 1 MiB
+--- 19:33:58 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+PASS: counter 1 below 2: refused
+PASS: with force, a check passes
+PASS: the counter is still 2: 2
+--- 19:34:03 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+FAIL: activate with no trial needs nothing armed
+=== line 149
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:33:18 the control: the good release commits
+PASS: on the trial of 1.1.0
+PASS: committed: committed
+PASS: bootfs is the new version: zroot/ROOT/fw-1.1.0-2
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:33:42.178200035Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+PASS: the root is the image's, checked against @image: 
+--- 19:33:58 written since @image: 8192 bytes
+PASS: the root is the image's: 8192 bytes written since @image, under 1 MiB
+--- 19:33:58 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+PASS: counter 1 below 2: refused
+PASS: with force, a check passes
+PASS: the counter is still 2: 2
+--- 19:34:03 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+FAIL: activate with no trial needs nothing armed
+PASS: back on 1.0.0 through a trial
+PASS: 1.0.0 committed again: zroot/ROOT/fw-1.0.0
+PASS: the counter stays 2: 2
+PASS: 1.0.0 runs its own config: zroot/data/config-fw-1.0.0
+--- 19:34:30 T-UPD-17: retention, with keep 1
+FAIL: keep 1 removes nothing more with one previous version: got 'removed fw-1.1.0', expected ''

@@ -1,0 +1,86 @@
+#!/bin/sh
+# Run before the core starts, to give it a fresh install's config, and to hold it back if starting it
+# would lose the management port. Exits non-zero to hold it back, which leaves the fixed table in force.
+#
+# The first config is written here, not by the installer. A zone holds kernel names, and the installer
+# recorded the port by its hardware address: only a real boot of this system knows what it's called.
+# The core ignores the file once any revision is applied, so it's only ever read once.
+. /usr/libexec/flintwall/common
+
+dir=/config/bootstrap
+file=$dir/first-config.json
+named=$dir/management-name
+port=$(cat /run/flintwall/management-port 2>/dev/null)
+wanted=$(sed -n 's/^MGMT_PORT=//p' "$dir/net.conf" 2>/dev/null)
+ipv6=$(sed -n 's/^MGMT_IPV6=//p' "$dir/net.conf" 2>/dev/null)
+ipv4=$(sed -n 's/^MGMT_IPV4=//p' "$dir/net.conf" 2>/dev/null)
+# The gateways, for the port's default routes as rows of the first config (A-5131).
+gw4=$(sed -n 's/^MGMT_GATEWAY4=//p' "$dir/net.conf" 2>/dev/null)
+gw6=$(sed -n 's/^MGMT_GATEWAY6=//p' "$dir/net.conf" 2>/dev/null)
+# The answer file's module-lock and preload-modules, when it set them (A-2745).
+modlock=$(sed -n 's/^MODULE_LOCK=//p' "$dir/net.conf" 2>/dev/null)
+preload=$(sed -n 's/^PRELOAD_MODULES=//p' "$dir/net.conf" 2>/dev/null)
+# The installer's keys and password hash, for the first user (A-460).
+keys=/config/auth/authorized_keys
+password=/config/auth/admin-password
+
+# The fixed table didn't load, so net-apply started no interface (A-73). The core would bring them up
+# from the config, and its own firewall may be the very thing that can't load. So it doesn't start.
+if [ -e /run/flintwall/bootstrap-failed ]; then
+	fwlog "ALARM: the core isn't started, as the bootstrap firewall didn't load and no interface is up: $(cat /run/flintwall/bootstrap-failed 2>/dev/null). Fix it from the console, run /usr/libexec/flintwall/net-apply /config/bootstrap/net.conf, then rc-service flintwalld restart"
+	exit 1
+fi
+
+# A zone holds the name the port had when the config was written. If another name has it now, because
+# hardware was added or a driver loads in another order, the core's firewall wouldn't cover the port
+# management is on, and the box would be shut. So the fixed table stays, on the port really in use.
+if [ -n "$port" ] && [ -r "$named" ] && [ "$(cat "$named")" != "$port" ]; then
+	fwlog "ALARM: the management port was $(cat "$named") when the config was written, and it's $port now. The core isn't started, as its firewall wouldn't cover this port. Management still works here and nothing forwards. To go on, fix the zone's interfaces in the config, then write $port to $named"
+	exit 1
+fi
+
+# Asked for, and no port has that address. net-apply has said so; this says what it means, on the
+# console and, through core-state, to anyone logging in, on every boot until the port is set right.
+if [ -n "$wanted" ] && [ -z "$port" ]; then
+	echo "$wanted" >/run/flintwall/management-port-missing
+	fwlog "ALARM: the management port $wanted was not found, so this box has no network and the admin user can log in from the console only. To set a port, log in as admin and add its interface to a zone with management allowed, then restart the network"
+fi
+
+[ -e "$file" ] && exit 0
+
+case "$wanted" in
+"") arg=none ;; # No management port was asked for. The first config then denies everything
+*)
+	if [ -n "$port" ]; then
+		# Found by its hardware address, whatever the kernel calls it this boot: the first config is for
+		# the name found, so the core starts with the admin user (A-2664).
+		arg=$port
+	elif find /config/config/commits -name commit.json 2>/dev/null | grep -q .; then
+		# Not found, on a box that has committed a config: its own zones decide, so nothing is written
+		# and the core carries on or stops as it would (A-2620).
+		exit 0
+	else
+		# Not found, and nothing committed: the first config still has the admin user, and no management
+		# zone. The network stays closed (no port is up, the core denies everything) and the console is
+		# the way in (A-2664).
+		arg=none
+	fi
+	;;
+esac
+host=$(cat /etc/hostname 2>/dev/null)
+tmp=$file.new
+# Root's alone, as it holds admin's password hash.
+umask 077
+if ! fw-platform first-config "$arg" "$host" "${ipv6:-none}" "${ipv4:-none}" "$keys" "$password" "$(cat /proc/cmdline)" "${modlock:-yes}" "${preload:-in-use}" "$gw4" "$gw6" >"$tmp"; then
+	rm -f "$tmp"
+	fwlog "ALARM: could not write the first config, for port $arg and hostname '$host'"
+	exit 0
+fi
+# Root has no login from M6, so the first user is the only way in. It has the installer's password and
+# keys (A-460), and an install always has a password (A-131), so a config without it is a broken install.
+grep -q '"/system/user"' "$tmp" ||
+	fwlog "ALARM: the first config has no user, as the install left no password or key in /config/auth, so nobody can log in over SSH or on a console. The boot menu's recovery shell is the way in"
+mv "$tmp" "$file"
+[ "$arg" = none ] || echo "$arg" >"$named"
+sync "$file" 2>/dev/null
+exit 0

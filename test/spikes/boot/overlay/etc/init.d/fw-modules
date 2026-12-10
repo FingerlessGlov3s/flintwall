@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+# Loads what the box needs. Sealing comes later, in fw-trial-check, because a trial boot has to load
+# the watchdog driver after this.
+description="Load allowed kernel modules"
+
+depend() {
+	need sysfs
+	before fw-mounts
+}
+
+start() {
+	ebegin "Loading modules"
+	# Before any tunnel module loads. The boot runlevel's sysctl service is too late.
+	sysctl -q -p /etc/sysctl.d/10-flintwall.conf
+	# fw.preload=all stands in for /system/settings preload-modules=all
+	list=/etc/flintwall/modules.load
+	if grep -q 'fw\.preload=all' /proc/cmdline; then list=/etc/flintwall/modules.allow; fi
+	grep -v '^#' "$list" | while read -r m; do
+		[ -n "$m" ] && modprobe -q "$m"
+	done
+	eend 0
+	return 0
+}

@@ -1,0 +1,17 @@
+# Host keys live on the state dataset, and fw-mounts or the core make them. The default would write to
+# /etc, which is read-only.
+sshd_disable_keygen=yes
+# The config the core writes, from /system/service/ssh, so its reload rereads it and a stopped or
+# broken core leaves sshd as it was configured (A-300). fw-mounts puts the image's own there until the
+# core has written it. With no state dataset, the image's own from /etc. OpenRC's sshd service runs
+# sshd.pam, as both have UsePAM.
+#
+# The core's config only if this image's sshd parses it: after a rollback it may be a newer
+# version's, and sshd starts before the older core can write its own. Then this version's own copy,
+# then the image's (A-610, sshd_cfgfile in common).
+if [ "${RC_CMD:-start}" = start ] || [ "${RC_CMD:-}" = restart ]; then
+	. /usr/libexec/flintwall/common
+	cfgfile=$(sshd_cfgfile)
+elif [ -s /var/lib/flintwall/ssh/sshd_config ]; then
+	cfgfile=/var/lib/flintwall/ssh/sshd_config
+fi

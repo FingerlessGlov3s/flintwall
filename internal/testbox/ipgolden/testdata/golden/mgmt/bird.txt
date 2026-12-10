@@ -1,0 +1,15 @@
+{
+ "Model": {
+  "AutoSrc": {},
+  "Filters": "",
+  "GRWait": 0,
+  "Global": "",
+  "Names": {},
+  "Needed": false,
+  "Protocols": "",
+  "Secrets": {},
+  "Sessions": {}
+ },
+ "Recover": false,
+ "Running": false
+}

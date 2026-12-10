@@ -1,0 +1,66 @@
+# Built spike tools
+test/spikes/connlog/connlog
+test/spikes/connlog-bin
+test/spikes/connlog-bin.exe
+
+# MaxMind data: licensed, not redistributable, and never committed
+maxmind/
+*.mmdb
+
+# Local Claude Code settings: holds lab host addresses
+.claude/settings.local.json
+
+# UI spike: dependencies, builds and screenshots
+test/spikes/ui/node_modules/
+test/spikes/ui/dist/
+test/spikes/ui/screenshots/
+
+# The OS tests' own build tree
+test/os/.build/
+
+# Built binaries. `go build ./<pkg>` without -o writes the binary to the
+# current directory, named after the package: .exe on Windows, no extension
+# on Linux. Three were committed this way (fwplatform, port-mapping,
+# vpn-manager), so every main package's name is ignored at the root.
+*.exe
+*.test
+/flint
+/flint-auth
+/flintwall-hook
+/flintwall-kea-hook
+/flintwall-logd
+/flintwall-web
+/flintwalld
+/fw-addon
+/fw-addon-run
+/fw-notify
+/fw-release
+/fw-update
+/fwplatform
+/ddns
+/port-mapping
+/vpn-manager
+/probe
+
+# Agent worktrees: separate checkouts, never part of this tree
+.claude/worktrees/
+
+# The Rust connection log prototype's build output (A-765)
+rust/target/
+rust/*/target/
+rust/connlog/testdata/flood.bin
+
+# VSCode
+.vscode
+# Scratch directory: test binaries and temp files
+/tmp/
+
+# The web UI's dependencies and intermediate build; the built bundle is internal/web/ui, committed
+ui/node_modules/
+ui/build/
+
+# Tool caches written at the repo root (vitest run from here); there is no root package.json
+/node_modules/
+
+# Maintainers' working notes: open questions and parked work, never committed
+/.maintainer/

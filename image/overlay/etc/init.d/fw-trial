@@ -1,0 +1,31 @@
+#!/sbin/openrc-run
+# The health check on a trial boot (09-updates.md, A-601): fw-update trial opens the watchdog
+# ZFSBootMenu armed, feeds it only while the checks make progress, seals module loading, and commits
+# the new version or marks it failed and reboots to the old one. On any other boot it says so and
+# does nothing. In the background, so a slow check holds up neither login nor the console.
+description="Update trial: health check, commit or revert"
+
+depend() {
+	need fw-mounts
+	after sshd fw-net fw-report
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	if ! on_trial; then
+		return 0
+	fi
+	ebegin "Trial boot: health check"
+	fwlog "trial boot: the health check starts"
+	start-stop-daemon --start --quiet --background --make-pidfile --pidfile /run/fw-trial.pid \
+		--stdout /var/log/flintwall-update.log --stderr /var/log/flintwall-update.log \
+		--exec /usr/sbin/fw-update -- trial
+	eend $?
+}
+
+stop() {
+	# A shutdown during a trial is a revert: whatever stops this, the timer is left running, unfed,
+	# so a hang on the way down is reset too.
+	start-stop-daemon --stop --quiet --pidfile /run/fw-trial.pid 2>/dev/null
+	return 0
+}

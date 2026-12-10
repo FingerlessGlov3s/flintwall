@@ -1,0 +1,3 @@
+# A selector reads what is committed, so the pairs are committed first
+/commit acknowledge=W-FW-01,W-ADDR-IFACE message=throughput-pairs
+/firewall/policy set where from=WAN log-default-per-source=1/second

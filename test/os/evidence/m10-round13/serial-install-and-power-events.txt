@@ -1,0 +1,1780 @@
+17:48:27.000 ===== swapped places =====
+17:48:39.151 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:48:40.161 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:48:41.171 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:48:42.180 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:48:43.189 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:48:51.333  * Starting sshd ... [ ok ]
+17:48:55.013 [   10.110238] reboot: Power down
+17:49:03.000 ===== install by serial: serial:FWLABDISKBBB02 serial:FWLABDISKAAA01 =====
+17:49:15.647 flintwall-install: [17:49:14] preflight
+17:49:18.660 flintwall-install: install target: /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+17:49:18.663 flintwall-install: install target: /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+17:49:19.283 flintwall-install: [17:49:18] partitioning /dev/sdb and /dev/sda
+17:49:23.449 flintwall-install: [17:49:22] creating the pool
+17:49:23.525 flintwall-install: [17:49:22] creating datasets
+17:49:23.839 flintwall-install: [17:49:22] installing the boot environment fw-1.0.0
+17:49:24.200 flintwall-install: [17:49:22] writing this box's own settings
+17:49:24.215 flintwall-install: [17:49:23] writing EFI partitions
+17:49:24.934 flintwall-install: [17:49:23] setting boot entries
+17:49:25.057 flintwall-install: [17:49:23] checking what was written
+17:49:25.364 flintwall-install: installed in 6 s
+17:49:25.421 flintwall-install: Flintwall 1.0.0 is installed on /dev/sdb and /dev/sda
+17:49:25.428 flintwall-install: DONE
+17:49:25.437 [   13.295732] reboot: Power down
+17:49:29.000 ===== a mirror =====
+17:49:41.663 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:49:42.674 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:49:43.683 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:49:44.693 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:49:45.702 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:49:52.524  * Starting sshd ... [ ok ]
+17:49:56.218 [    8.777937] reboot: Power down
+18:00:04.000 ===== the core killed =====
+18:00:54.000 ===== broken first config =====
+18:00:57.624 [  168.933209] reboot: Restarting system
+18:01:07.618 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:01:08.627 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:01:09.636 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:01:10.645 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:01:11.656 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:01:18.163  * Starting sshd ... [ ok ]
+18:03:59.000 ===== the kernel refuses the firewall =====
+18:04:02.860 [  169.517047] reboot: Restarting system
+18:04:12.628 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:04:13.638 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:04:14.648 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:04:15.658 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:04:16.668 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:04:23.739  * Starting sshd ... [ ok ]
+18:04:55.000 ===== the kernel takes it again =====
+18:05:27.430 [   69.114332] reboot: Restarting system
+18:05:37.369 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:05:38.378 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:05:39.387 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:05:40.395 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:05:41.404 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:05:47.952  * Starting sshd ... [ ok ]
+18:06:51.628 [   68.553774] reboot: Power down
+18:06:56.000 ===== the port's name changed =====
+18:07:10.884 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:07:11.894 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:07:12.903 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:07:13.911 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:07:14.919 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:07:21.535  * Starting sshd ... [ ok ]
+18:07:25.647 [    9.043967] reboot: Power down
+18:07:28.000 ===== back to its own port =====
+18:07:42.417 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:07:43.426 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:07:44.435 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:07:45.444 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:07:46.454 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:07:53.125  * Starting sshd ... [ ok ]
+18:09:27.642 [   99.487236] reboot: Power down
+18:15:20.000 ===== install: try =====
+18:15:32.968 flintwall-install: [18:15:32] preflight
+18:15:35.980 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:15:36.578 flintwall-install: [18:15:36] partitioning /dev/sda
+18:15:38.666 flintwall-install: [18:15:38] creating the pool
+18:15:38.728 flintwall-install: [18:15:38] creating datasets
+18:15:39.061 flintwall-install: [18:15:38] installing the boot environment fw-1.0.0
+18:15:39.426 flintwall-install: [18:15:38] writing this box's own settings
+18:15:39.439 flintwall-install: [18:15:38] writing EFI partitions
+18:15:39.813 flintwall-install: [18:15:39] setting boot entries
+18:15:39.908 flintwall-install: [18:15:39] checking what was written
+18:15:40.084 flintwall-install: installed in 3 s
+18:15:40.140 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:15:40.147 flintwall-install: DONE
+18:15:40.155 [   10.647970] reboot: Power down
+18:15:43.000 ===== first boot =====
+18:15:55.647 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:15:56.656 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:15:57.665 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:15:58.674 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:15:59.683 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:16:06.168  * Starting sshd ... [ ok ]
+18:16:39.000 ===== install: first config =====
+18:16:53.541 flintwall-install: [18:16:52] preflight
+18:16:56.554 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:16:57.155 flintwall-install: [18:16:56] partitioning /dev/sda
+18:16:59.258 flintwall-install: [18:16:58] creating the pool
+18:16:59.307 flintwall-install: [18:16:58] creating datasets
+18:16:59.612 flintwall-install: [18:16:58] installing the boot environment fw-1.0.0
+18:16:59.922 flintwall-install: [18:16:58] writing this box's own settings
+18:16:59.935 flintwall-install: [18:16:58] writing EFI partitions
+18:17:00.290 flintwall-install: [18:16:59] setting boot entries
+18:17:00.360 flintwall-install: [18:16:59] checking what was written
+18:17:00.522 flintwall-install: installed in 3 s
+18:17:00.578 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:17:00.591 flintwall-install: DONE
+18:17:00.603 [   10.505716] reboot: Power down
+18:17:03.000 ===== first boot =====
+18:17:19.338 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:17:20.348 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:17:21.359 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:17:22.369 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:17:23.380 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:17:30.111  * Starting sshd ... [ ok ]
+18:19:09.000 ===== first config, reboot =====
+18:19:12.535 [  107.519389] reboot: Restarting system
+18:19:22.499 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:19:23.508 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:19:24.517 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:19:25.528 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:19:26.537 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:19:33.195  * Starting sshd ... [ ok ]
+18:20:34.000 ===== another first config =====
+18:20:36.823 [   68.660030] reboot: Restarting system
+18:20:47.146 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:20:48.156 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:20:49.165 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:20:50.173 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:20:51.182 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:20:57.734  * Starting sshd ... [ ok ]
+18:20:58.000 ===== a broken first config, with a later one running =====
+18:21:01.423 [    8.600937] reboot: Restarting system
+18:21:11.433 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:21:12.442 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:21:13.451 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:21:14.460 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:21:15.468 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:21:22.100  * Starting sshd ... [ ok ]
+18:21:23.000 ===== no first config, with a later one running =====
+18:21:25.884 [    8.736810] reboot: Restarting system
+18:21:35.937 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:21:36.947 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:21:37.956 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:21:38.965 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:21:39.974 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:21:46.588  * Starting sshd ... [ ok ]
+18:21:53.000 ===== the windows =====
+18:21:55.687 [   14.041920] reboot: Restarting system
+18:22:05.815 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:22:06.824 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:22:07.834 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:22:08.844 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:22:09.852 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:22:16.339  * Starting sshd ... [ ok ]
+18:23:05.000 ===== the shut window =====
+18:23:08.325 [   56.819712] reboot: Restarting system
+18:23:18.547 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:23:19.557 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:23:20.565 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:23:21.575 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:23:22.584 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:23:29.188  * Starting sshd ... [ ok ]
+18:25:08.000 ===== the core killed =====
+18:25:58.000 ===== broken first config =====
+18:26:01.658 [  157.453438] reboot: Restarting system
+18:26:11.612 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:26:12.622 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:26:13.632 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:26:14.642 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:26:15.651 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:26:22.136  * Starting sshd ... [ ok ]
+18:29:03.000 ===== the kernel refuses the firewall =====
+18:29:07.088 [  169.780301] reboot: Restarting system
+18:29:16.781 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:29:17.791 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:29:18.800 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:29:19.809 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:29:20.818 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:29:27.399  * Starting sshd ... [ ok ]
+18:29:58.000 ===== the kernel takes it again =====
+18:30:31.116 [   68.586425] reboot: Restarting system
+18:30:41.014 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:30:42.025 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:30:43.035 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:30:44.045 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:30:45.055 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:30:51.960  * Starting sshd ... [ ok ]
+18:30:55.672 [    8.987615] reboot: Power down
+18:30:59.000 ===== the port's name changed =====
+18:31:13.695 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:31:14.704 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:31:15.713 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:31:16.722 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:31:17.731 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:31:24.464  * Starting sshd ... [ ok ]
+18:31:28.435 [    9.000167] reboot: Power down
+18:31:30.000 ===== back to its own port =====
+18:31:45.204 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:31:46.213 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:31:47.223 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:31:48.232 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:31:49.242 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:31:55.723  * Starting sshd ... [ ok ]
+18:32:00.378 [    9.492342] reboot: Power down
+18:32:05.000 ===== ensure_box =====
+18:32:17.728 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:32:18.741 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:32:19.752 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:32:20.763 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:32:21.773 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:32:28.286  * Starting sshd ... [ ok ]
+18:33:51.000 ===== install: base =====
+18:34:03.705 flintwall-install: [18:34:02] preflight
+18:34:06.716 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:34:07.343 flintwall-install: [18:34:06] partitioning /dev/sda
+18:34:09.434 flintwall-install: [18:34:08] creating the pool
+18:34:09.499 flintwall-install: [18:34:08] creating datasets
+18:34:09.807 flintwall-install: [18:34:08] installing the boot environment fw-1.0.0
+18:34:10.117 flintwall-install: [18:34:08] writing this box's own settings
+18:34:10.134 flintwall-install: [18:34:08] writing EFI partitions
+18:34:10.485 flintwall-install: [18:34:09] setting boot entries
+18:34:10.557 flintwall-install: [18:34:09] checking what was written
+18:34:10.729 flintwall-install: installed in 3 s
+18:34:10.783 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:34:10.790 flintwall-install: DONE
+18:34:10.799 [   10.595220] reboot: Power down
+18:34:14.000 ===== first boot =====
+18:34:26.280 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:34:27.290 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:34:28.300 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:34:29.309 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:34:30.321 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:34:36.917  * Starting sshd ... [ ok ]
+18:34:44.000 ===== not sealed, for controls =====
+18:34:47.163 [   15.139693] reboot: Restarting system
+18:34:56.396 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:34:57.405 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:34:58.414 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:34:59.423 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:35:00.432 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:35:06.752  * Starting sshd ... [ ok ]
+18:35:10.000 ===== preload all, sealed =====
+18:35:13.205 [   11.125654] reboot: Restarting system
+18:35:22.446 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:35:23.455 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:35:24.464 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:35:25.475 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:35:26.484 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:35:33.458  * Starting sshd ... [ ok ]
+18:35:38.000 ===== no record =====
+18:35:41.423 [   13.315099] reboot: Restarting system
+18:35:50.608 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:35:51.617 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:35:52.628 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:35:53.637 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:35:54.648 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:36:00.976  * Starting sshd ... [ ok ]
+18:36:03.000 ===== recorded =====
+18:36:05.692 [    9.419862] reboot: Restarting system
+18:36:14.419 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:36:15.428 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:36:16.438 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:36:17.449 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:36:18.459 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:36:24.675  * Starting sshd ... [ ok ]
+18:36:27.000 ===== a record for a chip that isn't here =====
+18:36:30.366 [   10.274663] reboot: Restarting system
+18:36:39.222 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:36:40.230 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:36:41.240 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:36:42.249 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:36:43.257 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:36:49.655  * Starting sshd ... [ ok ]
+18:36:51.000 ===== a record from another board =====
+18:36:54.565 [    9.676657] reboot: Restarting system
+18:37:03.716 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:37:04.726 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:37:05.735 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:37:06.745 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:37:07.755 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:37:14.172  * Starting sshd ... [ ok ]
+18:37:16.000 ===== restore =====
+18:37:18.912 [    9.529652] reboot: Restarting system
+18:37:28.027 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:37:29.037 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:37:30.047 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:37:31.056 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:37:32.066 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:37:38.515  * Starting sshd ... [ ok ]
+18:37:48.000 ===== install: console =====
+18:38:00.272 flintwall-install: [18:37:59] preflight
+18:38:03.284 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:38:03.876 flintwall-install: [18:38:02] partitioning /dev/sda
+18:38:05.976 flintwall-install: [18:38:05] creating the pool
+18:38:06.033 flintwall-install: [18:38:05] creating datasets
+18:38:06.338 flintwall-install: [18:38:05] installing the boot environment fw-1.0.0
+18:38:06.670 flintwall-install: [18:38:05] writing this box's own settings
+18:38:06.687 flintwall-install: [18:38:05] writing EFI partitions
+18:38:07.050 flintwall-install: [18:38:06] setting boot entries
+18:38:07.121 flintwall-install: [18:38:06] checking what was written
+18:38:07.281 flintwall-install: installed in 3 s
+18:38:07.336 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:38:07.343 flintwall-install: DONE
+18:38:07.352 [   10.476681] reboot: Power down
+18:38:10.000 ===== first boot =====
+18:38:22.527 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:38:23.537 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:38:24.545 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:38:25.555 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:38:26.563 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:38:33.002  * Starting sshd ... [ ok ]
+18:38:37.000 ===== console logins, link down =====
+18:38:51.000 ===== serial, good password =====
+18:39:47.000 ===== menu on serial =====
+18:39:50.161 [   81.970295] reboot: Restarting system
+18:39:59.384 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:40:00.394 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:40:01.403 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:40:02.014 ^[Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:40:10.939  * Starting sshd ... [ ok ]
+18:40:12.000 ===== console changed =====
+18:40:15.333 [    9.781096] reboot: Restarting system
+18:40:38.000 ===== serial off =====
+18:40:41.591 [    9.380223] reboot: Restarting system
+18:41:03.000 ===== consoles restored =====
+18:41:15.201 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:41:16.212 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:41:17.221 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:41:18.230 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:41:19.240 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:41:25.653  * Starting sshd ... [ ok ]
+18:41:35.000 ===== install: IPv6 only =====
+18:41:47.669 flintwall-install: [18:41:46] preflight
+18:41:50.682 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:41:51.271 flintwall-install: [18:41:50] partitioning /dev/sda
+18:41:53.376 flintwall-install: [18:41:52] creating the pool
+18:41:53.426 flintwall-install: [18:41:52] creating datasets
+18:41:53.735 flintwall-install: [18:41:52] installing the boot environment fw-1.0.0
+18:41:54.054 flintwall-install: [18:41:52] writing this box's own settings
+18:41:54.069 flintwall-install: [18:41:52] writing EFI partitions
+18:41:54.423 flintwall-install: [18:41:53] setting boot entries
+18:41:54.492 flintwall-install: [18:41:53] checking what was written
+18:41:54.659 flintwall-install: installed in 3 s
+18:41:54.715 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:41:54.722 flintwall-install: DONE
+18:41:54.732 [   10.467138] reboot: Power down
+18:41:58.000 ===== first boot, IPv6 only =====
+18:42:09.949 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:42:10.957 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:42:11.966 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:42:12.976 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:42:13.984 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:42:20.485  * Starting sshd ... [ ok ]
+18:42:29.000 ===== DHCPv4 =====
+18:42:32.401 [   16.778616] reboot: Restarting system
+18:42:41.515 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:42:42.524 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:42:43.535 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:42:44.545 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:42:45.555 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:42:52.047  * Starting sshd ... [ ok ]
+18:43:00.000 ===== SLAAC =====
+18:43:03.955 [   16.759484] reboot: Restarting system
+18:43:13.106 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:43:14.114 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:43:15.124 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:43:16.134 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:43:17.143 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:43:23.523  * Starting sshd ... [ ok ]
+18:43:30.000 ===== DHCPv6 =====
+18:43:33.796 [   15.041400] reboot: Restarting system
+18:43:42.985 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:43:43.994 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:43:45.002 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:43:46.012 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:43:47.021 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:43:53.363  * Starting sshd ... [ ok ]
+18:43:59.000 ===== DHCPv6, second boot =====
+18:44:02.237 [   13.580069] reboot: Restarting system
+18:44:11.367 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:44:12.376 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:44:13.384 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:44:14.393 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:44:15.402 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:44:21.821  * Starting sshd ... [ ok ]
+18:44:28.000 ===== no DHCP server =====
+18:44:30.833 [   13.810531] reboot: Restarting system
+18:44:39.996 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:44:41.006 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:44:42.016 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:44:43.025 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:44:44.036 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:44:50.417  * Starting sshd ... [ ok ]
+18:44:54.109 [    8.464811] reboot: Power down
+18:44:56.000 ===== ensure_box =====
+18:45:08.300 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:45:09.309 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:45:10.318 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:45:11.329 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:45:12.339 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:45:18.838  * Starting sshd ... [ ok ]
+18:46:40.000 ===== install: base =====
+18:46:52.519 flintwall-install: [18:46:51] preflight
+18:46:55.532 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:46:56.124 flintwall-install: [18:46:54] partitioning /dev/sda
+18:46:58.234 flintwall-install: [18:46:57] creating the pool
+18:46:58.289 flintwall-install: [18:46:57] creating datasets
+18:46:58.598 flintwall-install: [18:46:57] installing the boot environment fw-1.0.0
+18:46:58.915 flintwall-install: [18:46:57] writing this box's own settings
+18:46:58.929 flintwall-install: [18:46:57] writing EFI partitions
+18:46:59.288 flintwall-install: [18:46:58] setting boot entries
+18:46:59.365 flintwall-install: [18:46:58] checking what was written
+18:46:59.530 flintwall-install: installed in 3 s
+18:46:59.587 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:46:59.594 flintwall-install: DONE
+18:46:59.604 [   10.451879] reboot: Power down
+18:47:02.000 ===== first boot =====
+18:47:14.821 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:47:15.830 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:47:16.841 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:47:17.850 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:47:18.860 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:47:25.355  * Starting sshd ... [ ok ]
+18:47:25.000 ===== normal boot, idle =====
+18:47:27.000 ===== normal boot, idle =====
+18:47:38.989 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:47:39.998 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:47:41.007 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:47:42.017 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:47:43.026 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:47:49.527  * Starting sshd ... [ ok ]
+18:51:10.000 ===== sitting at the menu =====
+18:51:13.157 [  208.500663] reboot: Restarting system
+18:51:22.351 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:51:23.000 ===== the wait at the menu =====
+18:54:49.007  * Starting sshd ... [ ok ]
+18:54:50.000 ===== trial, plain reboot =====
+18:54:53.284 [    8.958691] reboot: Restarting system
+18:55:02.313 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+18:55:03.323 Booting zroot/ROOT/fw-trial-b in 4 seconds
+18:55:04.332 Booting zroot/ROOT/fw-trial-b in 3 seconds
+18:55:05.342 Booting zroot/ROOT/fw-trial-b in 2 seconds
+18:55:06.352 Booting zroot/ROOT/fw-trial-b in 1 seconds
+18:55:12.511  * Starting sshd ... [ ok ]
+18:55:14.000 ===== plain reboot from a trial =====
+18:55:17.380 [    9.415787] reboot: Restarting system
+18:55:26.506 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:55:27.514 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:55:28.525 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:55:29.535 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:55:30.544 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:55:36.942  * Starting sshd ... [ ok ]
+18:55:38.000 ===== trial, watchdog =====
+18:55:41.420 [    9.230779] reboot: Restarting system
+18:55:50.466 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+18:55:51.476 Booting zroot/ROOT/fw-trial-b in 4 seconds
+18:55:52.487 Booting zroot/ROOT/fw-trial-b in 3 seconds
+18:55:53.496 Booting zroot/ROOT/fw-trial-b in 2 seconds
+18:55:54.507 Booting zroot/ROOT/fw-trial-b in 1 seconds
+18:56:00.677  * Starting sshd ... [ ok ]
+18:56:02.000 ===== trial idle, waiting for the watchdog =====
+18:57:58.779 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:57:59.789 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:58:00.798 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:58:01.807 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:58:02.817 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:58:09.242  * Starting sshd ... [ ok ]
+18:58:11.000 ===== trial, no stop_on_reboot =====
+18:58:14.077 [    9.635261] reboot: Restarting system
+18:58:23.103 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+18:58:24.113 Booting zroot/ROOT/fw-trial-b in 4 seconds
+18:58:25.122 Booting zroot/ROOT/fw-trial-b in 3 seconds
+18:58:26.131 Booting zroot/ROOT/fw-trial-b in 2 seconds
+18:58:27.141 Booting zroot/ROOT/fw-trial-b in 1 seconds
+18:58:33.259  * Starting sshd ... [ ok ]
+19:01:54.000 ===== back from the control =====
+19:01:57.551 [  208.782552] reboot: Restarting system
+19:02:06.712 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:02:07.721 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:02:08.731 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:02:09.740 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:02:10.750 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:02:17.151  * Starting sshd ... [ ok ]
+19:02:19.000 ===== trial, to commit =====
+19:02:22.521 [   10.133664] reboot: Restarting system
+19:02:31.549 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:02:32.558 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:02:33.568 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:02:34.577 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:02:35.587 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:02:41.702  * Starting sshd ... [ ok ]
+19:05:14.000 ===== after commit =====
+19:05:16.645 [  159.439231] reboot: Restarting system
+19:05:25.869 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:05:26.879 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:05:27.890 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:05:28.901 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:05:29.911 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:05:36.202  * Starting sshd ... [ ok ]
+19:05:37.000 ===== back to the original =====
+19:05:40.440 [    8.908480] reboot: Restarting system
+19:05:49.619 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:05:50.629 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:05:51.640 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:05:52.649 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:05:53.659 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:06:00.001  * Starting sshd ... [ ok ]
+19:06:37.000 ===== old system =====
+19:06:50.183  * Starting sshd ... [ ok ]
+19:06:56.000 ===== wd-firmware =====
+19:07:17.000 ===== wd-reset =====
+19:07:58.123  * Starting sshd ... [ ok ]
+19:07:59.000 ===== installer, by accident, no answer =====
+19:08:02.284 [    8.613435] reboot: Restarting system
+19:08:45.000 ===== back from the accident =====
+19:08:57.973  * Starting sshd ... [ ok ]
+19:08:59.000 ===== a failed wipe answer =====
+19:09:02.120 [    8.273556] reboot: Restarting system
+19:09:11.061 flintwall-install: [19:09:10] preflight
+19:09:14.099 [    6.400626] reboot: Restarting system
+19:09:23.726  * Starting sshd ... [ ok ]
+19:09:24.000 ===== dry-run =====
+19:09:27.893 [    8.301382] reboot: Restarting system
+19:09:36.841 flintwall-install: [19:09:35] dry run: nothing on any disk will change
+19:09:39.854 flintwall-install: install target: /dev/sda       serial FWLABREHEARSAL           model QEMU HARDDISK        16 GiB
+19:09:40.461 [    6.987433] reboot: Restarting system
+19:09:50.946  * Starting sshd ... [ ok ]
+19:09:52.000 ===== beside =====
+19:09:55.602 [    9.574884] reboot: Restarting system
+19:10:04.502 flintwall-install: [19:10:03] preflight
+19:10:05.113 flintwall-install: [19:10:03] creating the pool
+19:10:05.174 flintwall-install: [19:10:03] creating datasets
+19:10:05.479 flintwall-install: [19:10:04] installing the boot environment fw-1.0.0
+19:10:05.795 flintwall-install: [19:10:04] writing this box's own settings
+19:10:05.811 flintwall-install: [19:10:04] writing EFI partitions
+19:10:06.188 flintwall-install: [19:10:05] setting boot entries
+19:10:06.262 flintwall-install: [19:10:05] checking what was written
+19:10:06.350 flintwall-install: installed in 1 s
+19:10:06.405 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda2, beside what's there
+19:10:06.412 flintwall-install: DONE
+19:10:06.420 [    5.274758] reboot: Restarting system
+19:10:16.043  * Starting sshd ... [ ok ]
+19:10:19.000 ===== trial =====
+19:10:22.115 [   10.165180] reboot: Restarting system
+19:10:31.032 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:10:32.042 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:10:33.050 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:10:34.059 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:10:35.067 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:10:41.258  * Starting sshd ... [ ok ]
+19:12:39.851  * Starting sshd ... [ ok ]
+19:12:40.000 ===== normal =====
+19:12:43.634 [    7.925784] reboot: Restarting system
+19:12:52.822 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:12:53.831 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:12:54.842 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:12:55.851 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:12:56.861 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:13:03.058  * Starting sshd ... [ ok ]
+19:13:07.465 [    8.972398] reboot: Restarting system
+19:13:17.488  * Starting sshd ... [ ok ]
+19:13:18.000 ===== record =====
+19:13:21.045 [    8.063168] reboot: Restarting system
+19:13:30.187 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:13:31.198 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:13:32.207 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:13:33.218 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:13:34.228 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:13:40.689  * Starting sshd ... [ ok ]
+19:13:44.353 [    8.496542] reboot: Restarting system
+19:13:53.126 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:13:54.135 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:13:55.145 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:13:56.155 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:13:57.164 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:14:03.332  * Starting sshd ... [ ok ]
+19:14:27.552 [   28.767575] reboot: Restarting system
+19:14:37.393  * Starting sshd ... [ ok ]
+19:14:38.000 ===== menu-wait =====
+19:14:41.183 [    8.119502] reboot: Restarting system
+19:14:49.946 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:14:50.956 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:14:51.966 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:14:52.974 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:14:53.984 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:15:00.224  * Starting sshd ... [ ok ]
+19:15:04.340 [    8.731981] reboot: Restarting system
+19:15:13.078 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 30 seconds
+19:15:14.089 Booting zroot/ROOT/fw-1.0.0 in 29 seconds
+19:15:15.100 Booting zroot/ROOT/fw-1.0.0 in 28 seconds
+19:15:16.110 Booting zroot/ROOT/fw-1.0.0 in 27 seconds
+19:15:17.120 Booting zroot/ROOT/fw-1.0.0 in 26 seconds
+19:15:18.131 Booting zroot/ROOT/fw-1.0.0 in 25 seconds
+19:15:19.142 Booting zroot/ROOT/fw-1.0.0 in 24 seconds
+19:15:20.152 Booting zroot/ROOT/fw-1.0.0 in 23 seconds
+19:15:21.162 Booting zroot/ROOT/fw-1.0.0 in 22 seconds
+19:15:22.173 Booting zroot/ROOT/fw-1.0.0 in 21 seconds
+19:15:23.183 Booting zroot/ROOT/fw-1.0.0 in 20 seconds
+19:15:24.193 Booting zroot/ROOT/fw-1.0.0 in 19 seconds
+19:15:25.203 Booting zroot/ROOT/fw-1.0.0 in 18 seconds
+19:15:26.213 Booting zroot/ROOT/fw-1.0.0 in 17 seconds
+19:15:27.224 Booting zroot/ROOT/fw-1.0.0 in 16 seconds
+19:15:28.234 Booting zroot/ROOT/fw-1.0.0 in 15 seconds
+19:15:29.245 Booting zroot/ROOT/fw-1.0.0 in 14 seconds
+19:15:30.255 Booting zroot/ROOT/fw-1.0.0 in 13 seconds
+19:15:31.266 Booting zroot/ROOT/fw-1.0.0 in 12 seconds
+19:15:32.276 Booting zroot/ROOT/fw-1.0.0 in 11 seconds
+19:15:33.286 Booting zroot/ROOT/fw-1.0.0 in 10 seconds
+19:15:34.296 Booting zroot/ROOT/fw-1.0.0 in 09 seconds
+19:15:35.307 Booting zroot/ROOT/fw-1.0.0 in 08 seconds
+19:15:36.317 Booting zroot/ROOT/fw-1.0.0 in 07 seconds
+19:15:37.328 Booting zroot/ROOT/fw-1.0.0 in 06 seconds
+19:15:38.338 Booting zroot/ROOT/fw-1.0.0 in 05 seconds
+19:15:39.348 Booting zroot/ROOT/fw-1.0.0 in 04 seconds
+19:15:40.358 Booting zroot/ROOT/fw-1.0.0 in 03 seconds
+19:15:41.369 Booting zroot/ROOT/fw-1.0.0 in 02 seconds
+19:15:42.379 Booting zroot/ROOT/fw-1.0.0 in 01 seconds
+19:15:48.562  * Starting sshd ... [ ok ]
+19:15:52.338 [    8.342273] reboot: Restarting system
+19:16:02.595  * Starting sshd ... [ ok ]
+19:16:03.000 ===== install =====
+19:16:06.458 [    8.594984] reboot: Restarting system
+19:16:15.366 flintwall-install: [19:16:16] preflight
+19:16:18.379 flintwall-install: install target: /dev/sda       serial FWLABREHEARSAL           model QEMU HARDDISK        16 GiB
+19:16:18.973 flintwall-install: [19:16:19] partitioning /dev/sda
+19:16:21.076 flintwall-install: [19:16:22] creating the pool
+19:16:21.130 flintwall-install: [19:16:22] creating datasets
+19:16:21.398 flintwall-install: [19:16:22] installing the boot environment fw-1.0.0
+19:16:21.715 flintwall-install: [19:16:22] writing this box's own settings
+19:16:21.730 flintwall-install: [19:16:22] writing EFI partitions
+19:16:22.076 flintwall-install: [19:16:23] setting boot entries
+19:16:22.257 flintwall-install: [19:16:23] checking what was written
+19:16:22.434 flintwall-install: installed in 3 s
+19:16:22.484 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:16:22.491 flintwall-install: DONE
+19:16:22.499 [   10.422317] reboot: Restarting system
+19:16:31.811 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:16:32.821 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:16:33.830 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:16:34.840 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:16:35.849 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:16:42.216  * Starting sshd ... [ ok ]
+19:16:43.000 ===== after =====
+19:16:47.016 [    9.551962] reboot: Restarting system
+19:16:56.090 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:16:57.099 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:16:58.109 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:16:59.118 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:17:00.129 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:17:06.287  * Starting sshd ... [ ok ]
+19:17:09.919 [    8.165862] reboot: Restarting system
+19:17:19.077 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:17:20.086 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:17:21.095 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:17:22.103 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:17:23.112 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:17:29.482  * Starting sshd ... [ ok ]
+19:17:34.577 [    9.851127] reboot: Restarting system
+19:17:43.628 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:17:44.638 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:17:45.647 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:17:46.656 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:17:47.665 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:17:53.793  * Starting sshd ... [ ok ]
+19:19:51.957 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:19:52.967 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:19:53.976 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:19:54.985 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:19:55.995 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:20:02.426  * Starting sshd ... [ ok ]
+19:20:04.000 ===== a plain reboot of the new system =====
+19:20:07.345 [    9.740704] reboot: Restarting system
+19:20:16.471 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:20:17.480 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:20:18.490 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:20:19.499 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:20:20.509 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:20:26.932  * Starting sshd ... [ ok ]
+19:20:28.000 ===== new-build =====
+19:20:36.071 [   13.942474] reboot: Restarting system
+19:20:45.132 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-new-build in 5 seconds
+19:20:46.143 Booting zroot/ROOT/fw-new-build in 4 seconds
+19:20:47.152 Booting zroot/ROOT/fw-new-build in 3 seconds
+19:20:48.163 Booting zroot/ROOT/fw-new-build in 2 seconds
+19:20:49.174 Booting zroot/ROOT/fw-new-build in 1 seconds
+19:20:55.284  * Starting sshd ... [ ok ]
+19:22:53.474 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:22:54.484 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:22:55.494 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:22:56.504 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:22:57.515 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:23:04.239  * Starting sshd ... [ ok ]
+19:23:07.000 ===== a plain reboot, after the trial =====
+19:23:09.990 [   10.783340] reboot: Restarting system
+19:23:19.299 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:23:20.308 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:23:21.316 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:23:22.325 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:23:23.335 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:23:29.746  * Starting sshd ... [ ok ]
+19:23:30.000 ===== install over itself =====
+19:23:40.378 [   15.404845] reboot: Restarting system
+19:23:49.371 flintwall-install: [19:23:48] preflight
+19:23:52.382 flintwall-install: install target: /dev/sda       serial FWLABREHEARSAL           model QEMU HARDDISK        16 GiB
+19:23:52.989 flintwall-install: [19:23:51] partitioning /dev/sda
+19:23:55.097 flintwall-install: [19:23:54] creating the pool
+19:23:55.148 flintwall-install: [19:23:54] creating datasets
+19:23:55.392 flintwall-install: [19:23:54] installing the boot environment fw-1.0.0
+19:23:55.682 flintwall-install: [19:23:54] writing this box's own settings
+19:23:55.696 flintwall-install: [19:23:54] writing EFI partitions
+19:23:56.039 flintwall-install: [19:23:54] setting boot entries
+19:23:56.216 flintwall-install: [19:23:55] checking what was written
+19:23:56.414 flintwall-install: installed in 3 s
+19:23:56.461 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:23:56.468 flintwall-install: DONE
+19:23:56.476 [   10.458820] reboot: Restarting system
+19:24:05.941 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:24:06.949 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:24:07.958 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:24:08.966 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:24:09.975 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:24:16.996  * Starting sshd ... [ ok ]
+19:24:20.703 [    9.062087] reboot: Power down
+19:29:54.000 ===== refusal: no wipe=yes =====
+19:30:20.000 ===== refusal: no disks =====
+19:30:46.000 ===== refusal: an unknown key =====
+19:31:13.000 ===== refusal: no credential =====
+19:31:39.000 ===== refusal: a zone in a management address =====
+19:32:06.000 ===== refusal: a mapped IPv6 address =====
+19:32:32.000 ===== refusal: a disk that isn't here =====
+19:32:44.921 flintwall-install: [19:32:44] preflight
+19:33:02.000 ===== refusal: a disk too small for a mirror's name =====
+19:33:35.000 ===== install: base =====
+19:33:47.880 flintwall-install: [19:33:47] preflight
+19:33:50.892 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:33:51.497 flintwall-install: [19:33:51] partitioning /dev/sda
+19:33:53.603 flintwall-install: [19:33:53] creating the pool
+19:33:53.661 flintwall-install: [19:33:53] creating datasets
+19:33:53.968 flintwall-install: [19:33:53] installing the boot environment fw-1.0.0
+19:33:54.288 flintwall-install: [19:33:53] writing this box's own settings
+19:33:54.303 flintwall-install: [19:33:53] writing EFI partitions
+19:33:54.661 flintwall-install: [19:33:54] setting boot entries
+19:33:54.730 flintwall-install: [19:33:54] checking what was written
+19:33:54.896 flintwall-install: installed in 3 s
+19:33:54.952 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:33:54.959 flintwall-install: DONE
+19:33:54.968 [   10.494635] reboot: Power down
+19:33:58.000 ===== first boot =====
+19:34:10.847 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:34:11.856 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:34:12.865 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:34:13.874 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:34:14.884 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:34:21.582  * Starting sshd ... [ ok ]
+19:34:27.000 ===== no network boot =====
+19:34:29.000 ===== boot with network entries behind ours =====
+19:34:40.826 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:34:41.835 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:34:42.844 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:34:43.853 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:34:44.862 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:34:51.714  * Starting sshd ... [ ok ]
+19:34:55.441 [    8.883489] reboot: Power down
+19:35:03.000 ===== install from the USB image =====
+19:35:15.655 flintwall-install: [19:35:14] preflight
+19:35:18.667 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:35:19.299 flintwall-install: [19:35:18] partitioning /dev/sda
+19:35:21.382 flintwall-install: [19:35:20] creating the pool
+19:35:21.438 flintwall-install: [19:35:20] creating datasets
+19:35:21.791 flintwall-install: [19:35:20] installing the boot environment fw-1.0.0
+19:35:22.141 flintwall-install: [19:35:20] writing this box's own settings
+19:35:22.158 flintwall-install: [19:35:20] writing EFI partitions
+19:35:22.524 flintwall-install: [19:35:21] setting boot entries
+19:35:22.617 flintwall-install: [19:35:21] checking what was written
+19:35:22.822 flintwall-install: installed in 3 s
+19:35:22.881 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:35:22.888 flintwall-install: DONE
+19:35:22.898 [   10.747232] reboot: Power down
+19:35:28.000 ===== from what the USB image installed =====
+19:35:40.771 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:35:41.780 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:35:42.789 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:35:43.798 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:35:44.806 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:35:51.696  * Starting sshd ... [ ok ]
+19:35:55.465 [    8.959890] reboot: Power down
+19:35:57.000 ===== disc left in =====
+19:36:09.240 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:36:10.249 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:36:11.257 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:36:12.267 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:36:13.276 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:36:19.925  * Starting sshd ... [ ok ]
+19:36:23.636 [    8.717212] reboot: Power down
+19:36:25.000 ===== boot time 1 =====
+19:36:37.262 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:36:38.272 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:36:39.282 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:36:40.291 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:36:41.302 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:36:47.957  * Starting sshd ... [ ok ]
+19:36:51.663 [    8.663916] reboot: Power down
+19:36:53.000 ===== boot time 2 =====
+19:37:05.455 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:37:06.466 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:37:07.475 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:37:08.485 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:37:09.495 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:37:16.191  * Starting sshd ... [ ok ]
+19:37:19.880 [    8.683033] reboot: Power down
+19:37:21.000 ===== boot time 3 =====
+19:37:33.165 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:37:34.174 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:37:35.184 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:37:36.194 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:37:37.204 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:37:43.729  * Starting sshd ... [ ok ]
+19:37:47.425 [    8.597082] reboot: Power down
+19:37:48.000 ===== boot time 4 =====
+19:38:00.271 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:38:01.280 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:38:02.290 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:38:03.301 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:38:04.311 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:38:10.813  * Starting sshd ... [ ok ]
+19:38:14.523 [    8.561796] reboot: Power down
+19:38:15.000 ===== boot time 5 =====
+19:38:27.527 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:38:28.536 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:38:29.544 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:38:30.554 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:38:31.562 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:38:38.202  * Starting sshd ... [ ok ]
+19:38:41.918 [    8.640171] reboot: Power down
+19:38:42.000 ===== sizes =====
+19:38:54.554 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:38:55.564 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:38:56.573 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:38:57.582 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:38:58.593 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:39:05.218  * Starting sshd ... [ ok ]
+19:39:22.000 ===== reboot, for persistence =====
+19:39:25.461 [   25.205960] reboot: Restarting system
+19:39:34.910 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:39:35.919 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:39:36.929 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:39:37.938 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:39:38.948 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:39:45.340  * Starting sshd ... [ ok ]
+19:39:48.000 ===== reboot, for the hostname =====
+19:39:51.182 [   10.605691] reboot: Restarting system
+19:40:00.502 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:40:01.510 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:40:02.520 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:40:03.529 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:40:04.537 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:40:10.924  * Starting sshd ... [ ok ]
+19:40:18.000 ===== not sealed, for controls =====
+19:40:21.475 [   15.317140] reboot: Restarting system
+19:40:30.693 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:40:31.703 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:40:32.712 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:40:33.721 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:40:34.732 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:40:41.255  * Starting sshd ... [ ok ]
+19:40:46.000 ===== preload all, sealed =====
+19:40:48.692 [   12.255977] reboot: Restarting system
+19:40:57.991 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:40:59.001 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:41:00.010 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:41:01.019 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:41:02.028 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:41:09.221  * Starting sshd ... [ ok ]
+19:41:15.000 ===== no record =====
+19:41:18.055 [   14.368843] reboot: Restarting system
+19:41:27.389 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:41:28.399 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:41:29.410 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:41:30.420 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:41:31.431 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:41:37.904  * Starting sshd ... [ ok ]
+19:41:40.000 ===== recorded =====
+19:41:43.574 [   10.501377] reboot: Restarting system
+19:41:52.638 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:41:53.647 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:41:54.658 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:41:55.668 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:41:56.678 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:42:02.954  * Starting sshd ... [ ok ]
+19:42:05.000 ===== a record for a chip that isn't here =====
+19:42:08.362 [   10.051858] reboot: Restarting system
+19:42:17.324 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:42:18.334 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:42:19.344 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:42:20.354 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:42:21.364 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:42:27.851  * Starting sshd ... [ ok ]
+19:42:30.000 ===== a record from another board =====
+19:42:32.594 [    9.563921] reboot: Restarting system
+19:42:41.930 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:42:42.940 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:42:43.950 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:42:44.960 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:42:45.971 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:42:52.489  * Starting sshd ... [ ok ]
+19:42:55.000 ===== restore =====
+19:42:58.137 [   10.487035] reboot: Restarting system
+19:43:07.315 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:43:08.326 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:43:09.335 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:43:10.345 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:43:11.354 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:43:17.760  * Starting sshd ... [ ok ]
+19:43:34.000 ===== a failing service =====
+19:43:37.016 [   24.035481] reboot: Restarting system
+19:43:46.120 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:43:47.130 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:43:48.138 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:43:49.148 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:43:50.158 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:43:56.735  * Starting sshd ... [ ok ]
+19:43:57.000 ===== the core fails =====
+19:44:00.535 [    8.737985] reboot: Restarting system
+19:44:09.999 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:44:11.009 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:44:12.019 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:44:13.028 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:44:14.038 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:44:20.415  * Starting sshd ... [ ok ]
+19:45:22.000 ===== no state dataset =====
+19:45:25.318 [   69.662281] reboot: Restarting system
+19:45:34.680 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:45:35.690 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:45:36.699 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:45:37.709 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:45:38.718 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:45:45.051  * Starting sshd ... [ ok ]
+19:45:46.000 ===== state dataset back =====
+19:46:48.574 [   68.244261] reboot: Restarting system
+19:46:57.941 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:46:58.951 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:46:59.961 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:47:00.970 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:47:01.979 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:47:08.471  * Starting sshd ... [ ok ]
+19:47:09.000 ===== bad firewall =====
+19:47:12.164 [    8.555033] reboot: Restarting system
+19:47:21.309 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:47:22.319 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:47:23.328 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:47:24.339 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:47:25.348 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:47:31.818  * Starting sshd ... [ ok ]
+19:47:33.000 ===== clean reboot, as the control =====
+19:47:36.160 [    9.190892] reboot: Restarting system
+19:47:45.390 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:47:46.401 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:47:47.411 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:47:48.421 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:47:49.431 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:47:55.851  * Starting sshd ... [ ok ]
+19:47:56.000 ===== power cut =====
+19:48:06.823 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:48:07.833 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:48:08.841 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:48:09.852 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:48:10.861 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:48:17.293  * Starting sshd ... [ ok ]
+19:48:17.000 ===== a second power cut =====
+19:48:27.985 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:48:28.995 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:48:30.004 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:48:31.014 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:48:32.024 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:48:38.474  * Starting sshd ... [ ok ]
+19:48:38.000 ===== clean again =====
+19:48:42.200 [    8.502846] reboot: Restarting system
+19:48:51.578 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:48:52.588 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:48:53.598 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:48:54.608 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:48:55.617 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:49:02.161  * Starting sshd ... [ ok ]
+19:49:03.000 ===== wrong port =====
+19:49:06.008 [    8.766336] reboot: Restarting system
+19:49:15.556 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:49:16.565 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:49:17.575 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:49:18.584 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:49:19.594 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:49:56.234  * Starting sshd ... [ ok ]
+19:49:58.000 ===== console repair =====
+19:50:02.000 ===== back to normal =====
+19:50:05.370 [   44.081588] reboot: Restarting system
+19:50:14.724 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:50:15.734 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:50:16.742 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:50:17.751 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:50:18.759 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:50:25.287  * Starting sshd ... [ ok ]
+19:50:34.000 ===== install: console =====
+19:50:47.150 flintwall-install: [19:50:46] preflight
+19:50:50.161 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:50:50.757 flintwall-install: [19:50:50] partitioning /dev/sda
+19:50:52.854 flintwall-install: [19:50:52] creating the pool
+19:50:52.908 flintwall-install: [19:50:52] creating datasets
+19:50:53.210 flintwall-install: [19:50:52] installing the boot environment fw-1.0.0
+19:50:53.525 flintwall-install: [19:50:52] writing this box's own settings
+19:50:53.539 flintwall-install: [19:50:52] writing EFI partitions
+19:50:53.910 flintwall-install: [19:50:53] setting boot entries
+19:50:53.993 flintwall-install: [19:50:53] checking what was written
+19:50:54.166 flintwall-install: installed in 3 s
+19:50:54.223 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:50:54.230 flintwall-install: DONE
+19:50:54.238 [   10.554222] reboot: Power down
+19:50:57.000 ===== first boot =====
+19:51:09.565 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:51:10.575 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:51:11.585 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:51:12.595 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:51:13.606 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:51:20.234  * Starting sshd ... [ ok ]
+19:51:24.000 ===== console logins, link down =====
+19:51:38.000 ===== serial, good password =====
+19:52:35.000 ===== menu on serial =====
+19:52:38.339 [   83.064092] reboot: Restarting system
+19:52:47.503 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:52:48.512 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:52:49.520 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:52:58.216  * Starting sshd ... [ ok ]
+19:52:59.000 ===== console changed =====
+19:53:02.565 [    9.295835] reboot: Restarting system
+19:53:26.000 ===== serial off =====
+19:53:28.848 [    8.991033] reboot: Restarting system
+19:53:50.000 ===== consoles restored =====
+19:54:02.898 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:54:03.908 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:54:04.917 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:54:05.927 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:54:06.937 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:54:13.666  * Starting sshd ... [ ok ]
+19:54:24.000 ===== install: IPv6 only =====
+19:54:37.003 flintwall-install: [19:54:36] preflight
+19:54:40.016 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:54:40.616 flintwall-install: [19:54:40] partitioning /dev/sda
+19:54:42.705 flintwall-install: [19:54:42] creating the pool
+19:54:42.768 flintwall-install: [19:54:42] creating datasets
+19:54:43.056 flintwall-install: [19:54:42] installing the boot environment fw-1.0.0
+19:54:43.372 flintwall-install: [19:54:42] writing this box's own settings
+19:54:43.387 flintwall-install: [19:54:42] writing EFI partitions
+19:54:43.754 flintwall-install: [19:54:43] setting boot entries
+19:54:43.827 flintwall-install: [19:54:43] checking what was written
+19:54:43.996 flintwall-install: installed in 3 s
+19:54:44.050 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:54:44.058 flintwall-install: DONE
+19:54:44.066 [   10.500073] reboot: Power down
+19:54:47.000 ===== first boot, IPv6 only =====
+19:54:59.449 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:55:00.459 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:55:01.469 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:55:02.479 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:55:03.489 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:55:09.987  * Starting sshd ... [ ok ]
+19:55:20.000 ===== DHCPv4 =====
+19:55:22.954 [   17.844668] reboot: Restarting system
+19:55:32.196 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:55:33.206 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:55:34.215 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:55:35.224 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:55:36.233 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:55:42.672  * Starting sshd ... [ ok ]
+19:55:52.000 ===== SLAAC =====
+19:55:56.245 [   18.343028] reboot: Restarting system
+19:56:05.524 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:56:06.534 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:56:07.544 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:56:08.555 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:56:09.565 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:56:16.071  * Starting sshd ... [ ok ]
+19:56:28.000 ===== DHCPv6 =====
+19:56:32.348 [   21.130222] reboot: Restarting system
+19:56:41.726 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:56:42.735 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:56:43.745 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:56:44.755 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:56:45.764 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:56:52.340  * Starting sshd ... [ ok ]
+19:56:59.000 ===== DHCPv6, second boot =====
+19:57:01.962 [   14.525561] reboot: Restarting system
+19:57:11.226 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:57:12.236 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:57:13.245 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:57:14.255 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:57:15.264 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:57:21.779  * Starting sshd ... [ ok ]
+19:57:27.000 ===== no DHCP server =====
+19:57:30.587 [   13.668077] reboot: Restarting system
+19:57:39.811 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:57:40.820 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:57:41.830 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:57:42.839 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:57:43.848 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:57:50.366  * Starting sshd ... [ ok ]
+19:57:54.227 [    8.678839] reboot: Power down
+19:58:11.000 ===== install: mirror =====
+19:58:23.689 flintwall-install: [19:58:22] preflight
+19:58:26.704 flintwall-install: install target: /dev/sda       serial FWLABMIRRORAAA           model QEMU HARDDISK        16 GiB
+19:58:26.711 flintwall-install: install target: /dev/sdb       serial FWLABMIRRORBBB           model QEMU HARDDISK        16 GiB
+19:58:27.296 flintwall-install: [19:58:26] partitioning /dev/sda and /dev/sdb
+19:58:31.486 flintwall-install: [19:58:30] creating the pool
+19:58:31.559 flintwall-install: [19:58:30] creating datasets
+19:58:31.869 flintwall-install: [19:58:30] installing the boot environment fw-1.0.0
+19:58:32.228 flintwall-install: [19:58:30] writing this box's own settings
+19:58:32.245 flintwall-install: [19:58:30] writing EFI partitions
+19:58:32.952 flintwall-install: [19:58:31] setting boot entries
+19:58:33.079 flintwall-install: [19:58:31] checking what was written
+19:58:33.395 flintwall-install: installed in 6 s
+19:58:33.454 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda and /dev/sdb
+19:58:33.462 flintwall-install: DONE
+19:58:33.471 [   13.253211] reboot: Power down
+19:58:36.000 ===== first boot =====
+19:58:48.480 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:58:49.489 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:58:50.498 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:58:51.509 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:58:52.518 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:58:59.153  * Starting sshd ... [ ok ]
+19:59:05.262 [   11.106443] reboot: Power down
+19:59:09.000 ===== disk 1 removed =====
+19:59:21.062 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:59:22.073 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:59:23.083 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:59:24.093 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:59:25.102 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:59:31.568  * Starting sshd ... [ ok ]
+19:59:35.674 [    8.939052] reboot: Power down
+19:59:39.000 ===== disk 1 back =====
+19:59:51.403 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:59:52.412 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:59:53.422 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:59:54.430 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:59:55.439 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:49:18.000 ===== the kernel refuses the firewall =====
+17:49:20.844 [  140.983074] reboot: Restarting system
+17:49:30.633 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:49:31.642 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:49:32.652 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:49:33.661 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:49:34.671 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:49:42.899  * Starting sshd ... [ ok ]
+19:13:52.000 ===== refusal: no wipe=yes =====
+19:14:18.000 ===== refusal: no disks =====
+19:14:45.000 ===== refusal: an unknown key =====
+19:15:11.000 ===== refusal: no credential =====
+19:15:37.000 ===== refusal: a key and no password (A-131) =====
+19:16:03.000 ===== refusal: a crypt hash, as admin's password is argon2id (A-460) =====
+19:16:29.000 ===== refusal: a zone in a management address =====
+19:16:55.000 ===== refusal: a mapped IPv6 address =====
+19:17:22.000 ===== refusal: a disk that isn't here =====
+19:17:34.441 flintwall-install: [19:17:33] preflight
+19:17:51.000 ===== refusal: a disk too small for a mirror's name =====
+19:18:23.000 ===== install: base =====
+19:18:36.106 flintwall-install: [19:18:35] preflight
+19:18:39.119 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:18:39.813 flintwall-install: [19:18:39] partitioning /dev/sda
+19:18:41.908 flintwall-install: [19:18:41] creating the pool
+19:18:41.965 flintwall-install: [19:18:41] creating datasets
+19:18:42.265 flintwall-install: [19:18:41] installing the boot environment fw-1.0.0
+19:18:42.663 flintwall-install: [19:18:42] writing this box's own settings
+19:18:42.678 flintwall-install: [19:18:42] writing EFI partitions
+19:18:43.041 flintwall-install: [19:18:42] setting boot entries
+19:18:43.114 flintwall-install: [19:18:42] checking what was written
+19:18:43.275 flintwall-install: installed in 3 s
+19:18:43.342 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:18:43.350 flintwall-install: DONE
+19:18:43.360 [   10.797255] reboot: Power down
+19:18:46.000 ===== first boot =====
+19:18:58.186 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:18:59.196 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:19:00.206 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:19:01.216 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:19:02.226 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:19:09.779  * Starting sshd ... [ ok ]
+19:19:26.000 ===== no network boot =====
+19:19:28.000 ===== boot with network entries behind ours =====
+19:19:40.033 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:19:41.043 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:19:42.052 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:19:43.061 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:19:44.071 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:19:51.742  * Starting sshd ... [ ok ]
+19:19:55.537 [    9.843254] reboot: Power down
+19:20:03.000 ===== install from the USB image =====
+19:20:14.809 flintwall-install: [19:20:14] preflight
+19:20:17.823 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:20:18.514 flintwall-install: [19:20:18] partitioning /dev/sda
+19:20:20.619 flintwall-install: [19:20:20] creating the pool
+19:20:20.671 flintwall-install: [19:20:20] creating datasets
+19:20:20.997 flintwall-install: [19:20:20] installing the boot environment fw-1.0.0
+19:20:21.411 flintwall-install: [19:20:21] writing this box's own settings
+19:20:21.424 flintwall-install: [19:20:21] writing EFI partitions
+19:20:21.780 flintwall-install: [19:20:21] setting boot entries
+19:20:21.847 flintwall-install: [19:20:21] checking what was written
+19:20:22.019 flintwall-install: installed in 3 s
+19:20:22.082 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:20:22.090 flintwall-install: DONE
+19:20:22.099 [   10.802721] reboot: Power down
+19:20:27.000 ===== from what the USB image installed =====
+19:20:39.467 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:20:40.477 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:20:41.487 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:20:42.497 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:20:43.507 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:20:51.114  * Starting sshd ... [ ok ]
+19:21:00.315 [   15.179283] reboot: Power down
+19:21:02.000 ===== disc left in =====
+19:21:14.416 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:21:15.425 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:21:16.435 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:21:17.445 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:21:18.455 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:21:26.186  * Starting sshd ... [ ok ]
+19:21:29.941 [    9.862532] reboot: Power down
+19:21:32.000 ===== boot time 1 =====
+19:21:43.665 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:21:44.675 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:21:45.685 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:21:46.695 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:21:47.705 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:21:55.331  * Starting sshd ... [ ok ]
+19:21:59.415 [   10.084426] reboot: Power down
+19:22:01.000 ===== boot time 2 =====
+19:22:12.593 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:22:13.602 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:22:14.610 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:22:15.619 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:22:16.628 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:22:24.236  * Starting sshd ... [ ok ]
+19:22:28.238 [    9.988802] reboot: Power down
+19:22:29.000 ===== boot time 3 =====
+19:22:41.408 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:22:42.419 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:22:43.429 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:22:44.438 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:22:45.448 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:22:53.066  * Starting sshd ... [ ok ]
+19:22:57.080 [   10.009315] reboot: Power down
+19:22:58.000 ===== boot time 4 =====
+19:23:10.361 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:23:11.371 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:23:12.380 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:23:13.389 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:23:14.398 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:23:22.020  * Starting sshd ... [ ok ]
+19:23:25.953 [    9.930104] reboot: Power down
+19:23:27.000 ===== boot time 5 =====
+19:23:39.140 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:23:40.150 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:23:41.159 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:23:42.169 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:23:43.179 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:23:50.793  * Starting sshd ... [ ok ]
+19:23:54.985 [   10.187974] reboot: Power down
+19:23:56.000 ===== sizes =====
+19:24:08.137 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:24:09.146 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:24:10.155 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:24:11.164 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:24:12.173 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:24:19.789  * Starting sshd ... [ ok ]
+19:25:06.000 ===== reboot, for persistence =====
+19:25:09.570 [   55.782428] reboot: Restarting system
+19:25:18.794 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:25:19.803 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:25:20.813 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:25:21.822 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:25:22.831 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:25:30.347  * Starting sshd ... [ ok ]
+19:25:38.000 ===== reboot, for the hostname =====
+19:25:41.596 [   17.154441] reboot: Restarting system
+19:25:50.691 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:25:51.701 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:25:52.710 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:25:53.721 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:25:54.731 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:26:02.233  * Starting sshd ... [ ok ]
+19:26:05.000 ===== normal boot, idle =====
+19:26:07.000 ===== normal boot, idle =====
+19:26:19.155 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:26:20.164 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:26:21.174 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:26:22.185 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:26:23.195 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:26:30.841  * Starting sshd ... [ ok ]
+19:29:53.000 ===== sitting at the menu =====
+19:29:56.153 [  211.335214] reboot: Restarting system
+19:30:05.249 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:30:05.000 ===== the wait at the menu =====
+19:33:32.857  * Starting sshd ... [ ok ]
+19:33:36.000 ===== trial, plain reboot =====
+19:33:39.595 [   12.655654] reboot: Restarting system
+19:33:48.610 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:33:49.619 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:33:50.628 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:33:51.637 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:33:52.647 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:33:59.958  * Starting sshd ... [ ok ]
+19:34:03.000 ===== plain reboot from a trial =====
+19:34:06.848 [   12.581109] reboot: Restarting system
+19:34:15.987 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:34:16.996 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:34:18.006 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:34:19.016 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:34:20.026 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:34:27.564  * Starting sshd ... [ ok ]
+19:34:29.000 ===== trial, watchdog =====
+19:34:32.764 [   11.108331] reboot: Restarting system
+19:34:41.836 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:34:42.847 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:34:43.857 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:34:44.867 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:34:45.877 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:34:53.186  * Starting sshd ... [ ok ]
+19:34:54.000 ===== trial idle, waiting for the watchdog =====
+19:36:50.215 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:36:51.225 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:36:52.235 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:36:53.245 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:36:54.255 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:37:01.832  * Starting sshd ... [ ok ]
+19:37:04.000 ===== trial, no stop_on_reboot =====
+19:37:08.049 [   12.167294] reboot: Restarting system
+19:37:17.127 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:37:18.138 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:37:19.148 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:37:20.159 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:37:21.169 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:37:29.093  * Starting sshd ... [ ok ]
+19:40:51.000 ===== back from the control =====
+19:40:54.112 [  211.310627] reboot: Restarting system
+19:41:03.376 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:41:04.385 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:41:05.395 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:41:06.404 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:41:07.414 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:41:15.556  * Starting sshd ... [ ok ]
+19:41:17.000 ===== trial, to commit =====
+19:41:20.933 [   11.880508] reboot: Restarting system
+19:41:29.909 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:41:30.919 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:41:31.929 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:41:32.938 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:41:33.947 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:41:41.238  * Starting sshd ... [ ok ]
+19:44:15.000 ===== after commit =====
+19:44:18.281 [  162.717852] reboot: Restarting system
+19:44:27.417 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:44:28.427 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:44:29.437 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:44:30.447 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:44:31.457 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:44:39.010  * Starting sshd ... [ ok ]
+19:44:42.000 ===== back to the original =====
+19:44:45.691 [   12.609668] reboot: Restarting system
+19:44:54.801 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:44:55.810 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:44:56.819 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:44:57.828 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:44:58.837 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:45:06.363  * Starting sshd ... [ ok ]
+19:45:42.000 ===== old system =====
+19:45:56.025  * Starting sshd ... [ ok ]
+19:46:03.000 ===== wd-firmware =====
+19:46:24.000 ===== wd-reset =====
+19:47:05.251  * Starting sshd ... [ ok ]
+19:47:06.000 ===== installer, by accident, no answer =====
+19:47:09.124 [    8.713560] reboot: Restarting system
+19:47:53.000 ===== back from the accident =====
+19:48:05.959  * Starting sshd ... [ ok ]
+19:48:07.000 ===== a failed wipe answer =====
+19:48:10.326 [    8.501052] reboot: Restarting system
+19:48:19.404 flintwall-install: [19:48:17] preflight
+19:48:22.444 [    6.518543] reboot: Restarting system
+19:48:32.116  * Starting sshd ... [ ok ]
+19:48:32.000 ===== dry-run =====
+19:48:36.519 [    8.713637] reboot: Restarting system
+19:48:45.535 flintwall-install: [19:48:43] dry run: nothing on any disk will change
+19:48:48.548 flintwall-install: install target: /dev/sda       serial FWLABREHEARSAL           model QEMU HARDDISK        16 GiB
+19:48:49.260 [    7.188624] reboot: Restarting system
+19:48:59.679  * Starting sshd ... [ ok ]
+19:49:05.000 ===== beside =====
+19:49:09.225 [   14.476642] reboot: Restarting system
+19:49:18.277 flintwall-install: [19:49:16] preflight
+19:49:22.017 flintwall-install: [19:49:20] creating the pool
+19:49:22.071 flintwall-install: [19:49:20] creating datasets
+19:49:22.385 flintwall-install: [19:49:20] installing the boot environment fw-1.0.0
+19:49:22.816 flintwall-install: [19:49:21] writing this box's own settings
+19:49:22.832 flintwall-install: [19:49:21] writing EFI partitions
+19:49:23.214 flintwall-install: [19:49:21] setting boot entries
+19:49:23.295 flintwall-install: [19:49:21] checking what was written
+19:49:23.387 flintwall-install: installed in 1 s
+19:49:23.450 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda2, beside what's there
+19:49:23.458 flintwall-install: DONE
+19:49:23.469 [    8.653278] reboot: Restarting system
+19:49:33.679  * Starting sshd ... [ ok ]
+19:49:35.000 ===== trial =====
+19:49:38.987 [   10.035617] reboot: Restarting system
+19:49:47.953 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:49:48.962 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:49:49.972 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:49:50.982 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:49:51.992 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:49:59.367  * Starting sshd ... [ ok ]
+19:51:57.141  * Starting sshd ... [ ok ]
+19:51:58.000 ===== normal =====
+19:52:01.021 [    8.418524] reboot: Restarting system
+19:52:10.198 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:52:11.208 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:52:12.219 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:52:13.228 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:52:14.239 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:52:21.562  * Starting sshd ... [ ok ]
+19:52:30.439 [   14.575619] reboot: Restarting system
+19:52:40.815  * Starting sshd ... [ ok ]
+19:52:41.000 ===== record =====
+19:52:44.423 [    8.504078] reboot: Restarting system
+19:52:53.569 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:52:54.578 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:52:55.589 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:52:56.598 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:52:57.608 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:53:05.227  * Starting sshd ... [ ok ]
+19:53:11.809 [   12.583205] reboot: Restarting system
+19:53:20.547 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:53:21.557 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:53:22.566 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:53:23.576 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:53:24.586 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:53:31.925  * Starting sshd ... [ ok ]
+19:54:00.662 [   34.464282] reboot: Restarting system
+19:54:10.684  * Starting sshd ... [ ok ]
+19:54:11.000 ===== menu-wait =====
+19:54:14.685 [    8.525681] reboot: Restarting system
+19:54:23.387 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:54:24.397 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:54:25.407 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:54:26.417 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:54:27.426 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:54:34.781  * Starting sshd ... [ ok ]
+19:54:41.944 [   12.893360] reboot: Restarting system
+19:54:50.677 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 30 seconds
+19:54:51.686 Booting zroot/ROOT/fw-1.0.0 in 29 seconds
+19:54:52.696 Booting zroot/ROOT/fw-1.0.0 in 28 seconds
+19:54:53.706 Booting zroot/ROOT/fw-1.0.0 in 27 seconds
+19:54:54.715 Booting zroot/ROOT/fw-1.0.0 in 26 seconds
+19:54:55.725 Booting zroot/ROOT/fw-1.0.0 in 25 seconds
+19:54:56.735 Booting zroot/ROOT/fw-1.0.0 in 24 seconds
+19:54:57.745 Booting zroot/ROOT/fw-1.0.0 in 23 seconds
+19:54:58.754 Booting zroot/ROOT/fw-1.0.0 in 22 seconds
+19:54:59.764 Booting zroot/ROOT/fw-1.0.0 in 21 seconds
+19:55:00.774 Booting zroot/ROOT/fw-1.0.0 in 20 seconds
+19:55:01.783 Booting zroot/ROOT/fw-1.0.0 in 19 seconds
+19:55:02.793 Booting zroot/ROOT/fw-1.0.0 in 18 seconds
+19:55:03.803 Booting zroot/ROOT/fw-1.0.0 in 17 seconds
+19:55:04.813 Booting zroot/ROOT/fw-1.0.0 in 16 seconds
+19:55:05.822 Booting zroot/ROOT/fw-1.0.0 in 15 seconds
+19:55:06.832 Booting zroot/ROOT/fw-1.0.0 in 14 seconds
+19:55:07.842 Booting zroot/ROOT/fw-1.0.0 in 13 seconds
+19:55:08.852 Booting zroot/ROOT/fw-1.0.0 in 12 seconds
+19:55:09.861 Booting zroot/ROOT/fw-1.0.0 in 11 seconds
+19:55:10.871 Booting zroot/ROOT/fw-1.0.0 in 10 seconds
+19:55:11.882 Booting zroot/ROOT/fw-1.0.0 in 09 seconds
+19:55:12.891 Booting zroot/ROOT/fw-1.0.0 in 08 seconds
+19:55:13.901 Booting zroot/ROOT/fw-1.0.0 in 07 seconds
+19:55:14.911 Booting zroot/ROOT/fw-1.0.0 in 06 seconds
+19:55:15.921 Booting zroot/ROOT/fw-1.0.0 in 05 seconds
+19:55:16.930 Booting zroot/ROOT/fw-1.0.0 in 04 seconds
+19:55:17.940 Booting zroot/ROOT/fw-1.0.0 in 03 seconds
+19:55:18.949 Booting zroot/ROOT/fw-1.0.0 in 02 seconds
+19:55:19.959 Booting zroot/ROOT/fw-1.0.0 in 01 seconds
+19:55:27.292  * Starting sshd ... [ ok ]
+19:55:32.704 [   11.125376] reboot: Restarting system
+19:55:42.604  * Starting sshd ... [ ok ]
+19:55:43.000 ===== install =====
+19:55:47.471 [    9.201591] reboot: Restarting system
+19:55:56.588 flintwall-install: [19:55:53] preflight
+19:55:59.602 flintwall-install: install target: /dev/sda       serial FWLABREHEARSAL           model QEMU HARDDISK        16 GiB
+19:56:00.310 flintwall-install: [19:55:57] partitioning /dev/sda
+19:56:02.416 flintwall-install: [19:55:59] creating the pool
+19:56:02.471 flintwall-install: [19:55:59] creating datasets
+19:56:02.758 flintwall-install: [19:55:59] installing the boot environment fw-1.0.0
+19:56:03.174 flintwall-install: [19:56:00] writing this box's own settings
+19:56:03.189 flintwall-install: [19:56:00] writing EFI partitions
+19:56:03.538 flintwall-install: [19:56:00] setting boot entries
+19:56:03.739 flintwall-install: [19:56:00] checking what was written
+19:56:03.915 flintwall-install: installed in 3 s
+19:56:03.981 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:56:03.989 flintwall-install: DONE
+19:56:03.997 [   10.989059] reboot: Restarting system
+19:56:13.156 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:56:14.164 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:56:15.173 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:56:16.182 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:56:17.190 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:56:24.708  * Starting sshd ... [ ok ]
+19:56:34.000 ===== after =====
+19:56:39.614 [   20.819479] reboot: Restarting system
+19:56:48.637 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:56:49.647 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:56:50.656 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:56:51.666 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:56:52.676 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:57:00.017  * Starting sshd ... [ ok ]
+19:57:06.560 [   12.266828] reboot: Restarting system
+19:57:15.653 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:57:16.663 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:57:17.673 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:57:18.682 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:57:19.693 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:57:27.248  * Starting sshd ... [ ok ]
+19:57:32.187 [   10.885643] reboot: Restarting system
+19:57:41.166 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-trial-b in 5 seconds
+19:57:42.176 Booting zroot/ROOT/fw-trial-b in 4 seconds
+19:57:43.187 Booting zroot/ROOT/fw-trial-b in 3 seconds
+19:57:44.197 Booting zroot/ROOT/fw-trial-b in 2 seconds
+19:57:45.207 Booting zroot/ROOT/fw-trial-b in 1 seconds
+19:57:52.455  * Starting sshd ... [ ok ]
+19:59:49.509 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:59:50.518 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:59:51.527 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:59:52.535 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:59:53.544 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:49:05.923 [  115.017588] reboot: Restarting system
+17:49:28.000 ===== install: base =====
+17:49:41.049 flintwall-install: [17:49:40] preflight
+17:49:44.061 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:49:44.788 flintwall-install: [17:49:44] partitioning /dev/sda
+17:49:46.891 flintwall-install: [17:49:46] creating the pool
+17:49:46.951 flintwall-install: [17:49:46] creating datasets
+17:49:47.308 flintwall-install: [17:49:46] installing the boot environment fw-1.0.0
+17:49:47.733 flintwall-install: [17:49:47] writing this box's own settings
+17:49:47.752 flintwall-install: [17:49:47] writing EFI partitions
+17:49:48.110 flintwall-install: [17:49:47] setting boot entries
+17:49:48.185 flintwall-install: [17:49:47] checking what was written
+17:49:48.356 flintwall-install: installed in 3 s
+17:49:48.424 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:49:48.435 flintwall-install: DONE
+17:49:48.445 [   10.997933] reboot: Power down
+17:49:51.000 ===== first boot =====
+18:00:03.855  * Starting sshd ... [ ok ]
+18:00:17.442 [   21.037004] reboot: Restarting system
+18:00:26.413 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:00:27.421 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:00:28.430 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:00:29.438 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:00:30.447 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:00:37.907  * Starting sshd ... [ ok ]
+18:00:49.000 ===== to v3.24 again =====
+18:00:52.349 [   20.287675] reboot: Restarting system
+18:01:01.336 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0-2 in 5 seconds
+18:01:02.347 Booting zroot/ROOT/fw-1.1.0-2 in 4 seconds
+18:01:03.358 Booting zroot/ROOT/fw-1.1.0-2 in 3 seconds
+18:01:04.368 Booting zroot/ROOT/fw-1.1.0-2 in 2 seconds
+18:01:05.378 Booting zroot/ROOT/fw-1.1.0-2 in 1 seconds
+18:01:12.848  * Starting sshd ... [ ok ]
+18:09:11.000 ===== install: base =====
+18:09:23.942 flintwall-install: [18:09:22] preflight
+18:09:26.955 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:09:27.684 flintwall-install: [18:09:26] partitioning /dev/sda
+18:09:29.784 flintwall-install: [18:09:28] creating the pool
+18:09:29.838 flintwall-install: [18:09:28] creating datasets
+18:09:30.200 flintwall-install: [18:09:28] installing the boot environment fw-1.0.0
+18:09:30.622 flintwall-install: [18:09:29] writing this box's own settings
+18:09:30.638 flintwall-install: [18:09:29] writing EFI partitions
+18:09:31.006 flintwall-install: [18:09:29] setting boot entries
+18:09:31.075 flintwall-install: [18:09:29] checking what was written
+18:09:31.247 flintwall-install: installed in 3 s
+18:09:31.320 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:09:31.328 flintwall-install: DONE
+18:09:31.337 [   10.997269] reboot: Power down
+18:09:34.000 ===== first boot =====
+18:09:46.095 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:09:47.104 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:09:48.114 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:09:49.123 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:09:50.133 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:09:57.877  * Starting sshd ... [ ok ]
+18:10:13.000 ===== to v3.24 =====
+18:10:16.515 [   24.756483] reboot: Restarting system
+18:10:25.562 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 5 seconds
+18:10:26.572 Booting zroot/ROOT/fw-1.1.0 in 4 seconds
+18:10:27.581 Booting zroot/ROOT/fw-1.1.0 in 3 seconds
+18:10:28.590 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+18:10:29.599 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+18:10:37.092  * Starting sshd ... [ ok ]
+18:10:52.331 [   21.107696] reboot: Restarting system
+18:11:01.367 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:11:02.377 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:11:03.386 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:11:04.396 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:11:05.405 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:11:12.907  * Starting sshd ... [ ok ]
+18:11:28.000 ===== to v3.24 again =====
+18:11:31.383 [   24.359422] reboot: Restarting system
+18:11:40.332 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0-2 in 5 seconds
+18:11:41.342 Booting zroot/ROOT/fw-1.1.0-2 in 4 seconds
+18:11:42.353 Booting zroot/ROOT/fw-1.1.0-2 in 3 seconds
+18:11:43.363 Booting zroot/ROOT/fw-1.1.0-2 in 2 seconds
+18:11:44.373 Booting zroot/ROOT/fw-1.1.0-2 in 1 seconds
+18:11:51.842  * Starting sshd ... [ ok ]
+18:54:36.000 ===== install: base =====
+18:54:49.044 flintwall-install: [18:54:48] preflight
+18:54:52.056 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+18:54:52.777 flintwall-install: [18:54:52] partitioning /dev/sda
+18:54:54.879 flintwall-install: [18:54:54] creating the pool
+18:54:54.933 flintwall-install: [18:54:54] creating datasets
+18:54:55.288 flintwall-install: [18:54:54] installing the boot environment fw-1.0.0
+18:54:55.699 flintwall-install: [18:54:55] writing this box's own settings
+18:54:55.716 flintwall-install: [18:54:55] writing EFI partitions
+18:54:56.074 flintwall-install: [18:54:55] setting boot entries
+18:54:56.143 flintwall-install: [18:54:55] checking what was written
+18:54:56.309 flintwall-install: installed in 3 s
+18:54:56.375 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+18:54:56.386 flintwall-install: DONE
+18:54:56.396 [   10.919082] reboot: Power down
+18:54:59.000 ===== first boot =====
+18:55:11.273 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:55:12.283 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:55:13.293 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:55:14.303 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:55:15.313 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:55:23.054  * Starting sshd ... [ ok ]
+18:55:59.000 ===== T-UPD-4, a core that exits =====
+18:56:02.658 [   45.714079] reboot: Restarting system
+18:56:11.744 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-nocore in 5 seconds
+18:56:12.755 Booting zroot/ROOT/fw-1.1.1-nocore in 4 seconds
+18:56:13.766 Booting zroot/ROOT/fw-1.1.1-nocore in 3 seconds
+18:56:14.777 Booting zroot/ROOT/fw-1.1.1-nocore in 2 seconds
+18:56:15.789 Booting zroot/ROOT/fw-1.1.1-nocore in 1 seconds
+18:56:23.309  * Starting sshd ... [ ok ]
+18:58:11.816 [  114.396552] reboot: Restarting system
+18:58:20.991 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:58:22.000 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:58:23.008 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:58:24.017 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:58:25.026 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:58:33.416  * Starting sshd ... [ ok ]
+18:58:44.000 ===== T-UPD-1, a kernel panic =====
+18:58:47.598 [   20.966655] reboot: Restarting system
+18:58:56.585 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-panic in 5 seconds
+18:58:57.598 Booting zroot/ROOT/fw-1.1.1-panic in 4 seconds
+18:58:58.608 Booting zroot/ROOT/fw-1.1.1-panic in 3 seconds
+18:58:59.619 Booting zroot/ROOT/fw-1.1.1-panic in 2 seconds
+18:59:00.631 Booting zroot/ROOT/fw-1.1.1-panic in 1 seconds
+18:59:21.920 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+18:59:22.930 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+18:59:23.940 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+18:59:24.950 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+18:59:25.960 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+18:59:34.327  * Starting sshd ... [ ok ]
+18:59:46.000 ===== T-UPD-1, a hang in early boot =====
+18:59:49.174 [   21.591858] reboot: Restarting system
+18:59:58.122 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-hang in 5 seconds
+18:59:59.133 Booting zroot/ROOT/fw-1.1.1-hang in 4 seconds
+19:00:00.144 Booting zroot/ROOT/fw-1.1.1-hang in 3 seconds
+19:00:01.155 Booting zroot/ROOT/fw-1.1.1-hang in 2 seconds
+19:00:02.167 Booting zroot/ROOT/fw-1.1.1-hang in 1 seconds
+19:02:06.362 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:02:07.371 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:02:08.381 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:02:09.390 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:02:10.400 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:02:18.773  * Starting sshd ... [ ok ]
+19:02:30.000 ===== T-UPD-1, a health check that hangs =====
+19:02:33.686 [   21.681954] reboot: Restarting system
+19:02:42.715 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-checkhang in 5 seconds
+19:02:43.726 Booting zroot/ROOT/fw-1.1.1-checkhang in 4 seconds
+19:02:44.737 Booting zroot/ROOT/fw-1.1.1-checkhang in 3 seconds
+19:02:45.749 Booting zroot/ROOT/fw-1.1.1-checkhang in 2 seconds
+19:02:46.760 Booting zroot/ROOT/fw-1.1.1-checkhang in 1 seconds
+19:02:54.273  * Starting sshd ... [ ok ]
+19:04:51.036 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:04:52.045 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:04:53.054 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:04:54.062 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:04:55.072 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:05:03.500  * Starting sshd ... [ ok ]
+19:05:15.000 ===== T-UPD-1, no kernel =====
+19:05:18.211 [   21.528331] reboot: Restarting system
+19:05:27.266 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-nokernel in 5 seconds
+19:05:28.278 Booting zroot/ROOT/fw-1.1.1-nokernel in 4 seconds
+19:05:29.291 Booting zroot/ROOT/fw-1.1.1-nokernel in 3 seconds
+19:05:30.303 Booting zroot/ROOT/fw-1.1.1-nokernel in 2 seconds
+19:05:31.315 Booting zroot/ROOT/fw-1.1.1-nokernel in 1 seconds
+19:07:35.543 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:07:36.553 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:07:37.563 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:07:38.572 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:07:39.582 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:07:47.966  * Starting sshd ... [ ok ]
+19:07:59.000 ===== pending, chosen as bootfs =====
+19:08:02.216 [   21.037339] reboot: Restarting system
+19:08:11.365 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 5 seconds
+19:08:12.375 Booting zroot/ROOT/fw-1.1.0 in 4 seconds
+19:08:13.385 Booting zroot/ROOT/fw-1.1.0 in 3 seconds
+19:08:14.395 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+19:08:15.404 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+19:08:23.128  * Starting sshd ... [ ok ]
+19:08:27.000 ===== back to 1.0.0 =====
+19:08:31.183 [   14.159783] reboot: Restarting system
+19:08:40.334 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:08:41.344 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:08:42.354 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:08:43.364 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:08:44.374 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:08:52.756  * Starting sshd ... [ ok ]
+19:09:00.000 ===== the good release =====
+19:09:04.137 [   18.149847] reboot: Restarting system
+19:09:13.147 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0-2 in 5 seconds
+19:09:14.156 Booting zroot/ROOT/fw-1.1.0-2 in 4 seconds
+19:09:15.166 Booting zroot/ROOT/fw-1.1.0-2 in 3 seconds
+19:09:16.176 Booting zroot/ROOT/fw-1.1.0-2 in 2 seconds
+19:09:17.186 Booting zroot/ROOT/fw-1.1.0-2 in 1 seconds
+19:09:24.727  * Starting sshd ... [ ok ]
+19:11:16.896 [  118.070630] reboot: Restarting system
+19:11:25.973 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:11:26.982 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:11:27.991 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:11:29.001 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:11:30.010 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:11:37.531  * Starting sshd ... [ ok ]
+19:11:56.000 ===== install: base =====
+19:12:08.630 flintwall-install: [19:12:07] preflight
+19:12:11.643 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+19:12:12.363 flintwall-install: [19:12:11] partitioning /dev/sda
+19:12:14.465 flintwall-install: [19:12:13] creating the pool
+19:12:14.523 flintwall-install: [19:12:13] creating datasets
+19:12:14.894 flintwall-install: [19:12:13] installing the boot environment fw-1.0.0
+19:12:15.323 flintwall-install: [19:12:14] writing this box's own settings
+19:12:15.338 flintwall-install: [19:12:14] writing EFI partitions
+19:12:15.694 flintwall-install: [19:12:14] setting boot entries
+19:12:15.763 flintwall-install: [19:12:14] checking what was written
+19:12:15.925 flintwall-install: installed in 3 s
+19:12:15.991 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+19:12:16.006 flintwall-install: DONE
+19:12:16.017 [   10.973215] reboot: Power down
+19:12:18.000 ===== first boot =====
+19:12:30.865 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:12:31.874 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:12:32.883 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:12:33.893 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:12:34.902 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:12:42.551  * Starting sshd ... [ ok ]
+19:12:58.000 ===== to v3.24 =====
+19:13:01.554 [   25.031590] reboot: Restarting system
+19:13:10.554 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 5 seconds
+19:13:11.564 Booting zroot/ROOT/fw-1.1.0 in 4 seconds
+19:13:12.573 Booting zroot/ROOT/fw-1.1.0 in 3 seconds
+19:13:13.583 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+19:13:14.592 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+19:13:22.074  * Starting sshd ... [ ok ]
+19:13:32.861 [   16.646343] reboot: Restarting system
+19:13:41.999 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+19:13:43.008 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+19:13:44.016 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+19:13:45.025 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+19:13:46.034 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+19:13:53.487  * Starting sshd ... [ ok ]
+19:14:09.000 ===== to v3.24 again =====
+19:14:12.350 [   24.697879] reboot: Restarting system
+19:14:21.372 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0-2 in 5 seconds
+19:14:22.383 Booting zroot/ROOT/fw-1.1.0-2 in 4 seconds
+19:14:23.392 Booting zroot/ROOT/fw-1.1.0-2 in 3 seconds
+19:14:24.403 Booting zroot/ROOT/fw-1.1.0-2 in 2 seconds
+19:14:25.413 Booting zroot/ROOT/fw-1.1.0-2 in 1 seconds
+19:14:32.901  * Starting sshd ... [ ok ]

@@ -1,0 +1,36 @@
+# Break checks for a port renamed in the same commit as what goes on it (A-4437) and for a bond's
+# members when it lets them go (A-4438). The net tests run on a lab VM with five spare NICs:
+#   MUTATIONS=m8frename VM=root@<address> perl test/lab/mutate.pl
+my $net = "internal/recon/netdev";
+[
+ { name => "a rename doesn't say the new name will exist", file => "$net/links.go",
+   from => "makes = append(makes, renamedOn(c.From, l.Name)...)", to => "makes = append(makes, renamedOn(c.From, c.From)[:0]...)",
+   test => '^TestRenamedPortsInOneCommit$' },
+ { name => "a rename doesn't say the new name will exist (plan)", file => "$net/links.go", unit => "./$net",
+   from => "makes = append(makes, renamedOn(c.From, l.Name)...)", to => "makes = append(makes, renamedOn(c.From, c.From)[:0]...)",
+   test => 'TestAddressesOnAPortRenamedInTheSameCommitArePlanned' },
+ { name => "addresses don't follow a rename", file => "$net/addrs.go",
+   from => "a := renamedAddrs(actual.(*AddrsActual), gone)", to => "a := actual.(*AddrsActual)",
+   test => '^TestRenamedPortsInOneCommit$' },
+ { name => "a rename is a new interface to the addresses", file => "$net/links.go", unit => "./$net",
+   from => "if r.Subsystem == \"addresses\" || r.Subsystem == \"qos\" {", to => "if r.Subsystem == \"qos\" {",
+   test => 'TestARenamedPortKeepsItsAddressesAndItsHolds' },
+ { name => "a renamed address keeps its old key", file => "$net/addrs.go", unit => "./$net",
+   from => "\t\t\tk = strings.TrimSuffix(k, \" on \"+v.Iface) + \" on \" + to\n", to => "",
+   test => 'TestPortsTradingNamesKeepTheirOwnAddresses' },
+ { name => "what was on a name taken stays on it", file => "$net/addrs.go", unit => "./$net",
+   from => "} else if inValues(moved, v.Iface) {", to => "} else if false {",
+   test => 'TestPortsTradingNamesKeepTheirOwnAddresses' },
+ { name => "queueing doesn't follow a rename", file => "internal/recon/qos/qos.go", unit => "./internal/recon/qos",
+   from => "if rest, ok := strings.CutPrefix(g, \"rename:\"); ok {", to => "if rest, ok := strings.CutPrefix(g, \"rename:\"); ok && false {",
+   test => 'TestWithoutFollowsARename' },
+ { name => "a bond's former member isn't raised", file => "$net/kernel_linux.go",
+   from => "if m.Kind == \"bond\" && m.Up {", to => "if false {",
+   test => '^TestBondRemovedLeavesItsMembersAsTheirRowsSay$' },
+ { name => "a disabled former member is raised", file => "$net/links.go",
+   from => "\t\t\t\t\tlm.Up = up\n", to => "\t\t\t\t\tlm.Up = up || true\n",
+   test => '^TestBondRemovedLeavesItsMembersAsTheirRowsSay$' },
+ { name => "a bond's members not on record don't leave first", file => "$net/links.go", unit => "./$net",
+   from => "bondGoes := a.Links[li.Master].Kind == \"bond\" && !desiresLink(d, li.Master)", to => "bondGoes := false",
+   test => 'TestMembersOfABondThatGoesAreLeftUp' },
+]

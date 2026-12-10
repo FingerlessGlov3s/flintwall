@@ -1,0 +1,2637 @@
+{
+ "Applied": "TIME",
+ "ConnLog": true,
+ "Contents": {},
+ "Failsafe": [
+  "iifname { \"lan0\", \"lan0.20\" } meta nfproto ipv4 tcp dport { 22 } accept",
+  "iifname { \"lan0\", \"lan0.20\" } meta nfproto ipv6 tcp dport { 22 } accept",
+  "iifname { \"lan0\", \"lan0.20\" } meta nfproto ipv4 tcp dport { 443 } accept",
+  "iifname { \"lan0\", \"lan0.20\" } meta nfproto ipv6 tcp dport { 443 } accept"
+ ],
+ "FailsafeIfs": [
+  "\"lan0\"",
+  "\"lan0.20\""
+ ],
+ "FailsafeQuiet": [],
+ "FailsafeUIDs": [],
+ "Masq": [
+  {
+   "ID": "01J0000000000000000000T001",
+   "Ifaces": [
+    "wan0"
+   ],
+   "Name": "masq",
+   "V4": true,
+   "V6": false
+  }
+ ],
+ "Out": {
+  "ARP": null,
+  "Chains": [
+   {
+    "Base": "type filter hook prerouting priority mangle;",
+    "Name": "mangle_pre",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path:wan0",
+      "Text": "ct state new iifname \"wan0\" ct mark set ct mark \u0026 0xe0ffffff | 0x01000000 comment \"implicit:return-path:wan0\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path:wan1",
+      "Text": "ct state new iifname \"wan1\" ct mark set ct mark \u0026 0xe0ffffff | 0x02000000 comment \"implicit:return-path:wan1\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path",
+      "Text": "ct direction reply ct mark \u0026 0x1f000000 vmap { 0x01000000 : jump to_wan0, 0x02000000 : jump to_wan1 } comment \"implicit:return-path\""
+     }
+    ]
+   },
+   {
+    "Base": "type nat hook prerouting priority dstnat;",
+    "Name": "nat_pre",
+    "Rules": []
+   },
+   {
+    "Base": "type filter hook input priority filter; policy drop;",
+    "Name": "input",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:loopback",
+      "Text": "iifname \"lo\" accept comment \"implicit:loopback\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:tool",
+      "Text": "jump tool comment \"implicit:tool\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "iifname vmap { \"lan0\" : jump pair_LAN.self, \"lan0.20\" : jump pair_LAN.self, \"wan0\" : jump pair_WAN.self, \"wan1\" : jump pair_WAN.self, \"dmz0\" : jump pair_DMZ.self, \"tun0\" : jump pair_DMZ.self } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_input.log-seen\" limit rate 10/second counter name \"p_unzoned_input.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_input\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "type filter hook forward priority filter; policy drop;",
+    "Name": "forward",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "iifname vmap { \"lan0\" : jump from_LAN, \"lan0.20\" : jump from_LAN, \"wan0\" : jump from_WAN, \"wan1\" : jump from_WAN, \"dmz0\" : jump from_DMZ, \"tun0\" : jump from_DMZ } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_forward.log-seen\" limit rate 10/second counter name \"p_unzoned_forward.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_forward\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "type route hook output priority mangle;",
+    "Name": "mangle_out",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path",
+      "Text": "ct direction reply ct mark \u0026 0x1f000000 vmap { 0x01000000 : jump to_wan0_o, 0x02000000 : jump to_wan1_o } comment \"implicit:return-path\""
+     }
+    ]
+   },
+   {
+    "Base": "type filter hook output priority filter; policy drop;",
+    "Name": "output",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:connlog",
+      "Text": "meta skuid 992 jump helper_connlog comment \"implicit:helper:connlog\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:capture",
+      "Text": "meta skuid 989 jump helper_capture comment \"implicit:helper:capture\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:web",
+      "Text": "meta skuid 988 jump helper_web comment \"implicit:helper:web\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:login",
+      "Text": "meta skuid 950 jump helper_login comment \"implicit:helper:login\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:pairing",
+      "Text": "meta skuid 107 jump helper_pairing comment \"implicit:helper:pairing\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:loopback",
+      "Text": "oifname \"lo\" accept comment \"implicit:loopback\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "oifname vmap { \"lan0\" : jump pair_self.LAN, \"lan0.20\" : jump pair_self.LAN, \"wan0\" : jump pair_self.WAN, \"wan1\" : jump pair_self.WAN, \"dmz0\" : jump pair_self.DMZ, \"tun0\" : jump pair_self.DMZ } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_output.log-seen\" limit rate 10/second counter name \"p_unzoned_output.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_output\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "type nat hook postrouting priority srcnat;",
+    "Name": "nat_post",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "nat:01J0000000000000000000T001",
+      "Text": "meta nfproto ipv4 oifname \"wan0\" counter name \"c_01J0000000000000000000T001\" log group 65534 prefix \"s01J0000000000000000000T001\" masquerade comment \"nat:01J0000000000000000000T001\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "to_wan0",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path:wan0",
+      "Text": "meta mark set meta mark \u0026 0xfff00fff | 0x00003000 comment \"implicit:return-path:wan0\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:return-dropped:wan0",
+      "Text": "fib daddr . mark oif missing counter name \"return_dropped_wan0\" comment \"implicit:return-dropped:wan0\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "to_wan0_o",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path:wan0",
+      "Text": "meta mark set meta mark \u0026 0xfff00fff | 0x00003000 comment \"implicit:return-path:wan0\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "to_wan1",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path:wan1",
+      "Text": "meta mark set meta mark \u0026 0xfff00fff | 0x00004000 comment \"implicit:return-path:wan1\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:return-dropped:wan1",
+      "Text": "fib daddr . mark oif missing counter name \"return_dropped_wan1\" comment \"implicit:return-dropped:wan1\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "to_wan1_o",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:return-path:wan1",
+      "Text": "meta mark set meta mark \u0026 0xfff00fff | 0x00004000 comment \"implicit:return-path:wan1\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_LAN.LAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_LAN.LAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eLAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_LAN.LAN.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_LAN.WAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_LAN.WAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00081000 counter name \"p_LAN.WAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_LAN.WAN.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x00081000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_LAN.WAN.untracked.log-seen\" limit rate 10/second counter name \"p_LAN.WAN.untracked.log-lines\" log group 0 prefix \"fw:LAN\u003eWAN:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_LAN.WAN.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00081000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_LAN.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00081000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_LAN.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001:match",
+      "Text": "goto rl_01J0000000000000000000F001_LAN.WAN comment \"rule:01J0000000000000000000F001:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eWAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_LAN.WAN.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F001_LAN.WAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F001/LAN\u003eWAN\" comment \"rule:01J0000000000000000000F001:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001",
+      "Text": "counter name \"c_01J0000000000000000000F001\" accept comment \"rule:01J0000000000000000000F001\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_LAN.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_LAN.DMZ.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eDMZ\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_LAN.DMZ.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_LAN.self",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_LAN.self.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_LAN.self.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_LAN.self.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_LAN.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_LAN.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_LAN.self.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc1000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_LAN.self.untracked.log-seen\" limit rate 10/second counter name \"p_LAN.self.untracked.log-lines\" log group 0 prefix \"fw:LAN\u003eself:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_LAN.self.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_LAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_LAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management-log",
+      "Text": "ct state new ct status ! confirmed  tcp dport 22 log group 65534 prefix \"i:management:LAN\u003eself\" comment \"implicit:management-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management:ssh",
+      "Text": "tcp dport 22 counter name \"p_LAN.self.management\" accept comment \"implicit:management:ssh\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management-log",
+      "Text": "ct state new ct status ! confirmed  tcp dport 443 log group 65534 prefix \"i:management:LAN\u003eself\" comment \"implicit:management-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management:web",
+      "Text": "tcp dport 443 counter name \"p_LAN.self.management\" accept comment \"implicit:management:web\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:routing-protocol",
+      "Text": "ip saddr 198.51.100.1 tcp dport 179 counter name \"p_LAN.self.routing\" accept comment \"implicit:routing-protocol\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:routing-protocol",
+      "Text": "ip6 saddr 2001:db8:ff::1 tcp dport 179 counter name \"p_LAN.self.routing\" accept comment \"implicit:routing-protocol\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dhcp-server",
+      "Text": "iifname { \"lan0\" } meta nfproto ipv4 udp sport 68 udp dport 67 counter name \"p_LAN.self.dhcp-server\" accept comment \"implicit:dhcp-server\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dhcp-server",
+      "Text": "iifname { \"lan0\" } ip6 saddr fe80::/10 udp sport 546 udp dport 547 counter name \"p_LAN.self.dhcp-server\" accept comment \"implicit:dhcp-server\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eself\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_LAN.self.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_self.LAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_self.LAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.LAN.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.LAN.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_self.LAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_self.LAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.LAN.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.LAN.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.LAN.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_self.LAN.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x0007f000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_self.LAN.untracked.log-seen\" limit rate 10/second counter name \"p_self.LAN.untracked.log-lines\" log group 0 prefix \"fw:self\u003eLAN:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_self.LAN.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.LAN.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.LAN.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:check-probe:01J0000000000000000000C001",
+      "Text": "ip daddr 198.51.100.1 icmp type echo-request counter name \"p_self.LAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C001\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:check-probe:01J0000000000000000000C002",
+      "Text": "oifname \"\" ip6 daddr fe80::/10 icmpv6 type echo-request counter name \"p_self.LAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C002\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dhcp-server",
+      "Text": "oifname { \"lan0\" } meta nfproto ipv4 udp sport 67 udp dport { 67, 68 } counter name \"p_self.LAN.dhcp-server\" accept comment \"implicit:dhcp-server\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dhcp-server",
+      "Text": "oifname { \"lan0\" } icmp type echo-request counter name \"p_self.LAN.dhcp-server\" accept comment \"implicit:dhcp-server\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dhcp-server",
+      "Text": "oifname { \"lan0\" } meta nfproto ipv6 udp sport 547 udp dport { 546, 547 } counter name \"p_self.LAN.dhcp-server\" accept comment \"implicit:dhcp-server\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003eLAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_self.LAN.default\" accept comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_WAN.LAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_WAN.LAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00081000 counter name \"p_WAN.LAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eLAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_WAN.LAN.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_WAN.WAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_WAN.WAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eWAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_WAN.WAN.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_WAN.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_WAN.DMZ.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x000c2000 counter name \"p_WAN.DMZ.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_WAN.DMZ.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x000c2000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_WAN.DMZ.untracked.log-seen\" limit rate 10/second counter name \"p_WAN.DMZ.untracked.log-lines\" log group 0 prefix \"fw:WAN\u003eDMZ:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_WAN.DMZ.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "ct state new update @pcr_WAN.DMZ_25s_1000_32_65536_v4 { ip saddr limit rate over 25/second burst 1000 packets } goto pcro_WAN.DMZ comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate-untracked",
+      "Text": "ct state new ip saddr != @pcr_WAN.DMZ_25s_1000_32_65536_v4 counter name \"p_WAN.DMZ.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "ct state new update @pcr_WAN.DMZ_25s_1000_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: limit rate over 25/second burst 1000 packets } goto pcro_WAN.DMZ comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate-untracked",
+      "Text": "ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcr_WAN.DMZ_25s_1000_64_65536_v6 counter name \"p_WAN.DMZ.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "ct state new add @pcl_WAN.DMZ_1024_32_65536_v4 { ip saddr ct count over 1024 } goto pclo_WAN.DMZ comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit-untracked",
+      "Text": "ct state new ip saddr != @pcl_WAN.DMZ_1024_32_65536_v4 counter name \"p_WAN.DMZ.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "ct state new add @pcl_WAN.DMZ_1024_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: ct count over 1024 } goto pclo_WAN.DMZ comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit-untracked",
+      "Text": "ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcl_WAN.DMZ_1024_64_65536_v6 counter name \"p_WAN.DMZ.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x000c2000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_WAN.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x000c2000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_WAN.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002:match",
+      "Text": "meta l4proto tcp th dport 443 goto rl_01J0000000000000000000F002_WAN.DMZ comment \"rule:01J0000000000000000000F002:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eDMZ\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_WAN.DMZ.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pcro_WAN.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "update @pcro_WAN.DMZ_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "update @pcro_WAN.DMZ_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "counter name \"p_WAN.DMZ.source-connection-rate\" drop comment \"implicit:source-connection-rate\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pclo_WAN.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "update @pclo_WAN.DMZ_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "update @pclo_WAN.DMZ_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "counter name \"p_WAN.DMZ.source-connection-limit\" drop comment \"implicit:source-connection-limit\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F002_WAN.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F002/WAN\u003eDMZ\" comment \"rule:01J0000000000000000000F002:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002",
+      "Text": "counter name \"c_01J0000000000000000000F002\" accept comment \"rule:01J0000000000000000000F002\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_WAN.self",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_WAN.self.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_WAN.self.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_WAN.self.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc2000 counter name \"p_WAN.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x000bf000 counter name \"p_WAN.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_WAN.self.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc2000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_WAN.self.untracked.log-seen\" limit rate 10/second counter name \"p_WAN.self.untracked.log-lines\" log group 0 prefix \"fw:WAN\u003eself:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_WAN.self.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "ct state new update @pcr_WAN.self_25s_1000_32_65536_v4 { ip saddr limit rate over 25/second burst 1000 packets } goto pcro_WAN.self comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate-untracked",
+      "Text": "ct state new ip saddr != @pcr_WAN.self_25s_1000_32_65536_v4 counter name \"p_WAN.self.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "ct state new update @pcr_WAN.self_25s_1000_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: limit rate over 25/second burst 1000 packets } goto pcro_WAN.self comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate-untracked",
+      "Text": "ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcr_WAN.self_25s_1000_64_65536_v6 counter name \"p_WAN.self.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "ct state new add @pcl_WAN.self_1024_32_65536_v4 { ip saddr ct count over 1024 } goto pclo_WAN.self comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit-untracked",
+      "Text": "ct state new ip saddr != @pcl_WAN.self_1024_32_65536_v4 counter name \"p_WAN.self.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "ct state new add @pcl_WAN.self_1024_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: ct count over 1024 } goto pclo_WAN.self comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit-untracked",
+      "Text": "ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcl_WAN.self_1024_64_65536_v6 counter name \"p_WAN.self.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc2000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_WAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc2000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_WAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:routing-protocol",
+      "Text": "ip saddr 198.51.100.1 tcp dport 179 counter name \"p_WAN.self.routing\" accept comment \"implicit:routing-protocol\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:routing-protocol",
+      "Text": "ip6 saddr 2001:db8:ff::1 tcp dport 179 counter name \"p_WAN.self.routing\" accept comment \"implicit:routing-protocol\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F003:match",
+      "Text": "meta nfproto ipv6 meta l4proto icmpv6 goto rl_01J0000000000000000000F003_WAN.self_6 comment \"rule:01J0000000000000000000F003:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eself\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_WAN.self.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pcro_WAN.self",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "update @pcro_WAN.self_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "update @pcro_WAN.self_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-rate\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-rate",
+      "Text": "counter name \"p_WAN.self.source-connection-rate\" drop comment \"implicit:source-connection-rate\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pclo_WAN.self",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "update @pclo_WAN.self_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "update @pclo_WAN.self_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-limit\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:source-connection-limit",
+      "Text": "counter name \"p_WAN.self.source-connection-limit\" drop comment \"implicit:source-connection-limit\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F003_WAN.self_6",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F003:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F003/WAN\u003eself\" comment \"rule:01J0000000000000000000F003:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F003",
+      "Text": "counter name \"c_01J0000000000000000000F003\" accept comment \"rule:01J0000000000000000000F003\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_self.WAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_self.WAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.WAN.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.WAN.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x000bf000 counter name \"p_self.WAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc2000 counter name \"p_self.WAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.WAN.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.WAN.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.WAN.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_self.WAN.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x000bf000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_self.WAN.untracked.log-seen\" limit rate 10/second counter name \"p_self.WAN.untracked.log-lines\" log group 0 prefix \"fw:self\u003eWAN:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_self.WAN.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x000bf000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x000bf000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:check-probe:01J0000000000000000000C001",
+      "Text": "ip daddr 198.51.100.1 icmp type echo-request counter name \"p_self.WAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C001\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:check-probe:01J0000000000000000000C002",
+      "Text": "oifname \"\" ip6 daddr fe80::/10 icmpv6 type echo-request counter name \"p_self.WAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C002\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003eWAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_self.WAN.default\" accept comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_DMZ.LAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_DMZ.LAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eLAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_DMZ.LAN.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_DMZ.WAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_DMZ.WAN.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x000c2000 counter name \"p_DMZ.WAN.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eWAN\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_DMZ.WAN.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_DMZ.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_DMZ.DMZ.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eDMZ\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_DMZ.DMZ.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_DMZ.self",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_DMZ.self.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_DMZ.self.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_DMZ.self.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc3000 counter name \"p_DMZ.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x000ff000 counter name \"p_DMZ.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_DMZ.self.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc3000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_DMZ.self.untracked.log-seen\" limit rate 10/second counter name \"p_DMZ.self.untracked.log-lines\" log group 0 prefix \"fw:DMZ\u003eself:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_DMZ.self.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc3000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_DMZ.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc3000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_DMZ.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:routing-protocol",
+      "Text": "ip saddr 198.51.100.1 tcp dport 179 counter name \"p_DMZ.self.routing\" accept comment \"implicit:routing-protocol\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:routing-protocol",
+      "Text": "ip6 saddr 2001:db8:ff::1 tcp dport 179 counter name \"p_DMZ.self.routing\" accept comment \"implicit:routing-protocol\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eself\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_DMZ.self.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_self.DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_self.DMZ.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.DMZ.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.DMZ.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x000ff000 counter name \"p_self.DMZ.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc3000 counter name \"p_self.DMZ.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.DMZ.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.DMZ.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.DMZ.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_self.DMZ.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x000ff000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_self.DMZ.untracked.log-seen\" limit rate 10/second counter name \"p_self.DMZ.untracked.log-lines\" log group 0 prefix \"fw:self\u003eDMZ:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_self.DMZ.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x000ff000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x000ff000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:check-probe:01J0000000000000000000C001",
+      "Text": "ip daddr 198.51.100.1 icmp type echo-request counter name \"p_self.DMZ.check\" accept comment \"implicit:check-probe:01J0000000000000000000C001\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:check-probe:01J0000000000000000000C002",
+      "Text": "oifname \"\" ip6 daddr fe80::/10 icmpv6 type echo-request counter name \"p_self.DMZ.check\" accept comment \"implicit:check-probe:01J0000000000000000000C002\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003eDMZ\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_self.DMZ.default\" accept comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "type filter hook postrouting priority 101;",
+    "Name": "wan_guard",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:wan-guard:wan0",
+      "Text": "oifname { \"wan1\" } ip saddr { 203.0.113.64/27 } counter name \"wan_guard_wan0\" drop comment \"implicit:wan-guard:wan0\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:wan-guard:wan0",
+      "Text": "oifname { \"wan1\" } ip6 saddr { 2001:db8:600::/48 } counter name \"wan_guard_wan0\" drop comment \"implicit:wan-guard:wan0\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:wan-guard:wan1",
+      "Text": "oifname { \"wan0\" } ip saddr { 203.0.113.96/27 } counter name \"wan_guard_wan1\" drop comment \"implicit:wan-guard:wan1\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_connlog",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:connlog:deny",
+      "Text": "counter name \"helper_connlog.deny\" drop comment \"implicit:helper:connlog:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_capture",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:capture:deny",
+      "Text": "counter name \"helper_capture.deny\" drop comment \"implicit:helper:capture:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_web",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:web:reply",
+      "Text": "ct state established,related return comment \"implicit:helper:web:reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:web:deny",
+      "Text": "counter name \"helper_web.deny\" drop comment \"implicit:helper:web:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_login",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:login:deny",
+      "Text": "counter name \"helper_login.deny\" drop comment \"implicit:helper:login:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_pairing",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:pairing:deny",
+      "Text": "counter name \"helper_pairing.deny\" drop comment \"implicit:helper:pairing:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "tool",
+    "Rules": []
+   },
+   {
+    "Base": "",
+    "Name": "from_LAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "oifname vmap { \"lan0\" : jump pair_LAN.LAN, \"lan0.20\" : jump pair_LAN.LAN, \"wan0\" : jump pair_LAN.WAN, \"wan1\" : jump pair_LAN.WAN, \"dmz0\" : jump pair_LAN.DMZ, \"tun0\" : jump pair_LAN.DMZ } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_from_LAN.log-seen\" limit rate 10/second counter name \"p_unzoned_from_LAN.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_from_LAN\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "from_WAN",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "oifname vmap { \"lan0\" : jump pair_WAN.LAN, \"lan0.20\" : jump pair_WAN.LAN, \"wan0\" : jump pair_WAN.WAN, \"wan1\" : jump pair_WAN.WAN, \"dmz0\" : jump pair_WAN.DMZ, \"tun0\" : jump pair_WAN.DMZ } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_from_WAN.log-seen\" limit rate 10/second counter name \"p_unzoned_from_WAN.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_from_WAN\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "from_DMZ",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "oifname vmap { \"lan0\" : jump pair_DMZ.LAN, \"lan0.20\" : jump pair_DMZ.LAN, \"wan0\" : jump pair_DMZ.WAN, \"wan1\" : jump pair_DMZ.WAN, \"dmz0\" : jump pair_DMZ.DMZ, \"tun0\" : jump pair_DMZ.DMZ } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_from_DMZ.log-seen\" limit rate 10/second counter name \"p_unzoned_from_DMZ.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_from_DMZ\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   }
+  ],
+  "Counters": [
+   "c_01J0000000000000000000F001",
+   "c_01J0000000000000000000F002",
+   "c_01J0000000000000000000F003",
+   "c_01J0000000000000000000T001",
+   "helper_capture.deny",
+   "helper_connlog.deny",
+   "helper_login.deny",
+   "helper_pairing.deny",
+   "helper_web.deny",
+   "p_DMZ.DMZ.default",
+   "p_DMZ.DMZ.in",
+   "p_DMZ.LAN.default",
+   "p_DMZ.LAN.in",
+   "p_DMZ.WAN.default",
+   "p_DMZ.WAN.established",
+   "p_DMZ.WAN.in",
+   "p_DMZ.self.default",
+   "p_DMZ.self.established",
+   "p_DMZ.self.icmp-errors",
+   "p_DMZ.self.in",
+   "p_DMZ.self.invalid",
+   "p_DMZ.self.mld",
+   "p_DMZ.self.nd",
+   "p_DMZ.self.routing",
+   "p_DMZ.self.untracked",
+   "p_DMZ.self.untracked.log-lines",
+   "p_DMZ.self.untracked.log-seen",
+   "p_LAN.DMZ.default",
+   "p_LAN.DMZ.in",
+   "p_LAN.LAN.default",
+   "p_LAN.LAN.in",
+   "p_LAN.WAN.default",
+   "p_LAN.WAN.established",
+   "p_LAN.WAN.icmp-errors",
+   "p_LAN.WAN.in",
+   "p_LAN.WAN.invalid",
+   "p_LAN.WAN.untracked",
+   "p_LAN.WAN.untracked.log-lines",
+   "p_LAN.WAN.untracked.log-seen",
+   "p_LAN.self.default",
+   "p_LAN.self.dhcp-server",
+   "p_LAN.self.established",
+   "p_LAN.self.icmp-errors",
+   "p_LAN.self.in",
+   "p_LAN.self.invalid",
+   "p_LAN.self.management",
+   "p_LAN.self.mld",
+   "p_LAN.self.nd",
+   "p_LAN.self.routing",
+   "p_LAN.self.untracked",
+   "p_LAN.self.untracked.log-lines",
+   "p_LAN.self.untracked.log-seen",
+   "p_WAN.DMZ.default",
+   "p_WAN.DMZ.established",
+   "p_WAN.DMZ.icmp-errors",
+   "p_WAN.DMZ.in",
+   "p_WAN.DMZ.invalid",
+   "p_WAN.DMZ.source-connection-limit",
+   "p_WAN.DMZ.source-connection-limit-untracked",
+   "p_WAN.DMZ.source-connection-rate",
+   "p_WAN.DMZ.source-connection-rate-untracked",
+   "p_WAN.DMZ.untracked",
+   "p_WAN.DMZ.untracked.log-lines",
+   "p_WAN.DMZ.untracked.log-seen",
+   "p_WAN.LAN.default",
+   "p_WAN.LAN.established",
+   "p_WAN.LAN.in",
+   "p_WAN.WAN.default",
+   "p_WAN.WAN.in",
+   "p_WAN.self.default",
+   "p_WAN.self.established",
+   "p_WAN.self.icmp-errors",
+   "p_WAN.self.in",
+   "p_WAN.self.invalid",
+   "p_WAN.self.mld",
+   "p_WAN.self.nd",
+   "p_WAN.self.routing",
+   "p_WAN.self.source-connection-limit",
+   "p_WAN.self.source-connection-limit-untracked",
+   "p_WAN.self.source-connection-rate",
+   "p_WAN.self.source-connection-rate-untracked",
+   "p_WAN.self.untracked",
+   "p_WAN.self.untracked.log-lines",
+   "p_WAN.self.untracked.log-seen",
+   "p_self.DMZ.check",
+   "p_self.DMZ.default",
+   "p_self.DMZ.established",
+   "p_self.DMZ.icmp-errors",
+   "p_self.DMZ.in",
+   "p_self.DMZ.invalid",
+   "p_self.DMZ.mld",
+   "p_self.DMZ.nd",
+   "p_self.DMZ.reject-reply",
+   "p_self.DMZ.untracked",
+   "p_self.DMZ.untracked.log-lines",
+   "p_self.DMZ.untracked.log-seen",
+   "p_self.LAN.check",
+   "p_self.LAN.default",
+   "p_self.LAN.dhcp-server",
+   "p_self.LAN.established",
+   "p_self.LAN.icmp-errors",
+   "p_self.LAN.in",
+   "p_self.LAN.invalid",
+   "p_self.LAN.mld",
+   "p_self.LAN.nd",
+   "p_self.LAN.reject-reply",
+   "p_self.LAN.untracked",
+   "p_self.LAN.untracked.log-lines",
+   "p_self.LAN.untracked.log-seen",
+   "p_self.WAN.check",
+   "p_self.WAN.default",
+   "p_self.WAN.established",
+   "p_self.WAN.icmp-errors",
+   "p_self.WAN.in",
+   "p_self.WAN.invalid",
+   "p_self.WAN.mld",
+   "p_self.WAN.nd",
+   "p_self.WAN.reject-reply",
+   "p_self.WAN.untracked",
+   "p_self.WAN.untracked.log-lines",
+   "p_self.WAN.untracked.log-seen",
+   "p_unzoned_forward",
+   "p_unzoned_forward.log-lines",
+   "p_unzoned_forward.log-seen",
+   "p_unzoned_from_DMZ",
+   "p_unzoned_from_DMZ.log-lines",
+   "p_unzoned_from_DMZ.log-seen",
+   "p_unzoned_from_LAN",
+   "p_unzoned_from_LAN.log-lines",
+   "p_unzoned_from_LAN.log-seen",
+   "p_unzoned_from_WAN",
+   "p_unzoned_from_WAN.log-lines",
+   "p_unzoned_from_WAN.log-seen",
+   "p_unzoned_input",
+   "p_unzoned_input.log-lines",
+   "p_unzoned_input.log-seen",
+   "p_unzoned_output",
+   "p_unzoned_output.log-lines",
+   "p_unzoned_output.log-seen",
+   "return_dropped_wan0",
+   "return_dropped_wan1",
+   "wan_guard_wan0",
+   "wan_guard_wan1"
+  ],
+  "Expansions": {
+   "01J0000000000000000000F001": 1,
+   "01J0000000000000000000F002": 1,
+   "01J0000000000000000000F003": 1,
+   "01J0000000000000000000T001": 1
+  },
+  "FTCounter": true,
+  "FTPriority": 0,
+  "Flowtable": [],
+  "Helpers": {},
+  "Implicit": {
+   "DMZ\u003eDMZ": 3,
+   "DMZ\u003eLAN": 3,
+   "DMZ\u003eWAN": 4,
+   "DMZ\u003eself": 15,
+   "LAN\u003eDMZ": 3,
+   "LAN\u003eLAN": 3,
+   "LAN\u003eWAN": 10,
+   "LAN\u003eself": 19,
+   "WAN\u003eDMZ": 18,
+   "WAN\u003eLAN": 4,
+   "WAN\u003eWAN": 3,
+   "WAN\u003eself": 23,
+   "self\u003eDMZ": 18,
+   "self\u003eLAN": 21,
+   "self\u003eWAN": 18
+  },
+  "LimitRefused": {},
+  "Log": {
+   "DDMZ\u003eDMZ": {
+    "Both": false,
+    "From": "DMZ",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "DMZ",
+    "Verdict": "dropped"
+   },
+   "DDMZ\u003eLAN": {
+    "Both": false,
+    "From": "DMZ",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "LAN",
+    "Verdict": "dropped"
+   },
+   "DDMZ\u003eWAN": {
+    "Both": false,
+    "From": "DMZ",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "WAN",
+    "Verdict": "dropped"
+   },
+   "DDMZ\u003eself": {
+    "Both": false,
+    "From": "DMZ",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "self",
+    "Verdict": "dropped"
+   },
+   "DLAN\u003eDMZ": {
+    "Both": false,
+    "From": "LAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "DMZ",
+    "Verdict": "dropped"
+   },
+   "DLAN\u003eLAN": {
+    "Both": false,
+    "From": "LAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "LAN",
+    "Verdict": "dropped"
+   },
+   "DLAN\u003eWAN": {
+    "Both": false,
+    "From": "LAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "WAN",
+    "Verdict": "dropped"
+   },
+   "DLAN\u003eself": {
+    "Both": false,
+    "From": "LAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "self",
+    "Verdict": "dropped"
+   },
+   "DWAN\u003eDMZ": {
+    "Both": false,
+    "From": "WAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "DMZ",
+    "Verdict": "dropped"
+   },
+   "DWAN\u003eLAN": {
+    "Both": false,
+    "From": "WAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "LAN",
+    "Verdict": "dropped"
+   },
+   "DWAN\u003eWAN": {
+    "Both": false,
+    "From": "WAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "WAN",
+    "Verdict": "dropped"
+   },
+   "DWAN\u003eself": {
+    "Both": false,
+    "From": "WAN",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "self",
+    "Verdict": "dropped"
+   },
+   "Dself\u003eDMZ": {
+    "Both": false,
+    "From": "self",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-accept",
+    "RowID": "",
+    "To": "DMZ",
+    "Verdict": "accepted"
+   },
+   "Dself\u003eLAN": {
+    "Both": false,
+    "From": "self",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-accept",
+    "RowID": "",
+    "To": "LAN",
+    "Verdict": "accepted"
+   },
+   "Dself\u003eWAN": {
+    "Both": false,
+    "From": "self",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-accept",
+    "RowID": "",
+    "To": "WAN",
+    "Verdict": "accepted"
+   },
+   "i:management:LAN\u003eself": {
+    "Both": false,
+    "From": "LAN",
+    "Kind": "implicit",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "management",
+    "RowID": "",
+    "To": "self",
+    "Verdict": "accepted"
+   },
+   "r01J0000000000000000000F001/LAN\u003eWAN": {
+    "Both": false,
+    "From": "LAN",
+    "Kind": "rule",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "lan-out",
+    "RowID": "01J0000000000000000000F001",
+    "To": "WAN",
+    "Verdict": "accepted"
+   },
+   "r01J0000000000000000000F002/WAN\u003eDMZ": {
+    "Both": false,
+    "From": "WAN",
+    "Kind": "rule",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "dmz-web",
+    "RowID": "01J0000000000000000000F002",
+    "To": "DMZ",
+    "Verdict": "accepted"
+   },
+   "r01J0000000000000000000F003/WAN\u003eself": {
+    "Both": false,
+    "From": "WAN",
+    "Kind": "rule",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "ping-self",
+    "RowID": "01J0000000000000000000F003",
+    "To": "self",
+    "Verdict": "accepted"
+   },
+   "s01J0000000000000000000T001": {
+    "Both": false,
+    "From": "",
+    "Kind": "snat",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "masq",
+    "RowID": "01J0000000000000000000T001",
+    "To": "",
+    "Verdict": ""
+   }
+  },
+  "NPTProxy": [],
+  "Notes": [],
+  "PairMarks": {
+   "pair_DMZ.DMZ": 798720,
+   "pair_DMZ.LAN": 274432,
+   "pair_DMZ.WAN": 536576,
+   "pair_DMZ.self": 16527360,
+   "pair_LAN.DMZ": 790528,
+   "pair_LAN.LAN": 266240,
+   "pair_LAN.WAN": 528384,
+   "pair_LAN.self": 16519168,
+   "pair_WAN.DMZ": 794624,
+   "pair_WAN.LAN": 270336,
+   "pair_WAN.WAN": 532480,
+   "pair_WAN.self": 16523264,
+   "pair_self.DMZ": 1044480,
+   "pair_self.LAN": 520192,
+   "pair_self.WAN": 782336
+  },
+  "PairRules": {
+   "DMZ\u003eself": 0,
+   "LAN\u003eWAN": 1,
+   "LAN\u003eself": 0,
+   "WAN\u003eDMZ": 1,
+   "WAN\u003eself": 1,
+   "self\u003eDMZ": 0,
+   "self\u003eLAN": 0,
+   "self\u003eWAN": 0
+  },
+  "RowFamily": {
+   "01J0000000000000000000F001": "both",
+   "01J0000000000000000000F002": "both",
+   "01J0000000000000000000F003": "ipv6"
+  },
+  "RowPairs": {
+   "01J0000000000000000000F001": [
+    "LAN\u003eWAN"
+   ],
+   "01J0000000000000000000F002": [
+    "WAN\u003eDMZ"
+   ],
+   "01J0000000000000000000F003": [
+    "WAN\u003eself"
+   ]
+  },
+  "Sets": [
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic",
+    "Name": "pcl_WAN.DMZ_1024_32_65536_v4",
+    "Size": 65536,
+    "Timeout": "",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic",
+    "Name": "pcl_WAN.DMZ_1024_64_65536_v6",
+    "Size": 65536,
+    "Timeout": "",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic",
+    "Name": "pcl_WAN.self_1024_32_65536_v4",
+    "Size": 65536,
+    "Timeout": "",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic",
+    "Name": "pcl_WAN.self_1024_64_65536_v6",
+    "Size": 65536,
+    "Timeout": "",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pclo_WAN.DMZ_v4",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pclo_WAN.DMZ_v6",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pclo_WAN.self_v4",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pclo_WAN.self_v6",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcr_WAN.DMZ_25s_1000_32_65536_v4",
+    "Size": 65536,
+    "Timeout": "60s",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcr_WAN.DMZ_25s_1000_64_65536_v6",
+    "Size": 65536,
+    "Timeout": "60s",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcr_WAN.self_25s_1000_32_65536_v4",
+    "Size": 65536,
+    "Timeout": "60s",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcr_WAN.self_25s_1000_64_65536_v6",
+    "Size": 65536,
+    "Timeout": "60s",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcro_WAN.DMZ_v4",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcro_WAN.DMZ_v6",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcro_WAN.self_v4",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv4_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": true,
+    "Elements": [],
+    "Family": 0,
+    "Flags": "dynamic, timeout",
+    "Name": "pcro_WAN.self_v6",
+    "Size": 4096,
+    "Timeout": "60s",
+    "Type": "ipv6_addr"
+   },
+   {
+    "Alias": "",
+    "Dyn": false,
+    "Elements": [
+     "\"dmz0\"",
+     "\"tun0\""
+    ],
+    "Family": 0,
+    "Flags": "",
+    "Name": "z_DMZ",
+    "Size": 0,
+    "Timeout": "",
+    "Type": "ifname"
+   },
+   {
+    "Alias": "",
+    "Dyn": false,
+    "Elements": [
+     "\"lan0\"",
+     "\"lan0.20\""
+    ],
+    "Family": 0,
+    "Flags": "",
+    "Name": "z_LAN",
+    "Size": 0,
+    "Timeout": "",
+    "Type": "ifname"
+   },
+   {
+    "Alias": "",
+    "Dyn": false,
+    "Elements": [
+     "\"wan0\"",
+     "\"wan1\""
+    ],
+    "Family": 0,
+    "Flags": "",
+    "Name": "z_WAN",
+    "Size": 0,
+    "Timeout": "",
+    "Type": "ifname"
+   }
+  ],
+  "TZOffset": 0,
+  "TimeRows": false,
+  "Timeouts": {},
+  "Unresolved": {},
+  "ZoneIfs": {
+   "DMZ": [
+    "dmz0",
+    "tun0"
+   ],
+   "LAN": [
+    "lan0",
+    "lan0.20"
+   ],
+   "WAN": [
+    "wan0",
+    "wan1"
+   ]
+  },
+  "ZoneNums": {
+   "DMZ": 3,
+   "LAN": 1,
+   "WAN": 2,
+   "self": 63
+  }
+ },
+ "SetSizeWarn": 1000000,
+ "Text": [
+  "add table inet flintwall",
+  "add set inet flintwall pcl_WAN.DMZ_1024_32_65536_v4 { type ipv4_addr; flags dynamic; size 65536; }",
+  "add set inet flintwall pcl_WAN.DMZ_1024_64_65536_v6 { type ipv6_addr; flags dynamic; size 65536; }",
+  "add set inet flintwall pcl_WAN.self_1024_32_65536_v4 { type ipv4_addr; flags dynamic; size 65536; }",
+  "add set inet flintwall pcl_WAN.self_1024_64_65536_v6 { type ipv6_addr; flags dynamic; size 65536; }",
+  "add set inet flintwall pclo_WAN.DMZ_v4 { type ipv4_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pclo_WAN.DMZ_v6 { type ipv6_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pclo_WAN.self_v4 { type ipv4_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pclo_WAN.self_v6 { type ipv6_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pcr_WAN.DMZ_25s_1000_32_65536_v4 { type ipv4_addr; flags dynamic, timeout; size 65536; timeout 60s; }",
+  "add set inet flintwall pcr_WAN.DMZ_25s_1000_64_65536_v6 { type ipv6_addr; flags dynamic, timeout; size 65536; timeout 60s; }",
+  "add set inet flintwall pcr_WAN.self_25s_1000_32_65536_v4 { type ipv4_addr; flags dynamic, timeout; size 65536; timeout 60s; }",
+  "add set inet flintwall pcr_WAN.self_25s_1000_64_65536_v6 { type ipv6_addr; flags dynamic, timeout; size 65536; timeout 60s; }",
+  "add set inet flintwall pcro_WAN.DMZ_v4 { type ipv4_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pcro_WAN.DMZ_v6 { type ipv6_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pcro_WAN.self_v4 { type ipv4_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall pcro_WAN.self_v6 { type ipv6_addr; flags dynamic, timeout; size 4096; timeout 60s; }",
+  "add set inet flintwall z_DMZ { type ifname; }",
+  "flush set inet flintwall z_DMZ",
+  "add element inet flintwall z_DMZ { \"dmz0\", \"tun0\" }",
+  "add set inet flintwall z_LAN { type ifname; }",
+  "flush set inet flintwall z_LAN",
+  "add element inet flintwall z_LAN { \"lan0\", \"lan0.20\" }",
+  "add set inet flintwall z_WAN { type ifname; }",
+  "flush set inet flintwall z_WAN",
+  "add element inet flintwall z_WAN { \"wan0\", \"wan1\" }",
+  "add counter inet flintwall c_01J0000000000000000000F001",
+  "add counter inet flintwall c_01J0000000000000000000F002",
+  "add counter inet flintwall c_01J0000000000000000000F003",
+  "add counter inet flintwall c_01J0000000000000000000T001",
+  "add counter inet flintwall helper_capture.deny",
+  "add counter inet flintwall helper_connlog.deny",
+  "add counter inet flintwall helper_login.deny",
+  "add counter inet flintwall helper_pairing.deny",
+  "add counter inet flintwall helper_web.deny",
+  "add counter inet flintwall p_DMZ.DMZ.default",
+  "add counter inet flintwall p_DMZ.DMZ.in",
+  "add counter inet flintwall p_DMZ.LAN.default",
+  "add counter inet flintwall p_DMZ.LAN.in",
+  "add counter inet flintwall p_DMZ.WAN.default",
+  "add counter inet flintwall p_DMZ.WAN.established",
+  "add counter inet flintwall p_DMZ.WAN.in",
+  "add counter inet flintwall p_DMZ.self.default",
+  "add counter inet flintwall p_DMZ.self.established",
+  "add counter inet flintwall p_DMZ.self.icmp-errors",
+  "add counter inet flintwall p_DMZ.self.in",
+  "add counter inet flintwall p_DMZ.self.invalid",
+  "add counter inet flintwall p_DMZ.self.mld",
+  "add counter inet flintwall p_DMZ.self.nd",
+  "add counter inet flintwall p_DMZ.self.routing",
+  "add counter inet flintwall p_DMZ.self.untracked",
+  "add counter inet flintwall p_DMZ.self.untracked.log-lines",
+  "add counter inet flintwall p_DMZ.self.untracked.log-seen",
+  "add counter inet flintwall p_LAN.DMZ.default",
+  "add counter inet flintwall p_LAN.DMZ.in",
+  "add counter inet flintwall p_LAN.LAN.default",
+  "add counter inet flintwall p_LAN.LAN.in",
+  "add counter inet flintwall p_LAN.WAN.default",
+  "add counter inet flintwall p_LAN.WAN.established",
+  "add counter inet flintwall p_LAN.WAN.icmp-errors",
+  "add counter inet flintwall p_LAN.WAN.in",
+  "add counter inet flintwall p_LAN.WAN.invalid",
+  "add counter inet flintwall p_LAN.WAN.untracked",
+  "add counter inet flintwall p_LAN.WAN.untracked.log-lines",
+  "add counter inet flintwall p_LAN.WAN.untracked.log-seen",
+  "add counter inet flintwall p_LAN.self.default",
+  "add counter inet flintwall p_LAN.self.dhcp-server",
+  "add counter inet flintwall p_LAN.self.established",
+  "add counter inet flintwall p_LAN.self.icmp-errors",
+  "add counter inet flintwall p_LAN.self.in",
+  "add counter inet flintwall p_LAN.self.invalid",
+  "add counter inet flintwall p_LAN.self.management",
+  "add counter inet flintwall p_LAN.self.mld",
+  "add counter inet flintwall p_LAN.self.nd",
+  "add counter inet flintwall p_LAN.self.routing",
+  "add counter inet flintwall p_LAN.self.untracked",
+  "add counter inet flintwall p_LAN.self.untracked.log-lines",
+  "add counter inet flintwall p_LAN.self.untracked.log-seen",
+  "add counter inet flintwall p_WAN.DMZ.default",
+  "add counter inet flintwall p_WAN.DMZ.established",
+  "add counter inet flintwall p_WAN.DMZ.icmp-errors",
+  "add counter inet flintwall p_WAN.DMZ.in",
+  "add counter inet flintwall p_WAN.DMZ.invalid",
+  "add counter inet flintwall p_WAN.DMZ.source-connection-limit",
+  "add counter inet flintwall p_WAN.DMZ.source-connection-limit-untracked",
+  "add counter inet flintwall p_WAN.DMZ.source-connection-rate",
+  "add counter inet flintwall p_WAN.DMZ.source-connection-rate-untracked",
+  "add counter inet flintwall p_WAN.DMZ.untracked",
+  "add counter inet flintwall p_WAN.DMZ.untracked.log-lines",
+  "add counter inet flintwall p_WAN.DMZ.untracked.log-seen",
+  "add counter inet flintwall p_WAN.LAN.default",
+  "add counter inet flintwall p_WAN.LAN.established",
+  "add counter inet flintwall p_WAN.LAN.in",
+  "add counter inet flintwall p_WAN.WAN.default",
+  "add counter inet flintwall p_WAN.WAN.in",
+  "add counter inet flintwall p_WAN.self.default",
+  "add counter inet flintwall p_WAN.self.established",
+  "add counter inet flintwall p_WAN.self.icmp-errors",
+  "add counter inet flintwall p_WAN.self.in",
+  "add counter inet flintwall p_WAN.self.invalid",
+  "add counter inet flintwall p_WAN.self.mld",
+  "add counter inet flintwall p_WAN.self.nd",
+  "add counter inet flintwall p_WAN.self.routing",
+  "add counter inet flintwall p_WAN.self.source-connection-limit",
+  "add counter inet flintwall p_WAN.self.source-connection-limit-untracked",
+  "add counter inet flintwall p_WAN.self.source-connection-rate",
+  "add counter inet flintwall p_WAN.self.source-connection-rate-untracked",
+  "add counter inet flintwall p_WAN.self.untracked",
+  "add counter inet flintwall p_WAN.self.untracked.log-lines",
+  "add counter inet flintwall p_WAN.self.untracked.log-seen",
+  "add counter inet flintwall p_self.DMZ.check",
+  "add counter inet flintwall p_self.DMZ.default",
+  "add counter inet flintwall p_self.DMZ.established",
+  "add counter inet flintwall p_self.DMZ.icmp-errors",
+  "add counter inet flintwall p_self.DMZ.in",
+  "add counter inet flintwall p_self.DMZ.invalid",
+  "add counter inet flintwall p_self.DMZ.mld",
+  "add counter inet flintwall p_self.DMZ.nd",
+  "add counter inet flintwall p_self.DMZ.reject-reply",
+  "add counter inet flintwall p_self.DMZ.untracked",
+  "add counter inet flintwall p_self.DMZ.untracked.log-lines",
+  "add counter inet flintwall p_self.DMZ.untracked.log-seen",
+  "add counter inet flintwall p_self.LAN.check",
+  "add counter inet flintwall p_self.LAN.default",
+  "add counter inet flintwall p_self.LAN.dhcp-server",
+  "add counter inet flintwall p_self.LAN.established",
+  "add counter inet flintwall p_self.LAN.icmp-errors",
+  "add counter inet flintwall p_self.LAN.in",
+  "add counter inet flintwall p_self.LAN.invalid",
+  "add counter inet flintwall p_self.LAN.mld",
+  "add counter inet flintwall p_self.LAN.nd",
+  "add counter inet flintwall p_self.LAN.reject-reply",
+  "add counter inet flintwall p_self.LAN.untracked",
+  "add counter inet flintwall p_self.LAN.untracked.log-lines",
+  "add counter inet flintwall p_self.LAN.untracked.log-seen",
+  "add counter inet flintwall p_self.WAN.check",
+  "add counter inet flintwall p_self.WAN.default",
+  "add counter inet flintwall p_self.WAN.established",
+  "add counter inet flintwall p_self.WAN.icmp-errors",
+  "add counter inet flintwall p_self.WAN.in",
+  "add counter inet flintwall p_self.WAN.invalid",
+  "add counter inet flintwall p_self.WAN.mld",
+  "add counter inet flintwall p_self.WAN.nd",
+  "add counter inet flintwall p_self.WAN.reject-reply",
+  "add counter inet flintwall p_self.WAN.untracked",
+  "add counter inet flintwall p_self.WAN.untracked.log-lines",
+  "add counter inet flintwall p_self.WAN.untracked.log-seen",
+  "add counter inet flintwall p_unzoned_forward",
+  "add counter inet flintwall p_unzoned_forward.log-lines",
+  "add counter inet flintwall p_unzoned_forward.log-seen",
+  "add counter inet flintwall p_unzoned_from_DMZ",
+  "add counter inet flintwall p_unzoned_from_DMZ.log-lines",
+  "add counter inet flintwall p_unzoned_from_DMZ.log-seen",
+  "add counter inet flintwall p_unzoned_from_LAN",
+  "add counter inet flintwall p_unzoned_from_LAN.log-lines",
+  "add counter inet flintwall p_unzoned_from_LAN.log-seen",
+  "add counter inet flintwall p_unzoned_from_WAN",
+  "add counter inet flintwall p_unzoned_from_WAN.log-lines",
+  "add counter inet flintwall p_unzoned_from_WAN.log-seen",
+  "add counter inet flintwall p_unzoned_input",
+  "add counter inet flintwall p_unzoned_input.log-lines",
+  "add counter inet flintwall p_unzoned_input.log-seen",
+  "add counter inet flintwall p_unzoned_output",
+  "add counter inet flintwall p_unzoned_output.log-lines",
+  "add counter inet flintwall p_unzoned_output.log-seen",
+  "add counter inet flintwall return_dropped_wan0",
+  "add counter inet flintwall return_dropped_wan1",
+  "add counter inet flintwall wan_guard_wan0",
+  "add counter inet flintwall wan_guard_wan1",
+  "add chain inet flintwall mangle_pre { type filter hook prerouting priority mangle; }",
+  "add chain inet flintwall nat_pre { type nat hook prerouting priority dstnat; }",
+  "add chain inet flintwall input { type filter hook input priority filter; policy drop; }",
+  "add chain inet flintwall forward { type filter hook forward priority filter; policy drop; }",
+  "add chain inet flintwall mangle_out { type route hook output priority mangle; }",
+  "add chain inet flintwall output { type filter hook output priority filter; policy drop; }",
+  "add chain inet flintwall nat_post { type nat hook postrouting priority srcnat; }",
+  "add chain inet flintwall to_wan0",
+  "add chain inet flintwall to_wan0_o",
+  "add chain inet flintwall to_wan1",
+  "add chain inet flintwall to_wan1_o",
+  "add chain inet flintwall pair_LAN.LAN",
+  "add chain inet flintwall pair_LAN.WAN",
+  "add chain inet flintwall rl_01J0000000000000000000F001_LAN.WAN",
+  "add chain inet flintwall pair_LAN.DMZ",
+  "add chain inet flintwall pair_LAN.self",
+  "add chain inet flintwall pair_self.LAN",
+  "add chain inet flintwall pair_WAN.LAN",
+  "add chain inet flintwall pair_WAN.WAN",
+  "add chain inet flintwall pair_WAN.DMZ",
+  "add chain inet flintwall pcro_WAN.DMZ",
+  "add chain inet flintwall pclo_WAN.DMZ",
+  "add chain inet flintwall rl_01J0000000000000000000F002_WAN.DMZ",
+  "add chain inet flintwall pair_WAN.self",
+  "add chain inet flintwall pcro_WAN.self",
+  "add chain inet flintwall pclo_WAN.self",
+  "add chain inet flintwall rl_01J0000000000000000000F003_WAN.self_6",
+  "add chain inet flintwall pair_self.WAN",
+  "add chain inet flintwall pair_DMZ.LAN",
+  "add chain inet flintwall pair_DMZ.WAN",
+  "add chain inet flintwall pair_DMZ.DMZ",
+  "add chain inet flintwall pair_DMZ.self",
+  "add chain inet flintwall pair_self.DMZ",
+  "add chain inet flintwall wan_guard { type filter hook postrouting priority 101; }",
+  "add chain inet flintwall helper_connlog",
+  "add chain inet flintwall helper_capture",
+  "add chain inet flintwall helper_web",
+  "add chain inet flintwall helper_login",
+  "add chain inet flintwall helper_pairing",
+  "add chain inet flintwall tool",
+  "add chain inet flintwall from_LAN",
+  "add chain inet flintwall from_WAN",
+  "add chain inet flintwall from_DMZ",
+  "flush chain inet flintwall mangle_pre",
+  "add rule inet flintwall mangle_pre ct state new iifname \"wan0\" ct mark set ct mark \u0026 0xe0ffffff | 0x01000000 comment \"implicit:return-path:wan0\"",
+  "add rule inet flintwall mangle_pre ct state new iifname \"wan1\" ct mark set ct mark \u0026 0xe0ffffff | 0x02000000 comment \"implicit:return-path:wan1\"",
+  "add rule inet flintwall mangle_pre ct direction reply ct mark \u0026 0x1f000000 vmap { 0x01000000 : jump to_wan0, 0x02000000 : jump to_wan1 } comment \"implicit:return-path\"",
+  "flush chain inet flintwall nat_pre",
+  "flush chain inet flintwall input",
+  "add rule inet flintwall input iifname \"lo\" accept comment \"implicit:loopback\"",
+  "add rule inet flintwall input jump tool comment \"implicit:tool\"",
+  "add rule inet flintwall input iifname vmap { \"lan0\" : jump pair_LAN.self, \"lan0.20\" : jump pair_LAN.self, \"wan0\" : jump pair_WAN.self, \"wan1\" : jump pair_WAN.self, \"dmz0\" : jump pair_DMZ.self, \"tun0\" : jump pair_DMZ.self } comment \"implicit:dispatch\"",
+  "add rule inet flintwall input counter name \"p_unzoned_input.log-seen\" limit rate 10/second counter name \"p_unzoned_input.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall input counter name \"p_unzoned_input\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall forward",
+  "add rule inet flintwall forward iifname vmap { \"lan0\" : jump from_LAN, \"lan0.20\" : jump from_LAN, \"wan0\" : jump from_WAN, \"wan1\" : jump from_WAN, \"dmz0\" : jump from_DMZ, \"tun0\" : jump from_DMZ } comment \"implicit:dispatch\"",
+  "add rule inet flintwall forward counter name \"p_unzoned_forward.log-seen\" limit rate 10/second counter name \"p_unzoned_forward.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall forward counter name \"p_unzoned_forward\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall mangle_out",
+  "add rule inet flintwall mangle_out ct direction reply ct mark \u0026 0x1f000000 vmap { 0x01000000 : jump to_wan0_o, 0x02000000 : jump to_wan1_o } comment \"implicit:return-path\"",
+  "flush chain inet flintwall output",
+  "add rule inet flintwall output meta skuid 992 jump helper_connlog comment \"implicit:helper:connlog\"",
+  "add rule inet flintwall output meta skuid 989 jump helper_capture comment \"implicit:helper:capture\"",
+  "add rule inet flintwall output meta skuid 988 jump helper_web comment \"implicit:helper:web\"",
+  "add rule inet flintwall output meta skuid 950 jump helper_login comment \"implicit:helper:login\"",
+  "add rule inet flintwall output meta skuid 107 jump helper_pairing comment \"implicit:helper:pairing\"",
+  "add rule inet flintwall output oifname \"lo\" accept comment \"implicit:loopback\"",
+  "add rule inet flintwall output oifname vmap { \"lan0\" : jump pair_self.LAN, \"lan0.20\" : jump pair_self.LAN, \"wan0\" : jump pair_self.WAN, \"wan1\" : jump pair_self.WAN, \"dmz0\" : jump pair_self.DMZ, \"tun0\" : jump pair_self.DMZ } comment \"implicit:dispatch\"",
+  "add rule inet flintwall output counter name \"p_unzoned_output.log-seen\" limit rate 10/second counter name \"p_unzoned_output.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall output counter name \"p_unzoned_output\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall nat_post",
+  "add rule inet flintwall nat_post meta nfproto ipv4 oifname \"wan0\" counter name \"c_01J0000000000000000000T001\" log group 65534 prefix \"s01J0000000000000000000T001\" masquerade comment \"nat:01J0000000000000000000T001\"",
+  "flush chain inet flintwall to_wan0",
+  "add rule inet flintwall to_wan0 meta mark set meta mark \u0026 0xfff00fff | 0x00003000 comment \"implicit:return-path:wan0\"",
+  "add rule inet flintwall to_wan0 fib daddr . mark oif missing counter name \"return_dropped_wan0\" comment \"implicit:return-dropped:wan0\"",
+  "flush chain inet flintwall to_wan0_o",
+  "add rule inet flintwall to_wan0_o meta mark set meta mark \u0026 0xfff00fff | 0x00003000 comment \"implicit:return-path:wan0\"",
+  "flush chain inet flintwall to_wan1",
+  "add rule inet flintwall to_wan1 meta mark set meta mark \u0026 0xfff00fff | 0x00004000 comment \"implicit:return-path:wan1\"",
+  "add rule inet flintwall to_wan1 fib daddr . mark oif missing counter name \"return_dropped_wan1\" comment \"implicit:return-dropped:wan1\"",
+  "flush chain inet flintwall to_wan1_o",
+  "add rule inet flintwall to_wan1_o meta mark set meta mark \u0026 0xfff00fff | 0x00004000 comment \"implicit:return-path:wan1\"",
+  "flush chain inet flintwall pair_LAN.LAN",
+  "add rule inet flintwall pair_LAN.LAN counter name \"p_LAN.LAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_LAN.LAN ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eLAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_LAN.LAN counter name \"p_LAN.LAN.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_LAN.WAN",
+  "add rule inet flintwall pair_LAN.WAN counter name \"p_LAN.WAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_LAN.WAN ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00081000 counter name \"p_LAN.WAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_LAN.WAN ct state invalid counter name \"p_LAN.WAN.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_LAN.WAN ct state new ct mark set ct mark \u0026 0xff000fff | 0x00081000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_LAN.WAN ct state untracked counter name \"p_LAN.WAN.untracked.log-seen\" limit rate 10/second counter name \"p_LAN.WAN.untracked.log-lines\" log group 0 prefix \"fw:LAN\u003eWAN:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_LAN.WAN ct state untracked counter name \"p_LAN.WAN.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_LAN.WAN ct state related ct mark \u0026 0x00fff000 == 0x00081000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_LAN.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_LAN.WAN ct state related ct mark \u0026 0x00fff000 == 0x00081000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_LAN.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_LAN.WAN goto rl_01J0000000000000000000F001_LAN.WAN comment \"rule:01J0000000000000000000F001:match\"",
+  "add rule inet flintwall pair_LAN.WAN ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eWAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_LAN.WAN counter name \"p_LAN.WAN.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F001_LAN.WAN",
+  "add rule inet flintwall rl_01J0000000000000000000F001_LAN.WAN ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F001/LAN\u003eWAN\" comment \"rule:01J0000000000000000000F001:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F001_LAN.WAN counter name \"c_01J0000000000000000000F001\" accept comment \"rule:01J0000000000000000000F001\"",
+  "flush chain inet flintwall pair_LAN.DMZ",
+  "add rule inet flintwall pair_LAN.DMZ counter name \"p_LAN.DMZ.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_LAN.DMZ ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eDMZ\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_LAN.DMZ counter name \"p_LAN.DMZ.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_LAN.self",
+  "add rule inet flintwall pair_LAN.self counter name \"p_LAN.self.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_LAN.self icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_LAN.self.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_LAN.self ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_LAN.self.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_LAN.self ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_LAN.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_LAN.self ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_LAN.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_LAN.self ct state invalid counter name \"p_LAN.self.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_LAN.self ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc1000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_LAN.self ct state untracked counter name \"p_LAN.self.untracked.log-seen\" limit rate 10/second counter name \"p_LAN.self.untracked.log-lines\" log group 0 prefix \"fw:LAN\u003eself:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_LAN.self ct state untracked counter name \"p_LAN.self.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_LAN.self ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_LAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_LAN.self ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_LAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_LAN.self ct state new ct status ! confirmed  tcp dport 22 log group 65534 prefix \"i:management:LAN\u003eself\" comment \"implicit:management-log\"",
+  "add rule inet flintwall pair_LAN.self tcp dport 22 counter name \"p_LAN.self.management\" accept comment \"implicit:management:ssh\"",
+  "add rule inet flintwall pair_LAN.self ct state new ct status ! confirmed  tcp dport 443 log group 65534 prefix \"i:management:LAN\u003eself\" comment \"implicit:management-log\"",
+  "add rule inet flintwall pair_LAN.self tcp dport 443 counter name \"p_LAN.self.management\" accept comment \"implicit:management:web\"",
+  "add rule inet flintwall pair_LAN.self ip saddr 198.51.100.1 tcp dport 179 counter name \"p_LAN.self.routing\" accept comment \"implicit:routing-protocol\"",
+  "add rule inet flintwall pair_LAN.self ip6 saddr 2001:db8:ff::1 tcp dport 179 counter name \"p_LAN.self.routing\" accept comment \"implicit:routing-protocol\"",
+  "add rule inet flintwall pair_LAN.self iifname { \"lan0\" } meta nfproto ipv4 udp sport 68 udp dport 67 counter name \"p_LAN.self.dhcp-server\" accept comment \"implicit:dhcp-server\"",
+  "add rule inet flintwall pair_LAN.self iifname { \"lan0\" } ip6 saddr fe80::/10 udp sport 546 udp dport 547 counter name \"p_LAN.self.dhcp-server\" accept comment \"implicit:dhcp-server\"",
+  "add rule inet flintwall pair_LAN.self ct state new limit rate 10/second log group 65534 prefix \"DLAN\u003eself\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_LAN.self counter name \"p_LAN.self.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_self.LAN",
+  "add rule inet flintwall pair_self.LAN counter name \"p_self.LAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_self.LAN icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.LAN.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_self.LAN icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.LAN.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_self.LAN ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_self.LAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.LAN ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_self.LAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.LAN ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.LAN.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.LAN ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.LAN.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.LAN ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.LAN.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.LAN ct state invalid counter name \"p_self.LAN.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_self.LAN ct state new ct mark set ct mark \u0026 0xff000fff | 0x0007f000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_self.LAN ct state untracked counter name \"p_self.LAN.untracked.log-seen\" limit rate 10/second counter name \"p_self.LAN.untracked.log-lines\" log group 0 prefix \"fw:self\u003eLAN:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_self.LAN ct state untracked counter name \"p_self.LAN.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_self.LAN ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.LAN.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.LAN ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.LAN.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.LAN ip daddr 198.51.100.1 icmp type echo-request counter name \"p_self.LAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C001\"",
+  "add rule inet flintwall pair_self.LAN oifname \"\" ip6 daddr fe80::/10 icmpv6 type echo-request counter name \"p_self.LAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C002\"",
+  "add rule inet flintwall pair_self.LAN oifname { \"lan0\" } meta nfproto ipv4 udp sport 67 udp dport { 67, 68 } counter name \"p_self.LAN.dhcp-server\" accept comment \"implicit:dhcp-server\"",
+  "add rule inet flintwall pair_self.LAN oifname { \"lan0\" } icmp type echo-request counter name \"p_self.LAN.dhcp-server\" accept comment \"implicit:dhcp-server\"",
+  "add rule inet flintwall pair_self.LAN oifname { \"lan0\" } meta nfproto ipv6 udp sport 547 udp dport { 546, 547 } counter name \"p_self.LAN.dhcp-server\" accept comment \"implicit:dhcp-server\"",
+  "add rule inet flintwall pair_self.LAN ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003eLAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_self.LAN counter name \"p_self.LAN.default\" accept comment \"implicit:default\"",
+  "flush chain inet flintwall pair_WAN.LAN",
+  "add rule inet flintwall pair_WAN.LAN counter name \"p_WAN.LAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_WAN.LAN ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00081000 counter name \"p_WAN.LAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_WAN.LAN ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eLAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_WAN.LAN counter name \"p_WAN.LAN.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_WAN.WAN",
+  "add rule inet flintwall pair_WAN.WAN counter name \"p_WAN.WAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_WAN.WAN ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eWAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_WAN.WAN counter name \"p_WAN.WAN.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_WAN.DMZ",
+  "add rule inet flintwall pair_WAN.DMZ counter name \"p_WAN.DMZ.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_WAN.DMZ ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x000c2000 counter name \"p_WAN.DMZ.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state invalid counter name \"p_WAN.DMZ.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new ct mark set ct mark \u0026 0xff000fff | 0x000c2000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state untracked counter name \"p_WAN.DMZ.untracked.log-seen\" limit rate 10/second counter name \"p_WAN.DMZ.untracked.log-lines\" log group 0 prefix \"fw:WAN\u003eDMZ:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state untracked counter name \"p_WAN.DMZ.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new update @pcr_WAN.DMZ_25s_1000_32_65536_v4 { ip saddr limit rate over 25/second burst 1000 packets } goto pcro_WAN.DMZ comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new ip saddr != @pcr_WAN.DMZ_25s_1000_32_65536_v4 counter name \"p_WAN.DMZ.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new update @pcr_WAN.DMZ_25s_1000_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: limit rate over 25/second burst 1000 packets } goto pcro_WAN.DMZ comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcr_WAN.DMZ_25s_1000_64_65536_v6 counter name \"p_WAN.DMZ.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new add @pcl_WAN.DMZ_1024_32_65536_v4 { ip saddr ct count over 1024 } goto pclo_WAN.DMZ comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new ip saddr != @pcl_WAN.DMZ_1024_32_65536_v4 counter name \"p_WAN.DMZ.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new add @pcl_WAN.DMZ_1024_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: ct count over 1024 } goto pclo_WAN.DMZ comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcl_WAN.DMZ_1024_64_65536_v6 counter name \"p_WAN.DMZ.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state related ct mark \u0026 0x00fff000 == 0x000c2000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_WAN.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state related ct mark \u0026 0x00fff000 == 0x000c2000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_WAN.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_WAN.DMZ meta l4proto tcp th dport 443 goto rl_01J0000000000000000000F002_WAN.DMZ comment \"rule:01J0000000000000000000F002:match\"",
+  "add rule inet flintwall pair_WAN.DMZ ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eDMZ\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_WAN.DMZ counter name \"p_WAN.DMZ.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pcro_WAN.DMZ",
+  "add rule inet flintwall pcro_WAN.DMZ update @pcro_WAN.DMZ_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pcro_WAN.DMZ update @pcro_WAN.DMZ_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pcro_WAN.DMZ counter name \"p_WAN.DMZ.source-connection-rate\" drop comment \"implicit:source-connection-rate\"",
+  "flush chain inet flintwall pclo_WAN.DMZ",
+  "add rule inet flintwall pclo_WAN.DMZ update @pclo_WAN.DMZ_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pclo_WAN.DMZ update @pclo_WAN.DMZ_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pclo_WAN.DMZ counter name \"p_WAN.DMZ.source-connection-limit\" drop comment \"implicit:source-connection-limit\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F002_WAN.DMZ",
+  "add rule inet flintwall rl_01J0000000000000000000F002_WAN.DMZ ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F002/WAN\u003eDMZ\" comment \"rule:01J0000000000000000000F002:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F002_WAN.DMZ counter name \"c_01J0000000000000000000F002\" accept comment \"rule:01J0000000000000000000F002\"",
+  "flush chain inet flintwall pair_WAN.self",
+  "add rule inet flintwall pair_WAN.self counter name \"p_WAN.self.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_WAN.self icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_WAN.self.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_WAN.self ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_WAN.self.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_WAN.self ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc2000 counter name \"p_WAN.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_WAN.self ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x000bf000 counter name \"p_WAN.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_WAN.self ct state invalid counter name \"p_WAN.self.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_WAN.self ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc2000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_WAN.self ct state untracked counter name \"p_WAN.self.untracked.log-seen\" limit rate 10/second counter name \"p_WAN.self.untracked.log-lines\" log group 0 prefix \"fw:WAN\u003eself:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_WAN.self ct state untracked counter name \"p_WAN.self.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_WAN.self ct state new update @pcr_WAN.self_25s_1000_32_65536_v4 { ip saddr limit rate over 25/second burst 1000 packets } goto pcro_WAN.self comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pair_WAN.self ct state new ip saddr != @pcr_WAN.self_25s_1000_32_65536_v4 counter name \"p_WAN.self.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\"",
+  "add rule inet flintwall pair_WAN.self ct state new update @pcr_WAN.self_25s_1000_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: limit rate over 25/second burst 1000 packets } goto pcro_WAN.self comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pair_WAN.self ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcr_WAN.self_25s_1000_64_65536_v6 counter name \"p_WAN.self.source-connection-rate-untracked\" comment \"implicit:source-connection-rate-untracked\"",
+  "add rule inet flintwall pair_WAN.self ct state new add @pcl_WAN.self_1024_32_65536_v4 { ip saddr ct count over 1024 } goto pclo_WAN.self comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pair_WAN.self ct state new ip saddr != @pcl_WAN.self_1024_32_65536_v4 counter name \"p_WAN.self.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\"",
+  "add rule inet flintwall pair_WAN.self ct state new add @pcl_WAN.self_1024_64_65536_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: ct count over 1024 } goto pclo_WAN.self comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pair_WAN.self ct state new ip6 saddr and ffff:ffff:ffff:ffff:: != @pcl_WAN.self_1024_64_65536_v6 counter name \"p_WAN.self.source-connection-limit-untracked\" comment \"implicit:source-connection-limit-untracked\"",
+  "add rule inet flintwall pair_WAN.self ct state related ct mark \u0026 0x00fff000 == 0x00fc2000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_WAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_WAN.self ct state related ct mark \u0026 0x00fff000 == 0x00fc2000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_WAN.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_WAN.self ip saddr 198.51.100.1 tcp dport 179 counter name \"p_WAN.self.routing\" accept comment \"implicit:routing-protocol\"",
+  "add rule inet flintwall pair_WAN.self ip6 saddr 2001:db8:ff::1 tcp dport 179 counter name \"p_WAN.self.routing\" accept comment \"implicit:routing-protocol\"",
+  "add rule inet flintwall pair_WAN.self meta nfproto ipv6 meta l4proto icmpv6 goto rl_01J0000000000000000000F003_WAN.self_6 comment \"rule:01J0000000000000000000F003:match\"",
+  "add rule inet flintwall pair_WAN.self ct state new limit rate 10/second log group 65534 prefix \"DWAN\u003eself\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_WAN.self counter name \"p_WAN.self.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pcro_WAN.self",
+  "add rule inet flintwall pcro_WAN.self update @pcro_WAN.self_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pcro_WAN.self update @pcro_WAN.self_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-rate\"",
+  "add rule inet flintwall pcro_WAN.self counter name \"p_WAN.self.source-connection-rate\" drop comment \"implicit:source-connection-rate\"",
+  "flush chain inet flintwall pclo_WAN.self",
+  "add rule inet flintwall pclo_WAN.self update @pclo_WAN.self_v4 { ip saddr timeout 60s counter } comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pclo_WAN.self update @pclo_WAN.self_v6 { ip6 saddr and ffff:ffff:ffff:ffff:: timeout 60s counter } comment \"implicit:source-connection-limit\"",
+  "add rule inet flintwall pclo_WAN.self counter name \"p_WAN.self.source-connection-limit\" drop comment \"implicit:source-connection-limit\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F003_WAN.self_6",
+  "add rule inet flintwall rl_01J0000000000000000000F003_WAN.self_6 ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F003/WAN\u003eself\" comment \"rule:01J0000000000000000000F003:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F003_WAN.self_6 counter name \"c_01J0000000000000000000F003\" accept comment \"rule:01J0000000000000000000F003\"",
+  "flush chain inet flintwall pair_self.WAN",
+  "add rule inet flintwall pair_self.WAN counter name \"p_self.WAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_self.WAN icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.WAN.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_self.WAN icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.WAN.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_self.WAN ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x000bf000 counter name \"p_self.WAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.WAN ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc2000 counter name \"p_self.WAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.WAN ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.WAN.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.WAN ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.WAN.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.WAN ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.WAN.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.WAN ct state invalid counter name \"p_self.WAN.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_self.WAN ct state new ct mark set ct mark \u0026 0xff000fff | 0x000bf000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_self.WAN ct state untracked counter name \"p_self.WAN.untracked.log-seen\" limit rate 10/second counter name \"p_self.WAN.untracked.log-lines\" log group 0 prefix \"fw:self\u003eWAN:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_self.WAN ct state untracked counter name \"p_self.WAN.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_self.WAN ct state related ct mark \u0026 0x00fff000 == 0x000bf000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.WAN ct state related ct mark \u0026 0x00fff000 == 0x000bf000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.WAN.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.WAN ip daddr 198.51.100.1 icmp type echo-request counter name \"p_self.WAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C001\"",
+  "add rule inet flintwall pair_self.WAN oifname \"\" ip6 daddr fe80::/10 icmpv6 type echo-request counter name \"p_self.WAN.check\" accept comment \"implicit:check-probe:01J0000000000000000000C002\"",
+  "add rule inet flintwall pair_self.WAN ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003eWAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_self.WAN counter name \"p_self.WAN.default\" accept comment \"implicit:default\"",
+  "flush chain inet flintwall pair_DMZ.LAN",
+  "add rule inet flintwall pair_DMZ.LAN counter name \"p_DMZ.LAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_DMZ.LAN ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eLAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_DMZ.LAN counter name \"p_DMZ.LAN.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_DMZ.WAN",
+  "add rule inet flintwall pair_DMZ.WAN counter name \"p_DMZ.WAN.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_DMZ.WAN ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x000c2000 counter name \"p_DMZ.WAN.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_DMZ.WAN ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eWAN\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_DMZ.WAN counter name \"p_DMZ.WAN.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_DMZ.DMZ",
+  "add rule inet flintwall pair_DMZ.DMZ counter name \"p_DMZ.DMZ.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_DMZ.DMZ ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eDMZ\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_DMZ.DMZ counter name \"p_DMZ.DMZ.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_DMZ.self",
+  "add rule inet flintwall pair_DMZ.self counter name \"p_DMZ.self.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_DMZ.self icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_DMZ.self.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_DMZ.self ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_DMZ.self.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_DMZ.self ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc3000 counter name \"p_DMZ.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_DMZ.self ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x000ff000 counter name \"p_DMZ.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_DMZ.self ct state invalid counter name \"p_DMZ.self.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_DMZ.self ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc3000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_DMZ.self ct state untracked counter name \"p_DMZ.self.untracked.log-seen\" limit rate 10/second counter name \"p_DMZ.self.untracked.log-lines\" log group 0 prefix \"fw:DMZ\u003eself:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_DMZ.self ct state untracked counter name \"p_DMZ.self.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_DMZ.self ct state related ct mark \u0026 0x00fff000 == 0x00fc3000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_DMZ.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_DMZ.self ct state related ct mark \u0026 0x00fff000 == 0x00fc3000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_DMZ.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_DMZ.self ip saddr 198.51.100.1 tcp dport 179 counter name \"p_DMZ.self.routing\" accept comment \"implicit:routing-protocol\"",
+  "add rule inet flintwall pair_DMZ.self ip6 saddr 2001:db8:ff::1 tcp dport 179 counter name \"p_DMZ.self.routing\" accept comment \"implicit:routing-protocol\"",
+  "add rule inet flintwall pair_DMZ.self ct state new limit rate 10/second log group 65534 prefix \"DDMZ\u003eself\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_DMZ.self counter name \"p_DMZ.self.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_self.DMZ",
+  "add rule inet flintwall pair_self.DMZ counter name \"p_self.DMZ.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_self.DMZ icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.DMZ.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_self.DMZ icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.DMZ.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_self.DMZ ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x000ff000 counter name \"p_self.DMZ.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.DMZ ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc3000 counter name \"p_self.DMZ.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.DMZ ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.DMZ.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.DMZ ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.DMZ.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.DMZ ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.DMZ.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.DMZ ct state invalid counter name \"p_self.DMZ.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_self.DMZ ct state new ct mark set ct mark \u0026 0xff000fff | 0x000ff000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_self.DMZ ct state untracked counter name \"p_self.DMZ.untracked.log-seen\" limit rate 10/second counter name \"p_self.DMZ.untracked.log-lines\" log group 0 prefix \"fw:self\u003eDMZ:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_self.DMZ ct state untracked counter name \"p_self.DMZ.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_self.DMZ ct state related ct mark \u0026 0x00fff000 == 0x000ff000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.DMZ ct state related ct mark \u0026 0x00fff000 == 0x000ff000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.DMZ.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.DMZ ip daddr 198.51.100.1 icmp type echo-request counter name \"p_self.DMZ.check\" accept comment \"implicit:check-probe:01J0000000000000000000C001\"",
+  "add rule inet flintwall pair_self.DMZ oifname \"\" ip6 daddr fe80::/10 icmpv6 type echo-request counter name \"p_self.DMZ.check\" accept comment \"implicit:check-probe:01J0000000000000000000C002\"",
+  "add rule inet flintwall pair_self.DMZ ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003eDMZ\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_self.DMZ counter name \"p_self.DMZ.default\" accept comment \"implicit:default\"",
+  "flush chain inet flintwall wan_guard",
+  "add rule inet flintwall wan_guard oifname { \"wan1\" } ip saddr { 203.0.113.64/27 } counter name \"wan_guard_wan0\" drop comment \"implicit:wan-guard:wan0\"",
+  "add rule inet flintwall wan_guard oifname { \"wan1\" } ip6 saddr { 2001:db8:600::/48 } counter name \"wan_guard_wan0\" drop comment \"implicit:wan-guard:wan0\"",
+  "add rule inet flintwall wan_guard oifname { \"wan0\" } ip saddr { 203.0.113.96/27 } counter name \"wan_guard_wan1\" drop comment \"implicit:wan-guard:wan1\"",
+  "flush chain inet flintwall helper_connlog",
+  "add rule inet flintwall helper_connlog counter name \"helper_connlog.deny\" drop comment \"implicit:helper:connlog:deny\"",
+  "flush chain inet flintwall helper_capture",
+  "add rule inet flintwall helper_capture counter name \"helper_capture.deny\" drop comment \"implicit:helper:capture:deny\"",
+  "flush chain inet flintwall helper_web",
+  "add rule inet flintwall helper_web ct state established,related return comment \"implicit:helper:web:reply\"",
+  "add rule inet flintwall helper_web counter name \"helper_web.deny\" drop comment \"implicit:helper:web:deny\"",
+  "flush chain inet flintwall helper_login",
+  "add rule inet flintwall helper_login counter name \"helper_login.deny\" drop comment \"implicit:helper:login:deny\"",
+  "flush chain inet flintwall helper_pairing",
+  "add rule inet flintwall helper_pairing counter name \"helper_pairing.deny\" drop comment \"implicit:helper:pairing:deny\"",
+  "flush chain inet flintwall tool",
+  "flush chain inet flintwall from_LAN",
+  "add rule inet flintwall from_LAN oifname vmap { \"lan0\" : jump pair_LAN.LAN, \"lan0.20\" : jump pair_LAN.LAN, \"wan0\" : jump pair_LAN.WAN, \"wan1\" : jump pair_LAN.WAN, \"dmz0\" : jump pair_LAN.DMZ, \"tun0\" : jump pair_LAN.DMZ } comment \"implicit:dispatch\"",
+  "add rule inet flintwall from_LAN counter name \"p_unzoned_from_LAN.log-seen\" limit rate 10/second counter name \"p_unzoned_from_LAN.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall from_LAN counter name \"p_unzoned_from_LAN\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall from_WAN",
+  "add rule inet flintwall from_WAN oifname vmap { \"lan0\" : jump pair_WAN.LAN, \"lan0.20\" : jump pair_WAN.LAN, \"wan0\" : jump pair_WAN.WAN, \"wan1\" : jump pair_WAN.WAN, \"dmz0\" : jump pair_WAN.DMZ, \"tun0\" : jump pair_WAN.DMZ } comment \"implicit:dispatch\"",
+  "add rule inet flintwall from_WAN counter name \"p_unzoned_from_WAN.log-seen\" limit rate 10/second counter name \"p_unzoned_from_WAN.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall from_WAN counter name \"p_unzoned_from_WAN\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall from_DMZ",
+  "add rule inet flintwall from_DMZ oifname vmap { \"lan0\" : jump pair_DMZ.LAN, \"lan0.20\" : jump pair_DMZ.LAN, \"wan0\" : jump pair_DMZ.WAN, \"wan1\" : jump pair_DMZ.WAN, \"dmz0\" : jump pair_DMZ.DMZ, \"tun0\" : jump pair_DMZ.DMZ } comment \"implicit:dispatch\"",
+  "add rule inet flintwall from_DMZ counter name \"p_unzoned_from_DMZ.log-seen\" limit rate 10/second counter name \"p_unzoned_from_DMZ.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall from_DMZ counter name \"p_unzoned_from_DMZ\" drop comment \"implicit:unzoned-deny\"",
+  ""
+ ],
+ "TimedEntries": []
+}

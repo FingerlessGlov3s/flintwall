@@ -1,0 +1,69 @@
+Subject: Keep the interfaces up through a shutdown for graceful restart
+
+What it fixes: `graceful restart` (the CLI command) on BIRD 3.4.0 sends no
+OSPF Grace LSA, on OSPFv2 or OSPFv3, so the neighbors drop the adjacency and
+the routes instead of helping, and `graceful restart yes` on an OSPF instance
+does nothing. protos_commit() shuts protocols down for graceful restart in
+startup order, the necessary ones first (so the kernel protocol stops before
+the routing protocols withdraw anything), and the device protocol is one of
+them. Its cleanup, kif_cleanup(), flushes every interface. OSPF runs in its
+own loop and takes the interfaces down at once (its log: "Interface v0
+changed state from PtP to Down", "Removing interface v0", "Neighbor ...
+removed"), so when its shutdown hook, ospf_shutdown(), walks its interface
+list to originate the Grace LSAs, the list is empty. On a plain shutdown the
+device protocol goes last, after the routing protocols, which is why only the
+graceful one is affected.
+
+The fix: kif_shutdown() notes that the shutdown is for graceful restart
+(down_code is PDC_CMD_GR_DOWN there; it is cleared before cleanup), and
+kif_cleanup() then leaves the interfaces as they are. BIRD exits once every
+protocol is down, so nothing else reads them. A plain shutdown, a restart or a
+removal of the device protocol still flushes them.
+
+How it was found: the network lab's graceful restart test (no Grace LSA on
+the wire with graceful restart yes, v2 and v3, though it passed on 3.2.4),
+then two BIRDs in two namespaces with debug protocols on, where the log shows
+the device protocol's "Flushing interfaces" before OSPF's "Shutdown
+requested". With the fix the log has "Originating LSA: Type: 000b" for both
+OSPF versions and the neighbor's capture has the Grace LSAs (link-local
+opaque type 3 on v2, type 0x000b on v3) with the configured grace period, and
+the neighbor acknowledges them.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1.
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-23, checked at thread-next and
+stable-v3.4 (protos_commit() still starts a graceful shutdown at
+PROTOCOL_STARTUP_NECESSARY and kif_cleanup() still flushes).
+
+---
+--- a/sysdep/unix/krt.c
++++ b/sysdep/unix/krt.c
+@@ -160,11 +160,18 @@
+   return PS_UP;
+ }
+ 
++/* A shutdown for graceful restart stops this protocol before the routing
++ * protocols (protos_commit()), and they still need their interfaces to tell
++ * their neighbors, such as OSPF's Grace LSAs. BIRD exits right after, so the
++ * interfaces are left as they are. down_code is cleared before cleanup. */
++static bool kif_gr_down;
++
+ static int
+ kif_shutdown(struct proto *P)
+ {
+   struct kif_proto *p = (struct kif_proto *) P;
+ 
++  kif_gr_down = (P->down_code == PDC_CMD_GR_DOWN);
+   tm_stop(kif_scan_timer);
+   kif_sys_shutdown(p);
+   kif_proto = NULL;
+@@ -175,6 +182,9 @@
+ static void
+ kif_cleanup(struct proto *p)
+ {
++  if (kif_gr_down)
++    return;
++
+   if (p->debug & D_EVENTS)
+     log(L_TRACE "%s: Flushing interfaces", p->name);
+   if_start_update();

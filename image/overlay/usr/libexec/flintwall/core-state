@@ -1,0 +1,36 @@
+#!/bin/sh
+# Says what's wrong with the firewall's takeover, one line each, from the kernel and the process list.
+# It says nothing if the core is up, on its own table, and not in its failsafe state. Boot and login
+# both read this, so what someone is told is what's true at that moment.
+#
+# The CLI runs it as the user logging in, who can't read the kernel's tables: that half is root's
+# alone, and a user is told about the firewall by the core, through the CLI's own login summary, or
+# only that the core isn't running when it isn't (A-465).
+if ! pidof flintwalld >/dev/null; then
+	echo "The core isn't running, so no config can be applied or changed."
+fi
+if [ -e /run/flintwall/bootstrap-failed ]; then
+	echo "The bootstrap firewall didn't load, so no interface was started, the management port included, and the core isn't started. The console is the way in."
+fi
+if [ -s /run/flintwall/management-port-missing ]; then
+	echo "The management port $(cat /run/flintwall/management-port-missing) was not found, so there is no network and nobody can log in over it. The console is the way in: add an interface to a zone with management allowed to set the port."
+fi
+if [ "$(id -u)" = 0 ]; then
+	# Only whether a table is there is asked, so the terse listing: a full one prints every element of every
+	# set, which is seconds and hundreds of megabytes with the large address databases loaded.
+	if nft -t list table inet flintwall_bootstrap >/dev/null 2>&1; then
+		echo "The fixed bootstrap firewall is in force: only management on the chosen port gets in, and nothing forwards. The config isn't applied."
+	fi
+	if ! nft -t list table inet flintwall >/dev/null 2>&1; then
+		if ! nft -t list table inet flintwall_bootstrap >/dev/null 2>&1; then
+			echo "NO FIREWALL IS LOADED. Neither the core's table nor the bootstrap table is there."
+		fi
+	elif [ -S /run/flintwall/api.sock ]; then
+		# Its own word on what it did at boot, for what the kernel can't show.
+		flint --json whoami-status 2>/dev/null | grep -Eq '"kind": *"failsafe"' && echo "The core is in its failsafe state: everything is denied but SSH on management interfaces."
+	fi
+fi
+if pidof flintwalld >/dev/null && [ ! -S /run/flintwall/api.sock ]; then
+	echo "The core is still starting: it hasn't finished applying the config."
+fi
+exit 0

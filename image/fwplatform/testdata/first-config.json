@@ -1,0 +1,93 @@
+{
+	"format": "flintwall-first-config",
+	"rows": [
+		{
+			"path": "/system/identity",
+			"fields": {
+				"name": "fw-golden"
+			}
+		},
+		{
+			"path": "/ip/settings",
+			"fields": {
+				"forward": false
+			}
+		},
+		{
+			"path": "/ipv6/settings",
+			"fields": {
+				"forward": false
+			}
+		},
+		{
+			"path": "/firewall/zone",
+			"fields": {
+				"interfaces": [
+					"eth1"
+				],
+				"management": [
+					"ssh",
+					"web"
+				],
+				"name": "management",
+				"role": "management"
+			}
+		},
+		{
+			"path": "/firewall/rule",
+			"fields": {
+				"action": "accept",
+				"from": "management",
+				"icmp-type": [
+					"echo-request"
+				],
+				"name": "management-ping",
+				"protocol": [
+					"icmp"
+				],
+				"to": "self"
+			}
+		},
+		{
+			"path": "/firewall/rule",
+			"fields": {
+				"action": "accept",
+				"dst-port": [
+					"68"
+				],
+				"family": "ipv4",
+				"from": "management",
+				"name": "management-dhcp",
+				"protocol": [
+					"udp"
+				],
+				"src-port": [
+					"67"
+				],
+				"to": "self"
+			}
+		},
+		{
+			"path": "/firewall/rule",
+			"fields": {
+				"action": "accept",
+				"dst-port": [
+					"546"
+				],
+				"family": "ipv6",
+				"from": "management",
+				"name": "management-dhcp6",
+				"protocol": [
+					"udp"
+				],
+				"src-address": [
+					"fe80::/10"
+				],
+				"src-port": [
+					"547"
+				],
+				"to": "self"
+			}
+		}
+	]
+}

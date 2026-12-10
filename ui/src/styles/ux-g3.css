@@ -1,0 +1,39 @@
+/* Top-bar tooltips as a heading and a two-column list, Preferences, Change my password,
+   and the row height a user picks for tables and lists. Loaded last. */
+.fw-tip { display: flex; flex-direction: column; gap: 4px; min-width: 180px; max-width: 320px; }
+.fw-tip p { margin: 0; }
+.fw-tip-head { font-weight: 600; }
+.fw-tip-note { opacity: 0.85; }
+.fw-tip-rows { margin: 2px 0; padding: 0; display: flex; flex-direction: column; gap: 1px; font-variant-numeric: tabular-nums; }
+.fw-tip-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+.fw-tip-row dt, .fw-tip-row dd { margin: 0; }
+.fw-tip-row dd { text-align: right; }
+.fw-tip-hot { font-weight: 600; }
+.fw-tip-mark { font-weight: 400; opacity: 0.8; }
+.fw-tip-hint { opacity: 0.8; }
+
+.fw-prefs { display: flex; flex-direction: column; gap: var(--fw-sp-3); padding: var(--fw-sp-3); overflow: auto; height: 100%; min-width: 0; }
+.fw-prefs-body { display: flex; flex-direction: column; gap: var(--fw-sp-3); }
+.fw-prefs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fw-sp-3); }
+.fw-prefs-label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 14em; min-width: 0; }
+.fw-prefs-control { display: flex; align-items: center; gap: var(--fw-sp-3); flex-wrap: wrap; }
+.fw-pw-form { display: flex; flex-direction: column; gap: var(--fw-sp-2); max-width: 28em; }
+.fw-pw-form button { align-self: flex-start; margin-top: var(--fw-sp-2); }
+
+/* Row height in tables and lists. Normal is whatever the interface's density gives; compact never goes under the 24 px target. */
+html[data-rows="compact"] { --fw-row: 24px; --fw-cell-x: 4px; }
+html[data-rows="roomy"] { --fw-row: 38px; --fw-cell-x: 10px; }
+
+/* The top bar's meters. The data meter in the processor and disk windows (ux-d1.css) uses the same class names and,
+   loading later, made these wrap and stack (the bar's CPU and Mem blocks 39 px tall, 4 px above the bar's top edge). Each
+   rule here names the bar's own container, so the two no longer meet. */
+.fw-topstat .fw-meter, .fw-topstat-pop .fw-meter { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 5px; min-width: 24px; max-width: none; line-height: 1.2; }
+.fw-topstat .fw-meter-bar, .fw-topstat-pop .fw-meter-bar { flex: none; width: 34px; min-width: 0; height: 6px; border: 0; border-radius: 3px; background: var(--fw-border); }
+.fw-topstat .fw-meter-fill, .fw-topstat-pop .fw-meter-fill { height: 100%; }
+.fw-topstat-pop .fw-meter { display: flex; flex-wrap: wrap; }
+
+/* Preferences: one column of sections, each setting's words above its control. */
+.fw-prefs .fw-cards { display: flex; flex-direction: column; gap: var(--fw-sp-3); }
+.fw-prefs-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--fw-sp-2); }
+.fw-prefs-label { flex: none; }
+.fw-prefs-body > p { margin: 0; }

@@ -1,0 +1,2 @@
+/firewall/policy add from=LAN to=WAN default-action=accept tracking=stateless
+/firewall/policy add from=WAN to=LAN default-action=accept tracking=stateless

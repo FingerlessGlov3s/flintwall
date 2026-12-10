@@ -1,0 +1,806 @@
+[
+ {
+  "path": "/container",
+  "title": "Containers"
+ },
+ {
+  "path": "/container/env",
+  "title": "Container environment"
+ },
+ {
+  "path": "/container/image",
+  "title": "Container images"
+ },
+ {
+  "path": "/container/mount",
+  "title": "Container mounts"
+ },
+ {
+  "path": "/container/network",
+  "title": "Container networks"
+ },
+ {
+  "path": "/container/registry",
+  "title": "Container registries"
+ },
+ {
+  "path": "/container/settings",
+  "title": "Container settings"
+ },
+ {
+  "path": "/firewall/alias-list",
+  "title": "Aliases"
+ },
+ {
+  "path": "/firewall/alias-list/entry",
+  "title": "Alias entries"
+ },
+ {
+  "path": "/firewall/connection",
+  "title": "Connections"
+ },
+ {
+  "path": "/firewall/connection-log",
+  "title": "Connection log"
+ },
+ {
+  "path": "/firewall/conntrack",
+  "title": "Connection tracking"
+ },
+ {
+  "path": "/firewall/ct-timeout-policy",
+  "title": "Timeout policies"
+ },
+ {
+  "path": "/firewall/helper",
+  "title": "Connection tracking helpers"
+ },
+ {
+  "path": "/firewall/history",
+  "title": "Firewall history"
+ },
+ {
+  "path": "/firewall/ip-database",
+  "title": "IP database"
+ },
+ {
+  "path": "/firewall/listener",
+  "title": "Listening sockets"
+ },
+ {
+  "path": "/firewall/mangle",
+  "title": "Mangle"
+ },
+ {
+  "path": "/firewall/nat",
+  "title": "NAT"
+ },
+ {
+  "path": "/firewall/policy",
+  "title": "Zone policy"
+ },
+ {
+  "path": "/firewall/port-map",
+  "title": "Port maps"
+ },
+ {
+  "path": "/firewall/port-map/entry",
+  "title": "Port map entries"
+ },
+ {
+  "path": "/firewall/rule",
+  "title": "Firewall rules"
+ },
+ {
+  "path": "/firewall/service-list",
+  "title": "Port services"
+ },
+ {
+  "path": "/firewall/settings",
+  "title": "Firewall settings"
+ },
+ {
+  "path": "/firewall/simulate",
+  "title": "Simulate a packet"
+ },
+ {
+  "path": "/firewall/zone",
+  "title": "Zones"
+ },
+ {
+  "path": "/interface",
+  "title": "Interfaces"
+ },
+ {
+  "path": "/interface/bond",
+  "title": "Bond"
+ },
+ {
+  "path": "/interface/bridge",
+  "title": "Bridge"
+ },
+ {
+  "path": "/interface/bridge/port",
+  "title": "Bridge ports"
+ },
+ {
+  "path": "/interface/bridge/vlan",
+  "title": "Bridge VLANs"
+ },
+ {
+  "path": "/interface/ethernet",
+  "title": "Ethernet"
+ },
+ {
+  "path": "/interface/gre",
+  "title": "GRE"
+ },
+ {
+  "path": "/interface/ipip",
+  "title": "IPIP"
+ },
+ {
+  "path": "/interface/l2tp-client",
+  "title": "L2TP clients"
+ },
+ {
+  "path": "/interface/l2tp-client/session",
+  "title": "L2TP sessions"
+ },
+ {
+  "path": "/interface/loopback",
+  "title": "Loopback"
+ },
+ {
+  "path": "/interface/pppoe-client",
+  "title": "PPPoE clients"
+ },
+ {
+  "path": "/interface/pppoe-client/session",
+  "title": "PPPoE sessions"
+ },
+ {
+  "path": "/interface/sit",
+  "title": "SIT"
+ },
+ {
+  "path": "/interface/usb-tether",
+  "title": "USB tether"
+ },
+ {
+  "path": "/interface/veth",
+  "title": "Veth"
+ },
+ {
+  "path": "/interface/vlan",
+  "title": "VLAN"
+ },
+ {
+  "path": "/interface/vxlan",
+  "title": "VXLAN"
+ },
+ {
+  "path": "/interface/wireguard",
+  "title": "WireGuard"
+ },
+ {
+  "path": "/interface/wireguard/peer",
+  "title": "WireGuard peers"
+ },
+ {
+  "path": "/ip/address",
+  "title": "IPv4 addresses"
+ },
+ {
+  "path": "/ip/dhcp-client",
+  "title": "DHCP client"
+ },
+ {
+  "path": "/ip/dhcp-client/lease-history",
+  "title": "DHCP client lease history"
+ },
+ {
+  "path": "/ip/dhcp-relay",
+  "title": "DHCP relays"
+ },
+ {
+  "path": "/ip/dhcp-server",
+  "title": "DHCP servers"
+ },
+ {
+  "path": "/ip/dhcp-server/active",
+  "title": "DHCP leases"
+ },
+ {
+  "path": "/ip/dhcp-server/class",
+  "title": "DHCP classes"
+ },
+ {
+  "path": "/ip/dhcp-server/lease",
+  "title": "DHCP static leases"
+ },
+ {
+  "path": "/ip/dhcp-server/lease-history",
+  "title": "DHCP server lease history"
+ },
+ {
+  "path": "/ip/dhcp-server/network",
+  "title": "DHCP networks"
+ },
+ {
+  "path": "/ip/dhcp-server/option",
+  "title": "DHCP options"
+ },
+ {
+  "path": "/ip/dhcp-server/settings",
+  "title": "DHCP server settings"
+ },
+ {
+  "path": "/ip/dns",
+  "title": "DNS resolver"
+ },
+ {
+  "path": "/ip/dns/access",
+  "title": "DNS access"
+ },
+ {
+  "path": "/ip/dns/blocklist",
+  "title": "DNS blocklists"
+ },
+ {
+  "path": "/ip/dns/dynamic-server",
+  "title": "Dynamic DNS servers"
+ },
+ {
+  "path": "/ip/dns/forward",
+  "title": "DNS forwards"
+ },
+ {
+  "path": "/ip/dns/static",
+  "title": "DNS records"
+ },
+ {
+  "path": "/ip/dns/view",
+  "title": "DNS resolver views"
+ },
+ {
+  "path": "/ip/dns/view-server",
+  "title": "DNS view servers"
+ },
+ {
+  "path": "/ip/mdns-relay",
+  "title": "mDNS relay"
+ },
+ {
+  "path": "/ip/neighbor",
+  "title": "IPv4 neighbours"
+ },
+ {
+  "path": "/ip/pool",
+  "title": "Address pools"
+ },
+ {
+  "path": "/ip/route",
+  "title": "IPv4 routes"
+ },
+ {
+  "path": "/ip/settings",
+  "title": "IPv4 settings"
+ },
+ {
+  "path": "/ip/settings/interface",
+  "title": "IPv4 settings per interface"
+ },
+ {
+  "path": "/ipv6/address",
+  "title": "IPv6 addresses"
+ },
+ {
+  "path": "/ipv6/dhcp-client",
+  "title": "DHCPv6 client"
+ },
+ {
+  "path": "/ipv6/dhcp-client/prefix-history",
+  "title": "Delegated prefix history"
+ },
+ {
+  "path": "/ipv6/dhcp-relay",
+  "title": "DHCPv6 relays"
+ },
+ {
+  "path": "/ipv6/dhcp-server",
+  "title": "DHCPv6 servers"
+ },
+ {
+  "path": "/ipv6/dhcp-server/active",
+  "title": "DHCPv6 leases"
+ },
+ {
+  "path": "/ipv6/dhcp-server/class",
+  "title": "DHCPv6 classes"
+ },
+ {
+  "path": "/ipv6/dhcp-server/lease",
+  "title": "DHCPv6 static leases"
+ },
+ {
+  "path": "/ipv6/dhcp-server/lease-history",
+  "title": "DHCPv6 lease history"
+ },
+ {
+  "path": "/ipv6/dhcp-server/option",
+  "title": "DHCPv6 options"
+ },
+ {
+  "path": "/ipv6/dhcp-server/settings",
+  "title": "DHCPv6 server settings"
+ },
+ {
+  "path": "/ipv6/nd",
+  "title": "Router advertisements"
+ },
+ {
+  "path": "/ipv6/nd/prefix",
+  "title": "Advertised prefixes"
+ },
+ {
+  "path": "/ipv6/neighbor",
+  "title": "IPv6 neighbours"
+ },
+ {
+  "path": "/ipv6/pool",
+  "title": "IPv6 pools"
+ },
+ {
+  "path": "/ipv6/route",
+  "title": "IPv6 routes"
+ },
+ {
+  "path": "/ipv6/settings",
+  "title": "IPv6 settings"
+ },
+ {
+  "path": "/ipv6/settings/interface",
+  "title": "IPv6 settings per interface"
+ },
+ {
+  "path": "/log",
+  "title": "System log"
+ },
+ {
+  "path": "/queue/htb",
+  "title": "HTB"
+ },
+ {
+  "path": "/queue/interface",
+  "title": "Interface queues"
+ },
+ {
+  "path": "/queue/settings",
+  "title": "Queue settings"
+ },
+ {
+  "path": "/queue/shaper",
+  "title": "Shapers"
+ },
+ {
+  "path": "/routing/as-path-list",
+  "title": "AS path lists"
+ },
+ {
+  "path": "/routing/bfd",
+  "title": "BFD"
+ },
+ {
+  "path": "/routing/bfd/session",
+  "title": "BFD sessions"
+ },
+ {
+  "path": "/routing/bgp/ao-key",
+  "title": "BGP TCP-AO keys"
+ },
+ {
+  "path": "/routing/bgp/instance",
+  "title": "BGP instances"
+ },
+ {
+  "path": "/routing/bgp/peer",
+  "title": "BGP peers"
+ },
+ {
+  "path": "/routing/bgp/session",
+  "title": "BGP sessions"
+ },
+ {
+  "path": "/routing/bgp/session/history",
+  "title": "BGP session history"
+ },
+ {
+  "path": "/routing/bgp/template",
+  "title": "BGP templates"
+ },
+ {
+  "path": "/routing/bird",
+  "title": "Routing daemon"
+ },
+ {
+  "path": "/routing/check",
+  "title": "Health checks"
+ },
+ {
+  "path": "/routing/community-list",
+  "title": "Community lists"
+ },
+ {
+  "path": "/routing/filter",
+  "title": "Route filters"
+ },
+ {
+  "path": "/routing/nexthop",
+  "title": "Nexthops"
+ },
+ {
+  "path": "/routing/ospf/area",
+  "title": "OSPF areas"
+ },
+ {
+  "path": "/routing/ospf/auth-key",
+  "title": "OSPF keys"
+ },
+ {
+  "path": "/routing/ospf/instance",
+  "title": "OSPF instances"
+ },
+ {
+  "path": "/routing/ospf/interface",
+  "title": "OSPF interfaces"
+ },
+ {
+  "path": "/routing/ospf/neighbor",
+  "title": "OSPF neighbours"
+ },
+ {
+  "path": "/routing/prefix-list",
+  "title": "Prefix lists"
+ },
+ {
+  "path": "/routing/rpki",
+  "title": "RPKI caches"
+ },
+ {
+  "path": "/routing/rpki/roa",
+  "title": "Static ROAs"
+ },
+ {
+  "path": "/routing/rule",
+  "title": "Routing rules"
+ },
+ {
+  "path": "/routing/table",
+  "title": "Routing tables"
+ },
+ {
+  "path": "/system/addon",
+  "title": "Addons"
+ },
+ {
+  "path": "/system/addon/settings",
+  "title": "Addon settings"
+ },
+ {
+  "path": "/system/addresses/stale-literals",
+  "title": "Addresses that will go stale"
+ },
+ {
+  "path": "/system/allocation",
+  "title": "Identity numbers"
+ },
+ {
+  "path": "/system/backup",
+  "title": "Backup"
+ },
+ {
+  "path": "/system/backup/target",
+  "title": "Backup targets"
+ },
+ {
+  "path": "/system/certificate",
+  "title": "Certificates"
+ },
+ {
+  "path": "/system/certificate/acme-account",
+  "title": "ACME accounts"
+ },
+ {
+  "path": "/system/certificate/authority",
+  "title": "Box CA"
+ },
+ {
+  "path": "/system/certificate/challenge",
+  "title": "ACME challenges"
+ },
+ {
+  "path": "/system/certificate/dns-update",
+  "title": "DNS update servers"
+ },
+ {
+  "path": "/system/certificate/management",
+  "title": "Management certificate"
+ },
+ {
+  "path": "/system/clock",
+  "title": "Clock"
+ },
+ {
+  "path": "/system/console",
+  "title": "Console"
+ },
+ {
+  "path": "/system/cpu",
+  "title": "CPU"
+ },
+ {
+  "path": "/system/disk",
+  "title": "Disk"
+ },
+ {
+  "path": "/system/disk/device",
+  "title": "Disks"
+ },
+ {
+  "path": "/system/disk/health",
+  "title": "Disk health"
+ },
+ {
+  "path": "/system/disk/smart",
+  "title": "Disk SMART settings"
+ },
+ {
+  "path": "/system/drift",
+  "title": "Drift"
+ },
+ {
+  "path": "/system/ha",
+  "title": "HA"
+ },
+ {
+  "path": "/system/ha/status",
+  "title": "HA status"
+ },
+ {
+  "path": "/system/ha/sync",
+  "title": "HA sync"
+ },
+ {
+  "path": "/system/ha/vrrp",
+  "title": "VRRP instances"
+ },
+ {
+  "path": "/system/health",
+  "title": "Health"
+ },
+ {
+  "path": "/system/health/history",
+  "title": "Alarm history"
+ },
+ {
+  "path": "/system/health/sensor",
+  "title": "Sensor limits"
+ },
+ {
+  "path": "/system/health/sensor-reading",
+  "title": "Sensors"
+ },
+ {
+  "path": "/system/health/settings",
+  "title": "Health settings"
+ },
+ {
+  "path": "/system/identity",
+  "title": "Identity"
+ },
+ {
+  "path": "/system/lldp",
+  "title": "LLDP"
+ },
+ {
+  "path": "/system/lldp/neighbor",
+  "title": "LLDP neighbours"
+ },
+ {
+  "path": "/system/lldp/port",
+  "title": "LLDP ports"
+ },
+ {
+  "path": "/system/lldp/settings",
+  "title": "LLDP defaults"
+ },
+ {
+  "path": "/system/logging/action",
+  "title": "Logging actions"
+ },
+ {
+  "path": "/system/logging/audit",
+  "title": "Audit log"
+ },
+ {
+  "path": "/system/logging/rule",
+  "title": "Logging rules"
+ },
+ {
+  "path": "/system/logging/settings",
+  "title": "Logging settings"
+ },
+ {
+  "path": "/system/master-key",
+  "title": "Master key"
+ },
+ {
+  "path": "/system/note",
+  "title": "Note"
+ },
+ {
+  "path": "/system/notification",
+  "title": "Notifications"
+ },
+ {
+  "path": "/system/ntp/client",
+  "title": "NTP client"
+ },
+ {
+  "path": "/system/ntp/client/server",
+  "title": "NTP sources"
+ },
+ {
+  "path": "/system/ntp/server",
+  "title": "NTP server"
+ },
+ {
+  "path": "/system/reboot",
+  "title": "Reboot"
+ },
+ {
+  "path": "/system/resource",
+  "title": "Resources"
+ },
+ {
+  "path": "/system/secret",
+  "title": "Secrets"
+ },
+ {
+  "path": "/system/service/api",
+  "title": "API service"
+ },
+ {
+  "path": "/system/service/ssh",
+  "title": "SSH"
+ },
+ {
+  "path": "/system/service/web",
+  "title": "Web service"
+ },
+ {
+  "path": "/system/settings",
+  "title": "System settings"
+ },
+ {
+  "path": "/system/shell",
+  "title": "Shell"
+ },
+ {
+  "path": "/system/snapshot",
+  "title": "Snapshots"
+ },
+ {
+  "path": "/system/snapshot/settings",
+  "title": "Snapshot schedule"
+ },
+ {
+  "path": "/system/snmp",
+  "title": "SNMP"
+ },
+ {
+  "path": "/system/snmp/trap-target",
+  "title": "SNMP trap targets"
+ },
+ {
+  "path": "/system/snmp/user",
+  "title": "SNMP users"
+ },
+ {
+  "path": "/system/trigger",
+  "title": "Triggers"
+ },
+ {
+  "path": "/system/trigger/action",
+  "title": "Trigger actions"
+ },
+ {
+  "path": "/system/trigger/condition",
+  "title": "Trigger conditions"
+ },
+ {
+  "path": "/system/update",
+  "title": "Update"
+ },
+ {
+  "path": "/system/update/boot-environment",
+  "title": "Boot environments"
+ },
+ {
+  "path": "/system/update/history",
+  "title": "Update history"
+ },
+ {
+  "path": "/system/user",
+  "title": "Users"
+ },
+ {
+  "path": "/system/user/api-token",
+  "title": "API tokens"
+ },
+ {
+  "path": "/system/user/group",
+  "title": "User groups"
+ },
+ {
+  "path": "/system/user/preferences",
+  "title": "Preferences"
+ },
+ {
+  "path": "/system/user/root-key",
+  "title": "Root's SSH keys"
+ },
+ {
+  "path": "/system/user/session",
+  "title": "Sessions"
+ },
+ {
+  "path": "/system/user/settings",
+  "title": "User settings"
+ },
+ {
+  "path": "/system/user/ssh-key",
+  "title": "SSH keys"
+ },
+ {
+  "path": "/system/user/ui-state",
+  "title": "Remembered settings"
+ },
+ {
+  "path": "/tool/bandwidth-server",
+  "title": "Bandwidth server"
+ },
+ {
+  "path": "/tool/bandwidth-test",
+  "title": "Bandwidth test"
+ },
+ {
+  "path": "/tool/capture",
+  "title": "Packet capture"
+ },
+ {
+  "path": "/tool/dns-lookup",
+  "title": "DNS lookup"
+ },
+ {
+  "path": "/tool/firewall-trace",
+  "title": "Firewall trace"
+ },
+ {
+  "path": "/tool/ping",
+  "title": "Ping"
+ },
+ {
+  "path": "/tool/traceroute",
+  "title": "Traceroute"
+ },
+ {
+  "path": "/tool/traffic",
+  "title": "Live traffic"
+ },
+ {
+  "path": "/tool/wol",
+  "title": "Wake-on-LAN"
+ }
+]

@@ -1,0 +1,510 @@
+03:55:04.284  * Stopping sshd ... [ ok ]
+03:55:04.324  * Stopping busybox syslog ... [ ok ]
+03:55:04.472  * Unmounting loop devices
+03:55:04.474  * Unmounting filesystems
+03:55:04.492  *   Unmounting /config ... [ ok ]
+03:55:04.497  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+03:55:04.501  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+03:55:04.505  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+03:55:04.509  *   Unmounting /var/log ... [ ok ]
+03:55:04.512  *   Unmounting /var/tmp ... [ ok ]
+03:55:04.515  *   Unmounting /tmp ... [ ok ]
+03:55:04.586  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+03:55:04.611  * Stopping busybox mdev ... [ ok ]
+03:55:05.162  * Terminating remaining processes ...
+03:55:06.721 [    9.186444] reboot: Restarting system
+03:55:08.010 [=3h0
+03:55:11.231 BdsDxe: loading Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+03:55:11.247 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+03:55:12.831 [    1.273539] Module iTCO_wdt is blacklisted
+03:55:13.735  ...
+03:55:14.435 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 3 seconds
+03:55:15.445 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+03:55:16.455 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+03:55:17.443 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0 ...
+03:55:18.383 [    0.000000] Linux version 6.18.60-0-lts (buildozer@build-3-24-x86_64) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-1
+03:55:18.386 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.1.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 spl.spl_hostid=0x0f1157a1
+03:55:18.414 [    0.000000] random: crng init done
+03:55:18.415 [    0.000000] NX (Execute Disable) protection: active
+03:55:18.416 [    0.000000] APIC: Static calls initialized
+03:55:18.417 [    0.000000] efi: EFI v2.7 by Proxmox distribution of EDK II
+03:55:18.420 [    0.000000] efi: SMBIOS=0x7b9d4000 ACPI=0x7bb7d000 ACPI 2.0=0x7bb7d014 MEMATTR=0xffffffffffffffff INITRD=0x79ce7e98 RNG=0x7bb6f018
+03:55:18.421 [    0.000000] SMBIOS 2.8 present.
+03:55:18.423 [    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 4.2025.05-2 11/13/2025
+03:55:18.424 [    0.000000] DMI: Memory slots populated: 1/1
+03:55:18.425 [    0.000000] Hypervisor detected: KVM
+03:55:18.426 [    0.000000] last_pfn = 0x7c000 max_arch_pfn = 0x400000000
+03:55:18.427 [    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+03:55:18.429 [    0.000001] kvm-clock: using sched offset of 53438476660 cycles
+03:55:18.431 [    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+03:55:18.433 [    0.000005] tsc: Detected 2207.998 MHz processor
+03:55:18.434 [    0.000049] last_pfn = 0x180000 max_arch_pfn = 0x400000000
+03:55:18.436 [    0.000094] MTRR map: 4 entries (2 fixed + 2 variable; max 18), built from 8 variable MTRRs
+03:55:18.438 [    0.000097] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT
+03:55:18.439 [    0.000137] x2apic: enabled by BIOS, switching to x2apic ops
+03:55:18.440 [    0.000141] last_pfn = 0x7c000 max_arch_pfn = 0x400000000
+03:55:18.441 [    0.014951] Using GB pages for direct mapping
+03:55:18.442 [    0.015314] Secure boot disabled
+03:55:18.444 [    0.015315] RAMDISK: [mem 0x179c6f000-0x17cffffff]
+03:55:18.476 [    0.015463] APIC: Switched APIC routing to: cluster x2apic
+03:55:18.477 [    0.015894] No NUMA configuration found
+03:55:18.479 [    0.015895] Faking a node at [mem 0x0000000000000000-0x000000017fffffff]
+03:55:18.480 [    0.015899] NODE_DATA(0) allocated [mem 0x17fffad00-0x17fffffff]
+03:55:18.481 [    0.015926] Zone ranges:
+03:55:18.482 [    0.015927]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+03:55:18.484 [    0.015929]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+03:55:18.486 [    0.015930]   Normal   [mem 0x0000000100000000-0x000000017fffffff]
+03:55:18.486 [    0.015931]   Device   empty
+03:55:18.487 [    0.015932] Movable zone start for each node
+03:55:18.488 [    0.015933] Early memory node ranges
+03:55:18.490 [    0.015934]   node   0: [mem 0x0000000000001000-0x000000000002ffff]
+03:55:18.491 [    0.015935]   node   0: [mem 0x0000000000050000-0x000000000009efff]
+03:55:18.493 [    0.015936]   node   0: [mem 0x0000000000100000-0x000000007b8ebfff]
+03:55:18.494 [    0.015937]   node   0: [mem 0x000000007bbfe000-0x000000007bfb9fff]
+03:55:18.496 [    0.015938]   node   0: [mem 0x000000007bfbc000-0x000000007bffffff]
+03:55:18.498 [    0.015939]   node   0: [mem 0x0000000100000000-0x000000017fffffff]
+03:55:18.499 [    0.015940] Initmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff]
+03:55:18.501 [    0.015949] On node 0, zone DMA: 1 pages in unavailable ranges
+03:55:18.502 [    0.015950] On node 0, zone DMA: 32 pages in unavailable ranges
+03:55:18.504 [    0.015967] On node 0, zone DMA: 97 pages in unavailable ranges
+03:55:18.505 [    0.018227] On node 0, zone DMA32: 786 pages in unavailable ranges
+03:55:18.507 [    0.018229] On node 0, zone DMA32: 2 pages in unavailable ranges
+03:55:18.508 [    0.020514] On node 0, zone Normal: 16384 pages in unavailable ranges
+03:55:18.513 [    0.025929] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+03:55:18.523 [    0.025945] TSC deadline timer available
+03:55:18.524 [    0.025952] CPU topo: Max. logical packages:   1
+03:55:18.526 [    0.025953] CPU topo: Max. logical dies:       1
+03:55:18.527 [    0.025953] CPU topo: Max. dies per package:   1
+03:55:18.528 [    0.025960] CPU topo: Max. threads per core:   1
+03:55:18.529 [    0.025961] CPU topo: Num. cores per package:     4
+03:55:18.530 [    0.025961] CPU topo: Num. threads per package:   4
+03:55:18.532 [    0.025962] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+03:55:18.534 [    0.025979] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+03:55:18.535 [    0.025989] kvm-guest: KVM setup pv remote TLB flush
+03:55:18.536 [    0.025992] kvm-guest: setup PV sched yield
+03:55:18.538 [    0.026009] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+03:55:18.540 [    0.026011] PM: hibernation: Registered nosave memory: [mem 0x00030000-0x0004ffff]
+03:55:18.542 [    0.026013] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+03:55:18.544 [    0.026015] PM: hibernation: Registered nosave memory: [mem 0x7b8ec000-0x7bbfdfff]
+03:55:18.545 [    0.026017] PM: hibernation: Registered nosave memory: [mem 0x7bfba000-0x7bfbbfff]
+03:55:18.547 [    0.026019] PM: hibernation: Registered nosave memory: [mem 0x7c000000-0xffffffff]
+03:55:18.549 [    0.026020] [mem 0x80000000-0xdfffffff] available for PCI devices
+03:55:18.550 [    0.026022] Booting paravirtualized kernel on KVM
+03:55:18.553 [    0.026023] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+03:55:18.554 [    0.030917] setup_percpu: NR_CPUS:256 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+03:55:18.556 [    0.031099] percpu: Embedded 57 pages/cpu s192920 r8192 d32360 u524288
+03:55:18.560 [    0.031141] Kernel command line: root=ZFS=zroot/ROOT/fw-1.1.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 spl.spl_hostid=0x0
+03:55:18.562 [    0.031246] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+03:55:18.564 [    0.031516] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+03:55:18.566 [    0.031653] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+03:55:18.566 [    0.031768] software IO TLB: area num 4.
+03:55:18.567 [    0.040421] Fallback order for Node 0: 0
+03:55:18.569 [    0.040424] Built 1 zonelists, mobility grouping on.  Total pages: 1031274
+03:55:18.570 [    0.040425] Policy zone: Normal
+03:55:18.572 [    0.040602] mem auto-init: stack:all(zero), heap alloc:on, heap free:on
+03:55:18.573 [    0.040603] mem auto-init: clearing system memory may take some time...
+03:55:18.575 [    0.327434] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+03:55:18.576 [    0.327438] kmemleak: Kernel memory leak detector disabled
+03:55:18.577 [    0.327454] Kernel/User page tables isolation: enabled
+03:55:18.579 [    0.335742] ftrace: allocating 46407 entries in 184 pages
+03:55:18.580 [    0.335744] ftrace: allocated 184 pages with 4 groups
+03:55:18.581 [    0.336525] Dynamic Preempt: voluntary
+03:55:18.582 [    0.336557] rcu: Preemptible hierarchical RCU implementation.
+03:55:18.584 [    0.336558] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+03:55:18.585 [    0.336559] 	Trampoline variant of Tasks RCU enabled.
+03:55:18.586 [    0.336560] 	Rude variant of Tasks RCU enabled.
+03:55:18.588 [    0.336560] 	Tracing variant of Tasks RCU enabled.
+03:55:18.590 [    0.336561] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+03:55:18.591 [    0.336562] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+03:55:18.593 [    0.336568] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+03:55:18.596 [    0.336570] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+03:55:18.598 [    0.336571] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+03:55:18.599 [    0.342794] NR_IRQS: 16640, nr_irqs: 456, preallocated irqs: 16
+03:55:18.601 [    0.343018] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+03:55:18.603 [    0.343025] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+03:55:18.606 [    0.343222] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+03:55:18.607 [    0.343253] Spurious LAPIC timer interrupt on cpu 0
+03:55:18.608 [    0.343275] Console: colour dummy device 80x25
+03:55:18.609 [    0.343278] printk: legacy console [tty0] enabled
+03:55:18.611 [    0.343677] printk: legacy console [ttyS0] enabled
+03:55:18.613 [    0.576727] APIC: Switch to symmetric I/O mode setup
+03:55:18.615 [    0.578523] APIC: Switched APIC routing to: physical x2apic
+03:55:18.617 [    0.579913] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+03:55:18.619 [    0.581702] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+03:55:18.620 [    0.583950] kvm-guest: setup PV IPIs
+03:55:18.623 [    0.585872] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fd3b6211b4, max_idle_ns: 440795230313 ns
+03:55:18.625 [    0.588470] Calibrating delay loop (skipped) preset value.. 4415.99 BogoMIPS (lpj=2207998)
+03:55:18.627 [    0.589468] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+03:55:18.629 [    0.589468] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+03:55:18.630 [    0.589468] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+03:55:18.633 [    0.589468] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+03:55:18.635 [    0.589468] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+03:55:18.636 [    0.589468] SRBDS: Unknown: Dependent on hypervisor status
+03:55:18.637 [    0.589468] Spectre V2 : Mitigation: IBRS
+03:55:18.638 [    0.589468] RETBleed: Mitigation: IBRS
+03:55:18.639 [    0.589468] MDS: Mitigation: Clear CPU buffers
+03:55:18.641 [    0.589468] MMIO Stale Data: Mitigation: Clear CPU buffers
+03:55:18.643 [    0.589468] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+03:55:18.645 [    0.589468] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+03:55:18.646 [    0.589468] Spectre V2 : Enabling IBPB for BPF
+03:55:18.648 [    0.589468] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+03:55:18.649 [    0.589468] GDS: Unknown: Dependent on hypervisor status
+03:55:18.651 [    0.589468] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on syscall and VM exit
+03:55:18.653 [    0.589468] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+03:55:18.655 [    0.589468] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+03:55:18.656 [    0.589468] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+03:55:18.658 [    0.589468] x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+03:55:18.660 [    0.589468] x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+03:55:18.661 [    0.589468] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+03:55:18.663 [    0.589468] x86/fpu: xstate_offset[3]:  832, xstate_sizes[3]:   64
+03:55:18.664 [    0.589468] x86/fpu: xstate_offset[4]:  896, xstate_sizes[4]:   64
+03:55:18.666 [    0.589468] x86/fpu: Enabled xstate features 0x1f, context size is 960 bytes, using 'compacted' format.
+03:55:18.695 [    0.589468] pid_max: default: 32768 minimum: 301
+03:55:18.697 [    0.589468] LSM: initializing lsm=lockdown,capability,landlock,yama
+03:55:18.698 [    0.589468] landlock: Up and running.
+03:55:18.699 [    0.589468] Yama: becoming mindful.
+03:55:18.701 [    0.589468] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+03:55:18.703 [    0.589468] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+03:55:18.705 [    0.589468] smpboot: CPU0: Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz (family: 0x6, model: 0x9e, stepping: 0xa)
+03:55:18.708 [    0.589634] Performance Events: Skylake events, full-width counters, Intel PMU driver.
+03:55:18.709 [    0.590478] ... version:                   2
+03:55:18.710 [    0.591474] ... bit width:                 48
+03:55:18.711 [    0.592474] ... generic counters:          8
+03:55:18.712 [    0.593474] ... generic bitmap:            00000000000000ff
+03:55:18.714 [    0.594474] ... fixed-purpose counters:    3
+03:55:18.715 [    0.595474] ... fixed-purpose bitmap:      0000000000000007
+03:55:18.717 [    0.596474] ... value mask:                0000ffffffffffff
+03:55:18.718 [    0.597474] ... max period:                00007fffffffffff
+03:55:18.719 [    0.598474] ... global_ctrl mask:          00000007000000ff
+03:55:18.721 [    0.599633] signal: max sigframe size: 2032
+03:55:18.722 [    0.600501] rcu: Hierarchical SRCU implementation.
+03:55:18.723 [    0.601474] rcu: 	Max phase no-delay instances is 400.
+03:55:18.726 [    0.602514] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+03:55:18.727 [    0.603748] smp: Bringing up secondary CPUs ...
+03:55:18.729 [    0.604595] smpboot: x86: Booting SMP configuration:
+03:55:18.731 [    0.605476] .... node  #0, CPUs:      #1 #2 #3
+03:55:18.733 [    0.606503] smp: Brought up 1 node, 4 CPUs
+03:55:18.734 [    0.608476] smpboot: Total of 4 processors activated (17663.98 BogoMIPS)
+03:55:18.739 [    0.610039] Memory: 3871308K/4125096K available (16440K kernel code, 2111K rwdata, 11400K rodata, 3856K init, 3768K bss, 247684K reserved, 0K cma-reserved)
+03:55:18.740 [    0.610614] devtmpfs: initialized
+03:55:18.741 [    0.611514] x86/mm: Memory block size: 128MB
+03:55:18.748 [    0.614520] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+03:55:18.750 [    0.615484] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+03:55:18.752 [    0.616518] pinctrl core: initialized pinctrl subsystem
+03:55:18.754 [    0.618092] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+03:55:18.756 [    0.618577] audit: initializing netlink subsys (disabled)
+03:55:18.758 [    0.619484] audit: type=2000 audit(1793850918.409:1): state=initialized audit_enabled=0 res=1
+03:55:18.760 [    0.619574] thermal_sys: Registered thermal governor 'fair_share'
+03:55:18.761 [    0.620476] thermal_sys: Registered thermal governor 'bang_bang'
+03:55:18.763 [    0.621475] thermal_sys: Registered thermal governor 'step_wise'
+03:55:18.765 [    0.622474] thermal_sys: Registered thermal governor 'user_space'
+03:55:18.766 [    0.623485] cpuidle: using governor ladder
+03:55:18.767 [    0.625478] cpuidle: using governor menu
+03:55:18.769 [    0.626621] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+03:55:18.771 [    0.627672] PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+03:55:18.773 [    0.628484] PCI: Using configuration type 1 for base access
+03:55:18.775 [    0.629572] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+03:55:18.777 [    0.630530] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+03:55:18.779 [    0.631477] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+03:55:18.781 [    0.632475] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+03:55:18.782 [    0.633474] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+03:55:18.785 [    0.635670] fbcon: Taking over console
+03:55:18.806 [    0.650502] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+03:55:18.807 [    0.651475] PCI: Ignoring E820 reservations for host bridge windows
+03:55:18.820 [    0.661478] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+03:55:18.822 [    0.662517] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR]
+03:55:18.824 [    0.663540] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+03:55:18.826 [    0.665195] PCI host bridge to bus 0000:00
+03:55:19.006 [    0.767776] acpiphp: Slot [0] registered
+03:55:19.010 [    0.770813] acpiphp: Slot [0-2] registered
+03:55:19.013 [    0.773813] acpiphp: Slot [0-3] registered
+03:55:19.017 [    0.776773] acpiphp: Slot [0-4] registered
+03:55:19.023 [    0.780737] acpiphp: Slot [0-5] registered
+03:55:19.025 [    0.781502] acpiphp: Slot [5] registered
+03:55:19.026 [    0.782501] acpiphp: Slot [6] registered
+03:55:19.027 [    0.783500] acpiphp: Slot [7] registered
+03:55:19.028 [    0.784502] acpiphp: Slot [8] registered
+03:55:19.029 [    0.785502] acpiphp: Slot [9] registered
+03:55:19.030 [    0.786500] acpiphp: Slot [10] registered
+03:55:19.031 [    0.787500] acpiphp: Slot [11] registered
+03:55:19.032 [    0.788500] acpiphp: Slot [12] registered
+03:55:19.033 [    0.789500] acpiphp: Slot [13] registered
+03:55:19.034 [    0.790500] acpiphp: Slot [14] registered
+03:55:19.035 [    0.791502] acpiphp: Slot [15] registered
+03:55:19.036 [    0.792501] acpiphp: Slot [16] registered
+03:55:19.038 [    0.793501] acpiphp: Slot [17] registered
+03:55:19.039 [    0.794500] acpiphp: Slot [18] registered
+03:55:19.040 [    0.795500] acpiphp: Slot [19] registered
+03:55:19.041 [    0.796500] acpiphp: Slot [20] registered
+03:55:19.042 [    0.797500] acpiphp: Slot [21] registered
+03:55:19.043 [    0.798500] acpiphp: Slot [22] registered
+03:55:19.044 [    0.799500] acpiphp: Slot [23] registered
+03:55:19.045 [    0.800501] acpiphp: Slot [24] registered
+03:55:19.046 [    0.801500] acpiphp: Slot [25] registered
+03:55:19.047 [    0.802500] acpiphp: Slot [26] registered
+03:55:19.048 [    0.803500] acpiphp: Slot [27] registered
+03:55:19.049 [    0.804500] acpiphp: Slot [28] registered
+03:55:19.050 [    0.805523] acpiphp: Slot [29] registered
+03:55:19.051 [    0.806515] acpiphp: Slot [30] registered
+03:55:19.052 [    0.807500] acpiphp: Slot [31] registered
+03:55:19.140 [    0.857687] acpiphp: Slot [3] registered
+03:55:19.141 [    0.858509] acpiphp: Slot [4] registered
+03:55:19.143 [    0.859513] acpiphp: Slot [18-2] registered
+03:55:19.144 [    0.860521] acpiphp: Slot [0-6] registered
+03:55:19.145 [    0.861501] acpiphp: Slot [1] registered
+03:55:19.146 [    0.862501] acpiphp: Slot [2] registered
+03:55:19.147 [    0.863505] acpiphp: Slot [5-2] registered
+03:55:19.148 [    0.864512] acpiphp: Slot [6-2] registered
+03:55:19.150 [    0.865507] acpiphp: Slot [7-2] registered
+03:55:19.151 [    0.866507] acpiphp: Slot [8-2] registered
+03:55:19.152 [    0.867505] acpiphp: Slot [9-2] registered
+03:55:19.153 [    0.868505] acpiphp: Slot [10-2] registered
+03:55:19.154 [    0.869505] acpiphp: Slot [11-2] registered
+03:55:19.155 [    0.870504] acpiphp: Slot [12-2] registered
+03:55:19.156 [    0.871511] acpiphp: Slot [13-2] registered
+03:55:19.158 [    0.872504] acpiphp: Slot [14-2] registered
+03:55:19.159 [    0.873504] acpiphp: Slot [15-2] registered
+03:55:19.160 [    0.874507] acpiphp: Slot [16-2] registered
+03:55:19.161 [    0.875504] acpiphp: Slot [17-2] registered
+03:55:19.162 [    0.876506] acpiphp: Slot [19-2] registered
+03:55:19.163 [    0.877504] acpiphp: Slot [20-2] registered
+03:55:19.164 [    0.878505] acpiphp: Slot [21-2] registered
+03:55:19.165 [    0.879504] acpiphp: Slot [22-2] registered
+03:55:19.167 [    0.880505] acpiphp: Slot [23-2] registered
+03:55:19.168 [    0.881506] acpiphp: Slot [24-2] registered
+03:55:19.169 [    0.882505] acpiphp: Slot [25-2] registered
+03:55:19.170 [    0.883505] acpiphp: Slot [26-2] registered
+03:55:19.171 [    0.884505] acpiphp: Slot [27-2] registered
+03:55:19.172 [    0.885505] acpiphp: Slot [28-2] registered
+03:55:19.173 [    0.886542] acpiphp: Slot [29-2] registered
+03:55:19.175 [    0.887505] acpiphp: Slot [30-2] registered
+03:55:19.176 [    0.888505] acpiphp: Slot [31-2] registered
+03:55:19.217 [    0.913763] acpiphp: Slot [0-7] registered
+03:55:19.219 [    0.914507] acpiphp: Slot [1-2] registered
+03:55:19.220 [    0.915505] acpiphp: Slot [2-2] registered
+03:55:19.221 [    0.916505] acpiphp: Slot [3-2] registered
+03:55:19.222 [    0.917506] acpiphp: Slot [4-2] registered
+03:55:19.223 [    0.918505] acpiphp: Slot [5-3] registered
+03:55:19.224 [    0.919505] acpiphp: Slot [6-3] registered
+03:55:19.225 [    0.920523] acpiphp: Slot [7-3] registered
+03:55:19.227 [    0.921505] acpiphp: Slot [8-3] registered
+03:55:19.228 [    0.922506] acpiphp: Slot [9-3] registered
+03:55:19.229 [    0.923506] acpiphp: Slot [10-3] registered
+03:55:19.230 [    0.924507] acpiphp: Slot [11-3] registered
+03:55:19.231 [    0.925505] acpiphp: Slot [12-3] registered
+03:55:19.232 [    0.926505] acpiphp: Slot [13-3] registered
+03:55:19.233 [    0.927524] acpiphp: Slot [14-3] registered
+03:55:19.235 [    0.928505] acpiphp: Slot [15-3] registered
+03:55:19.236 [    0.929506] acpiphp: Slot [16-3] registered
+03:55:19.237 [    0.930506] acpiphp: Slot [17-3] registered
+03:55:19.238 [    0.931505] acpiphp: Slot [18-3] registered
+03:55:19.239 [    0.932507] acpiphp: Slot [19-3] registered
+03:55:19.240 [    0.933506] acpiphp: Slot [20-3] registered
+03:55:19.241 [    0.934506] acpiphp: Slot [21-3] registered
+03:55:19.243 [    0.935505] acpiphp: Slot [22-3] registered
+03:55:19.244 [    0.936505] acpiphp: Slot [23-3] registered
+03:55:19.245 [    0.937507] acpiphp: Slot [24-3] registered
+03:55:19.246 [    0.938506] acpiphp: Slot [25-3] registered
+03:55:19.247 [    0.939508] acpiphp: Slot [26-3] registered
+03:55:19.248 [    0.940506] acpiphp: Slot [27-3] registered
+03:55:19.250 [    0.941506] acpiphp: Slot [28-3] registered
+03:55:19.251 [    0.942506] acpiphp: Slot [29-3] registered
+03:55:19.252 [    0.943506] acpiphp: Slot [30-3] registered
+03:55:19.253 [    0.944506] acpiphp: Slot [31-3] registered
+03:55:19.259 [    0.948709] acpiphp: Slot [0-8] registered
+03:55:19.260 [    0.949509] acpiphp: Slot [1-3] registered
+03:55:19.262 [    0.950507] acpiphp: Slot [2-3] registered
+03:55:19.263 [    0.951507] acpiphp: Slot [3-3] registered
+03:55:19.264 [    0.952509] acpiphp: Slot [4-3] registered
+03:55:19.265 [    0.953507] acpiphp: Slot [5-4] registered
+03:55:19.266 [    0.954506] acpiphp: Slot [6-4] registered
+03:55:19.267 [    0.955508] acpiphp: Slot [7-4] registered
+03:55:19.268 [    0.956506] acpiphp: Slot [8-4] registered
+03:55:19.269 [    0.957511] acpiphp: Slot [9-4] registered
+03:55:19.270 [    0.958507] acpiphp: Slot [10-4] registered
+03:55:19.272 [    0.959508] acpiphp: Slot [11-4] registered
+03:55:19.273 [    0.960507] acpiphp: Slot [12-4] registered
+03:55:19.274 [    0.961507] acpiphp: Slot [13-4] registered
+03:55:19.275 [    0.962507] acpiphp: Slot [14-4] registered
+03:55:19.276 [    0.963507] acpiphp: Slot [15-4] registered
+03:55:19.277 [    0.964507] acpiphp: Slot [16-4] registered
+03:55:19.278 [    0.965509] acpiphp: Slot [17-4] registered
+03:55:19.279 [    0.966507] acpiphp: Slot [18-4] registered
+03:55:19.281 [    0.967508] acpiphp: Slot [19-4] registered
+03:55:19.282 [    0.968507] acpiphp: Slot [20-4] registered
+03:55:19.283 [    0.969507] acpiphp: Slot [21-4] registered
+03:55:19.284 [    0.970507] acpiphp: Slot [22-4] registered
+03:55:19.285 [    0.971507] acpiphp: Slot [23-4] registered
+03:55:19.286 [    0.972506] acpiphp: Slot [24-4] registered
+03:55:19.287 [    0.973507] acpiphp: Slot [25-4] registered
+03:55:19.288 [    0.974508] acpiphp: Slot [26-4] registered
+03:55:19.290 [    0.975507] acpiphp: Slot [27-4] registered
+03:55:19.291 [    0.976507] acpiphp: Slot [28-4] registered
+03:55:19.292 [    0.977507] acpiphp: Slot [29-4] registered
+03:55:19.293 [    0.978507] acpiphp: Slot [30-4] registered
+03:55:19.294 [    0.979507] acpiphp: Slot [31-4] registered
+03:55:19.300 [    0.983718] acpiphp: Slot [1-4] registered
+03:55:19.301 [    0.984510] acpiphp: Slot [0-9] registered
+03:55:19.302 [    0.985508] acpiphp: Slot [2-4] registered
+03:55:19.303 [    0.986508] acpiphp: Slot [3-4] registered
+03:55:19.305 [    0.987507] acpiphp: Slot [4-4] registered
+03:55:19.306 [    0.988507] acpiphp: Slot [5-5] registered
+03:55:19.307 [    0.989507] acpiphp: Slot [6-5] registered
+03:55:19.308 [    0.990508] acpiphp: Slot [7-5] registered
+03:55:19.309 [    0.991516] acpiphp: Slot [8-5] registered
+03:55:19.310 [    0.992509] acpiphp: Slot [9-5] registered
+03:55:19.312 [    0.993509] acpiphp: Slot [10-5] registered
+03:55:19.313 [    0.994510] acpiphp: Slot [11-5] registered
+03:55:19.314 [    0.995508] acpiphp: Slot [12-5] registered
+03:55:19.315 [    0.996507] acpiphp: Slot [13-5] registered
+03:55:19.316 [    0.997508] acpiphp: Slot [14-5] registered
+03:55:19.317 [    0.998508] acpiphp: Slot [15-5] registered
+03:55:19.318 [    0.999507] acpiphp: Slot [16-5] registered
+03:55:19.319 [    1.000508] acpiphp: Slot [17-5] registered
+03:55:19.321 [    1.001509] acpiphp: Slot [18-5] registered
+03:55:19.322 [    1.002508] acpiphp: Slot [19-5] registered
+03:55:19.323 [    1.003508] acpiphp: Slot [20-5] registered
+03:55:19.324 [    1.004508] acpiphp: Slot [21-5] registered
+03:55:19.325 [    1.005508] acpiphp: Slot [22-5] registered
+03:55:19.326 [    1.006508] acpiphp: Slot [23-5] registered
+03:55:19.327 [    1.007508] acpiphp: Slot [24-5] registered
+03:55:19.328 [    1.008508] acpiphp: Slot [25-5] registered
+03:55:19.329 [    1.009509] acpiphp: Slot [26-5] registered
+03:55:19.331 [    1.010508] acpiphp: Slot [27-5] registered
+03:55:19.332 [    1.011508] acpiphp: Slot [28-5] registered
+03:55:19.333 [    1.012508] acpiphp: Slot [29-5] registered
+03:55:19.334 [    1.013525] acpiphp: Slot [30-5] registered
+03:55:19.335 [    1.014509] acpiphp: Slot [31-5] registered
+03:55:19.410 [    1.067891] iommu: Default domain type: Translated
+03:55:19.412 [    1.068474] iommu: DMA domain TLB invalidation policy: lazy mode
+03:55:19.414 [    1.069594] pps_core: LinuxPPS API ver. 1 registered
+03:55:19.416 [    1.070475] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+03:55:19.417 [    1.071480] PTP clock support registered
+03:55:19.418 [    1.072493] EDAC MC: Ver: 3.0.0
+03:55:19.421 [    1.074658] efivars: Registered efivars operations
+03:55:19.422 [    1.075759] PCI: Using ACPI for IRQ routing
+03:55:19.536 [    1.187844] vgaarb: loaded
+03:55:19.538 [    1.188548] clocksource: Switched to clocksource kvm-clock
+03:55:19.539 [    1.190613] VFS: Disk quotas dquot_6.6.0
+03:55:19.541 [    1.191614] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+03:55:19.542 [    1.193472] pnp: PnP ACPI init
+03:55:19.544 [    1.194499] system 00:03: [mem 0xe0000000-0xefffffff window] has been reserved
+03:55:19.545 [    1.196575] pnp: PnP ACPI: found 4 devices
+03:55:19.555 [    1.204766] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+03:55:19.556 [    1.207010] NET: Registered PF_INET protocol family
+03:55:19.558 [    1.208259] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+03:55:19.570 [    1.220506] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+03:55:19.572 [    1.222632] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+03:55:19.574 [    1.224589] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+03:55:19.576 [    1.226582] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+03:55:19.578 [    1.228522] TCP: Hash tables configured (established 32768 bind 32768)
+03:55:19.580 [    1.230176] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+03:55:19.581 [    1.232031] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+03:55:19.583 [    1.233734] UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+03:55:19.585 [    1.235564] NET: Registered PF_UNIX/PF_LOCAL protocol family
+03:55:19.586 [    1.236981] NET: Registered PF_XDP protocol family
+03:55:19.776 [    1.426944] PCI: CLS 64 bytes, default 64
+03:55:19.777 [    1.428036] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+03:55:19.779 [    1.428122] Trying to unpack rootfs image as initramfs...
+03:55:19.781 [    1.429719] software IO TLB: mapped [mem 0x0000000075ce8000-0x0000000079ce8000] (64MB)
+03:55:19.784 [    1.433323] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fd3b6211b4, max_idle_ns: 440795230313 ns
+03:55:19.785 [    1.436289] Initialise system trusted keyrings
+03:55:19.787 [    1.437578] workingset: timestamp_bits=40 max_order=20 bucket_order=0
+03:55:19.799 [    1.450535] Key type asymmetric registered
+03:55:19.801 [    1.451611] Asymmetric key parser 'x509' registered
+03:55:19.803 [    1.452891] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+03:55:19.804 [    1.454978] io scheduler mq-deadline registered
+03:55:19.805 [    1.456164] io scheduler kyber registered
+03:55:19.806 [    1.457221] io scheduler bfq registered
+03:55:19.890 [    1.541215] ERST DBG: ERST support is disabled.
+03:55:19.892 [    1.542590] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+03:55:19.895 [    1.545265] 00:00: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+03:55:19.897 [    1.548212] Linux agpgart interface v0.103
+03:55:19.902 [    1.553055] brd: module loaded
+03:55:19.906 [    1.557172] serio: i8042 KBD port at 0x60,0x64 irq 1
+03:55:19.908 [    1.558507] serio: i8042 AUX port at 0x60,0x64 irq 12
+03:55:19.919 [    1.570171] intel_pstate: CPU model not supported
+03:55:19.921 [    1.571609] gre: GRE over IPv4 demultiplexer driver
+03:55:19.922 [    1.572885] NET: Registered PF_INET6 protocol family
+03:55:19.923 [    1.574524] Segment Routing with IPv6
+03:55:19.924 [    1.575492] In-situ OAM (IOAM) with IPv6
+03:55:19.925 [    1.576526] can: controller area network core
+03:55:19.927 [    1.577695] NET: Registered PF_CAN protocol family
+03:55:19.928 [    1.579091] Key type dns_resolver registered
+03:55:19.930 [    1.580685] IPI shorthand broadcast: enabled
+03:55:19.933 [    1.583585] sched_clock: Marking stable (1338002141, 245443734)->(1896299577, -312853702)
+03:55:19.935 [    1.586048] registered taskstats version 1
+03:55:19.936 [    1.587260] Loading compiled-in X.509 certificates
+03:55:20.022 [    1.671161] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: d76a695f66ad9cd28f5c22a8508f36e91f521f7a'
+03:55:20.025 [    1.676038] Demotion targets for Node 0: null
+03:55:20.026 [    1.677587] Key type .fscrypt registered
+03:55:20.028 [    1.678645] Key type fscrypt-provisioning registered
+03:55:20.033 [    1.684054] clk: Disabling unused clocks
+03:55:20.034 [    1.685083] PM: genpd: Disabling unused power domains
+03:55:20.038 [    1.689478] Write protecting the kernel read-only data: 30720k
+03:55:20.043 [    1.694489] Run /init as init process
+03:55:20.052 [    1.703430] Alpine Init 3.14.1-r0
+03:55:20.052 Alpine Init 3.14.1-r0
+03:55:20.053 [    1.704880] Loading boot drivers...
+03:55:20.091  * Loading boot drivers: [    1.742641] spl: loading out-of-tree module taints kernel.
+03:55:20.819 [    2.469847] zfs: module license 'CDDL' taints kernel.
+03:55:20.820 [    2.470804] Disabling lock debugging due to kernel taint
+03:55:20.820 [    2.471793] zfs: module license taints kernel.
+03:55:21.641 [    3.291734] ZFS: Loaded module v2.4.4-1, ZFS pool version 5000, ZFS filesystem version 5
+03:55:21.655 [    3.306455] loop: module loaded
+03:55:21.656 [    3.307528] Loading boot drivers: ok.
+03:55:21.656 ok.
+03:55:21.658 [    3.309659] Mounting root...
+03:55:21.687  * Mounting root: [    3.338409] SCSI subsystem initialized
+03:55:21.712 [    3.362808] ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+03:55:21.713 [    3.364267] ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+03:55:21.714 [    3.365544] ahci 0000:00:1f.2: flags: 64bit ncq only
+03:55:21.723 [    3.374094] ata1: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244100 irq 28 lpm-pol 1
+03:55:21.725 [    3.375624] ata2: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244180 irq 28 lpm-pol 1
+03:55:21.726 [    3.377101] ata3: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244200 irq 28 lpm-pol 1
+03:55:21.728 [    3.378618] ata4: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244280 irq 28 lpm-pol 1
+03:55:21.729 [    3.380095] ata5: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244300 irq 28 lpm-pol 1
+03:55:21.731 [    3.381611] ata6: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244380 irq 28 lpm-pol 1
+03:55:22.050 [    3.701230] ata4: SATA link down (SStatus 0 SControl 300)
+03:55:22.051 [    3.702583] ata2: SATA link down (SStatus 0 SControl 300)
+03:55:22.053 [    3.703917] ata6: SATA link down (SStatus 0 SControl 300)
+03:55:22.054 [    3.705259] ata1: SATA link down (SStatus 0 SControl 300)
+03:55:22.055 [    3.706617] ata3: SATA link down (SStatus 0 SControl 300)
+03:55:22.057 [    3.707885] ata5: SATA link down (SStatus 0 SControl 300)
+03:55:22.241 [    3.892959] Free page reporting enabled
+03:55:22.309 [    3.960798]  sda: sda1 sda2
+03:55:22.547 [    4.198151] Mounting root: ok.
+03:55:22.547 ok.
+03:55:22.598    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+03:55:22.605  * /proc is already mounted
+03:55:22.613  * Mounting /run ... [ ok ]
+03:55:22.615  * /run/openrc: creating directory
+03:55:22.618  * /run/lock: creating directory
+03:55:22.618  * /run/lock: correcting owner
+03:55:22.815  * Caching service dependencies ... [ ok ]
+03:55:22.832  * Remounting devtmpfs on /dev ... [ ok ]
+03:55:22.839  * Mounting /dev/mqueue ... [ ok ]
+03:55:22.878  * Mounting security filesystem ... [ ok ]
+03:55:22.881  * Mounting debug filesystem ... [ ok ]
+03:55:22.885  * Mounting trace filesystem ... [ ok ]
+03:55:22.889  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+03:55:22.925  * Mounting efivarfs filesystem ... [ ok ]
+03:55:22.930  * Mounting bpf filesystem ... [ ok ]
+03:55:22.991  * Starting watchdog ... [ ok ]
+03:55:23.034  * Loading modules ... [ ok ]
+03:55:23.046  * Starting busybox mdev ... [ ok ]
+03:55:23.210  * Scanning hardware for mdev ... [ ok ]
+03:55:23.238  * Checking local filesystems  ... [ ok ]
+03:55:23.257  * Remounting filesystems ... [ ok ]
+03:55:23.276  * Mounting local filesystems ... [ ok ]
+03:55:23.295  * Configuring kernel parameters ... [ ok ]
+03:55:23.355  * Mounting datasets ... [ ok ]
+03:55:23.375  * / is not writable; unable to clean up underlying /run
+03:55:23.379  * Creating user login records ... [ ok ]
+03:55:23.399  * Setting hostname to flintwall from /etc/hostname ... [ ok ]
+03:55:23.423  * Loading modules ... [ ok ]
+03:55:23.447  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+03:55:23.465  * Starting busybox syslog ... [ ok ]
+03:55:23.516  * Configuring eth0 ... [ ok ]
+03:55:23.546  * Starting sshd ... [ ok ]
+03:55:24.167 flintwall login:

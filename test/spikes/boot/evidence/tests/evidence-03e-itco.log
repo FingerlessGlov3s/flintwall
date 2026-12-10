@@ -1,0 +1,63 @@
+=== 1: normal boot, then 200 s idle, with the feeder running
+PASS: running zroot/ROOT/fw-1.0.0
+iTCO_wdt
+active
+[    4.803708] lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+[    4.905400] iTCO_vendor_support: vendor-support=0
+[    4.908785] iTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x066
+[    4.909045] iTCO_wdt iTCO_wdt.1.auto: initialized. heartbeat=60 sec (nowayout=0)
+ 2350 root      0:00 /sbin/watchdog -F -T 60 -t 10 /dev/watchdog
+PASS: driving the TCO timer
+PASS: no reset in 200 s
+
+=== 2: normal boot of an OS that never loads the driver: does ZFSBootMenu's normal path leave the timer stopped?
+PASS: running zroot/ROOT/fw-1.1.0
+counter now:  0064
+counter 10 s later:  0064
+PASS: no reset in 200 s
+
+=== 3: control: trial with stop_on_reboot left at its default, hang in sysinit. Must stay hung
+flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot -1
+PASS: still hung after 200 s, nothing reset it
+PASS: running zroot/ROOT/fw-1.0.0
+
+=== 4: trial, hang in sysinit, stop_on_reboot=0
+flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 149 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+back 134 s after reaching the hang
+03:36:45.097 BdsDxe: starting Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x
+03:36:47.728 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+03:36:52.821 [    0.611028] pid_max: default: 32768 minimum: 301
+03:36:56.973 flintwall: fault: hanging in sysinit, before any watchdog driver loads
+03:38:52.287 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x
+03:38:59.843 [    0.654231] pid_max: default: 32768 minimum: 301
+
+=== 5: loading iTCO_wdt with the timer already running, device never opened, then a hang
+PASS: still hung after 200 s, nothing reset it
+(if still hung: the kernel feeds a running timer by itself until someone opens the device)
+
+=== 6: as 5, with watchdog.handle_boot_enabled=0 on the OS's command line
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 149 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+
+=== 7: healthy trial: commits, and the feeder keeps it alive
+PASS: running zroot/ROOT/fw-1.1.0
+version=1.1.0
+root=zroot/ROOT/fw-1.1.0
+bootfs=zroot/ROOT/fw-1.1.0
+root_opts=ro
+uptime=15.85
+trial_state=committed
+bootnext=
+bootcurrent=0008
+bootorder=0007,0000,0001,0002,0003,0004,0005,0006
+PASS: committed
+PASS: no reset in 200 s after commit
+RESULT: all passed

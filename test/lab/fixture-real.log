@@ -1,0 +1,17 @@
+=== RUN   TestA
+    x_test.go:3: keepalived not installed
+--- SKIP: TestA (0.00s)
+=== RUN   TestHelp
+    x_test.go:4: a helper, run by the tests
+--- SKIP: TestHelp (0.00s)
+=== RUN   TestB
+    x_test.go:5: hi
+--- PASS: TestB (0.00s)
+=== RUN   TestNoReason
+--- SKIP: TestNoReason (0.00s)
+=== RUN   TestSub
+=== RUN   TestSub/inner
+    x_test.go:8: sub reason
+--- PASS: TestSub (0.00s)
+    --- SKIP: TestSub/inner (0.00s)
+PASS

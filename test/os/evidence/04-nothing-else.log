@@ -1,0 +1,147 @@
+--- 11:15:19 what's running, against the list
+flint-auth flintwall-connlog flintwall-logd flintwalld init sh sshd supervise-daemon watchdog zpool 
+PASS: nothing else is running: 
+PASS: control: the check sees something extra: sleep
+PASS: no optional daemon is running
+PASS: no unbound on a fresh box, which has no DNS servers
+PASS: Alpine's service for unbound isn't in the image: 1
+PASS: the core has its firewall on
+--- 11:15:24 A-89: the shipped daemon has no way to run without its firewall
+PASS: the flag's name isn't in the shipped binary: 0
+PASS: control: a flag it has is found the same way
+PASS: asked to, it refuses the flag
+PASS: and exits with an error
+PASS: and makes nothing: 
+PASS: and nothing says anything is wrong: 
+PASS: only sshd listens beyond loopback: TCP: *:22 [::]:22
+PASS: and nothing on UDP beyond loopback: 
+PASS: on loopback, nothing but the box's own resolver: 
+PASS: forwarding is off, IPv4: 0
+PASS: forwarding is off, IPv6: 0
+--- 11:15:30 T-OS-2: the package list on the box, against the repo's
+PASS: the package list matches the manifest, 142 packages
+PASS: apk isn't on the box
+PASS: mkinitfs isn't on the box
+PASS: lddtree isn't on the box
+PASS: scanelf isn't on the box
+PASS: python isn't on the box
+PASS: python3 isn't on the box
+PASS: perl isn't on the box
+PASS: gcc isn't on the box
+PASS: cc isn't on the box
+PASS: make isn't on the box
+PASS: go isn't on the box
+PASS: node isn't on the box
+PASS: ruby isn't on the box
+PASS: /lib/apk isn't in the image
+PASS: /etc/apk isn't in the image
+PASS: /var/cache/apk isn't in the image
+PASS: /etc/mkinitfs isn't in the image
+PASS: /usr/share/mkinitfs isn't in the image
+PASS: /boot/intel-ucode.img isn't in the image
+PASS: /boot/amd-ucode.img isn't in the image
+PASS: /boot/System.map-6.18.60-0-lts isn't in the image
+PASS: control: the tools the image should have are there
+--- 11:15:38 A-765: the connection log's helper, as flintconn, with no capabilities
+PASS: flintwall-connlog runs, pid 3076
+PASS: as flintconn: flintconn
+PASS: with no effective capabilities: 0000000000000000
+PASS: none permitted: 0000000000000000
+PASS: none ambient: 0000000000000000
+PASS: and no_new_privs: 1
+PASS: control: the core has capabilities, so the reading means something
+PASS: its parent is the core: 3014
+PASS: its binary is root's, and only root's to change: root 755
+PASS: logd's socket for it is root's and its group's: root flintconn 660
+PASS: logd's own socket is still root's alone: root root 600
+PASS: status says the helper runs: running
+PASS: status says it's the engine: rust
+--- 11:15:42 a helper killed is started again, counted, and an alert until it has run for a minute
+PASS: a new helper, pid 6281, in 2 s
+PASS: status counts the restart: 1
+PASS: and says why
+PASS: the core says it, as an alert
+PASS: and the new one is flintconn too: flintconn
+--- 11:15:45 A-434, A-801: flintwall-logd, its parent as flintlog with CAP_NET_ADMIN alone, its worker with none
+PASS: a parent, pid 2734, and its worker, pid 2738
+PASS: the parent is flintlog: flintlog
+PASS: with CAP_NET_ADMIN effective, alone: 0000000000001000
+PASS: and permitted, alone: 0000000000001000
+PASS: and nothing more it could ever gain: 0000000000001000
+PASS: the worker is flintlog: flintlog
+PASS: with no effective capabilities: 0000000000000000
+PASS: none permitted: 0000000000000000
+PASS: none ambient: 0000000000000000
+PASS: and no_new_privs: 1
+PASS: its binary is root's, and only root's to change: root 755
+PASS: it's static: no dynamic loader named in it: 0
+PASS: control: the packages' dynamic binaries name it, so the search reads something: /usr/sbin/sshd.pam /bin/busybox /usr/sbin/nft /usr/sbin/zfs 
+PASS: /dev/log is anyone's to write: root 666
+PASS: a line on /dev/log reaches the disk action through the worker
+--- 11:15:49 the core's firewall denies, and the control shows the path works
+PASS: TCP to another port is dropped: 
+PASS: ping on the management port is allowed: 0
+PASS: the core's table is loaded
+PASS: and the fixed one is gone
+PASS: control: with the table gone, that same probe gets the token: token-from-box
+PASS: and the core puts it back: 0
+--- 11:15:58 A-122: a boot shows no warnings, on the console from the reboot to the login prompt, or in its logs
+PASS: control: the capture is the whole boot, from the shutdown
+PASS: control: through the boot menu
+PASS: control: to the login prompt
+PASS: the console shows no warnings: 
+PASS: the kernel's log has none at warning or worse: 
+PASS: control: that read sees warnings, and only the allowed ones are left out
+PASS: control: the boot log has this boot's lines
+PASS: and none of them is an alarm: 
+PASS: the boot-running mark is this boot's, with no count: 0
+PASS: and every service in a runlevel started: 
+--- 11:16:21 a service that fails, ordered ahead of the network
+PASS: SSH is up with a failed service in boot
+PASS: control: the service did run and fail
+PASS: control: the warnings check finds A-122's warning, planted
+PASS: and OpenRC's error for the service
+PASS: control: that check finds the one that failed: fw-testfail
+ fw-testfail                                                       [  
+ fw-net                                                            [  
+ sshd                                                              [  
+--- 11:16:45 the core failing to start: networking and SSH don't wait for it, the fixed table stays, and it's loud
+PASS: SSH is up with the core failing
+PASS: and the console has a login, 16 s after SSH, without waiting out the core
+PASS: the console was told it stopped
+PASS: and what that leaves in force
+PASS: control: the core really isn't running
+PASS: only the fixed table is in force: table inet flintwall_bootstrap
+PASS: forwarding is off: 0
+PASS: a login hears about it
+PASS: control: the boot log's alarm is found the same way as above
+PASS: root's key logs in with the core down, as sshd kept its config: 5d7b949a21379d8c1f36a79cfa3ef548b15c38a6d100675bdad41850f4e01e34  -
+PASS: with the core down, admin's console login offers the rescue set, and its shell is root (A-125)
+PASS: the CLI said the core isn't answering
+PASS: and the rescue shell was logged
+--- 11:18:17 a state dataset that won't mount: a throwaway host key, an alarm, and sshd still up
+PASS: control: the property is set for the next boot
+PASS: sshd is up with no state dataset
+PASS: with a throwaway host key, as it must be
+PASS: the alarm reached the console
+PASS: root has no login with no state dataset, as root-login's config is on it
+GAP: with no state dataset nothing logs in, over SSH or on a console, as the login cache and sshd's config are on it (A-125, A-300). The boot menu's recovery shell is the way in
+PASS: the console says it can't log anyone in
+PASS: the boot menu's recovery shell put it right
+PASS: the recovery shell says it returns to the Flintwall boot menu (A-840)
+PASS: and its prompt is Flintwall's
+PASS: and not upstream's
+PASS: the state dataset is mounted again: 0
+PASS: the old host key is back: SHA256:JJcY4NbzdJcQu2xcKVcM2FYEg8wTPY1FFI/OZ2GF4Ak
+--- 11:19:27 a boot that ended with no shutdown says so on the next
+PASS: control: a clean reboot doesn't
+PASS: a power cut does, on the console
+PASS: with the count
+PASS: and the count rises, which is what a loop looks like
+--- 11:20:47 a management port that isn't there: no network, an alarm, and the console gets you back
+PASS: the alarm reached the console
+PASS: a login prompt came up regardless
+PASS: control: SSH really isn't reachable
+PASS: logged in on serial as admin, and ran a repair in /system/shell
+PASS: back on the network
+RESULT: all passed

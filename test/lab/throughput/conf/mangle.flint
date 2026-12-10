@@ -1,0 +1,2 @@
+/firewall/mangle add name=mark-discard chain=forward action=change-dscp new-dscp=af11 protocol=udp dst-port=9
+/firewall/mangle add name=mark-iperf chain=forward action=change-dscp new-dscp=af11 protocol=tcp dst-port=5201

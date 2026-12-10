@@ -1,0 +1,129 @@
+{
+ "Announced": [],
+ "CheckProves": {},
+ "CheckStart": {},
+ "Connected": [
+  {
+   "Iface": "eth1",
+   "Prefix": {}
+  },
+  {
+   "Iface": "eth1",
+   "Prefix": {}
+  },
+  {
+   "Iface": "eth2",
+   "Prefix": {}
+  }
+ ],
+ "DropBoot": true,
+ "Local": [
+  {},
+  {},
+  {}
+ ],
+ "NATKeep": [],
+ "Return": [],
+ "Routed": {},
+ "Routes": [
+  {
+   "AdvMSS": 0,
+   "Because": "",
+   "Congctl": "",
+   "Dst": {},
+   "Dynamic": false,
+   "Expires": 0,
+   "FlushAll": false,
+   "FlushOnWithdraw": true,
+   "HARole": "",
+   "Hops": [
+    {
+     "Addr": {},
+     "AnyCheck": false,
+     "Checks": [],
+     "Dev": "",
+     "Weight": 1
+    }
+   ],
+   "KeepAllDown": false,
+   "KernelScope": 0,
+   "Key": "0.0.0.0/0 table 254 metric 1000",
+   "Kind": "static",
+   "MTU": 0,
+   "MTULock": false,
+   "Metric": 1000,
+   "Metrics": {},
+   "NH": "",
+   "NHChecks": [],
+   "NHID": 0,
+   "Onlink": false,
+   "Pref": "",
+   "PrefSrc": {},
+   "Proto": 4,
+   "Realm": 0,
+   "Rows": [
+    "01J0000000000000000000R001"
+   ],
+   "Scope": 30,
+   "ScopeSet": false,
+   "Src": {},
+   "Table": 254,
+   "TableName": "main",
+   "TargetScope": 10,
+   "Tos": 0,
+   "Type": "unicast",
+   "Withheld": ""
+  },
+  {
+   "AdvMSS": 0,
+   "Because": "",
+   "Congctl": "",
+   "Dst": {},
+   "Dynamic": false,
+   "Expires": 0,
+   "FlushAll": false,
+   "FlushOnWithdraw": true,
+   "HARole": "",
+   "Hops": [
+    {
+     "Addr": {},
+     "AnyCheck": false,
+     "Checks": [],
+     "Dev": "",
+     "Weight": 1
+    }
+   ],
+   "KeepAllDown": false,
+   "KernelScope": 0,
+   "Key": "::/0 table 254 metric 1000",
+   "Kind": "static",
+   "MTU": 0,
+   "MTULock": false,
+   "Metric": 1000,
+   "Metrics": {},
+   "NH": "",
+   "NHChecks": [],
+   "NHID": 0,
+   "Onlink": false,
+   "Pref": "medium",
+   "PrefSrc": {},
+   "Proto": 4,
+   "Realm": 0,
+   "Rows": [
+    "01J0000000000000000000R002"
+   ],
+   "Scope": 30,
+   "ScopeSet": false,
+   "Src": {},
+   "Table": 254,
+   "TableName": "main",
+   "TargetScope": 10,
+   "Tos": 0,
+   "Type": "unicast",
+   "Withheld": ""
+  }
+ ],
+ "SNATTo": [],
+ "Tables": [],
+ "WayOut": []
+}

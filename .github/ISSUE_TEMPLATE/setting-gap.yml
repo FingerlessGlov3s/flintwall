@@ -1,0 +1,37 @@
+name: Missing setting
+description: The underlying software can do something that Flintwall has no setting for.
+title: "Missing setting: "
+labels: [setting-gap, bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Flintwall exposes everything its backends can do. A feature the backend has and the settings catalogue lacks (a tunnel with no MTU, say) is a bug, not a wish. Check [the settings catalogue](https://github.com/flintwall-org/flintwall/tree/master/docs/spec/settings) first: a setting is either implemented or listed as omitted with a reason.
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: The part of the system, such as an interface type, the firewall, DHCP, DNS, routing or WAN.
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: What the backend can do
+      description: The option or behaviour, and where the backend documents it (a manual page, a documentation link).
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Why you need it
+      description: What you can't do without it. If a mature platform offers this, say what it is called there, generically.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checked
+      options:
+        - label: The settings catalogue does not list it, or lists it as omitted for a reason I think is wrong.
+          required: true

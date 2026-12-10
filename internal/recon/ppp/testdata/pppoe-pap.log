@@ -1,0 +1,55 @@
+Plugin pppoe.so loaded.
+PPPoE plugin from pppd 2.5.3
+Plugin passwordfd.so loaded.
+Send PPPOE Discovery V1T1 PADI session 0x0 length 18
+ dst ff:ff:ff:ff:ff:ff  src 1e:49:8b:74:23:47
+ [service-name] [host-uniq ce 6b 00 00] [PPP-max-payload 05 dc]
+Recv PPPOE Discovery V1T1 PADO session 0x0 length 65
+ dst 1e:49:8b:74:23:47  src 36:bc:3f:32:83:25
+ [AC-name test-ac] [service-name test-svc] [AC-cookie 2e 9c e3 a0 60 ed 60 4c 0d e3 1c 52 11 d4 0c 3e 9f f0 9d ae 58 fd 6b 15] [host-uniq ce 6b 00 00] [PPP-max-payload 05 dc]
+Access-Concentrator: test-ac
+Service-Name: test-svc
+Cookie: 2e 9c e3 a0 60 ed 60 4c 0d e3 1c 52 11 d4 0c 3e 9f f0 9d ae...
+Max-Payload: 1500
+AC-Ethernet-Address: 36:bc:3f:32:83:25
+--------------------------------------------------
+Send PPPOE Discovery V1T1 PADR session 0x0 length 46
+ dst 36:bc:3f:32:83:25  src 1e:49:8b:74:23:47
+ [service-name] [host-uniq ce 6b 00 00] [PPP-max-payload 05 dc] [AC-cookie 2e 9c e3 a0 60 ed 60 4c 0d e3 1c 52 11 d4 0c 3e 9f f0 9d ae 58 fd 6b 15]
+Recv PPPOE Discovery V1T1 PADS session 0x1 length 29
+ dst 1e:49:8b:74:23:47  src 36:bc:3f:32:83:25
+ [AC-name test-ac] [service-name] [host-uniq ce 6b 00 00] [PPP-max-payload 05 dc]
+PPP session is 1
+Connected to 36:BC:3F:32:83:25 via interface pxb
+using channel 1
+Using interface ppx0
+Connect: ppx0 <--> pxb
+sent [LCP ConfReq id=0x1 <magic 0xc1b9ba2>]
+rcvd [LCP ConfAck id=0x1 <magic 0xc1b9ba2>]
+rcvd [LCP ConfReq id=0x3 <auth pap> <mru 1500> <magic 0x21f2ee8b>]
+sent [LCP ConfAck id=0x3 <auth pap> <mru 1500> <magic 0x21f2ee8b>]
+sent [LCP EchoReq id=0x0 magic=0xc1b9ba2 19 45 04 25 00 00 9c 85 37 0e 8f 6f]
+sent [PAP AuthReq id=0x1 user="alice" password=<hidden>]
+rcvd [LCP EchoRep id=0x0 magic=0x21f2ee8b 19 45 04 25 00 00 9c 85 37 0e 8f 6f]
+rcvd [PAP AuthAck id=0x1 "Authentication succeeded"]
+Remote message: Authentication succeeded
+PAP authentication succeeded
+peer from calling number 36:BC:3F:32:83:25 authorized
+sent [IPCP ConfReq id=0x1 <addr 0.0.0.0> <ms-dns1 0.0.0.0> <ms-dns2 0.0.0.0>]
+sent [IPV6CP ConfReq id=0x1 <addr fe80::213c:d02f:6504:5fba>]
+rcvd [IPCP ConfReq id=0xf0 <addr 198.51.100.1>]
+sent [IPCP ConfAck id=0xf0 <addr 198.51.100.1>]
+rcvd [IPCP ConfRej id=0x1 <ms-dns1 0.0.0.0> <ms-dns2 0.0.0.0>]
+sent [IPCP ConfReq id=0x2 <addr 0.0.0.0>]
+rcvd [IPV6CP ConfReq id=0xd5 <addr fe80::0000:0000:0000:0001>]
+sent [IPV6CP ConfAck id=0xd5 <addr fe80::0000:0000:0000:0001>]
+rcvd [IPV6CP ConfAck id=0x1 <addr fe80::213c:d02f:6504:5fba>]
+local  LL address fe80::213c:d02f:6504:5fba
+remote LL address fe80::0000:0000:0000:0001
+rcvd [IPCP ConfNak id=0x2 <addr 198.51.100.10>]
+sent [IPCP ConfReq id=0x3 <addr 198.51.100.10>]
+rcvd [IPCP ConfAck id=0x3 <addr 198.51.100.10>]
+local  IP address 198.51.100.10
+remote IP address 198.51.100.1
+Script /etc/ppp/ip-up started (pid 27613)
+Script /etc/ppp/ip-up finished (pid 27613), status = 0x0

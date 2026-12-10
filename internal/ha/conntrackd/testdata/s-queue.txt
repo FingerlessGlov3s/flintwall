@@ -1,0 +1,17 @@
+allocated queue nodes:		           0
+
+queue txqueue:
+current elements:		           0
+maximum elements:		  2147483647
+not enough space errors:	           0
+
+queue errorq:
+current elements:		           0
+maximum elements:		         128
+not enough space errors:	           0
+
+queue rsqueue:
+current elements:		           0
+maximum elements:		      131072
+not enough space errors:	           0
+

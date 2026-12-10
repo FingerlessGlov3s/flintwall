@@ -1,0 +1,97 @@
+/* A-4660 to A-4669: structured data, paged answers, the disk and processor status
+   windows and the web UI settings window. Loaded after the others; spacing from layout.css's scale. */
+
+/* Structured data: never JSON text. */
+.fw-data { min-width: 0; }
+.fw-data-chips { display: inline-flex; flex-wrap: wrap; gap: var(--fw-sp-1); align-items: center; }
+.fw-data-chip { font-size: inherit; }
+.fw-data-table { overflow: auto; max-width: 100%; }
+.fw-data-table table { border-collapse: collapse; font-size: inherit; min-width: 100%; }
+.fw-data-table th { text-align: left; font-weight: 600; color: var(--fw-text-2); background: var(--fw-head); position: sticky; top: 0; z-index: 1; }
+.fw-data-table th, .fw-data-table td { border-bottom: 1px solid var(--fw-border-soft); padding: 2px var(--fw-cell-x, 8px); white-space: nowrap; vertical-align: top; }
+.fw-data-table td[data-col="why"], .fw-data-table td[data-col="detail"] { white-space: normal; }
+.fw-data-record { margin: 0; }
+.fw-data-tree > summary { cursor: pointer; min-height: 24px; color: var(--fw-text-2); }
+.fw-data-list { margin: 0; padding-left: 1.4em; }
+.fw-data-hits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--fw-sp-1); }
+.fw-data-hit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-2); min-height: 24px; }
+.fw-data-alias, .fw-data-rule { cursor: pointer; background: var(--fw-accent-soft); color: var(--fw-text); min-height: 24px; font: inherit; }
+.fw-data-type { color: var(--fw-text-2); }
+.fw-data-why { color: var(--fw-text-2); overflow-wrap: anywhere; }
+.fw-linklike { background: none; border: 0; padding: 0 var(--fw-sp-1); color: var(--fw-accent); cursor: pointer; min-height: 24px; font: inherit; }
+
+/* An action argument's help, under its box. */
+.fw-field-help { color: var(--fw-text-2); font-size: 0.92em; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* A paged table. */
+.fw-paged { display: flex; flex-direction: column; gap: var(--fw-sp-2); min-width: 0; }
+.fw-paged .fw-data-table { max-height: 50vh; }
+.fw-paged-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-2) var(--fw-sp-3); }
+.fw-paged-filter { width: 14em; max-width: 100%; }
+.fw-paged-place { color: var(--fw-text-2); font-variant-numeric: tabular-nums; }
+.fw-paged-nav { display: inline-flex; align-items: center; gap: var(--fw-sp-2); margin-left: auto; }
+.fw-paged-size { display: inline-flex; align-items: center; gap: var(--fw-sp-1); color: var(--fw-text-2); }
+.fw-paged-size .ant-select { min-width: 5.5em; }
+
+/* A bar against a whole: capacity, a scan's progress, a clock against its top. Its number is always written. */
+.fw-meter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-1) var(--fw-sp-2); min-width: 0; }
+.fw-meter-bar { flex: 1 1 6em; min-width: 4em; height: 8px; border-radius: 4px; background: var(--fw-border-soft); border: 1px solid var(--fw-border); overflow: hidden; }
+.fw-meter-fill { height: 100%; background: var(--fw-accent); }
+.fw-meter-fill[data-level="warning"] { background: var(--fw-warn); }
+.fw-meter-fill[data-level="error"] { background: var(--fw-bad); }
+.fw-meter-text { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* The disk and processor status. */
+.fw-stat { display: flex; flex-direction: column; gap: var(--fw-sp-3); min-width: 0; }
+.fw-stat .fw-card-body { min-width: 0; }
+.fw-stat .fw-card-wide { grid-column: 1 / -1; }
+.fw-stat.fw-cards { display: grid; }
+.fw-block { display: block; }
+.fw-stat-big { font-size: 1.15em; font-weight: 600; }
+.fw-stat-tree td[data-col="name"] { white-space: nowrap; }
+.fw-stat-indent { display: inline-block; }
+.fw-stat-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; min-height: 24px; }
+.fw-stat-sort[data-sort="ascending"]::after { content: " \25B2"; }
+.fw-stat-sort[data-sort="descending"]::after { content: " \25BC"; }
+.fw-stat-num, .fw-data-table th.fw-stat-num { text-align: right; font-variant-numeric: tabular-nums; }
+.fw-stat-scan { display: inline-flex; flex-wrap: wrap; gap: var(--fw-sp-2); }
+
+/* The web UI settings window. */
+.fw-uis { display: flex; flex-direction: column; gap: var(--fw-sp-3); padding: var(--fw-sp-3); overflow: auto; height: 100%; min-width: 0; }
+.fw-uis-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--fw-sp-1); }
+.fw-uis-item { display: flex; align-items: center; gap: var(--fw-sp-2); min-height: 28px; flex-wrap: wrap; }
+.fw-uis-item-name { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.fw-uis-item-meta { color: var(--fw-text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fw-uis-chips { display: flex; flex-wrap: wrap; gap: var(--fw-sp-1); }
+.fw-uis-actions { display: flex; flex-wrap: wrap; gap: var(--fw-sp-2); }
+.fw-uis-foot { display: flex; justify-content: flex-end; gap: var(--fw-sp-2); padding-top: var(--fw-sp-2); border-top: 1px solid var(--fw-border-soft); }
+.fw-uis .fw-card-head { gap: var(--fw-sp-2); flex-wrap: wrap; }
+
+/* A tab's one line of what it shows, and the firewall's tab descriptions. */
+.fw-tab-about { color: var(--fw-text-2); margin: 0 0 var(--fw-sp-2); }
+.fw-fw-about { margin: 0; padding: var(--fw-sp-1) var(--fw-sp-3); }
+
+.fw-status-all { margin-top: var(--fw-sp-3); }
+.fw-status-all > summary { cursor: pointer; min-height: 24px; color: var(--fw-text-2); }
+.fw-uis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* "Past connections" is two words: a tab's label never wraps, and the Firewall window's tab bar grows rather than
+   spilling over the line under it when the window is narrow (T-UI-3). */
+.fw-fw-tablist .fw-tab { white-space: nowrap; }
+.fw-toolbar.fw-fw-tabs { height: auto; min-height: 34px; flex-wrap: wrap; row-gap: 4px; padding-top: 2px; padding-bottom: 2px; }
+
+/* The resources window's cards (U5): each processor a row with its bar, and a temperature's level in a word. */
+.fw-res-cores { margin-top: var(--fw-sp-3); }
+.fw-res-cores h4 { margin: 0 0 var(--fw-sp-2); font-size: 12px; color: var(--fw-text-2); font-weight: 600; }
+.fw-res-core { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: var(--fw-sp-2); min-height: 22px; }
+.fw-res-word { font-weight: 600; }
+
+/* A table with many columns, in a narrow window: the first columns are kept, their cells wrap, and the rest are left
+   out with a line that says so, so nothing is behind a scroll bar that cuts the table off (A-5266). */
+.fw-data-fit { container-type: inline-size; min-width: 0; }
+.fw-data-fit-note { display: none; color: var(--fw-text-2); font-size: 0.92em; padding-top: var(--fw-sp-1); }
+@container (max-width: 46rem) {
+  .fw-data-fit .fw-lo { display: none; }
+  .fw-data-fit .fw-data-table table { min-width: 0; width: 100%; }
+  .fw-data-fit .fw-data-table th, .fw-data-fit .fw-data-table td { white-space: normal; overflow-wrap: anywhere; }
+  .fw-data-fit-note { display: block; }
+}

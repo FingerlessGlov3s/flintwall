@@ -1,0 +1,41 @@
+#!/sbin/openrc-run
+# Normal boot: load the driver and start feeding.
+#
+# Trial boot: leave everything alone. The timer armed in ZFSBootMenu is still running, and no driver
+# is loaded, so nothing feeds it. A hang anywhere in boot, in any service, runs it out. fw-trial-check
+# takes over when the health check starts.
+description="Hardware watchdog"
+
+depend() {
+	need devfs sysfs
+	before fw-modules
+}
+
+start() {
+	. /etc/flintwall/boot.conf
+	. /usr/sbin/fw-common
+	if [ "$(zfs get -H -o value org.flintwall:trial "$(current_be)" 2>/dev/null)" = pending ]; then
+		if fault driver-only; then
+			# Spike only: shows what loading the driver does to a timer armed earlier
+			wd_load
+			echo "flintwall: fault: driver loaded on trial, device never opened, hanging" >/dev/console
+			while :; do sleep 3600; done
+		fi
+		einfo "Trial boot: watchdog left running, unfed, until the health check"
+		return 0
+	fi
+	ebegin "Starting watchdog"
+	if wd_load; then
+		wd_feed_start
+		eend $?
+	else
+		eend 0 "no watchdog driver bound"
+	fi
+}
+
+stop() {
+	# Busybox closes the device with the magic character on SIGTERM, which stops the timer. That's
+	# what a clean shutdown wants.
+	start-stop-daemon --stop --quiet --pidfile /run/fw-watchdog.pid --exec /sbin/watchdog
+	return 0
+}

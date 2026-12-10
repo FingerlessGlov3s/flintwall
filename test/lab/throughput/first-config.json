@@ -1,0 +1,9 @@
+{
+	"format": "flintwall-first-config",
+	"rows": [
+		{"path": "/system/identity", "fields": {"name": "fw-throughput"}},
+		{"path": "/ip/settings", "fields": {"ipv4-forward": false, "ipv6-forward": false}},
+		{"path": "/firewall/zone", "fields": {"interfaces": ["eth0"], "management": ["ssh"], "name": "management"}},
+		{"path": "/firewall/rule", "fields": {"action": "accept", "from": "management", "icmp-type": ["echo-request"], "name": "management-ping", "protocol": ["icmp"], "to": "self"}}
+	]
+}

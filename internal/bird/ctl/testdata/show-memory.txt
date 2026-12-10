@@ -1,0 +1,7 @@
+1018-BIRD memory usage
+                  Effective    Overhead
+  Routing tables:     12.5 MB      1.2 MB
+  Route attributes:   20.0 MB    256.0 kB
+  Protocols:         400.0 kB     12.0 kB
+  Total:              45.0 MB      2.0 MB
+0000 

@@ -1,0 +1,57 @@
+== an extra package is refused
+PASS: a build with an extra package stops
+== a package gone is refused
+PASS: a build with a package missing stops
+== over the budget is refused
+PASS: a build over budget stops
+== a module that doesn't exist is refused
+PASS: an allowlist with a bad name stops the build
+== control, and the first of two: the same source, unchanged, builds
+PASS: control: the unchanged source builds
+PASS: two builds match, byte for byte: 7c8687b67d8a5647
+== what the tar holds
+PASS: ./usr/sbin/apk isn't in the image
+PASS: ./usr/bin/apk isn't in the image
+PASS: ./usr/sbin/mkinitfs isn't in the image
+PASS: ./usr/lib/apk/ isn't in the image
+PASS: ./etc/apk/ isn't in the image
+PASS: ./boot/intel-ucode.img isn't in the image
+PASS: control: fw-platform is in the image
+PASS: the image's service leaves the core's firewall on
+PASS: control: that's the service, and it names the first config
+PASS: the core is in its runlevel
+PASS: run-core is there, and runs
+PASS: core-prepare is there, and runs
+PASS: core-state is there, and runs
+PASS: br_netfilter isn't in the image
+PASS: ZFS isn't in /lib/modules
+PASS: /bin is a link into /usr
+PASS: /sbin is a link into /usr
+PASS: /lib is a link into /usr
+suid and sgid files, which a BusyBox tar keeps:
+-rwsr-xr-x ./usr/libexec/flintwall/flint-auth
+-rwxr-sr-x ./usr/sbin/unix_chkpwd
+PASS: the image has no password in it
+PASS: control: that read is the base's shadow, with root's * in it
+PASS: /etc/passwd is a link to the state dataset's account files (A-467)
+PASS: and under its mountpoint, the base's passwd
+PASS: /etc/group is a link to the state dataset's account files (A-467)
+PASS: and under its mountpoint, the base's group
+PASS: /etc/shadow is a link to the state dataset's account files (A-467)
+PASS: and under its mountpoint, the base's shadow
+PASS: flint-auth is setuid root, the only setuid file of ours (A-462)
+PASS: Alpine's unbound service isn't in the image (A-461)
+PASS: the image has no SSH keys
+PASS: the image has no host keys
+== the ISO
+El Torito cat path : /boot.catalog
+El Torito boot img :   1  UEFI  y   none  0x0000  0x00      0          34
+PASS: the ISO's boot entry is for UEFI
+PASS: the USB image has an EFI partition
+PASS: and the fallback path is on it
+-rwxr-xr-x 1 root root 316663296 Nov 18 09:50 out/flintwall-1.0.0-installer.efi
+-rw-r--r-- 1 root root 327148544 Nov 18 09:50 out/flintwall-1.0.0-usb.img
+-rw-r--r-- 1 root root 325431296 Nov 18 09:50 out/flintwall-1.0.0.iso
+-rw-r--r-- 1 root root 243763200 Nov 18 09:49 out/rootfs-1.0.0.tar
+-rwxr-xr-x 1 root root  69422080 Nov 18 09:50 out/zfsbootmenu.efi
+RESULT: all passed

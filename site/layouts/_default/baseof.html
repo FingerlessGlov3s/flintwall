@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+{{ block "head" . }}{{ end }}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="stylesheet" href="{{ "style.css" | relURL }}">
+<script src="{{ "early.js" | relURL }}"></script>
+<script src="{{ "site.js" | relURL }}" defer></script>
+</head>
+<body>
+{{ partial "header.html" . }}
+<div class="layout">
+  <aside class="side" id="side" data-pagefind-ignore>
+    {{ partial "sidebar.html" . }}
+  </aside>
+  <main data-pagefind-body>
+{{ block "main" . }}{{ end }}
+  </main>
+  {{ with .Fragments.Headings }}
+  <aside class="toc" data-pagefind-ignore>
+    <h2>On this page</h2>
+    {{ $.TableOfContents }}
+  </aside>
+  {{ end }}
+</div>
+<footer>Flintwall documentation, {{ site.Params.version }}</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* The Firewall window's History (A-4721) and the rules' last hit (A-4722). Colours are the theme's tokens, so both
+   themes hold; a state is always said in words as well as colour. */
+.fw-kind-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 2px 8px; min-height: 30px; }
+.fw-kind-chip { font: inherit; font-size: 0.92em; min-height: 24px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--fw-border); background: var(--fw-surface); color: var(--fw-text); cursor: pointer; }
+.fw-kind-chip:hover { background: var(--fw-hover); }
+.fw-kind-chip:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: 1px; }
+.fw-kind-chip-on { border-color: var(--fw-accent); background: var(--fw-accent-soft); font-weight: 600; }
+.fw-decision { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fw-decision-open { border-style: dashed; }
+.fw-kind-mark { font-size: 0.85em; color: var(--fw-text-2); border: 1px solid var(--fw-border-soft); border-radius: 3px; padding: 0 4px; }
+.fw-empty-notes { display: flex; flex-direction: column; gap: 6px; max-width: 640px; white-space: normal; }
+.fw-empty-notes p { margin: 0; }
+.fw-custom-range { display: flex; flex-direction: column; gap: 8px; }
+.fw-custom-range label { display: flex; flex-direction: column; gap: 2px; }
+.fw-last-hit { white-space: nowrap; }
+.fw-last-hit-never { color: var(--fw-text-2); }
+.fw-last-hit-before { color: var(--fw-text-2); font-style: italic; }
+.fw-rules-hit { white-space: nowrap; padding-left: 8px; }

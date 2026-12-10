@@ -1,0 +1,129 @@
+{
+  "schema-version": 6,
+  "objects": {
+    "/system/identity": [{"id": "singleton", "fields": {"name": "golden-dual"}}],
+    "/interface/ethernet": [
+      {"id": "01J0000000000000000000E001", "fields": {"default-name": "lan0"}},
+      {"id": "01J0000000000000000000E002", "fields": {"default-name": "wan0"}},
+      {"id": "01J0000000000000000000E003", "fields": {"default-name": "wan1"}},
+      {"id": "01J0000000000000000000E004", "fields": {"default-name": "dmz0"}},
+      {"id": "01J0000000000000000000E005", "fields": {"default-name": "tun0"}}
+    ],
+    "/interface/vlan": [
+      {"id": "01J0000000000000000000V001", "fields": {"name": "lan0.20", "parent": "lan0", "vlan-id": 20}}
+    ],
+    "/ipv6/pool": [
+      {"id": "01J0000000000000000000P001", "fields": {"name": "isp", "prefix": "2001:db8:400::/48", "prefix-length": 64}}
+    ],
+    "/ip/address": [
+      {"id": "01J0000000000000000000A001", "fields": {"address": "192.0.2.1/24", "interface": "lan0", "broadcast": "192.0.2.255", "label": "lan0:a", "route-metric": 50}},
+      {"id": "01J0000000000000000000A002", "fields": {"address": "2001:db8:1::1/64", "interface": "lan0", "advertise": "yes", "no-dad": true}},
+      {"id": "01J0000000000000000000A003", "fields": {"address": "198.51.100.2/24", "interface": "wan0", "scope": "global", "preferred-lifetime": 3600, "valid-lifetime": 7200}},
+      {"id": "01J0000000000000000000A004", "fields": {"address": "2001:db8:ff::2/64", "interface": "wan0", "no-dad": true, "preferred-lifetime": 3600, "valid-lifetime": 7200}},
+      {"id": "01J0000000000000000000A005", "fields": {"address": "203.0.113.2/30", "interface": "wan1", "noprefixroute": true}},
+      {"id": "01J0000000000000000000A006", "fields": {"address": "192.0.2.129/25", "interface": "dmz0", "comment": "dmz v4"}},
+      {"id": "01J0000000000000000000A007", "fields": {"address": "2001:db8:5::/64", "interface": "dmz0", "eui-64": true, "optimistic": true, "mngtmpaddr": true}},
+      {"id": "01J0000000000000000000A008", "fields": {"address": "::1/64", "interface": "lan0.20", "from-pool": "isp", "subnet-id": "20", "no-dad": true}},
+      {"id": "01J0000000000000000000A009", "fields": {"address": "::1/64", "interface": "lan0", "from-pool": "isp", "no-dad": true, "advertise": "no"}},
+      {"id": "01J0000000000000000000A010", "fields": {"address": "192.0.2.65/30", "interface": "tun0", "network": "192.0.2.66", "peer-prefix": 30}},
+      {"id": "01J0000000000000000000A011", "fields": {"address": "2001:db8:7::1/128", "interface": "tun0", "network": "2001:db8:7::2", "peer-prefix": 64, "home": true, "no-dad": true}},
+      {"id": "01J0000000000000000000A012", "fields": {"address": "192.0.2.200/24", "interface": "lan0.20", "disabled": true}},
+      {"id": "01J0000000000000000000A013", "fields": {"address": "2001:db8:20::1/64", "interface": "lan0.20", "no-dad": true, "proto": 4}}
+    ],
+    "/ip/neighbor": [
+      {"id": "01J0000000000000000000N001", "fields": {"address": "192.0.2.10", "interface": "lan0", "mac-address": "02:00:00:00:00:10"}},
+      {"id": "01J0000000000000000000N002", "fields": {"address": "2001:db8:1::10", "interface": "lan0", "mac-address": "02:00:00:00:00:10", "router": true}},
+      {"id": "01J0000000000000000000N003", "fields": {"address": "2001:db8:ff::99", "interface": "wan0", "published": true}},
+      {"id": "01J0000000000000000000N004", "fields": {"address": "198.51.100.99", "interface": "wan0", "published": true}},
+      {"id": "01J0000000000000000000N005", "fields": {"address": "198.51.100.1", "interface": "wan0", "managed": true}},
+      {"id": "01J0000000000000000000N006", "fields": {"address": "2001:db8:ff::1", "interface": "wan0", "managed": true, "extern-learn": true}},
+      {"id": "01J0000000000000000000N007", "fields": {"address": "2001:db8:5::7", "interface": "dmz0", "mac-address": "02:00:00:00:00:07", "state": "stale", "disabled": true}}
+    ],
+    "/ip/settings": [
+      {"id": "singleton", "fields": {
+        "ipv4-forward": true, "ipv6-forward": false, "rp-filter": "strict", "accept-redirects": true, "send-redirects": true,
+        "secure-redirects": true, "accept-source-route": true, "log-martians": true, "tcp-syncookies": "force",
+        "tcp-l3mdev-accept": true, "udp-l3mdev-accept": true, "raw-l3mdev-accept": false,
+        "ipv4-multipath-hash-policy": "l4", "ipv6-multipath-hash-policy": "custom", "multipath-use-neighbor": false,
+        "local-port-range": [20000, 50000], "ip-nonlocal-bind": true, "no-pmtu-disc": "mode-1", "fwmark-reflect": true,
+        "icmp-rate-limit": 500, "icmp-errors-use-inbound-address": true, "icmp-echo-ignore-broadcasts": false,
+        "ipv4-neighbor-gc-thresh1": 512, "ipv4-neighbor-gc-thresh2": 1536, "ipv4-neighbor-gc-thresh3": 3072,
+        "ipv6-neighbor-gc-thresh1": 256, "ipv6-neighbor-gc-thresh2": 768, "ipv6-neighbor-gc-thresh3": 8192,
+        "tcp-timestamps": "yes", "tcp-mtu-probing": "always", "multipath-hash-fields": 31, "local-reserved-ports": ["8080", "9000-9010"],
+        "unprivileged-port-start": 80, "ip-dynaddr": "verbose", "min-pmtu": 1280, "forward-use-pmtu": true, "default-ttl": 63,
+        "ipv6-hop-limit": 62, "tcp-fwmark-accept": true, "icmp-rate-mask": 6169, "icmp-ipv6-rate-limit": 250,
+        "icmp-echo-ignore-all": true, "icmp-ignore-bogus-errors": false, "ipv4-frag-high-thresh": 5000000, "ipv4-frag-time": 20,
+        "neighbor-gc-stale-time": 90, "ipv6-route-max-size": 65536
+      }}
+    ],
+    "/ip/settings/interface": [
+      {"id": "01J0000000000000000000S001", "fields": {
+        "interface": "lan0", "rp-filter": "strict", "src-valid-mark": true, "forwarding": "yes", "accept-redirects": "no", "send-redirects": "no",
+        "accept-source-route": "no", "log-martians": "yes", "arp-ignore": "2", "arp-announce": "1", "arp-filter": true, "proxy-arp": true,
+        "proxy-ndp": true, "promote-secondaries": false, "ignore-routes-with-linkdown": false, "accept-ra": "2", "accept-ra-defrtr": false,
+        "accept-ra-pinfo": true, "autoconf": false, "addr-gen-mode": "stable-privacy", "stable-secret": "secret:01J0000000000000000000K001",
+        "accept-dad": "2", "keep-addr-on-down": false, "arp-accept": "1", "domain": "lan.example.org", "arp-notify": true,
+        "arp-evict-nocarrier": false, "drop-gratuitous-arp": true, "proxy-arp-pvlan": true, "arp-timeout": "45s", "accept-local": true,
+        "route-localnet": true, "shared-media": false, "drop-unicast-in-l2-multicast": true, "medium-id": 3, "accept-ra-mtu": false,
+        "accept-ra-rt-info-max-plen": 56, "use-tempaddr": "prefer", "dad-transmits": 2, "optimistic-dad": true, "use-optimistic": true,
+        "router-solicitations": 3, "ndisc-notify": true, "drop-unsolicited-na": true, "accept-untracked-na": "2", "ipv6-mtu": 1400
+      }},
+      {"id": "01J0000000000000000000S002", "fields": {
+        "interface": "wan0", "return-path": "same-interface", "routed-prefix": ["203.0.113.64/27", "2001:db8:600::/48"],
+        "accept-ra": "2", "ra-default-check": "01J0000000000000000000C002", "ra-default-distance": 5, "forwarding": "no"
+      }},
+      {"id": "01J0000000000000000000S003", "fields": {"interface": "dmz0", "optimistic-dad": true, "disable-ipv6": false, "use-tempaddr": "yes", "accept-dad": "1"}},
+      {"id": "01J0000000000000000000S004", "fields": {"interface": "wan1", "rp-filter": "loose", "return-path": "same-interface", "routed-prefix": ["203.0.113.96/27"], "arp-ignore": "1"}},
+      {"id": "01J0000000000000000000S005", "fields": {"interface": "lan0.20", "domain": "iot.example.org", "accept-redirects": "yes", "arp-timeout": "1m"}},
+      {"id": "01J0000000000000000000S006", "fields": {"interface": "tun0", "disable-ipv6": true}}
+    ],
+    "/routing/check": [
+      {"id": "01J0000000000000000000C001", "fields": {"name": "wan0-up", "target": ["198.51.100.1"]}},
+      {"id": "01J0000000000000000000C002", "fields": {"name": "wan0-up6", "target": ["current-router"], "gateway": "current-router"}}
+    ],
+    "/routing/route": [
+      {"id": "01J0000000000000000000R001", "fields": {"dst-address": "0.0.0.0/0", "gateway": ["198.51.100.1"], "check": "01J0000000000000000000C001"}},
+      {"id": "01J0000000000000000000R002", "fields": {"dst-address": "0.0.0.0/0", "gateway": ["203.0.113.1"], "distance": 10}},
+      {"id": "01J0000000000000000000R003", "fields": {"dst-address": "::/0", "gateway": ["2001:db8:ff::1"]}},
+      {"id": "01J0000000000000000000R004", "fields": {"dst-address": "192.0.2.240/28", "gateway": ["192.0.2.66"], "pref-src": "192.0.2.1"}},
+      {"id": "01J0000000000000000000R005", "fields": {"dst-address": "2001:db8:900::/48", "type": "blackhole"}}
+    ],
+    "/firewall/zone": [
+      {"id": "01J0000000000000000000Z001", "fields": {"name": "LAN", "interfaces": ["lan0", "lan0.20"], "management": ["ssh", "web"]}},
+      {"id": "01J0000000000000000000Z002", "fields": {"name": "WAN", "interfaces": ["wan0", "wan1"], "role": "wan"}},
+      {"id": "01J0000000000000000000Z003", "fields": {"name": "DMZ", "interfaces": ["dmz0", "tun0"]}}
+    ],
+    "/firewall/rule": [
+      {"id": "01J0000000000000000000F001", "pos": "a", "fields": {"name": "lan-out", "from": "01J0000000000000000000Z001", "to": "01J0000000000000000000Z002"}},
+      {"id": "01J0000000000000000000F002", "pos": "b", "fields": {"name": "dmz-web", "from": "01J0000000000000000000Z002", "to": "01J0000000000000000000Z003", "protocol": ["tcp"], "dst-port": ["443"]}},
+      {"id": "01J0000000000000000000F003", "pos": "c", "fields": {"name": "ping-self", "from": "01J0000000000000000000Z002", "to": "self", "protocol": ["icmpv6"], "family": "ipv6"}}
+    ],
+    "/firewall/nat": [
+      {"id": "01J0000000000000000000T001", "pos": "a", "fields": {"name": "masq", "action": "masquerade", "out-interface": "wan0"}}
+    ],
+    "/ip/dhcp-server": [
+      {"id": "01J0000000000000000000D001", "fields": {"name": "lan", "interface": "lan0"}}
+    ],
+    "/ip/pool": [
+      {"id": "01J0000000000000000000P002", "fields": {"name": "lan", "ranges": ["192.0.2.100-192.0.2.199"]}}
+    ],
+    "/ip/dhcp-server/network": [
+      {"id": "01J0000000000000000000D002", "fields": {"address": "192.0.2.0/24"}}
+    ],
+    "/ipv6/dhcp-server": [
+      {"id": "01J0000000000000000000D003", "fields": {"name": "lan6", "interface": "lan0", "addresses": true}}
+    ],
+    "/ipv6/nd": [
+      {"id": "01J0000000000000000000D004", "fields": {"interface": "lan0", "other-configuration": true}},
+      {"id": "01J0000000000000000000D005", "fields": {"interface": "lan0.20"}}
+    ],
+    "/ip/dns": [{"id": "singleton", "fields": {"servers": ["198.51.100.53", "2001:db8:ff::53"]}}],
+    "/routing/bgp/instance": [
+      {"id": "01J0000000000000000000B001", "fields": {"name": "main", "as": 64512}}
+    ],
+    "/routing/bgp/peer": [
+      {"id": "01J0000000000000000000B002", "fields": {"name": "up4", "instance": "01J0000000000000000000B001", "remote-address": "198.51.100.1", "remote-as": 64513}},
+      {"id": "01J0000000000000000000B003", "fields": {"name": "up6", "instance": "01J0000000000000000000B001", "remote-address": "2001:db8:ff::1", "remote-as": 64513}}
+    ]
+  }
+}

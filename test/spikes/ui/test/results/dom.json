@@ -1,0 +1,1110 @@
+{
+  "results": {
+    "antd": {
+      "compact-max-1920x1080": {
+        "rowsInDom": 42,
+        "rowHeights": [
+          24
+        ],
+        "pitches": [
+          24
+        ],
+        "headerHeight": 24,
+        "fontSize": "12px",
+        "lineHeight": "19px",
+        "padding": "2px 4px",
+        "fullyVisible": 40,
+        "viewportPx": 968,
+        "scrollHeight": 240000,
+        "clientHeight": 968,
+        "scrollbarH": 0,
+        "scrollbarW": 0,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "comfortable-max-1920x1080": {
+        "rowsInDom": 31,
+        "rowHeights": [
+          32
+        ],
+        "pitches": [
+          32
+        ],
+        "headerHeight": 32,
+        "fontSize": "14px",
+        "lineHeight": "23px",
+        "padding": "4px 8px",
+        "fullyVisible": 29,
+        "viewportPx": 932,
+        "scrollHeight": 320000,
+        "clientHeight": 932,
+        "scrollbarH": 0,
+        "scrollbarW": 0,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "compact-max-1920x953": {
+        "rowsInDom": 37,
+        "rowHeights": [
+          24
+        ],
+        "pitches": [
+          24
+        ],
+        "headerHeight": 24,
+        "fontSize": "12px",
+        "lineHeight": "19px",
+        "padding": "2px 4px",
+        "fullyVisible": 35,
+        "viewportPx": 841,
+        "scrollHeight": 240000,
+        "clientHeight": 841,
+        "scrollbarH": 0,
+        "scrollbarW": 0,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "comfortable-max-1920x953": {
+        "rowsInDom": 27,
+        "rowHeights": [
+          32
+        ],
+        "pitches": [
+          32
+        ],
+        "headerHeight": 32,
+        "fontSize": "14px",
+        "lineHeight": "23px",
+        "padding": "4px 8px",
+        "fullyVisible": 25,
+        "viewportPx": 805,
+        "scrollHeight": 320000,
+        "clientHeight": 805,
+        "scrollbarH": 0,
+        "scrollbarW": 0,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "switchMs": {
+        "density": 85,
+        "theme": 242
+      }
+    },
+    "antd-tanstack": {
+      "compact-max-1920x1080": {
+        "rowsInDom": 43,
+        "rowHeights": [
+          24
+        ],
+        "pitches": [
+          24
+        ],
+        "headerHeight": 24,
+        "fontSize": "12px",
+        "lineHeight": "19px",
+        "padding": "2px 4px",
+        "fullyVisible": 39,
+        "viewportPx": 958,
+        "scrollHeight": 240024,
+        "clientHeight": 982,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "comfortable-max-1920x1080": {
+        "rowsInDom": 32,
+        "rowHeights": [
+          32
+        ],
+        "pitches": [
+          32
+        ],
+        "headerHeight": 32,
+        "fontSize": "14px",
+        "lineHeight": "23px",
+        "padding": "2px 8px",
+        "fullyVisible": 28,
+        "viewportPx": 922,
+        "scrollHeight": 320032,
+        "clientHeight": 954,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "compact-max-1920x953": {
+        "rowsInDom": 38,
+        "rowHeights": [
+          24
+        ],
+        "pitches": [
+          24
+        ],
+        "headerHeight": 24,
+        "fontSize": "12px",
+        "lineHeight": "19px",
+        "padding": "2px 4px",
+        "fullyVisible": 34,
+        "viewportPx": 831,
+        "scrollHeight": 240024,
+        "clientHeight": 855,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "comfortable-max-1920x953": {
+        "rowsInDom": 28,
+        "rowHeights": [
+          32
+        ],
+        "pitches": [
+          32
+        ],
+        "headerHeight": 32,
+        "fontSize": "14px",
+        "lineHeight": "23px",
+        "padding": "2px 8px",
+        "fullyVisible": 24,
+        "viewportPx": 795,
+        "scrollHeight": 320032,
+        "clientHeight": 827,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "switchMs": {
+        "density": 59,
+        "theme": 235
+      }
+    },
+    "mantine": {
+      "compact-max-1920x1080": {
+        "rowsInDom": 43,
+        "rowHeights": [
+          24
+        ],
+        "pitches": [
+          24
+        ],
+        "headerHeight": 24,
+        "fontSize": "12px",
+        "lineHeight": "19px",
+        "padding": "2px 4px",
+        "fullyVisible": 39,
+        "viewportPx": 958,
+        "scrollHeight": 240024,
+        "clientHeight": 982,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "comfortable-max-1920x1080": {
+        "rowsInDom": 32,
+        "rowHeights": [
+          32
+        ],
+        "pitches": [
+          32
+        ],
+        "headerHeight": 32,
+        "fontSize": "14px",
+        "lineHeight": "23px",
+        "padding": "2px 8px",
+        "fullyVisible": 28,
+        "viewportPx": 922,
+        "scrollHeight": 320032,
+        "clientHeight": 954,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "compact-max-1920x953": {
+        "rowsInDom": 38,
+        "rowHeights": [
+          24
+        ],
+        "pitches": [
+          24
+        ],
+        "headerHeight": 24,
+        "fontSize": "12px",
+        "lineHeight": "19px",
+        "padding": "2px 4px",
+        "fullyVisible": 34,
+        "viewportPx": 831,
+        "scrollHeight": 240024,
+        "clientHeight": 855,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "comfortable-max-1920x953": {
+        "rowsInDom": 28,
+        "rowHeights": [
+          32
+        ],
+        "pitches": [
+          32
+        ],
+        "headerHeight": 32,
+        "fontSize": "14px",
+        "lineHeight": "23px",
+        "padding": "2px 8px",
+        "fullyVisible": 24,
+        "viewportPx": 795,
+        "scrollHeight": 320032,
+        "clientHeight": 827,
+        "scrollbarH": 10,
+        "scrollbarW": 10,
+        "headVsBodyLeft": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "headVsBodyWidth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clippedCellsH": 0,
+        "clippedSample": [],
+        "clippedCellsV": 0,
+        "docOverflow": false
+      },
+      "switchMs": {
+        "density": 71,
+        "theme": 51
+      }
+    }
+  },
+  "checks": [
+    {
+      "variant": "antd",
+      "name": "compact row height 24 px",
+      "pass": true,
+      "detail": "heights 24, pitches 24"
+    },
+    {
+      "variant": "antd",
+      "name": "compact text 12 px",
+      "pass": true,
+      "detail": "12px"
+    },
+    {
+      "variant": "antd",
+      "name": "about 35 rows visible at 1920x1080",
+      "pass": true,
+      "detail": "40 at full viewport, 35 at 1920x953"
+    },
+    {
+      "variant": "antd",
+      "name": "scroll height matches 10,000 rows",
+      "pass": true,
+      "detail": "240000"
+    },
+    {
+      "variant": "antd",
+      "name": "header lines up with body",
+      "pass": true,
+      "detail": "dx 0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    {
+      "variant": "antd",
+      "name": "comfortable row about 32 px",
+      "pass": true,
+      "detail": "32"
+    },
+    {
+      "variant": "antd",
+      "name": "drag moves the window by the drag distance",
+      "pass": true,
+      "detail": "dx 80, dy 60"
+    },
+    {
+      "variant": "antd",
+      "name": "dragging the body does not move the window (control)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "antd",
+      "name": "a window stays inside the workspace",
+      "pass": true,
+      "detail": "at 176,30, workspace 176,30"
+    },
+    {
+      "variant": "antd",
+      "name": "resize changes size by the drag distance",
+      "pass": true,
+      "detail": "dw 100, dh 120"
+    },
+    {
+      "variant": "antd",
+      "name": "virtual table follows the ResizeObserver",
+      "pass": true,
+      "detail": "holder 388 -> 508"
+    },
+    {
+      "variant": "antd",
+      "name": "table bottom stays inside the window after resize",
+      "pass": true,
+      "detail": "{\"gridBottom\":589,\"winBottom\":590}"
+    },
+    {
+      "variant": "antd",
+      "name": "the later window is on top before the click",
+      "pass": true,
+      "detail": "top 2, z {\"1\":13,\"2\":14}"
+    },
+    {
+      "variant": "antd",
+      "name": "clicking a window raises it (elementFromPoint)",
+      "pass": true,
+      "detail": "top 1, z {\"1\":15,\"2\":14}"
+    },
+    {
+      "variant": "antd",
+      "name": "maximise fills the workspace",
+      "pass": true,
+      "detail": "1744x1020 of 1744x1020"
+    },
+    {
+      "variant": "antd",
+      "name": "restore returns to the earlier size",
+      "pass": true,
+      "detail": "1600x560"
+    },
+    {
+      "variant": "antd",
+      "name": "density switch changes rows and text, live",
+      "pass": true,
+      "detail": "{\"h\":24,\"font\":\"12px\",\"bg\":\"rgb(255, 255, 255)\",\"color\":\"rgb(27, 35, 43)\"} -> {\"h\":32,\"font\":\"14px\",\"bg\":\"rgb(255, 255, 255)\",\"color\":\"rgb(27, 35, 43)\"}"
+    },
+    {
+      "variant": "antd",
+      "name": "theme switch changes colours, live",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)/rgb(27, 35, 43) -> rgb(23, 28, 34)/rgb(228, 233, 238)"
+    },
+    {
+      "variant": "antd",
+      "name": "no reload on either switch",
+      "pass": true,
+      "detail": "navigations 0"
+    },
+    {
+      "variant": "antd",
+      "name": "scroll height follows the density switch",
+      "pass": true,
+      "detail": "319840"
+    },
+    {
+      "variant": "antd",
+      "name": "can scroll to the last row",
+      "pass": true,
+      "detail": "{\"rows\":16,\"lastIndexed\":9999}"
+    },
+    {
+      "variant": "antd",
+      "name": "no CSP violations in this session",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "variant": "antd",
+      "name": "no console errors or warnings in this session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "antd",
+      "name": "no page errors in this session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "antd",
+      "name": "close removes the window",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "compact row height 24 px",
+      "pass": true,
+      "detail": "heights 24, pitches 24"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "compact text 12 px",
+      "pass": true,
+      "detail": "12px"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "about 35 rows visible at 1920x1080",
+      "pass": true,
+      "detail": "39 at full viewport, 34 at 1920x953"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "scroll height matches 10,000 rows",
+      "pass": true,
+      "detail": "240024"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "header lines up with body",
+      "pass": true,
+      "detail": "dx 0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "comfortable row about 32 px",
+      "pass": true,
+      "detail": "32"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "drag moves the window by the drag distance",
+      "pass": true,
+      "detail": "dx 80, dy 60"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "dragging the body does not move the window (control)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "a window stays inside the workspace",
+      "pass": true,
+      "detail": "at 176,30, workspace 176,30"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "resize changes size by the drag distance",
+      "pass": true,
+      "detail": "dw 100, dh 120"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "virtual table follows the ResizeObserver",
+      "pass": true,
+      "detail": "holder 402 -> 522"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "table bottom stays inside the window after resize",
+      "pass": true,
+      "detail": "{\"gridBottom\":589,\"winBottom\":590}"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "the later window is on top before the click",
+      "pass": true,
+      "detail": "top 2, z {\"1\":13,\"2\":14}"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "clicking a window raises it (elementFromPoint)",
+      "pass": true,
+      "detail": "top 1, z {\"1\":15,\"2\":14}"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "maximise fills the workspace",
+      "pass": true,
+      "detail": "1744x1020 of 1744x1020"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "restore returns to the earlier size",
+      "pass": true,
+      "detail": "1600x560"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "density switch changes rows and text, live",
+      "pass": true,
+      "detail": "{\"h\":24,\"font\":\"12px\",\"bg\":\"rgb(255, 255, 255)\",\"color\":\"rgb(27, 35, 43)\"} -> {\"h\":32,\"font\":\"14px\",\"bg\":\"rgb(255, 255, 255)\",\"color\":\"rgb(27, 35, 43)\"}"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "theme switch changes colours, live",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)/rgb(27, 35, 43) -> rgb(23, 28, 34)/rgb(228, 233, 238)"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "no reload on either switch",
+      "pass": true,
+      "detail": "navigations 0"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "scroll height follows the density switch",
+      "pass": true,
+      "detail": "320032"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "can scroll to the last row",
+      "pass": true,
+      "detail": "{\"rows\":19,\"lastIndexed\":10001}"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "no CSP violations in this session",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "no console errors or warnings in this session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "no page errors in this session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "antd-tanstack",
+      "name": "close removes the window",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "variant": "mantine",
+      "name": "compact row height 24 px",
+      "pass": true,
+      "detail": "heights 24, pitches 24"
+    },
+    {
+      "variant": "mantine",
+      "name": "compact text 12 px",
+      "pass": true,
+      "detail": "12px"
+    },
+    {
+      "variant": "mantine",
+      "name": "about 35 rows visible at 1920x1080",
+      "pass": true,
+      "detail": "39 at full viewport, 34 at 1920x953"
+    },
+    {
+      "variant": "mantine",
+      "name": "scroll height matches 10,000 rows",
+      "pass": true,
+      "detail": "240024"
+    },
+    {
+      "variant": "mantine",
+      "name": "header lines up with body",
+      "pass": true,
+      "detail": "dx 0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    {
+      "variant": "mantine",
+      "name": "comfortable row about 32 px",
+      "pass": true,
+      "detail": "32"
+    },
+    {
+      "variant": "mantine",
+      "name": "drag moves the window by the drag distance",
+      "pass": true,
+      "detail": "dx 80, dy 60"
+    },
+    {
+      "variant": "mantine",
+      "name": "dragging the body does not move the window (control)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "mantine",
+      "name": "a window stays inside the workspace",
+      "pass": true,
+      "detail": "at 176,30, workspace 176,30"
+    },
+    {
+      "variant": "mantine",
+      "name": "resize changes size by the drag distance",
+      "pass": true,
+      "detail": "dw 100, dh 120"
+    },
+    {
+      "variant": "mantine",
+      "name": "virtual table follows the ResizeObserver",
+      "pass": true,
+      "detail": "holder 402 -> 522"
+    },
+    {
+      "variant": "mantine",
+      "name": "table bottom stays inside the window after resize",
+      "pass": true,
+      "detail": "{\"gridBottom\":589,\"winBottom\":590}"
+    },
+    {
+      "variant": "mantine",
+      "name": "the later window is on top before the click",
+      "pass": true,
+      "detail": "top 2, z {\"1\":13,\"2\":14}"
+    },
+    {
+      "variant": "mantine",
+      "name": "clicking a window raises it (elementFromPoint)",
+      "pass": true,
+      "detail": "top 1, z {\"1\":15,\"2\":14}"
+    },
+    {
+      "variant": "mantine",
+      "name": "maximise fills the workspace",
+      "pass": true,
+      "detail": "1744x1020 of 1744x1020"
+    },
+    {
+      "variant": "mantine",
+      "name": "restore returns to the earlier size",
+      "pass": true,
+      "detail": "1600x560"
+    },
+    {
+      "variant": "mantine",
+      "name": "density switch changes rows and text, live",
+      "pass": true,
+      "detail": "{\"h\":24,\"font\":\"12px\",\"bg\":\"rgb(255, 255, 255)\",\"color\":\"rgb(27, 35, 43)\"} -> {\"h\":32,\"font\":\"14px\",\"bg\":\"rgb(255, 255, 255)\",\"color\":\"rgb(27, 35, 43)\"}"
+    },
+    {
+      "variant": "mantine",
+      "name": "theme switch changes colours, live",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)/rgb(27, 35, 43) -> rgb(23, 28, 34)/rgb(228, 233, 238)"
+    },
+    {
+      "variant": "mantine",
+      "name": "no reload on either switch",
+      "pass": true,
+      "detail": "navigations 0"
+    },
+    {
+      "variant": "mantine",
+      "name": "scroll height follows the density switch",
+      "pass": true,
+      "detail": "320032"
+    },
+    {
+      "variant": "mantine",
+      "name": "can scroll to the last row",
+      "pass": true,
+      "detail": "{\"rows\":19,\"lastIndexed\":10001}"
+    },
+    {
+      "variant": "mantine",
+      "name": "no CSP violations in this session",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "variant": "mantine",
+      "name": "no console errors or warnings in this session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "mantine",
+      "name": "no page errors in this session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "variant": "mantine",
+      "name": "close removes the window",
+      "pass": true,
+      "detail": "1"
+    }
+  ]
+}

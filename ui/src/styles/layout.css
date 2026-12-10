@@ -1,0 +1,390 @@
+/* The content layout every window uses, generated and hand-built alike (A-4480). Loaded after shell.css and the
+   special windows' files, so it is the last word on what it names.
+
+   - One spacing scale (--fw-sp-1 to --fw-sp-5) for every gap and padding inside a window, by density.
+   - A tab's content is a pane (.fw-pane) with the same padding everywhere; the first thing in it is never flush to
+     the tab bar, and the things in it are spaced by the scale, not by each element's own margin.
+   - Facts and fields are grouped in cards (.fw-card): a bordered block with a heading, and a body that is one
+     column of label-value rows when narrow and two columns when the window is wide. The width that decides is the
+     window's own (a container query), never the browser's, so a maximised window and a small one on the same
+     screen each get the layout their width needs.
+   - A label column is capped (--fw-label-max), so a maximised form keeps each label beside its control. */
+
+html[data-density="compact"] {
+  --fw-sp-1: 2px;
+  --fw-sp-2: 4px;
+  --fw-sp-3: 8px;
+  --fw-sp-4: 12px;
+  --fw-sp-5: 16px;
+  --fw-label-min: 8em;
+  --fw-label-max: 15em;
+  --fw-control-max: 34em;
+  --fw-radius: 5px;
+}
+html[data-density="comfortable"] {
+  --fw-sp-1: 3px;
+  --fw-sp-2: 6px;
+  --fw-sp-3: 10px;
+  --fw-sp-4: 14px;
+  --fw-sp-5: 20px;
+  --fw-label-min: 8em;
+  --fw-label-max: 15em;
+  --fw-control-max: 34em;
+  --fw-radius: 6px;
+}
+/* Restrained colour (A-4489): an accent for headings, a tint per kind of window for its icon, and the semantic
+   colours of state. Every pair here keeps 4.5:1 for text in its theme. */
+html[data-theme="light"] {
+  --fw-card-head: #f3f6f9;
+  --fw-card-border: #d5dce3;
+  --fw-heading: #1d4f86;
+  --fw-heading-bar: #3b7dd8;
+  --fw-ok-bg: #e3f4e8;
+  --fw-bad-bg: #fde7e5;
+  --fw-reject-bg: #fdecd9;
+  --fw-info-bg: #e3eefa;
+  --fw-link: #0f5fb8;
+  --fw-tint-list: #1f63b5;
+  --fw-tint-object: #5a4fb0;
+  --fw-tint-firewall: #b3261e;
+  --fw-tint-log: #6b5200;
+  --fw-tint-tool: #00796b;
+  --fw-tint-config: #8a4b00;
+  --fw-tint-system: #515d69;
+}
+html[data-theme="dark"] {
+  --fw-card-head: #1c232a;
+  --fw-card-border: #2f3842;
+  --fw-heading: #9cc9f5;
+  --fw-heading-bar: #62aef5;
+  --fw-ok-bg: #163222;
+  --fw-bad-bg: #3d1a18;
+  --fw-reject-bg: #3a2711;
+  --fw-info-bg: #16283b;
+  --fw-link: #7dbcf7;
+  --fw-tint-list: #62aef5;
+  --fw-tint-object: #b5a8f0;
+  --fw-tint-firewall: #ff8d84;
+  --fw-tint-log: #e0c440;
+  --fw-tint-tool: #4dd0c0;
+  --fw-tint-config: #f0b458;
+  --fw-tint-system: #a4b0bc;
+}
+
+/* ------------------------------------------------------------------ panes: a tab's content */
+.fw-object-tabs > .ant-tabs-content-holder,
+.fw-object-tabs > .ant-tabs-body-holder {
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.fw-object-tabs > .ant-tabs-nav { margin: 0 var(--fw-sp-3) !important; }
+.fw-pane, .fw-object-tabs .ant-tabs-tabpane-active, .fw-object-tabs .ant-tabs-content-active {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fw-sp-3);
+  min-width: 0;
+  padding: var(--fw-sp-3) var(--fw-sp-4) var(--fw-sp-4);
+  container-type: inline-size;
+}
+/* Things that sat with their own margins now take the pane's gap. */
+.fw-pane > p, .fw-object-tabs .ant-tabs-content-active > p,
+.fw-pane > .ant-alert, .fw-object-tabs .ant-tabs-content-active > .ant-alert,
+.fw-object-tabs .ant-tabs-content-active > .fw-actions { margin: 0; }
+.fw-pane > .ant-btn, .fw-object-tabs .ant-tabs-content-active > .ant-btn { align-self: flex-start; }
+/* An empty pane says so where the rest of its text starts, not indented beyond it. */
+.fw-object-tabs .fw-empty, .fw-pane .fw-empty { padding: 0; }
+.fw-status { padding-top: 0; }
+
+/* ------------------------------------------------------------------ cards */
+.fw-card, .fw-section, .fw-ev-section {
+  border: 1px solid var(--fw-card-border);
+  border-radius: var(--fw-radius);
+  background: var(--fw-surface);
+  min-width: 0;
+  margin: 0;
+}
+.fw-card-head, .fw-section-head, .fw-ev-section > h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--fw-sp-3);
+  min-height: calc(var(--fw-row) + 2px);
+  margin: 0;
+  padding: 0 var(--fw-sp-3);
+  background: var(--fw-card-head);
+  border-bottom: 1px solid var(--fw-card-border);
+  border-radius: var(--fw-radius) var(--fw-radius) 0 0;
+  box-shadow: inset 3px 0 0 var(--fw-heading-bar);
+}
+.fw-card-head h3, .fw-section-head h3, .fw-ev-section > h4 {
+  flex: 1;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fw-heading);
+}
+.fw-card-body, .fw-section-body, .fw-ev-section > .fw-dl { padding: var(--fw-sp-3); }
+.fw-form-sections { display: flex; flex-direction: column; gap: var(--fw-sp-3); container-type: inline-size; min-width: 0; }
+.fw-section { margin-top: 0; }
+.fw-section-head { margin-bottom: 0; }
+/* A collapsed section (A-4768): its head alone, with a one-line summary of what it holds. */
+.fw-section-closed .fw-section-head { border-bottom: 0; border-radius: var(--fw-radius); }
+.fw-section-closed .fw-section-body { display: none; }
+.fw-section-summary { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fw-text-2); }
+.fw-section-toggle { border: 0; background: none; padding: 0; color: var(--fw-link, var(--fw-text-2)); cursor: pointer; font: inherit; }
+.fw-section-toggle:focus-visible { outline: 2px solid var(--fw-focus, currentColor); outline-offset: 2px; }
+
+/* A set of cards side by side when there is room for two of a sensible width, else one under another. */
+.fw-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); gap: var(--fw-sp-3); align-items: start; min-width: 0; }
+
+/* ------------------------------------------------------------------ label and value rows */
+/* A list of facts: the label column only as wide as its longest label, up to the cap, so a value is beside its
+   label at any width; a long label wraps rather than pushing the values away. */
+.fw-dl { display: grid; grid-template-columns: fit-content(var(--fw-label-max)) minmax(0, 1fr); gap: var(--fw-sp-1) var(--fw-sp-4); margin: 0; align-items: baseline; }
+.fw-dl > .fw-dl-row, .fw-ev-section .fw-dl-row { display: contents; }
+.fw-dl dt { min-width: 0; overflow-wrap: anywhere; }
+.fw-dl dd { min-width: 0; overflow-wrap: anywhere; }
+/* In a narrow pane (a window made small, a phone) the label goes above its value. */
+@container (max-width: 26em) {
+  .fw-dl { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .fw-dl dd { margin-bottom: var(--fw-sp-2); }
+}
+
+/* ------------------------------------------------------------------ the generated form */
+/* One field: its label in a capped column, its control beside it up to a readable width. */
+.fw-field {
+  display: grid;
+  grid-template-columns: minmax(var(--fw-label-min), var(--fw-label-max)) minmax(0, var(--fw-control-max));
+  gap: var(--fw-sp-1) var(--fw-sp-4);
+  align-items: start;
+  padding: var(--fw-sp-1) 0;
+  break-inside: avoid;
+}
+.fw-section-body { display: block; }
+/* A wide window: the fields flow down two columns, each a label and its control (reading order down the first). */
+@container (min-width: 70em) {
+  .fw-section-body { columns: 2; column-gap: var(--fw-sp-5); column-rule: 1px solid var(--fw-border-soft); }
+}
+/* A narrow window: the label above its control. */
+@container (max-width: 30em) {
+  .fw-field { grid-template-columns: minmax(0, 1fr); }
+}
+.fw-field-head { padding-top: 2px; }
+
+/* ------------------------------------------------------------------ the list control: one chip a value */
+.fw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fw-sp-1) var(--fw-sp-2);
+  min-height: 24px;
+  padding: 1px var(--fw-sp-2);
+  border: 1px solid var(--fw-border);
+  border-radius: 4px;
+  background: var(--fw-surface);
+  cursor: text;
+}
+.fw-tags:focus-within { border-color: var(--fw-accent); box-shadow: 0 0 0 2px var(--fw-accent-soft); }
+.fw-tags-disabled { background: var(--fw-surface-2); cursor: not-allowed; }
+.fw-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 20px;
+  padding: 0 0 0 6px;
+  border: 1px solid var(--fw-border);
+  border-radius: 3px;
+  background: var(--fw-surface-2);
+  line-height: 1.3;
+}
+.fw-tag-text { overflow-wrap: anywhere; }
+.fw-tag-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 22px;
+  border: 0;
+  background: none;
+  color: var(--fw-text-2);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.fw-tag-x:hover, .fw-tag-x:focus-visible { background: var(--fw-hover); color: var(--fw-bad); outline: none; }
+.fw-tags-input {
+  flex: 1 1 8em;
+  min-width: 6em;
+  min-height: 22px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fw-text);
+  font: inherit;
+  padding: 0;
+}
+.fw-tags-input::placeholder { color: var(--fw-text-2); opacity: 0.8; }
+.fw-tags-input.fw-mono, .fw-tag-text.fw-mono { font-family: var(--fw-mono); }
+.fw-tags-word { color: var(--fw-accent); font-weight: 600; }
+
+/* ------------------------------------------------------------------ event details */
+.fw-ev-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--fw-sp-1) var(--fw-sp-3); align-items: start; padding: var(--fw-sp-3) var(--fw-sp-4); }
+.fw-ev-head > .fw-ev-headline { grid-column: 1; padding-right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-2) var(--fw-sp-3); overflow-wrap: anywhere; }
+.fw-ev-head > .fw-note { grid-column: 1; }
+.fw-ev-steps { position: static; grid-column: 2; grid-row: 1 / span 2; }
+.fw-evd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24em), 1fr)); gap: var(--fw-sp-3); padding-top: 0; align-items: start; }
+.fw-evd-grid > .fw-attribution { grid-column: 1 / -1; border: 0; padding: 0; }
+.fw-why, .fw-ev-conn, .fw-related { display: flex; flex-direction: column; gap: var(--fw-sp-3); min-width: 0; }
+.fw-why > .ant-btn, .fw-ev-conn > .ant-btn { align-self: flex-start; }
+.fw-why-rows { margin: 0; padding: var(--fw-sp-2) var(--fw-sp-3) var(--fw-sp-2) calc(var(--fw-sp-3) + 1.6em); }
+.fw-why .fw-card-body > .fw-dl { margin: 0; }
+
+/* Related: rows that open the event they show, and look it. */
+.fw-rel-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--fw-card-border); border-radius: var(--fw-radius); overflow: hidden; }
+.fw-rel-row {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--fw-sp-3);
+  width: 100%;
+  min-height: 26px;
+  padding: var(--fw-sp-1) var(--fw-sp-3);
+  border: 0;
+  border-bottom: 1px solid var(--fw-border-soft);
+  background: var(--fw-surface);
+  color: var(--fw-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fw-rel-list > li:last-child .fw-rel-row { border-bottom: 0; }
+.fw-rel-row:hover { background: var(--fw-hover); }
+.fw-rel-row:hover .fw-rel-what { color: var(--fw-link); text-decoration: underline; }
+.fw-rel-row:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: -2px; background: var(--fw-hover); }
+.fw-rel-row.fw-same-conn { box-shadow: inset 3px 0 0 var(--fw-accent); font-weight: 600; }
+.fw-rel-src { color: var(--fw-text-2); }
+.fw-rel-what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-rel-go { color: var(--fw-text-2); }
+.fw-rel-row:hover .fw-rel-go, .fw-rel-row:focus-visible .fw-rel-go { color: var(--fw-link); }
+@container (max-width: 34em) {
+  .fw-rel-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .fw-rel-row > .fw-rel-src, .fw-rel-row > .fw-rel-dst { display: none; }
+}
+
+/* An action said once in a header: a badge with its icon and word, in its colour. */
+.fw-act-badge { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 3px; border: 1px solid currentColor; font-weight: 700; letter-spacing: 0.02em; line-height: 1.6; }
+.fw-act-badge.fw-act-accept { background: var(--fw-ok-bg); }
+.fw-act-badge.fw-act-drop { background: var(--fw-bad-bg); }
+.fw-act-badge.fw-act-reject { background: var(--fw-reject-bg); }
+.fw-act-badge.fw-act-other { background: var(--fw-surface-2); }
+
+/* ------------------------------------------------------------------ a log line's window */
+.fw-logline { display: flex; flex-direction: column; height: 100%; }
+.fw-logline-body { flex: 1; min-height: 0; overflow: auto; padding: var(--fw-sp-3) var(--fw-sp-4) var(--fw-sp-4); display: flex; flex-direction: column; gap: var(--fw-sp-3); container-type: inline-size; }
+.fw-logline-msg { font-family: var(--fw-mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+/* ------------------------------------------------------------------ the left menu */
+.fw-menu { overflow: hidden; }
+.fw-menu-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
+.fw-menu-scroll > .ant-menu { flex: none; border-inline-end: 0 !important; }
+.fw-menu-search { flex: none; padding: var(--fw-sp-3) var(--fw-sp-3) var(--fw-sp-2); border-bottom: 1px solid var(--fw-border-soft); }
+.fw-menu-group { padding: 0 var(--fw-sp-2) var(--fw-sp-2); border-bottom: 1px solid var(--fw-border-soft); }
+.fw-menu-group:last-child { border-bottom: 0; }
+.fw-menu-ghead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  margin: var(--fw-sp-2) 0 0;
+  padding: 0 var(--fw-sp-2);
+  border: 0;
+  background: none;
+  color: var(--fw-heading);
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.fw-menu-ghead:hover, .fw-menu-ghead:focus-visible { background: var(--fw-hover); outline: none; }
+.fw-menu-ghead:focus-visible { box-shadow: inset 0 0 0 2px var(--fw-accent); }
+.fw-menu-ghead .fw-menu-gcount { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--fw-text-2); }
+.fw-menu-ghint { margin: 0 var(--fw-sp-2) var(--fw-sp-1); color: var(--fw-text-2); font-size: 0.85em; line-height: 1.35; }
+.fw-menu-gchev { display: inline-flex; width: 12px; transition: transform 0.12s; }
+.fw-menu-group[data-open="0"] .fw-menu-gchev { transform: rotate(-90deg); }
+.fw-menu-sub { margin: var(--fw-sp-2) var(--fw-sp-2) 0; color: var(--fw-text-2); font-size: 0.8em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.fw-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 26px; padding: 2px var(--fw-sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 3px; }
+.fw-menu-item:hover, .fw-menu-item:focus-visible { background: var(--fw-hover); outline: none; }
+.fw-menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--fw-accent); }
+.fw-menu-item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-places { padding: 0; border: 0; max-height: none; overflow: visible; }
+.fw-menu-special { padding: 0; border: 0; }
+.fw-place-list { margin: 0; }
+
+/* ------------------------------------------------------------------ icons tinted by kind of window */
+.fw-tint-list { color: var(--fw-tint-list); }
+.fw-tint-object { color: var(--fw-tint-object); }
+.fw-tint-firewall { color: var(--fw-tint-firewall); }
+.fw-tint-log { color: var(--fw-tint-log); }
+.fw-tint-tool { color: var(--fw-tint-tool); }
+.fw-tint-config { color: var(--fw-tint-config); }
+.fw-tint-system { color: var(--fw-tint-system); }
+
+/* ------------------------------------------------------------------ a value's colour by its meaning */
+.fw-sem { font-weight: 600; }
+.fw-sem-ok { color: var(--fw-act-accept); }
+.fw-sem-bad { color: var(--fw-act-drop); }
+.fw-sem-reject { color: var(--fw-act-reject); }
+.fw-grid-row.fw-selected .fw-sem, .fw-grid-row:hover .fw-sem { filter: none; }
+/* State words in status, coloured as their dot (never colour alone: the word is written). */
+.fw-tone-ok { color: var(--fw-ok); }
+.fw-tone-warning { color: var(--fw-warn); }
+
+/* ------------------------------------------------------------------ a field's link to its reference */
+.fw-field-docs { opacity: 0.7; }
+
+/* ------------------------------------------------------------------ the reference page the box draws itself */
+.fw-ref { height: 100%; overflow: auto; background: var(--fw-bg); }
+.fw-ref-in { max-width: 70rem; margin: 0 auto; padding: var(--fw-sp-5); display: flex; flex-direction: column; gap: var(--fw-sp-4); container-type: inline-size; }
+.fw-ref h1 { font-size: 1.5em; margin: 0; font-family: var(--fw-mono); }
+.fw-ref h2 { font-size: 1.15em; margin: 0; }
+.fw-ref-field { scroll-margin-top: 12px; }
+.fw-ref-field:target { outline: 2px solid var(--fw-accent); outline-offset: 2px; }
+.fw-ref-field h3 { font-family: var(--fw-mono); }
+
+/* ------------------------------------------------------------------ the log tab and other panes */
+.fw-logtab { display: flex; flex-direction: column; gap: var(--fw-sp-2); }
+.fw-logtab > p { margin: 0; }
+.fw-log-lines { border: 1px solid var(--fw-card-border); border-radius: var(--fw-radius); overflow: hidden; }
+.fw-log-lines:empty { display: none; }
+.fw-log-line { padding: var(--fw-sp-1) var(--fw-sp-3); }
+.fw-log-line:last-child { border-bottom: 0; }
+.fw-traffic { display: flex; flex-direction: column; gap: var(--fw-sp-2); }
+.fw-traffic > p { margin: 0; }
+.fw-sessions { display: flex; flex-direction: column; gap: var(--fw-sp-3); }
+.fw-sessions > p { margin: 0; }
+.fw-actions { margin: 0; }
+
+/* A long address in a card wraps inside it rather than run under the next card: a soft wrap, so a copy is still
+   one unbroken address (06-webui.md, Long addresses). */
+.fw-card .fw-addr-text, .fw-ev-section .fw-addr-text { white-space: normal; overflow-wrap: anywhere; }
+.fw-card dd .fw-mono, .fw-ev-section dd .fw-mono { overflow-wrap: anywhere; }
+/* Buttons a window adds as a group (an interface's Capture and Traffic graph) keep the footer's gap between them. */
+.fw-btn-row { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+
+/* An empty or waiting message inside a body that has its own padding starts where the rest of its text does, not
+   indented beyond it (the Log tab's fault of 2026-11-30, found in other windows too). */
+.fw-commit-body .fw-empty, .fw-hist-body .fw-empty, .fw-aliases-body .fw-empty, .fw-sim-out .fw-empty, .fw-dash-body .fw-empty, .fw-logline-body .fw-empty, .fw-rules-list .fw-empty, .fw-card-body .fw-empty { padding: 0; }
+.fw-dash-body > p:first-child { margin-top: 0; }
+
+/* Status of an interface: groups of fields under the live graph; a configured-value badge keeps its distance. */
+.fw-status-groups { display: flex; flex-direction: column; gap: var(--fw-sp-3); margin-top: var(--fw-sp-3); }
+.fw-status-group > h4 { margin: 0 0 var(--fw-sp-1); font-size: 12px; font-weight: 600; color: var(--fw-text-2); }
+.fw-dl dd > .fw-chip { margin-left: var(--fw-sp-2); }

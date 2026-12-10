@@ -1,0 +1,28 @@
+{
+  "name": "probe",
+  "version": "1.0.0",
+  "api-version": 1,
+  "publisher": "lab",
+  "description": "Tests the addon sandbox from inside: refused calls, the root it sees, and what it can reach",
+  "license": "AGPL-3.0-or-later",
+  "processes": [{"name": "main", "binary": "bin/x86_64/probe"}],
+  "capabilities": {
+    "read": ["/addon/probe"],
+    "network": {
+      "outbound": [{"ports": ["tcp/any", "udp/any"], "why": "connecting to the lab's granted and ungranted targets"}],
+      "ping": true
+    }
+  },
+  "resources": {"memory-max": "32M", "pids-max": 48},
+  "objects": [
+    {"path": "", "kind": "singleton", "title": "Probe", "help": "Where the probe connects to.",
+     "fields": [
+       {"name": "granted-v4", "type": "endpoint", "help": "A TCP listener in a granted zone, IPv4."},
+       {"name": "granted-v6", "type": "endpoint", "help": "A TCP listener in a granted zone, IPv6."},
+       {"name": "denied-v4", "type": "endpoint", "help": "A TCP listener in a zone that isn't granted, IPv4."},
+       {"name": "denied-v6", "type": "endpoint", "help": "A TCP listener in a zone that isn't granted, IPv6."},
+       {"name": "box-v4", "type": "endpoint", "help": "A TCP port the box itself listens on, such as its SSH, IPv4."},
+       {"name": "box-v6", "type": "endpoint", "help": "The same, IPv6."}
+     ]}
+  ]
+}

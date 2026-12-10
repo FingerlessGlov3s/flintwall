@@ -1,0 +1,58 @@
+# Break checks for the auth work: a rollback keeps principals and totp-required (A-3159, A-3631), a login
+# lockout is judged by the boot clock within a boot (A-3610, A-3632), and a browser terminal runs with the
+# user's own home only when it is the user's (A-3510, A-3630). Run with MUTATIONS=p8auth perl test/lab/mutate.pl
+# The first two groups run as unit tests; the third is Linux-only (the home's owner is read from the file).
+[
+ { name => "a rollback puts principals back", file => "internal/commit/credentials.go", unit => "./internal/commit",
+   from => 'var keptUserFields = []string{"password", "must-change-password", "principals", "totp-required"}', to => 'var keptUserFields = []string{"password", "must-change-password", "totp-required"}',
+   test => '^TestRollbackKeepsPrincipalsAndTOTPRequired$' },
+ { name => "a rollback puts totp-required back", file => "internal/commit/credentials.go", unit => "./internal/commit",
+   from => 'var keptUserFields = []string{"password", "must-change-password", "principals", "totp-required"}', to => 'var keptUserFields = []string{"password", "must-change-password", "principals"}',
+   test => '^TestRollbackKeepsPrincipalsAndTOTPRequired$' },
+ { name => "the kept notice leaves out principals", file => "internal/commit/credentials.go", unit => "./internal/commit",
+   from => 'if tr.Get("principals") != rr.Get("principals") {', to => 'if false {',
+   test => '^TestRollbackKeepsPrincipalsAndTOTPRequired$' },
+ { name => "a lockout is judged by the wall clock within a boot", file => "internal/login/check.go", unit => "./internal/login",
+   from => 'return now.Add(left), left > 0', to => '_ = left; return until, now.Before(until)',
+   test => '^TestLockoutIgnoresAWallClockStep$' },
+ { name => "another boot's clock decides a lockout", file => "internal/login/check.go", unit => "./internal/login",
+   from => 'haveBoot && cur.ID == at.ID {', to => 'haveBoot {',
+   test => '^TestLockoutAfterARebootFollowsTheWallClock$' },
+ { name => "a lockout's boot end is its start", file => "internal/login/check.go", unit => "./internal/login",
+   from => 'Clock: cur.Clock + d.Seconds()}', to => 'Clock: cur.Clock}',
+   test => '^TestLockoutStateCarriesTheBootClock$' },
+ { name => "the failure window follows the wall clock", file => "internal/login/check.go", unit => "./internal/login",
+   from => 'if haveBoot && at.ID != "" && at.ID == cur.ID {', to => 'if false {',
+   test => '^TestFailureWindowIgnoresAWallClockStep$' },
+ { name => "the second factor's lockout takes no boot stamp", file => "internal/login/check.go", unit => "./internal/login",
+   from => "		if s.recent(fk, now, lock.Window) >= lock.Threshold {\n			s.lock(k, now, lock.Duration)", to => "		if s.recent(fk, now, lock.Window) >= lock.Threshold {\n			s.Locked[k] = now.Add(lock.Duration)",
+   test => '^TestSecondFactorLockoutIgnoresAWallClockStep$' },
+ { name => "unlock leaves the boot stamps", file => "internal/login/check.go", unit => "./internal/login",
+   from => "func (s *State) dropLock(k string) {\n	delete(s.Locked, k)\n	delete(s.LockedBoot, k)", to => "func (s *State) dropLock(k string) {\n	delete(s.Locked, k)",
+   test => '^TestLockoutStateCarriesTheBootClock$' },
+ { name => "a home of another uid is used", file => "internal/shell/home_linux.go", unit => "./internal/shell",
+   from => 'case int(st.Uid) != uid:', to => 'case false:',
+   test => '^TestCheckUserHomeRefusesWhatIsNotTheUsers$' },
+ { name => "a home that is a link is used", file => "internal/shell/home_linux.go", unit => "./internal/shell",
+   from => "	case fi.Mode()&fs.ModeSymlink != 0:\n		return \"\", fmt.Errorf(\"refused: %s is a link\", home)", to => "	case false:\n		return \"\", fmt.Errorf(\"refused: %s is a link\", home)",
+   test => '^TestCheckUserHomeRefusesWhatIsNotTheUsers$' },
+ { name => "a home open to others is used", file => "internal/shell/home_linux.go", unit => "./internal/shell",
+   from => 'case fi.Mode().Perm()&0o077 != 0:', to => 'case false:',
+   test => '^TestCheckUserHomeRefusesWhatIsNotTheUsers$' },
+ { name => "a base others can write is used", file => "internal/shell/home_linux.go", unit => "./internal/shell",
+   from => 'if err := ownDir(base, 0o022); err != nil {', to => 'if err := ownDir(base, 0); err != nil {',
+   test => '^TestCheckUserHomeRefusesWhatIsNotTheUsers$' },
+ { name => "Start does not check the user's own home", file => "internal/shell/pty_linux.go", unit => "./internal/shell",
+   from => 'if _, err := CheckUserHome(filepath.Dir(o.Home), filepath.Base(o.Home), o.UID); err != nil {', to => 'if _, err := CheckUserHome(filepath.Dir(o.Home), filepath.Base(o.Home), o.UID); false && err != nil {',
+   test => '^TestStartOwnHome$' },
+ { name => "a terminal removes the user's own home", file => "internal/commit/terminal.go", unit => "./internal/commit",
+   from => "		if !ownHome {
+			os.RemoveAll(home)", to => "		if true {
+			os.RemoveAll(home)",
+   test => '^TestTerminalKeepsTheUsersOwnHome$' },
+ { name => "a user's status judges the lockout by the wall clock", file => "internal/recon/accounts/accounts.go", lab => "m6",
+   from => "if until, held := st.LockedUntil2(k, now); held {
+					locked = append(locked, src+", to => "if until, held := st.Locked[k], now.Before(st.Locked[k]); held {
+					locked = append(locked, src+",
+   test => '^TestP8LockoutIsJudgedByTheBootClock$' },
+]

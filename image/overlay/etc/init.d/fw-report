@@ -1,0 +1,35 @@
+#!/sbin/openrc-run
+# At every boot, before the core: fw-update boot-report removes a boot environment an interrupted
+# update left half-made, and if a trial record is here for a trial that isn't this boot, says what
+# happened to it, marks that version failed, takes the trial's boot entry out of BootOrder and makes
+# TRIAL.EFI a copy of the normal menu, and raises the alarm the core shows (09-updates.md, step 7).
+# It also makes the staging dataset on a box installed before M10. Nothing here stops the boot.
+description="Update report"
+
+depend() {
+	need fw-mounts
+	after fw-modules
+	before flintwalld fw-watchdog fw-trial
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	ebegin "Update report"
+	if ! zfs list -H -o name "$POOL/data/update" >/dev/null 2>&1; then
+		zfs create -o mountpoint=/var/lib/flintwall/staging -o quota=1G -o exec=off -o setuid=off -o devices=off "$POOL/data/update" &&
+			fwlog "made $POOL/data/update, where an update's file is staged" ||
+			fwlog "ALARM: could not make $POOL/data/update: updates can't be staged"
+	fi
+	out=$(/usr/sbin/fw-update boot-report 2>&1) || fwlog "ALARM: fw-update boot-report failed: $out"
+	# A trial that failed (the report's severity is error or warning) is an alarm, so it reaches every
+	# console. A trial that committed ("info:"), and a clean-up note, stay in the logs (A-859).
+	if [ -n "$out" ]; then
+		if echo "$out" | grep -Eq '^(error|warning): '; then
+			fwlog "ALARM: update: $out"
+		else
+			fwlog "update: $out"
+		fi
+	fi
+	eend 0
+	return 0
+}

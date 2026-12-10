@@ -1,0 +1,845 @@
+{
+ "Applied": "TIME",
+ "ConnLog": true,
+ "Contents": {},
+ "Failsafe": [
+  "iifname { \"eth1\" } meta nfproto ipv4 tcp dport { 22 } accept",
+  "iifname { \"eth1\" } meta nfproto ipv6 tcp dport { 22 } accept",
+  "iifname { \"eth1\" } meta nfproto ipv4 tcp dport { 443 } accept",
+  "iifname { \"eth1\" } meta nfproto ipv6 tcp dport { 443 } accept"
+ ],
+ "FailsafeIfs": [
+  "\"eth1\""
+ ],
+ "FailsafeQuiet": [],
+ "FailsafeUIDs": [],
+ "Masq": [],
+ "Out": {
+  "ARP": null,
+  "Chains": [
+   {
+    "Base": "type nat hook prerouting priority dstnat;",
+    "Name": "nat_pre",
+    "Rules": []
+   },
+   {
+    "Base": "type filter hook input priority filter; policy drop;",
+    "Name": "input",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:loopback",
+      "Text": "iifname \"lo\" accept comment \"implicit:loopback\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:tool",
+      "Text": "jump tool comment \"implicit:tool\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "iifname vmap { \"eth1\" : jump pair_management.self } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_input.log-seen\" limit rate 10/second counter name \"p_unzoned_input.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_input\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "type filter hook forward priority filter; policy drop;",
+    "Name": "forward",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "iifname vmap { \"eth1\" : jump from_management } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_forward.log-seen\" limit rate 10/second counter name \"p_unzoned_forward.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_forward\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "type filter hook output priority filter; policy drop;",
+    "Name": "output",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:connlog",
+      "Text": "meta skuid 992 jump helper_connlog comment \"implicit:helper:connlog\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:capture",
+      "Text": "meta skuid 989 jump helper_capture comment \"implicit:helper:capture\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:web",
+      "Text": "meta skuid 988 jump helper_web comment \"implicit:helper:web\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:login",
+      "Text": "meta skuid 950 jump helper_login comment \"implicit:helper:login\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:pairing",
+      "Text": "meta skuid 107 jump helper_pairing comment \"implicit:helper:pairing\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:loopback",
+      "Text": "oifname \"lo\" accept comment \"implicit:loopback\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "oifname vmap { \"eth1\" : jump pair_self.management } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_output.log-seen\" limit rate 10/second counter name \"p_unzoned_output.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_output\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   },
+   {
+    "Base": "type nat hook postrouting priority srcnat;",
+    "Name": "nat_post",
+    "Rules": []
+   },
+   {
+    "Base": "",
+    "Name": "pair_management.management",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_management.management.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"Dmanagement\u003emanagement\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_management.management.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_management.self",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_management.self.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_management.self.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_management.self.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_management.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_management.self.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_management.self.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc1000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_management.self.untracked.log-seen\" limit rate 10/second counter name \"p_management.self.untracked.log-lines\" log group 0 prefix \"fw:management\u003eself:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_management.self.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_management.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_management.self.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management-log",
+      "Text": "ct state new ct status ! confirmed  tcp dport 22 log group 65534 prefix \"i:management:management\u003eself\" comment \"implicit:management-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management:ssh",
+      "Text": "tcp dport 22 counter name \"p_management.self.management\" accept comment \"implicit:management:ssh\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management-log",
+      "Text": "ct state new ct status ! confirmed  tcp dport 443 log group 65534 prefix \"i:management:management\u003eself\" comment \"implicit:management-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:management:web",
+      "Text": "tcp dport 443 counter name \"p_management.self.management\" accept comment \"implicit:management:web\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001:match",
+      "Text": "meta l4proto icmp icmp type echo-request goto rl_01J0000000000000000000F001_management.self_4 comment \"rule:01J0000000000000000000F001:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001:match",
+      "Text": "meta l4proto ipv6-icmp icmpv6 type echo-request goto rl_01J0000000000000000000F001_management.self_6 comment \"rule:01J0000000000000000000F001:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002:match",
+      "Text": "meta l4proto icmpv6 icmp type echo-request goto rl_01J0000000000000000000F002_management.self_4 comment \"rule:01J0000000000000000000F002:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002:match",
+      "Text": "meta l4proto icmpv6 icmpv6 type echo-request goto rl_01J0000000000000000000F002_management.self_6 comment \"rule:01J0000000000000000000F002:match\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new limit rate 10/second log group 65534 prefix \"Dmanagement\u003eself\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_management.self.default\" drop comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F001_management.self_4",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F001/management\u003eself\" comment \"rule:01J0000000000000000000F001:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001",
+      "Text": "counter name \"c_01J0000000000000000000F001\" accept comment \"rule:01J0000000000000000000F001\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F001_management.self_6",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F001/management\u003eself\" comment \"rule:01J0000000000000000000F001:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F001",
+      "Text": "counter name \"c_01J0000000000000000000F001\" accept comment \"rule:01J0000000000000000000F001\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F002_management.self_4",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F002/management\u003eself\" comment \"rule:01J0000000000000000000F002:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002",
+      "Text": "counter name \"c_01J0000000000000000000F002\" accept comment \"rule:01J0000000000000000000F002\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "rl_01J0000000000000000000F002_management.self_6",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002:record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F002/management\u003eself\" comment \"rule:01J0000000000000000000F002:record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "rule:01J0000000000000000000F002",
+      "Text": "counter name \"c_01J0000000000000000000F002\" accept comment \"rule:01J0000000000000000000F002\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "pair_self.management",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:pair",
+      "Text": "counter name \"p_self.management.in\" comment \"implicit:pair\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:nd",
+      "Text": "icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.management.nd\" accept comment \"implicit:nd\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:mld",
+      "Text": "icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.management.mld\" accept comment \"implicit:mld\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_self.management.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:established",
+      "Text": "ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_self.management.established\" accept comment \"implicit:established\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.management.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.management.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:reject-reply",
+      "Text": "ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.management.reject-reply\" accept comment \"implicit:reject-reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:invalid-drop",
+      "Text": "ct state invalid counter name \"p_self.management.invalid\" drop comment \"implicit:invalid-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:record-zones",
+      "Text": "ct state new ct mark set ct mark \u0026 0xff000fff | 0x0007f000 comment \"implicit:record-zones\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-log",
+      "Text": "ct state untracked counter name \"p_self.management.untracked.log-seen\" limit rate 10/second counter name \"p_self.management.untracked.log-lines\" log group 0 prefix \"fw:self\u003emanagement:untracked-drop \" comment \"implicit:untracked-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:untracked-drop",
+      "Text": "ct state untracked counter name \"p_self.management.untracked\" drop comment \"implicit:untracked-drop\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.management.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:icmp-errors",
+      "Text": "ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.management.icmp-errors\" accept comment \"implicit:icmp-errors\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default-record",
+      "Text": "ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003emanagement\" comment \"implicit:default-record\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:default",
+      "Text": "counter name \"p_self.management.default\" accept comment \"implicit:default\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_connlog",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:connlog:deny",
+      "Text": "counter name \"helper_connlog.deny\" drop comment \"implicit:helper:connlog:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_capture",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:capture:deny",
+      "Text": "counter name \"helper_capture.deny\" drop comment \"implicit:helper:capture:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_web",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:web:reply",
+      "Text": "ct state established,related return comment \"implicit:helper:web:reply\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:web:deny",
+      "Text": "counter name \"helper_web.deny\" drop comment \"implicit:helper:web:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_login",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:login:deny",
+      "Text": "counter name \"helper_login.deny\" drop comment \"implicit:helper:login:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "helper_pairing",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:helper:pairing:deny",
+      "Text": "counter name \"helper_pairing.deny\" drop comment \"implicit:helper:pairing:deny\""
+     }
+    ]
+   },
+   {
+    "Base": "",
+    "Name": "tool",
+    "Rules": []
+   },
+   {
+    "Base": "",
+    "Name": "from_management",
+    "Rules": [
+     {
+      "Folded": [],
+      "Tag": "implicit:dispatch",
+      "Text": "oifname vmap { \"eth1\" : jump pair_management.management } comment \"implicit:dispatch\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-log",
+      "Text": "counter name \"p_unzoned_from_management.log-seen\" limit rate 10/second counter name \"p_unzoned_from_management.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\""
+     },
+     {
+      "Folded": [],
+      "Tag": "implicit:unzoned-deny",
+      "Text": "counter name \"p_unzoned_from_management\" drop comment \"implicit:unzoned-deny\""
+     }
+    ]
+   }
+  ],
+  "Counters": [
+   "c_01J0000000000000000000F001",
+   "c_01J0000000000000000000F002",
+   "helper_capture.deny",
+   "helper_connlog.deny",
+   "helper_login.deny",
+   "helper_pairing.deny",
+   "helper_web.deny",
+   "p_management.management.default",
+   "p_management.management.in",
+   "p_management.self.default",
+   "p_management.self.established",
+   "p_management.self.icmp-errors",
+   "p_management.self.in",
+   "p_management.self.invalid",
+   "p_management.self.management",
+   "p_management.self.mld",
+   "p_management.self.nd",
+   "p_management.self.untracked",
+   "p_management.self.untracked.log-lines",
+   "p_management.self.untracked.log-seen",
+   "p_self.management.default",
+   "p_self.management.established",
+   "p_self.management.icmp-errors",
+   "p_self.management.in",
+   "p_self.management.invalid",
+   "p_self.management.mld",
+   "p_self.management.nd",
+   "p_self.management.reject-reply",
+   "p_self.management.untracked",
+   "p_self.management.untracked.log-lines",
+   "p_self.management.untracked.log-seen",
+   "p_unzoned_forward",
+   "p_unzoned_forward.log-lines",
+   "p_unzoned_forward.log-seen",
+   "p_unzoned_from_management",
+   "p_unzoned_from_management.log-lines",
+   "p_unzoned_from_management.log-seen",
+   "p_unzoned_input",
+   "p_unzoned_input.log-lines",
+   "p_unzoned_input.log-seen",
+   "p_unzoned_output",
+   "p_unzoned_output.log-lines",
+   "p_unzoned_output.log-seen"
+  ],
+  "Expansions": {
+   "01J0000000000000000000F001": 2,
+   "01J0000000000000000000F002": 2
+  },
+  "FTCounter": true,
+  "FTPriority": 0,
+  "Flowtable": [],
+  "Helpers": {},
+  "Implicit": {
+   "management\u003emanagement": 3,
+   "management\u003eself": 15,
+   "self\u003emanagement": 16
+  },
+  "LimitRefused": {},
+  "Log": {
+   "Dmanagement\u003emanagement": {
+    "Both": false,
+    "From": "management",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "management",
+    "Verdict": "dropped"
+   },
+   "Dmanagement\u003eself": {
+    "Both": false,
+    "From": "management",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-drop",
+    "RowID": "",
+    "To": "self",
+    "Verdict": "dropped"
+   },
+   "Dself\u003emanagement": {
+    "Both": false,
+    "From": "self",
+    "Kind": "default",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "default-accept",
+    "RowID": "",
+    "To": "management",
+    "Verdict": "accepted"
+   },
+   "i:management:management\u003eself": {
+    "Both": false,
+    "From": "management",
+    "Kind": "implicit",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "management",
+    "RowID": "",
+    "To": "self",
+    "Verdict": "accepted"
+   },
+   "r01J0000000000000000000F001/management\u003eself": {
+    "Both": false,
+    "From": "management",
+    "Kind": "rule",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "management-ping",
+    "RowID": "01J0000000000000000000F001",
+    "To": "self",
+    "Verdict": "accepted"
+   },
+   "r01J0000000000000000000F002/management\u003eself": {
+    "Both": false,
+    "From": "management",
+    "Kind": "rule",
+    "Mark": "",
+    "MarkKind": "",
+    "Name": "management-ping6",
+    "RowID": "01J0000000000000000000F002",
+    "To": "self",
+    "Verdict": "accepted"
+   }
+  },
+  "NPTProxy": [],
+  "Notes": [],
+  "PairMarks": {
+   "pair_management.management": 266240,
+   "pair_management.self": 16519168,
+   "pair_self.management": 520192
+  },
+  "PairRules": {
+   "management\u003eself": 2,
+   "self\u003emanagement": 0
+  },
+  "RowFamily": {
+   "01J0000000000000000000F001": "both",
+   "01J0000000000000000000F002": "both"
+  },
+  "RowPairs": {
+   "01J0000000000000000000F001": [
+    "management\u003eself"
+   ],
+   "01J0000000000000000000F002": [
+    "management\u003eself"
+   ]
+  },
+  "Sets": [
+   {
+    "Alias": "",
+    "Dyn": false,
+    "Elements": [
+     "\"eth1\""
+    ],
+    "Family": 0,
+    "Flags": "",
+    "Name": "z_management",
+    "Size": 0,
+    "Timeout": "",
+    "Type": "ifname"
+   }
+  ],
+  "TZOffset": 0,
+  "TimeRows": false,
+  "Timeouts": {},
+  "Unresolved": {},
+  "ZoneIfs": {
+   "management": [
+    "eth1"
+   ]
+  },
+  "ZoneNums": {
+   "management": 1,
+   "self": 63
+  }
+ },
+ "SetSizeWarn": 1000000,
+ "Text": [
+  "add table inet flintwall",
+  "add set inet flintwall z_management { type ifname; }",
+  "flush set inet flintwall z_management",
+  "add element inet flintwall z_management { \"eth1\" }",
+  "add counter inet flintwall c_01J0000000000000000000F001",
+  "add counter inet flintwall c_01J0000000000000000000F002",
+  "add counter inet flintwall helper_capture.deny",
+  "add counter inet flintwall helper_connlog.deny",
+  "add counter inet flintwall helper_login.deny",
+  "add counter inet flintwall helper_pairing.deny",
+  "add counter inet flintwall helper_web.deny",
+  "add counter inet flintwall p_management.management.default",
+  "add counter inet flintwall p_management.management.in",
+  "add counter inet flintwall p_management.self.default",
+  "add counter inet flintwall p_management.self.established",
+  "add counter inet flintwall p_management.self.icmp-errors",
+  "add counter inet flintwall p_management.self.in",
+  "add counter inet flintwall p_management.self.invalid",
+  "add counter inet flintwall p_management.self.management",
+  "add counter inet flintwall p_management.self.mld",
+  "add counter inet flintwall p_management.self.nd",
+  "add counter inet flintwall p_management.self.untracked",
+  "add counter inet flintwall p_management.self.untracked.log-lines",
+  "add counter inet flintwall p_management.self.untracked.log-seen",
+  "add counter inet flintwall p_self.management.default",
+  "add counter inet flintwall p_self.management.established",
+  "add counter inet flintwall p_self.management.icmp-errors",
+  "add counter inet flintwall p_self.management.in",
+  "add counter inet flintwall p_self.management.invalid",
+  "add counter inet flintwall p_self.management.mld",
+  "add counter inet flintwall p_self.management.nd",
+  "add counter inet flintwall p_self.management.reject-reply",
+  "add counter inet flintwall p_self.management.untracked",
+  "add counter inet flintwall p_self.management.untracked.log-lines",
+  "add counter inet flintwall p_self.management.untracked.log-seen",
+  "add counter inet flintwall p_unzoned_forward",
+  "add counter inet flintwall p_unzoned_forward.log-lines",
+  "add counter inet flintwall p_unzoned_forward.log-seen",
+  "add counter inet flintwall p_unzoned_from_management",
+  "add counter inet flintwall p_unzoned_from_management.log-lines",
+  "add counter inet flintwall p_unzoned_from_management.log-seen",
+  "add counter inet flintwall p_unzoned_input",
+  "add counter inet flintwall p_unzoned_input.log-lines",
+  "add counter inet flintwall p_unzoned_input.log-seen",
+  "add counter inet flintwall p_unzoned_output",
+  "add counter inet flintwall p_unzoned_output.log-lines",
+  "add counter inet flintwall p_unzoned_output.log-seen",
+  "add chain inet flintwall nat_pre { type nat hook prerouting priority dstnat; }",
+  "add chain inet flintwall input { type filter hook input priority filter; policy drop; }",
+  "add chain inet flintwall forward { type filter hook forward priority filter; policy drop; }",
+  "add chain inet flintwall output { type filter hook output priority filter; policy drop; }",
+  "add chain inet flintwall nat_post { type nat hook postrouting priority srcnat; }",
+  "add chain inet flintwall pair_management.management",
+  "add chain inet flintwall pair_management.self",
+  "add chain inet flintwall rl_01J0000000000000000000F001_management.self_4",
+  "add chain inet flintwall rl_01J0000000000000000000F001_management.self_6",
+  "add chain inet flintwall rl_01J0000000000000000000F002_management.self_4",
+  "add chain inet flintwall rl_01J0000000000000000000F002_management.self_6",
+  "add chain inet flintwall pair_self.management",
+  "add chain inet flintwall helper_connlog",
+  "add chain inet flintwall helper_capture",
+  "add chain inet flintwall helper_web",
+  "add chain inet flintwall helper_login",
+  "add chain inet flintwall helper_pairing",
+  "add chain inet flintwall tool",
+  "add chain inet flintwall from_management",
+  "flush chain inet flintwall nat_pre",
+  "flush chain inet flintwall input",
+  "add rule inet flintwall input iifname \"lo\" accept comment \"implicit:loopback\"",
+  "add rule inet flintwall input jump tool comment \"implicit:tool\"",
+  "add rule inet flintwall input iifname vmap { \"eth1\" : jump pair_management.self } comment \"implicit:dispatch\"",
+  "add rule inet flintwall input counter name \"p_unzoned_input.log-seen\" limit rate 10/second counter name \"p_unzoned_input.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall input counter name \"p_unzoned_input\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall forward",
+  "add rule inet flintwall forward iifname vmap { \"eth1\" : jump from_management } comment \"implicit:dispatch\"",
+  "add rule inet flintwall forward counter name \"p_unzoned_forward.log-seen\" limit rate 10/second counter name \"p_unzoned_forward.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall forward counter name \"p_unzoned_forward\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall output",
+  "add rule inet flintwall output meta skuid 992 jump helper_connlog comment \"implicit:helper:connlog\"",
+  "add rule inet flintwall output meta skuid 989 jump helper_capture comment \"implicit:helper:capture\"",
+  "add rule inet flintwall output meta skuid 988 jump helper_web comment \"implicit:helper:web\"",
+  "add rule inet flintwall output meta skuid 950 jump helper_login comment \"implicit:helper:login\"",
+  "add rule inet flintwall output meta skuid 107 jump helper_pairing comment \"implicit:helper:pairing\"",
+  "add rule inet flintwall output oifname \"lo\" accept comment \"implicit:loopback\"",
+  "add rule inet flintwall output oifname vmap { \"eth1\" : jump pair_self.management } comment \"implicit:dispatch\"",
+  "add rule inet flintwall output counter name \"p_unzoned_output.log-seen\" limit rate 10/second counter name \"p_unzoned_output.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall output counter name \"p_unzoned_output\" drop comment \"implicit:unzoned-deny\"",
+  "flush chain inet flintwall nat_post",
+  "flush chain inet flintwall pair_management.management",
+  "add rule inet flintwall pair_management.management counter name \"p_management.management.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_management.management ct state new limit rate 10/second log group 65534 prefix \"Dmanagement\u003emanagement\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_management.management counter name \"p_management.management.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall pair_management.self",
+  "add rule inet flintwall pair_management.self counter name \"p_management.self.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_management.self icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } ip6 hoplimit 255 counter name \"p_management.self.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_management.self ip6 saddr fe80::/10 icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_management.self.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_management.self ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_management.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_management.self ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_management.self.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_management.self ct state invalid counter name \"p_management.self.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_management.self ct state new ct mark set ct mark \u0026 0xff000fff | 0x00fc1000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_management.self ct state untracked counter name \"p_management.self.untracked.log-seen\" limit rate 10/second counter name \"p_management.self.untracked.log-lines\" log group 0 prefix \"fw:management\u003eself:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_management.self ct state untracked counter name \"p_management.self.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_management.self ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_management.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_management.self ct state related ct mark \u0026 0x00fff000 == 0x00fc1000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_management.self.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_management.self ct state new ct status ! confirmed  tcp dport 22 log group 65534 prefix \"i:management:management\u003eself\" comment \"implicit:management-log\"",
+  "add rule inet flintwall pair_management.self tcp dport 22 counter name \"p_management.self.management\" accept comment \"implicit:management:ssh\"",
+  "add rule inet flintwall pair_management.self ct state new ct status ! confirmed  tcp dport 443 log group 65534 prefix \"i:management:management\u003eself\" comment \"implicit:management-log\"",
+  "add rule inet flintwall pair_management.self tcp dport 443 counter name \"p_management.self.management\" accept comment \"implicit:management:web\"",
+  "add rule inet flintwall pair_management.self meta l4proto icmp icmp type echo-request goto rl_01J0000000000000000000F001_management.self_4 comment \"rule:01J0000000000000000000F001:match\"",
+  "add rule inet flintwall pair_management.self meta l4proto ipv6-icmp icmpv6 type echo-request goto rl_01J0000000000000000000F001_management.self_6 comment \"rule:01J0000000000000000000F001:match\"",
+  "add rule inet flintwall pair_management.self meta l4proto icmpv6 icmp type echo-request goto rl_01J0000000000000000000F002_management.self_4 comment \"rule:01J0000000000000000000F002:match\"",
+  "add rule inet flintwall pair_management.self meta l4proto icmpv6 icmpv6 type echo-request goto rl_01J0000000000000000000F002_management.self_6 comment \"rule:01J0000000000000000000F002:match\"",
+  "add rule inet flintwall pair_management.self ct state new limit rate 10/second log group 65534 prefix \"Dmanagement\u003eself\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_management.self counter name \"p_management.self.default\" drop comment \"implicit:default\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F001_management.self_4",
+  "add rule inet flintwall rl_01J0000000000000000000F001_management.self_4 ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F001/management\u003eself\" comment \"rule:01J0000000000000000000F001:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F001_management.self_4 counter name \"c_01J0000000000000000000F001\" accept comment \"rule:01J0000000000000000000F001\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F001_management.self_6",
+  "add rule inet flintwall rl_01J0000000000000000000F001_management.self_6 ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F001/management\u003eself\" comment \"rule:01J0000000000000000000F001:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F001_management.self_6 counter name \"c_01J0000000000000000000F001\" accept comment \"rule:01J0000000000000000000F001\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F002_management.self_4",
+  "add rule inet flintwall rl_01J0000000000000000000F002_management.self_4 ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F002/management\u003eself\" comment \"rule:01J0000000000000000000F002:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F002_management.self_4 counter name \"c_01J0000000000000000000F002\" accept comment \"rule:01J0000000000000000000F002\"",
+  "flush chain inet flintwall rl_01J0000000000000000000F002_management.self_6",
+  "add rule inet flintwall rl_01J0000000000000000000F002_management.self_6 ct state new ct status ! confirmed log group 65534 prefix \"r01J0000000000000000000F002/management\u003eself\" comment \"rule:01J0000000000000000000F002:record\"",
+  "add rule inet flintwall rl_01J0000000000000000000F002_management.self_6 counter name \"c_01J0000000000000000000F002\" accept comment \"rule:01J0000000000000000000F002\"",
+  "flush chain inet flintwall pair_self.management",
+  "add rule inet flintwall pair_self.management counter name \"p_self.management.in\" comment \"implicit:pair\"",
+  "add rule inet flintwall pair_self.management icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } counter name \"p_self.management.nd\" accept comment \"implicit:nd\"",
+  "add rule inet flintwall pair_self.management icmpv6 type { mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report } counter name \"p_self.management.mld\" accept comment \"implicit:mld\"",
+  "add rule inet flintwall pair_self.management ct direction original ct state established,related ct mark \u0026 0x00fff000 == 0x0007f000 counter name \"p_self.management.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.management ct direction reply ct state established,related ct mark \u0026 0x00fff000 == 0x00fc1000 counter name \"p_self.management.established\" accept comment \"implicit:established\"",
+  "add rule inet flintwall pair_self.management ct state { invalid, untracked } meta l4proto tcp tcp flags \u0026 rst == rst counter name \"p_self.management.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.management ct state { invalid, untracked } icmp type destination-unreachable counter name \"p_self.management.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.management ct state { invalid, untracked } icmpv6 type destination-unreachable counter name \"p_self.management.reject-reply\" accept comment \"implicit:reject-reply\"",
+  "add rule inet flintwall pair_self.management ct state invalid counter name \"p_self.management.invalid\" drop comment \"implicit:invalid-drop\"",
+  "add rule inet flintwall pair_self.management ct state new ct mark set ct mark \u0026 0xff000fff | 0x0007f000 comment \"implicit:record-zones\"",
+  "add rule inet flintwall pair_self.management ct state untracked counter name \"p_self.management.untracked.log-seen\" limit rate 10/second counter name \"p_self.management.untracked.log-lines\" log group 0 prefix \"fw:self\u003emanagement:untracked-drop \" comment \"implicit:untracked-log\"",
+  "add rule inet flintwall pair_self.management ct state untracked counter name \"p_self.management.untracked\" drop comment \"implicit:untracked-drop\"",
+  "add rule inet flintwall pair_self.management ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmp type { destination-unreachable, time-exceeded, parameter-problem } counter name \"p_self.management.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.management ct state related ct mark \u0026 0x00fff000 == 0x0007f000 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } counter name \"p_self.management.icmp-errors\" accept comment \"implicit:icmp-errors\"",
+  "add rule inet flintwall pair_self.management ct state new ct status ! confirmed log group 65534 prefix \"Dself\u003emanagement\" comment \"implicit:default-record\"",
+  "add rule inet flintwall pair_self.management counter name \"p_self.management.default\" accept comment \"implicit:default\"",
+  "flush chain inet flintwall helper_connlog",
+  "add rule inet flintwall helper_connlog counter name \"helper_connlog.deny\" drop comment \"implicit:helper:connlog:deny\"",
+  "flush chain inet flintwall helper_capture",
+  "add rule inet flintwall helper_capture counter name \"helper_capture.deny\" drop comment \"implicit:helper:capture:deny\"",
+  "flush chain inet flintwall helper_web",
+  "add rule inet flintwall helper_web ct state established,related return comment \"implicit:helper:web:reply\"",
+  "add rule inet flintwall helper_web counter name \"helper_web.deny\" drop comment \"implicit:helper:web:deny\"",
+  "flush chain inet flintwall helper_login",
+  "add rule inet flintwall helper_login counter name \"helper_login.deny\" drop comment \"implicit:helper:login:deny\"",
+  "flush chain inet flintwall helper_pairing",
+  "add rule inet flintwall helper_pairing counter name \"helper_pairing.deny\" drop comment \"implicit:helper:pairing:deny\"",
+  "flush chain inet flintwall tool",
+  "flush chain inet flintwall from_management",
+  "add rule inet flintwall from_management oifname vmap { \"eth1\" : jump pair_management.management } comment \"implicit:dispatch\"",
+  "add rule inet flintwall from_management counter name \"p_unzoned_from_management.log-seen\" limit rate 10/second counter name \"p_unzoned_from_management.log-lines\" log group 0 prefix \"fw:unzoned:deny \" comment \"implicit:unzoned-log\"",
+  "add rule inet flintwall from_management counter name \"p_unzoned_from_management\" drop comment \"implicit:unzoned-deny\"",
+  ""
+ ],
+ "TimedEntries": []
+}

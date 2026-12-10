@@ -1,0 +1,256 @@
+--- 11:22:13 a fresh install, with a password and a key, which the harness reaches admin by (A-460)
+PASS: unattended install finished in 13 s from power on
+--- 11:22:38 the first boot, watched from outside: is the management port ever shut once it has answered?
+PASS: the boot says the core took over
+PASS: the first boot, IPv4: no failed attempt once it had answered: 0
+PASS: the first boot, IPv6: no failed attempt once it had answered: 0
+PASS: from real attempts: 214, and 214 on IPv6
+--- 11:23:57 what the kernel has
+PASS: the core's table, and not the fixed one: table inet flintwall
+/usr/sbin/flintwalld --root=/config --first-config=/config/bootstrap/first-config.json --ip-database-dir=/var/lib/flintwall/ip-database --login-dir=/var/lib/flintwall/login --accounts-dir=/var/lib/flintwall/accounts --accounts-base=/usr/share/flintwall/accounts --home-dir=/var/lib/flintwall/home --users-gid=2000 --socket-gid=2000 --helper-gid=950 --auth-helper=/usr/libexec/flintwall/flint-auth --auth-helper-user=flintauth --sshd-config=/var/lib/flintwall/ssh/sshd_config --sshd-dir=/var/lib/flintwall/ssh --sshd=/usr/sbin/sshd.pam --sshd-pid-file=/run/sshd.pid --sshd-log=/var/log/flintwall/log --shell=/bin/bash --console-file=/run/flintwall/console.env --version=1.0.0 --dns-dir=/var/lib/flintwall/dns --fw-platform=/usr/sbin/fw-platform --ntp-key-dir=/run/flintwall/ntp --logd-socket=/run/flintwall/logd.sock --logd-kept=/var/lib/flintwall/logd/config.json --connection-log-helper=/usr/libexec/flintwall/flintwall-connlog --connection-log-user=992:992 --connection-log-logd-socket=/run/flintwall/logd-connlog.sock --boot-steps=/run/flintwall/boot-steps 
+PASS: it has its firewall on
+PASS: it was given the first config
+PASS: and its IP database's own dataset
+PASS: the image's build doesn't even have that flag (A-89)
+PASS: it's in its runlevel
+PASS: the management zone's set holds the port
+PASS: the input hook drops by default
+PASS: the forward hook drops by default
+PASS: and SSH is what the zone opens
+PASS: forwarding is off, IPv4: 0
+PASS: forwarding is off, IPv6: 0
+PASS: the name from the answer stands: fw-first
+PASS: the core left the port's address alone, IPv4: 192.0.2.11/24
+PASS: and IPv6
+PASS: the other ports are still down
+PASS: and it's sealed, with the firewall in: 1
+--- 11:24:00 what's in the core's own store
+PASS: two revisions running: the first config, and the harness's root login: 2
+PASS: the first came from the first config
+PASS: the second is the harness's
+PASS: with the first user, from the installer's key (A-460)
+PASS: with the zone in it
+PASS: the file records the port: eth1
+--- 11:24:01 T-LOGIN-1 with the core on: a password, and a wrong one
+PASS: after takeover: root's key logs in on the management port, IPv4: TOKEN42
+PASS: after takeover: root's key logs in on the management port, IPv6: TOKEN42
+PASS: after takeover: admin's password logs in to the CLI on the management port
+PASS: admin's password lands in the CLI, IPv6: fw-first
+PASS: a wrong password is refused by sshd, IPv4
+PASS: a wrong password is refused by sshd, IPv6
+PASS: ping on the management port, as the fixed table allowed, IPv4: 0
+PASS: and IPv6: 0
+PASS: a listener on another port is really there, both families: 2
+PASS: TCP to another port on the management address is dropped, IPv4: 
+PASS: and IPv6: 
+--- 11:24:30 from another interface, and between two others, with the kernel's forwarding on by hand
+PASS: first config: no banner on another port, IPv4: 
+PASS: first config: no banner on another port, IPv6: 
+PASS: first config: no password login there, IPv4
+PASS: first config: no password login there, IPv6
+PASS: first config: no key login there, IPv4
+PASS: first config: the capture on that bridge saw nothing from port 22: 0
+PASS: control: the kernel would forward: 1
+PASS: control: on both families: 1
+PASS: first config: nothing reached the far host, IPv4 and IPv6: 0
+PASS: control: forwarding was on for the whole probe: 1 1
+PASS: the core puts forwarding back as its config says, IPv4: 0
+PASS: and IPv6: 0
+--- 11:25:04 the first config survives a reboot
+PASS: the same table: 93c08c3e88935f6b82741dda450caff807e7f932dfa5d2d589c9ebad2a6c4b6d
+PASS: still two revisions: 2
+PASS: the core's table only: table inet flintwall
+PASS: after a reboot: root's key logs in on the management port, IPv4: TOKEN42
+PASS: after a reboot: root's key logs in on the management port, IPv6: TOKEN42
+PASS: after a reboot: admin's password logs in to the CLI on the management port
+--- 11:25:28 a later config, and the controls for those denies
+  "confirmed": true
+}
+PASS: there's a later revision: 3
+PASS: forwarding is on, by commit: 1
+PASS: control: with management granted there, that probe gets a banner, IPv4: SSH-2.0
+PASS: control: and IPv6: SSH-2.0
+PASS: control: and that capture sees it: 4 packets
+PASS: two zones with no policy between them: nothing reached the far host: 0
+}
+PASS: control: with a policy, the same burst arrives: 8 packets
+}
+PASS: and without it again, nothing: 0
+}
+PASS: a later config, with the grant gone: no banner on another port, IPv4: 
+PASS: a later config, with the grant gone: no banner on another port, IPv6: 
+PASS: a later config, with the grant gone: no password login there, IPv4
+PASS: a later config, with the grant gone: no password login there, IPv6
+PASS: a later config, with the grant gone: no key login there, IPv4
+PASS: a later config, with the grant gone: the capture on that bridge saw nothing from port 22: 0
+--- 11:26:27 the firewall's other parts, committed on this image: sealed, so each module has to be here already
+PASS: control: sealed, so nothing can load now: 1
+  },
+  "rev": 7
+}
+PASS: the kernel took it, as a new revision: 7
+PASS: the kernel's listing has: masquerade
+PASS: the kernel's listing has: redirect to
+PASS: the kernel's listing has: dnat
+PASS: the kernel's listing has: reject
+PASS: the kernel's listing has: limit rate
+PASS: the kernel's listing has: log 
+PASS: the kernel's listing has: flowtable ft
+PASS: the kernel's listing has: flow add @ft
+PASS: the kernel's listing has: maxseg size set rt mtu
+PASS: the kernel's listing has: meta mark set
+PASS: no drift says anything's missing: 
+PASS: the core's fine with it: 
+PASS: and traffic moves through all that: 4 packets
+}
+PASS: and back: 
+--- 11:26:33 a later config is never rewritten: not with another first config there, or a broken one, or none
+PASS: control: the file does differ
+PASS: the same revision: 8
+PASS: the same config: eb5b8b57d51203de32ee4f5ad9e61398bd26a0fd31fa99483a9824015bb88882
+PASS: the name in that file wasn't used: fw-first
+PASS: the same revision, with a broken file there: 8
+PASS: the same revision, with no file there: 8
+PASS: the same config: eb5b8b57d51203de32ee4f5ad9e61398bd26a0fd31fa99483a9824015bb88882
+--- 11:27:42 the boot's two windows, with other ports up by config and forwarding on, watched across a whole boot
+  "rev": 9
+}
+PASS: control: the core has the other port up
+--- 11:27:42 Kea, the DHCP server, on the image: a client on the left port gets a lease, and not before
+PASS: control: this host has udhcpc
+PASS: control: with no DHCP server, the client gets nothing: 
+PASS: control: and the client did ask, on the wire: 6 packets
+PASS: and nothing answered it: 0
+PASS: and no Kea runs: 
+  "rev": 10
+}
+PASS: kea-dhcp4 runs
+PASS: as the kea user: kea
+PASS: with only the capabilities it needs, CAP_NET_BIND_SERVICE and CAP_NET_RAW: 0000000000002400
+PASS: a client on the left port gets a lease from the pool: 198.51.100.100
+PASS: the lease is in Kea's file on the state dataset
+PASS: and that's the state dataset: zroot/data/state
+notice N-SSH-1: /system/service/ssh password-auth an administrator has a key now: turn passwords off, as D-77 recommends
+notice N-SSH-2: /system/service/ssh root-login root can log in over SSH by key, from each key's allowed-from, while this is on: an alarm says so, and each root login is audited
+PASS: the removal committed: 0
+PASS: and the rule is gone: 
+PASS: with the server removed, no Kea runs: 
+[  ok   ] Firewall loaded
+PASS: the boot really happened in that time: 1
+PASS: open: nothing from port 22 on another port across the boot: 0
+PASS: open: nothing reached the far host across the boot: 0
+--- 11:29:26 shut: the same, watching only from when the box is back up the first time
+180 0
+180 0
+PASS: the core took over in that time: 1
+PASS: shut: no failed attempt from the first answer on, through the takeover, IPv4: 0
+PASS: and IPv6: 0
+--- 11:30:32 controls for both watchers: they see it when it's real
+PASS: control: a shut port shows as failed attempts: 5
+PASS: control: with no table, port 22 answers on that capture: 3333 packets
+PASS: control: with no table, traffic crosses: 1824 packets
+PASS: and it's back: table inet flintwall
+--- 11:30:56 a later commit doesn't disturb a management session
+PASS: control: that listener isn't reachable yet: 
+}
+PASS: control: the commit changed the table: 1
+PASS: control: and it took, as that listener answers now: SSH-2.0
+PASS: IPv4, through the commit: 7 ticks in 6 s, the longest gap 1 s
+PASS: IPv6, through the commit: 7 ticks in 6 s, the longest gap 1 s
+PASS: control: a tick was really coming in, as the file grows: 1
+PASS: control: a stopped session shows no ticks: 0
+--- 11:31:18 a session from before the core took over keeps going through the takeover
+PASS: control: only the fixed table now: table inet flintwall_bootstrap
+PASS: the core took over: table inet flintwall
+PASS: IPv4, through the takeover: 5 ticks in 5 s, the longest gap 1 s
+PASS: IPv6, through the takeover: 5 ticks in 5 s, the longest gap 1 s
+--- 11:31:28 kill the core: management stays up, and the box stays closed
+PASS: the console was told
+PASS: its supervisor started it again after 3 s
+PASS: nothing changed in the kernel: 0a3c7887507e44af931e7cc20dd8a578b4c3e6a0aa5d228379d751f0c1fbf365
+PASS: a session through all of it: 7 ticks in 7 s, the longest gap 1 s
+PASS: the core killed, and back: no banner on another port, IPv4: 
+PASS: the core killed, and back: no banner on another port, IPv6: 
+PASS: the core killed, and back: no password login there, IPv4
+PASS: the core killed, and back: no password login there, IPv6
+PASS: the core killed, and back: no key login there, IPv4
+PASS: the core killed, and back: the capture on that bridge saw nothing from port 22: 0
+--- 11:31:57 the core stopped, and staying stopped: the kernel's rules stay, and a login hears about it
+PASS: control: the core is gone
+PASS: a login is told
+PASS: and what's wrong
+PASS: the core stopped: root's key logs in on the management port, IPv4: TOKEN42
+PASS: the core stopped: root's key logs in on the management port, IPv6: TOKEN42
+PASS: the core stopped: admin's password logs in to the CLI on the management port
+PASS: the core stopped: no banner on another port, IPv4: 
+PASS: the core stopped: no banner on another port, IPv6: 
+PASS: the core stopped: no password login there, IPv4
+PASS: the core stopped: no password login there, IPv6
+PASS: the core stopped: no key login there, IPv4
+PASS: the core stopped: the capture on that bridge saw nothing from port 22: 0
+PASS: and traffic between the others stays denied: 0
+PASS: control: and a login is quiet once it's back: 
+--- 11:32:33 a broken first config, at boot: not JSON
+PASS: the console was told the core stopped
+PASS: and that the fixed firewall is in force
+PASS: the log says why
+PASS: nothing was committed: 0
+PASS: not JSON: only the fixed table: table inet flintwall_bootstrap
+PASS: not JSON: a login is told
+PASS: not JSON: and that the fixed firewall is in force
+PASS: not JSON: root's key logs in on the management port, IPv4: TOKEN42
+PASS: not JSON: root's key logs in on the management port, IPv6: TOKEN42
+PASS: not JSON: admin's password logs in to the CLI on the management port
+PASS: not JSON: no banner on another port, IPv4: 
+PASS: not JSON: no banner on another port, IPv6: 
+PASS: not JSON: no password login there, IPv4
+PASS: not JSON: no password login there, IPv6
+PASS: not JSON: no key login there, IPv4
+PASS: not JSON: the capture on that bridge saw nothing from port 22: 0
+PASS: not JSON: forwarding is off, IPv4: 0
+PASS: not JSON: and IPv6: 0
+PASS: not JSON: with forwarding on by hand, the fixed table still holds: 0
+--- 11:34:35 a first config the schema refuses, then the same box with it put right
+PASS: control: the file has the bad field
+PASS: the log names it
+PASS: still only the fixed table: table inet flintwall_bootstrap
+PASS: a refused first config: root's key logs in on the management port, IPv4: TOKEN42
+PASS: a refused first config: root's key logs in on the management port, IPv6: TOKEN42
+PASS: a refused first config: admin's password logs in to the CLI on the management port
+PASS: control: with it put right, the core's table only: table inet flintwall
+PASS: control: the first config, then the harness's root login: 2
+--- 11:35:06 a good first config, and the kernel refuses the firewall: the fixed table stays
+time=2026-11-15T11:35:31.227Z level=WARN msg="the firewall's log group" group=0 error="could not bind to requested group 0: netlink receive: operation not permitted"
+time=2026-11-15T11:35:33.227Z level=WARN msg="the firewall's log group" group=0 error="could not bind to requested group 0: netlink receive: operation not permitted"
+time=2026-11-15T11:35:35.228Z level=WARN msg="the firewall's log group" group=0 error="could not bind to requested group 0: netlink receive: operation not permitted"
+PASS: the fixed table stayed: table inet flintwall_bootstrap
+PASS: the core says it's in its failsafe state
+PASS: the firewall won't load: root's key logs in on the management port, IPv4: TOKEN42
+PASS: the firewall won't load: root's key logs in on the management port, IPv6: TOKEN42
+PASS: the firewall won't load: admin's password logs in to the CLI on the management port
+PASS: the firewall won't load: no banner on another port, IPv4: 
+PASS: the firewall won't load: no banner on another port, IPv6: 
+PASS: the firewall won't load: no password login there, IPv4
+PASS: the firewall won't load: no password login there, IPv6
+PASS: the firewall won't load: no key login there, IPv4
+PASS: the firewall won't load: the capture on that bridge saw nothing from port 22: 0
+PASS: control: with that gone, the core's table only: table inet flintwall
+--- 11:36:31 the management port's name changes: the core is held back, rather than shutting the box
+PASS: the management port is eth0 now: eth0
+PASS: the console was told
+PASS: the core was held back
+PASS: the fixed table is in force: table inet flintwall_bootstrap
+PASS: on the port really in use
+PASS: the port's name changed: root's key logs in on the management port, IPv4: TOKEN42
+PASS: the port's name changed: root's key logs in on the management port, IPv6: TOKEN42
+PASS: the port's name changed: admin's password logs in to the CLI on the management port
+putting net0 and net1 back as they were
+PASS: the ports are back as they were: virtio=00:00:5e:00:53:0b,bridge=vmbr0,tag=<vlan> virtio=00:00:5e:00:53:0c,bridge=vmbr0,tag=<vlan>
+--- 11:37:03 neither firewall in: the one case A-73 leaves open. It's loud, and only SSH is listening
+PASS: a login says no firewall is loaded
+PASS: only sshd listens beyond loopback: TCP: *:22 [::]:22
+PASS: and only the management port is up: eth1
+--- 11:37:27 tidying up
+net0: virtio=00:00:5e:00:53:0b,bridge=vmbr0,tag=<vlan>
+net1: virtio=00:00:5e:00:53:0c,bridge=vmbr0,tag=<vlan>
+RESULT: all passed

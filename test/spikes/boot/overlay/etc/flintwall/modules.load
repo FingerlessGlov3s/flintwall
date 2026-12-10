@@ -1,0 +1,8 @@
+# What fw-modules loads at boot. The real core works this out from the running config.
+virtio_net
+# Mounting the ESP, which an update needs, and sealing would otherwise forbid
+vfat
+nls_cp437
+nls_ascii
+nls_iso8859_1
+nls_utf8

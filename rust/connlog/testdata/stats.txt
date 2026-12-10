@@ -1,0 +1,17 @@
+denied-dropped=0
+denied-not-held=0
+destroy-events=8
+event-overruns=0
+events-with-no-message=2
+first-packet-races=1
+held=0
+late-messages=1
+log-overruns=0
+lost-events=1
+lost-joins=0
+lost-log-messages=3
+lost-starts=0
+ports-changed:01NATSRC=1
+records=17
+reused-ids=1
+unknown-prefixes=1

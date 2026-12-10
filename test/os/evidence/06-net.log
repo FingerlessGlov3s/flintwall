@@ -1,0 +1,51 @@
+--- 07:12:52 an install on IPv6 only, on the second port, spelled in capitals and in full
+PASS: unattended install finished in 17 s from power on
+PASS: SSH answers over IPv6, on the second port
+PASS: the port was found by its address, and it's the second: eth1
+PASS: stored in one spelling: MGMT_IPV6=2001:db8:92::11/64
+PASS: gateway stored in one spelling: MGMT_GATEWAY6=fe80::1
+PASS: and the MAC: MGMT_PORT=mac:00:00:5e:00:53:0a
+PASS: the kernel has the address
+PASS: the kernel has the gateway
+PASS: resolver, in one spelling: nameserver 2001:db8::53
+PASS: no IPv4 address anywhere but loopback: 
+PASS: the other port stays down
+PASS: no address on the other port, so nothing is on that network: 
+PASS: control: nothing answers on the first port's address
+--- 07:13:49 the firewall, on IPv6: deny, with a control
+PASS: a listener is really there, on both families: 2
+PASS: TCP to another port is dropped, IPv6: 
+PASS: ICMPv6 echo on the management port: 0
+PASS: control: with the table gone that same probe gets the banner: SSH-2.0
+--- 07:13:55 from here, addresses come from a server on the bridge: the builder
+PASS: the server is running
+--- 07:13:55 DHCPv4
+PASS: the server gave a lease: 192.0.2.104
+PASS: the box has it
+PASS: and the server's gateway
+PASS: and its resolver
+dhcpcd: eth1 [ip4]
+dhcpcd: [privileged proxy] eth1 [ip4]
+dhcpcd: [control proxy] eth1 [ip4]
+dhcpcd: [BPF ARP] eth1 192.0.2.104
+dhcpcd: [BOOTP proxy] 192.0.2.104
+PASS: a client is running for IPv4
+PASS: and not for IPv6
+PASS: no IPv6 on the port, as asked: 
+--- 07:14:27 SLAAC, with IPv4 by DHCP alongside
+PASS: IPv4 lease: 192.0.2.104
+PASS: the box took an address from router advertisements: 2001:db8:92:0:be24:11ff:fe82:8905/64
+PASS: from the advertised prefix
+PASS: and a route from the router
+PASS: reachable
+--- 07:15:02 DHCPv6, on its own: a lease by DUID, which must survive a reboot
+PASS: the server gave a DHCPv6 lease: 2001:db8:92::138
+PASS: the box has it
+PASS: no IPv4: 
+PASS: the DUID is on the state dataset
+PASS: the same address after a reboot
+PASS: the same DUID: 00:01:00:01:32:80:3a:c8:00:00:5e:00:53:0a
+--- 07:16:00 no server: the boot doesn't wait for one, and SSH starts anyway
+PASS: SSH is up over the static IPv6 address, with no DHCPv4 server
+PASS: and the IPv4 client is still trying
+RESULT: all passed

@@ -1,0 +1,129 @@
+=== root is read-only, by every measure
+zroot/ROOT/fw-1.0.0 / zfs ro,relatime,xattr,posixacl,casesensitive 0 0
+readonly	on	local
+touch: /x: Read-only file system
+touch: /etc/x: Read-only file system
+touch: /usr/x: Read-only file system
+touch: /var/x: Read-only file system
+PASS: root mounted ro
+
+=== the mounts that exist
+shm /dev/shm tmpfs rw,nosuid,nodev,noexec,relatime,inode64
+tmpfs /run tmpfs rw,nosuid,nodev,size=787392k,nr_inodes=819200,mode=755,inode64
+tmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=262144k,inode64
+tmpfs /var/tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=65536k,inode64
+zroot/data/state /var/lib/flintwall/state zfs rw,noatime,xattr,posixacl,casesensitive
+zroot/data/log /var/log zfs rw,noatime,xattr,posixacl,casesensitive
+zroot/data/ip-database /var/lib/flintwall/ip-database zfs rw,noatime,xattr,posixacl,casesensitive
+zroot/data/metrics /var/lib/flintwall/metrics zfs rw,noatime,xattr,posixacl,casesensitive
+zroot/data/config-fw-1.0.0 /config zfs rw,noatime,xattr,posixacl,casesensitive
+
+=== OpenRC's view after a normal boot, and every service state that isn't started or stopped
+crashed-list-end
+
+=== symlinks into writable places
+lrwxrwxrwx    1 root     root            14 Nov  5 03:05 /etc/mtab -> ../proc/mounts
+lrwxrwxrwx    1 root     root            16 Nov  5 03:05 /etc/resolv.conf -> /run/resolv.conf
+drwxrwxrwt    4 root     root            80 Nov  5 04:21 /tmp
+lrwxrwxrwx    1 root     root            11 Nov  5 03:05 /var/lock -> ../run/lock
+lrwxrwxrwx    1 root     root             6 Nov  5 03:05 /var/run -> ../run
+drwxrwxrwt    2 root     root            40 Nov  5 04:21 /var/tmp
+
+=== each daemon on its default config
+--- chronyd
+ * /run/dhcpcd: creating directory
+ * Starting dhcpcd ... [ ok ]
+ * Starting chronyd ... [ ok ]
+ * status: started
+Nov  5 04:21:14 flintwall daemon.err dhcpcd[2857]: duid_get: cannot write duid: Read-only file system
+--- dnsmasq
+ * /var/lib/misc/dnsmasq.leases: creating file
+ * checkpath: open: Read-only file system
+ * ERROR: dnsmasq failed to start
+ * status: stopped
+Nov  5 04:21:17 flintwall daemon.err dnsmasq[2969]: checkpath: open: Read-only file system
+Nov  5 04:21:17 flintwall daemon.err dnsmasq[2955]: ERROR: dnsmasq failed to start
+--- unbound
+ * Checking /etc/unbound/unbound.conf ... [ ok ]
+ * Starting unbound daemon ... [ ok ]
+ * status: started
+--- dhcpcd
+ * WARNING: dhcpcd has already been started
+ * status: started
+--- radvd
+ * Starting dhcpcd ... [ ok ]
+ * Configuration file /etc/radvd.conf not found
+ * ERROR: radvd failed to start
+ * status: stopped
+Nov  5 04:21:25 flintwall daemon.err dhcpcd[3165]: duid_get: cannot write duid: Read-only file system
+Nov  5 04:21:25 flintwall daemon.err radvd[3146]: ERROR: radvd failed to start
+--- snmpd
+ * Starting snmpd ... [ ok ]
+ * status: started
+Nov  5 04:21:27 flintwall daemon.err snmpd[3230]: read_config_store open failure on /var/lib/net-snmp/snmpd.conf
+Nov  5 04:21:27 flintwall daemon.err snmpd[3230]: read_config_store open failure on /var/lib/net-snmp/snmpd.conf
+Nov  5 04:21:27 flintwall daemon.err snmpd[3230]: read_config_store open failure on /var/lib/net-snmp/snmpd.conf
+Nov  5 04:21:27 flintwall daemon.err snmpd[3230]: read_config_store open failure on /var/lib/net-snmp/snmpd.conf
+Nov  5 04:21:27 flintwall daemon.err snmpd[3230]: read_config_store open failure on /var/lib/net-snmp/snmpd.conf
+Nov  5 04:21:27 flintwall daemon.err snmpd[3230]: read_config_store open failure on /var/lib/net-snmp/snmpd.conf
+--- crond
+ * Starting busybox crond ... [ ok ]
+ * status: started
+
+=== tools an operator would run
+ok   nft list ruleset
+ok   tcpdump --version
+ok   ip -br link
+ok   ss -tln
+ok   wg show
+ok   conntrack -L
+ok   smartctl --version
+ok   ethtool --version
+ok   zpool status -x
+ok   zfs list -H -o name zroot
+ok   efibootmgr
+ok   dmesg
+
+=== what a shell login writes
+sh: can't create /root/.ash_history: Read-only file system
+total 11
+drwx------    3 root     root             3 Nov  5 03:05 .
+drwxr-xr-x   21 root     root            21 Nov  5 03:05 ..
+drwx------    2 root     root             3 Nov  5 03:05 .ssh
+
+=== directories under /var and /etc that daemons in the image own, which can't be written
+/var/cache/misc
+/var/empty
+/var/lib/chrony
+/var/lib/dhcpcd
+/var/lib/flintwall
+/var/lib/misc
+/var/lib/net-snmp
+/var/lib/nftables
+/var/spool/cron
+/var/spool/mail
+drwxr-xr-x    4 root     root             5 Nov  5 03:05 /etc/chrony
+drwxr-xr-x    3 root     root             4 Nov  5 00:17 /etc/ssh
+drwxr-xr-x    3 root     root             4 Nov  5 03:05 /etc/unbound
+
+=== /run with noexec, as the spec's table says. OpenRC mounts it without
+rw,nosuid,nodev,size=787392k,nr_inodes=819200,mode=755,inode64
+rw,nosuid,nodev,noexec,size=787392k,nr_inodes=819200,mode=755,inode64
+ * Starting sshd ... [ ok ]
+ fw-net                                                            [  started  ]
+ sshd                                                              [  started  ]
+ fw-trial                                                          [  started  ]
+PASS: still reachable after sshd restart with /run noexec
+
+=== a clean reboot: what shutdown says
+PASS: running zroot/ROOT/fw-1.0.0
+ * Unmounting loop devices
+ * Unmounting filesystems
+ *   Unmounting /config ... [ ok ]
+ *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+ *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+ *   Unmounting /var/log ... [ ok ]
+ *   Unmounting /var/lib/flintwall/state ... [ ok ]
+ *   Unmounting /var/tmp ... [ ok ]
+ *   Unmounting /tmp ... [ ok ]
+RESULT: all passed

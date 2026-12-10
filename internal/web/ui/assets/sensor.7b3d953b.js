@@ -1,0 +1,1 @@
+function e(e){let t=/^(.*?):\s*(-?\d+(?:\.\d+)?)\s*(?:°\s*)?C$/.exec(e.trim());return t?{name:t[1],value:`${t[2]} °C`}:null}export{e as t};

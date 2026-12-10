@@ -1,0 +1,31 @@
+Subject: Keep socket_changed() inside its buffer
+
+What it fixes: socket_changed() builds a text description of a loop's sockets in
+a buffer it allocates by size, then ends it with buf.pos[0] = '\0'. buffer_print()
+moves pos to end when the text doesn't fit, so that writes one byte past the
+block. It doesn't fit when the last socket goes: the size is then 17, and
+"%p " takes 17 without its terminator. So one zero byte goes past the block each
+time a loop's last socket closes, such as when a BGP session closes.
+
+The fix ends the buffer one byte early, keeping that byte for the terminator. The
+text is only used for debug dumps, and can be cut by one character.
+
+How it was found: valgrind, "Invalid write of size 1" at io-loop.c:424, "0 bytes
+after a block of size 65", which is 17 bytes plus struct mblock.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1.
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-05, checked at thread-next 1dcf07ff.
+
+---
+--- a/sysdep/unix/io-loop.c
++++ b/sysdep/unix/io-loop.c
+@@ -411,7 +411,7 @@
+     buffer buf = {
+       .start = new_info,
+       .pos = new_info,
+-      .end = new_info + size,
++      .end = new_info + size - 1,
+     };
+ 
+     buffer_print(&buf, "%p ", s);

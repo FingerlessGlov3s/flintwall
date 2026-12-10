@@ -1,0 +1,10 @@
+# The project's keys, which every box trusts from its first boot (A-340, A-341). One per line:
+#
+#   key=<minisign public key> roles=image,index,keychain channels=testing name=<name>
+#
+# Public keys only. Until Flintwall has public releases, every release is signed by the testing key
+# alone (A-341). The owner makes it with `fw-release keygen`, keeps the secret half wherever signing
+# happens, and adds its public half here. Until then the list is empty, and a box trusts only the
+# keys an operator adds with /system/update trust-key, which is how the lab's key is trusted (A-604).
+# A key never leaves this list once it's here: later keys come through the key chain, so a box of
+# any age can walk from these to the newest.

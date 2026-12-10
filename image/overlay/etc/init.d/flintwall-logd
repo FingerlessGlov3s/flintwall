@@ -1,0 +1,75 @@
+#!/sbin/openrc-run
+# Logging (A-302): owns /dev/log, reads the kernel's log and the firewall's NFLOG group, and writes to
+# disk and remote collectors, with the core or without it. In the boot runlevel, before everything
+# else that logs, in place of BusyBox's syslog (A-435). It starts as root to bind /dev/log and its
+# socket, then runs as flintlog with CAP_NET_ADMIN alone, and its worker with no capabilities (A-434).
+#
+# Nothing needs it: the core comes after it, and a logd that fails stops nothing. What it says about
+# itself goes to its own log file, and to the kernel's log through fwlog, so a logd that can't start
+# is still said somewhere.
+description="Flintwall logging"
+
+supervisor=supervise-daemon
+command=/usr/sbin/flintwall-logd
+respawn_delay=2
+respawn_max=0
+output_log=/var/log/flintwall-logd.log
+error_log=/var/log/flintwall-logd.log
+
+depend() {
+	provide logger
+	after fw-mounts fw-modules sysctl
+	before fw-net sshd
+}
+
+start_pre() {
+	. /usr/libexec/flintwall/common
+	# Its own log goes to /run when /var/log can't be written to: supervise-daemon opens it before
+	# logd runs, and one it can't open ends the start.
+	checkpath -d -m 0755 /run/flintwall
+	logfile=$(service_log flintwall-logd.log)
+	output_log=$logfile
+	error_log=$logfile
+	# logd's own log file is outside every disk action and nothing else rotates it: past 5 MiB it is
+	# kept as one previous file, so a fault left for months can't fill the log dataset.
+	if [ "$(stat -c %s "$logfile" 2>/dev/null || echo 0)" -gt 5242880 ]; then
+		mv -f "$logfile" "$logfile.1"
+	fi
+	checkpath -d -m 0755 /run/flintwall
+	# A box installed before A-432 has a log dataset with sync=disabled, which would make an
+	# acknowledged message a lie at a power cut.
+	if [ "$(zfs get -H -o value sync "$POOL/data/log" 2>/dev/null)" = disabled ]; then
+		zfs set sync=standard "$POOL/data/log" || fwlog "ALARM: could not set sync=standard on $POOL/data/log"
+	fi
+	# A dataset that isn't there mustn't mean no logging: the root is read-only, so logd goes to /run
+	# instead, and says so. Nothing there outlives the boot.
+	state=/var/lib/flintwall/logd
+	logs=/var/log/flintwall
+	if ! mountpoint -q /var/lib/flintwall; then
+		state=/run/flintwall/logd-state
+		fwlog "ALARM: the state dataset is not mounted, so logging runs its defaults from $state and keeps nothing it's given past this boot"
+	fi
+	if ! mountpoint -q /var/log; then
+		logs=/run/flintwall/log
+		fwlog "ALARM: the log dataset is not mounted, so logs go to $logs, in memory, until the next boot"
+	fi
+	# No --reader-gid: the socket stays root's. The CLI's rescue set reads the log through flint-auth,
+	# setuid, which shows it only to a group that reads /log, from the login cache (A-522).
+	# The connection log's helper, flintconn (uid 992), submits on a socket of its own, its group's,
+	# where it may only submit connection records (A-765).
+	command_args="--state-dir=$state --log-dir=$logs --socket=/run/flintwall/logd.sock --connlog-socket=/run/flintwall/logd-connlog.sock --connlog-id=992:992"
+	return 0
+}
+
+start_post() {
+	. /usr/libexec/flintwall/common
+	# Starting says nothing about whether it bound /dev/log. A moment's wait, then the socket says.
+	waited=0
+	while [ "$waited" -lt 3 ]; do
+		[ -S /dev/log ] && [ -S /run/flintwall/logd.sock ] && return 0
+		sleep 1
+		waited=$((waited + 1))
+	done
+	fwlog "ALARM: flintwall-logd started, and /dev/log or its socket isn't there after 3 s. See ${output_log:-/var/log/flintwall-logd.log}"
+	return 0
+}

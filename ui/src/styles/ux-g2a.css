@@ -1,0 +1,49 @@
+/* A-4917: a tool window is its form on top and its results below, filling the rest of
+   the window, with one scroll area, the table's. The window body scrolls only when the form is taller than the window. */
+
+/* The General pane grows to the window's height, and no further unless its least content needs more. */
+.fw-tool-window .fw-object-tabs > .ant-tabs-body-holder { display: flex; flex-direction: column; container-type: size; }
+.fw-tool-window .fw-object-tabs > .ant-tabs-body-holder > .ant-tabs-body { flex: 1 0 auto; display: flex; flex-direction: column; }
+.fw-tool-window .fw-object-tabs > .ant-tabs-body-holder > .ant-tabs-body > .ant-tabs-content-active { flex: 1 0 auto; }
+
+/* The tool's run: a card that takes the rest of the pane; its form and buttons stay their size, and its results take
+   what is left. */
+.fw-tool-window .fw-actpanel-primary { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; margin: 0; }
+.fw-tool-window .fw-actpanel-primary > .fw-card-head,
+.fw-tool-window .fw-actpanel-primary > .fw-card-body { flex: none; }
+.fw-tool-window .fw-actpanel-primary > .fw-actpanel-result { flex: 1 1 0; min-height: 12em; display: flex; flex-direction: column; }
+.fw-tool-window .fw-actpanel-result > .fw-tool-result { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--fw-sp-2); }
+.fw-tool-window .fw-tool-result > * { flex: none; }
+/* The table: the one scroll area, taking the height left, its header kept in view. */
+.fw-tool-window .fw-tool-result > .fw-tool-table-wrap { flex: 1 1 0; min-height: 6em; max-height: none; }
+/* The lines as they came, opened, share the height with the table rather than scrolling the window. */
+.fw-tool-window .fw-tool-result > .fw-tool-raw[open] { flex: 1 1 0; min-height: 6em; display: flex; flex-direction: column; }
+.fw-tool-window .fw-tool-raw[open] > .fw-lines { flex: 1 1 0; min-height: 0; max-height: none; margin: var(--fw-sp-1) 0 0; }
+/* A tool's other answer (the lines of one with no table of its own) scrolls in the same place; .fw-lines scrolls
+   already, so the shell's list of scrolling boxes has it. */
+.fw-tool-window .fw-actpanel-result > .fw-lines { flex: 1 1 0; min-height: 6em; max-height: none; }
+
+/* The form, compact: fields side by side in a wide window, address first as the schema orders them. */
+.fw-actpanel-primary .fw-action-form { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--fw-sp-5); columns: auto; column-rule: none; }
+@container (min-width: 46em) {
+  .fw-actpanel-primary .fw-action-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 78em) {
+  .fw-actpanel-primary .fw-action-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.fw-actpanel-fields { container-type: inline-size; }
+.fw-actpanel-primary .fw-actpanel-buttons { margin-top: var(--fw-sp-2); }
+
+/* The tables: as wide as their content, numbers right with their unit in the header, words left. */
+.fw-tool-window .fw-tool-table { width: auto; min-width: 0; }
+.fw-tool-table th.fw-num, .fw-tool-table td.fw-num { text-align: right; }
+.fw-tool-table td, .fw-tool-table th { padding: 1px var(--fw-sp-3); }
+.fw-tool-addrs { display: inline-flex; flex-direction: column; }
+.fw-tool-kept { margin: 0; }
+/* A lost probe: a dash, and the word. */
+.fw-lost { color: var(--fw-text-2); }
+.fw-lost-word { font-size: 0.85em; }
+
+/* A form taller than half the window: the body scrolls, and the results are the window's height, so scrolled to they
+   fill it and the table is the one scroll area in sight. */
+.fw-tool-window .fw-actpanel-tall > .fw-actpanel-result { flex: none; height: calc(100cqh - var(--fw-sp-4)); }

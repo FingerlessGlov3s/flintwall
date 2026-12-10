@@ -1,0 +1,7 @@
+# readonly=on on the dataset, and no / line in fstab. OpenRC remounts it, and ZFS takes that as a temporary override.
+00:23:10.227    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+00:23:10.826  * Remounting root filesystem read/write ... [ ok ]
+# From the running box:
+# zroot/ROOT/fw-1.0.0  readonly  off  temporary
+# zroot/ROOT/fw-1.0.0 / zfs rw,relatime,xattr,posixacl,casesensitive 0 0
+# touch /written-by-test succeeded

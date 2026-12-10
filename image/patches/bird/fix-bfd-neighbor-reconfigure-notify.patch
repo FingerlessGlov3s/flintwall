@@ -1,0 +1,53 @@
+Subject: Move a kept BFD neighbor's notification to the new config
+
+What it fixes: an abort, "Queuing an already queued event to another queue
+is not supported." (bug() in ev_send(), lib/event.c), and before it a read of
+freed config memory, some time after a reconfigure of a BFD protocol that has
+`neighbor` lines. bfd_reconfigure_neighbors() keeps the request of a neighbor
+that is in both configs (nn->req = on->req), but the request's notify pointer
+still points at the old neighbor's callback, &on->notify, which lives in the
+old config. The old config is freed once the reconfigure is done, its memory
+is used again, and the next state change of that session activates whatever
+is there: in the core, a "callback" whose fields are a bfd_neighbor_notify
+pointer and &main_birdloop one word off from where they belong, and whose
+event list is garbage.
+
+The fix points the kept request at the new neighbor's callback, waits until
+no reader of the old pointer is left (synchronize_rcu(), as
+bfd_request_ref_free() does), and cancels the old callback in case it was
+queued.
+
+How it was found: the network lab's crash watch failed TestEveryBFD2Auth
+(BFD with authentication, sessions to two neighbors, reconfigured between
+cases) on a "fatal signal 6" of the box's BIRD; its log has the bug() line
+right after "Reconfiguring" and "Reconfigured". gdb on the core: abort <- bug
+<- ev_enqueue (event.c:258) <- bfd_notify_request (bfd.c:452) <-
+bfd_notify_session (bfd.c:472), with req->notify pointing into reused memory.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1.
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-23, checked at thread-next and
+stable-v3.4 (bfd_reconfigure_neighbors() still copies the request alone).
+
+---
+--- a/proto/bfd/bfd.c
++++ b/proto/bfd/bfd.c
+@@ -1073,6 +1073,18 @@
+ 
+ 	nn->req = on->req;
+ 	nn->active = 1;
++
++	/* The request notifies the neighbor's callback, which lives in the
++	 * config, and the old config is freed after this. Point it at the
++	 * new neighbor's, and cancel the old one once nobody can activate it. */
++	if (nn->req)
++	{
++	  callback *old_cb = atomic_exchange_explicit(&nn->req->req->notify,
++	      &nn->notify, memory_order_acq_rel);
++	  synchronize_rcu();
++	  if (old_cb)
++	    callback_cancel(old_cb);
++	}
+ 	goto next;
+       }
+ 

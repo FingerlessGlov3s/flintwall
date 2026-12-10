@@ -1,0 +1,347 @@
+[
+  {
+    "name": "antd: a good share of addresses are IPv6",
+    "pass": true,
+    "detail": "40.4%, 4784 at full length, 2399 with a port, longest 46 chars, e.g. [2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "antd: every IPv6 address is in 2001:db8::/32",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd: every IPv4 address is in a documentation range",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd: some are the full 39 characters, plus brackets and port",
+    "pass": true,
+    "detail": "46"
+  },
+  {
+    "name": "antd compact maximised 1920x1080: no address clipped",
+    "pass": true,
+    "detail": "342 checked, 154 IPv6, 91 full length, longest 46; clipped 0, outside 0"
+  },
+  {
+    "name": "antd compact maximised 1920x1080: hover title is the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd compact maximised 1920x1080: all columns fit with no sideways scrolling",
+    "pass": true,
+    "detail": "{\"lastRight\":1919,\"winRight\":1920,\"scrollW\":1742,\"clientW\":1742}"
+  },
+  {
+    "name": "antd comfortable maximised 1920x1080: no address clipped",
+    "pass": true,
+    "detail": "250 checked, 120 IPv6, 71 full length, longest 46; clipped 0, outside 0"
+  },
+  {
+    "name": "antd comfortable maximised 1920x1080: hover title is the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd comfortable maximised 1920x1080: all columns fit with no sideways scrolling",
+    "pass": true,
+    "detail": "{\"lastRight\":1919,\"winRight\":1920,\"scrollW\":1694,\"clientW\":1694}"
+  },
+  {
+    "name": "antd: forced to 220 px, the clip check does fire (control)",
+    "pass": true,
+    "detail": "[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "antd: forced to 220 px, interface ID and port stay in full",
+    "pass": true,
+    "detail": "keeps \"d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "antd: forced to 220 px, hover still has the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd: selected text is the exact address",
+    "pass": true,
+    "detail": "\"[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "antd: copied text is the exact address",
+    "pass": true,
+    "detail": "\"[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "antd: addresses can be selected with the mouse",
+    "pass": true,
+    "detail": "auto"
+  },
+  {
+    "name": "antd: log window: addresses whole",
+    "pass": true,
+    "detail": "48 checked, 20 IPv6, longest 46"
+  },
+  {
+    "name": "antd: routes window: addresses whole",
+    "pass": true,
+    "detail": "16 checked, 3 IPv6, longest 35"
+  },
+  {
+    "name": "antd: no CSP violations",
+    "pass": true,
+    "detail": "0"
+  },
+  {
+    "name": "antd: no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd phone: no address clipped",
+    "pass": true,
+    "detail": "46 checked, 24 IPv6"
+  },
+  {
+    "name": "antd phone: the longest address fits on one screen when scrolled to",
+    "pass": true,
+    "detail": "352 of 390 px: [2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "antd phone: the page itself doesn't scroll sideways",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack: a good share of addresses are IPv6",
+    "pass": true,
+    "detail": "40.4%, 4784 at full length, 2399 with a port, longest 46 chars, e.g. [2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "antd-tanstack: every IPv6 address is in 2001:db8::/32",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack: every IPv4 address is in a documentation range",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack: some are the full 39 characters, plus brackets and port",
+    "pass": true,
+    "detail": "46"
+  },
+  {
+    "name": "antd-tanstack compact maximised 1920x1080: no address clipped",
+    "pass": true,
+    "detail": "356 checked, 162 IPv6, 95 full length, longest 46; clipped 0, outside 0"
+  },
+  {
+    "name": "antd-tanstack compact maximised 1920x1080: hover title is the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack compact maximised 1920x1080: all columns fit with no sideways scrolling",
+    "pass": true,
+    "detail": "{\"lastRight\":1918,\"winRight\":1920,\"scrollW\":1741,\"clientW\":1732}"
+  },
+  {
+    "name": "antd-tanstack comfortable maximised 1920x1080: no address clipped",
+    "pass": true,
+    "detail": "268 checked, 134 IPv6, 77 full length, longest 46; clipped 0, outside 0"
+  },
+  {
+    "name": "antd-tanstack comfortable maximised 1920x1080: hover title is the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack comfortable maximised 1920x1080: all columns fit with no sideways scrolling",
+    "pass": true,
+    "detail": "{\"lastRight\":1918,\"winRight\":1920,\"scrollW\":1693,\"clientW\":1684}"
+  },
+  {
+    "name": "antd-tanstack: forced to 220 px, the clip check does fire (control)",
+    "pass": true,
+    "detail": "[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "antd-tanstack: forced to 220 px, interface ID and port stay in full",
+    "pass": true,
+    "detail": "keeps \"d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "antd-tanstack: forced to 220 px, hover still has the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack: selected text is the exact address",
+    "pass": true,
+    "detail": "\"[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "antd-tanstack: copied text is the exact address",
+    "pass": true,
+    "detail": "\"[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "antd-tanstack: addresses can be selected with the mouse",
+    "pass": true,
+    "detail": "auto"
+  },
+  {
+    "name": "antd-tanstack: log window: addresses whole",
+    "pass": true,
+    "detail": "48 checked, 20 IPv6, longest 46"
+  },
+  {
+    "name": "antd-tanstack: routes window: addresses whole",
+    "pass": true,
+    "detail": "16 checked, 3 IPv6, longest 35"
+  },
+  {
+    "name": "antd-tanstack: no CSP violations",
+    "pass": true,
+    "detail": "0"
+  },
+  {
+    "name": "antd-tanstack: no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "antd-tanstack phone: no address clipped",
+    "pass": true,
+    "detail": "50 checked, 24 IPv6"
+  },
+  {
+    "name": "antd-tanstack phone: the longest address fits on one screen when scrolled to",
+    "pass": true,
+    "detail": "350 of 390 px: [2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "antd-tanstack phone: the page itself doesn't scroll sideways",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine: a good share of addresses are IPv6",
+    "pass": true,
+    "detail": "40.4%, 4784 at full length, 2399 with a port, longest 46 chars, e.g. [2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "mantine: every IPv6 address is in 2001:db8::/32",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine: every IPv4 address is in a documentation range",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine: some are the full 39 characters, plus brackets and port",
+    "pass": true,
+    "detail": "46"
+  },
+  {
+    "name": "mantine compact maximised 1920x1080: no address clipped",
+    "pass": true,
+    "detail": "356 checked, 162 IPv6, 95 full length, longest 46; clipped 0, outside 0"
+  },
+  {
+    "name": "mantine compact maximised 1920x1080: hover title is the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine compact maximised 1920x1080: all columns fit with no sideways scrolling",
+    "pass": true,
+    "detail": "{\"lastRight\":1918,\"winRight\":1920,\"scrollW\":1741,\"clientW\":1732}"
+  },
+  {
+    "name": "mantine comfortable maximised 1920x1080: no address clipped",
+    "pass": true,
+    "detail": "268 checked, 134 IPv6, 77 full length, longest 46; clipped 0, outside 0"
+  },
+  {
+    "name": "mantine comfortable maximised 1920x1080: hover title is the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine comfortable maximised 1920x1080: all columns fit with no sideways scrolling",
+    "pass": true,
+    "detail": "{\"lastRight\":1918,\"winRight\":1920,\"scrollW\":1693,\"clientW\":1684}"
+  },
+  {
+    "name": "mantine: forced to 220 px, the clip check does fire (control)",
+    "pass": true,
+    "detail": "[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "mantine: forced to 220 px, interface ID and port stay in full",
+    "pass": true,
+    "detail": "keeps \"d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "mantine: forced to 220 px, hover still has the whole address",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine: selected text is the exact address",
+    "pass": true,
+    "detail": "\"[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "mantine: copied text is the exact address",
+    "pass": true,
+    "detail": "\"[2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746\""
+  },
+  {
+    "name": "mantine: addresses can be selected with the mouse",
+    "pass": true,
+    "detail": "auto"
+  },
+  {
+    "name": "mantine: log window: addresses whole",
+    "pass": true,
+    "detail": "48 checked, 20 IPv6, longest 46"
+  },
+  {
+    "name": "mantine: routes window: addresses whole",
+    "pass": true,
+    "detail": "16 checked, 3 IPv6, longest 35"
+  },
+  {
+    "name": "mantine: no CSP violations",
+    "pass": true,
+    "detail": "0"
+  },
+  {
+    "name": "mantine: no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mantine phone: no address clipped",
+    "pass": true,
+    "detail": "50 checked, 24 IPv6"
+  },
+  {
+    "name": "mantine phone: the longest address fits on one screen when scrolled to",
+    "pass": true,
+    "detail": "350 of 390 px: [2001:db8:e03a:8e28:d9af:e6ad:7c05:332e]:43746"
+  },
+  {
+    "name": "mantine phone: the page itself doesn't scroll sideways",
+    "pass": true,
+    "detail": ""
+  }
+]

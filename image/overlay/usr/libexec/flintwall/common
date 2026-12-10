@@ -1,0 +1,306 @@
+# Shared by the boot's services. Sourced, not run.
+POOL=zroot
+. /etc/flintwall/platform.conf
+
+current_be() { awk '$2 == "/" && $3 == "zfs" { print $1 }' /proc/mounts; }
+be_short() { echo "${1##*/}"; }
+
+# MODULE_LOCK as the core reads boot.conf (internal/recon/platform): each line trimmed, the last
+# MODULE_LOCK= wins. Prints no only for exactly no, which is the one value that leaves module loading
+# open; yes when it says yes or isn't there (the default); and other for any value that is neither,
+# which seals all the same, so a corrupt file can't leave the box open. Argument, for
+# tests: the file.
+module_lock_value() {
+	_ml_f=${1:-/config/bootstrap/boot.conf}
+	[ -r "$_ml_f" ] || {
+		echo yes
+		return 0
+	}
+	_ml_v=$(awk '{ sub(/^[ \t\r]+/, ""); sub(/[ \t\r]+$/, "") } index($0, "MODULE_LOCK=") == 1 { v = substr($0, 13); found = 1 } END { if (found) print v; else print "yes" }' "$_ml_f")
+	case "$_ml_v" in
+	no | yes) echo "$_ml_v" ;;
+	*) echo other ;;
+	esac
+}
+
+# Which of fs.protected_hardlinks and fs.protected_symlinks is not 1, one per line, nothing if both
+# are. state_dirs_own's chown -R and logd's directory handover rely on them. Argument, for
+# tests: the directory they are in.
+protected_links_off() {
+	_pl_d=${1:-/proc/sys/fs}
+	for _pl_k in protected_hardlinks protected_symlinks; do
+		[ "$(cat "$_pl_d/$_pl_k" 2>/dev/null)" = 1 ] || echo "fs.$_pl_k"
+	done
+}
+
+# Makes sure an SSH host key that sshd can load is at the path. A key left empty or cut short by a power
+# cut during the first boot's ssh-keygen is not kept: it's moved aside, a new one made, and said, since
+# the host's fingerprint changes. Arguments: the key's path; for tests, the ssh-keygen.
+ssh_host_key_ensure() {
+	_hk=$1
+	_kg=${2:-ssh-keygen}
+	if [ -f "$_hk" ] && [ -s "$_hk" ] && "$_kg" -y -f "$_hk" >/dev/null 2>&1; then
+		return 0
+	fi
+	if [ -e "$_hk" ]; then
+		_aside=$_hk.damaged-$(date +%s)
+		mv -f "$_hk" "$_aside" 2>/dev/null
+		rm -f "$_hk.pub"
+		fwlog "ALARM: the SSH host key was damaged, so a new one is made and the host's fingerprint changes. The old one is kept as $_aside"
+	fi
+	"$_kg" -q -t ed25519 -N '' -C '' -f "$_hk" || fwlog "ALARM: could not make an SSH host key"
+}
+
+# Nothing silent. Through the kernel's log, and to the shared log. An alarm goes at error level, which
+# every console shows; anything else at warning level, which the consoles leave out from A-845, as
+# they show errors and worse and Flintwall's own boot steps.
+fwlog() {
+	case "$*" in
+	ALARM:*) echo "<3>flintwall: $*" >/dev/kmsg 2>/dev/null ;;
+	*) echo "<4>flintwall: $*" >/dev/kmsg 2>/dev/null ;;
+	esac
+	echo "$(date -u +%FT%TZ) $*" >>/var/log/flintwall-boot.log 2>/dev/null
+	return 0
+}
+
+# Where a service's own log goes: /var/log, or /run/flintwall when /var/log can't be written to. With
+# the log dataset not mounted, /var/log is a directory of the read-only root, and supervise-daemon
+# that can't open its log file ends the service before it runs anything: so a start must not depend
+# on it. Prints the path. Arguments: the file's name, and for tests the two directories.
+service_log() {
+	_sl_f=$1
+	_sl_dir=${2:-/var/log}
+	_sl_alt=${3:-/run/flintwall}
+	if (: >>"$_sl_dir/$_sl_f") 2>/dev/null; then
+		echo "$_sl_dir/$_sl_f"
+	else
+		mkdir -p "$_sl_alt" 2>/dev/null
+		echo "$_sl_alt/$_sl_f"
+	fi
+}
+
+# Is this boot a trial nothing has committed yet? The dataset's own mark decides, not "root differs
+# from bootfs", which would commit an old version an operator picked from the menu. And the firmware's
+# BootCurrent has to be the trial's entry, which fw-update recorded: a pending version chosen at a
+# normal boot's menu has no timer armed, so it's fed as on any boot, and never committed (M10's
+# audit, item 17).
+# efivarfs gives 4 bytes of attributes, then the number, little-endian. The whole file is read and
+# bytes 5 and 6 taken: BusyBox's od on efivarfs didn't skip with -j, and read the attributes as the
+# number (06 00 where efibootmgr said 000D, M10's fifth lab round).
+boot_current() {
+	f=${1:-/sys/firmware/efi/efivars/BootCurrent-8be4df61-93ca-11d2-aa0d-00e098032b8c}
+	[ -r "$f" ] || return 1
+	od -An -tx1 -v "$f" | tr -s ' \n' '  ' | awk 'NF == 6 { printf "%s%s\n", toupper($6), toupper($5) }'
+}
+on_trial() {
+	[ "$(zfs get -H -o value org.flintwall:trial "$(current_be)" 2>/dev/null)" = pending ] || return 1
+	entry=$(cat /var/lib/flintwall/update/trial-entry 2>/dev/null)
+	[ -n "$entry" ] && [ "$(boot_current)" = "$entry" ]
+}
+
+# Which sshd_config this version's sshd starts from (A-610). The core's, on the state dataset, if this
+# image's own sshd parses it: after a rollback it may be a newer version's, which an older sshd
+# refuses (round 10: invaliduser on OpenSSH 10.2), and sshd starts before the core can write its own.
+# Then the copy this version's core last wrote, and then the image's own. Each choice but the first
+# is said. Arguments, for tests: the core's file, this version, the image's own, the sshd program.
+sshd_cfgfile() {
+	_core=${1:-/var/lib/flintwall/ssh/sshd_config}
+	_ver=${2:-$(sed -n 's/^version=//p' /usr/share/flintwall/manifest 2>/dev/null)}
+	_own=${3:-/etc/ssh/sshd_config}
+	_bin=${4:-/usr/sbin/sshd.pam}
+	if [ -s "$_core" ]; then
+		_why=$("$_bin" -G -f "$_core" 2>&1 >/dev/null) && { echo "$_core"; return 0; }
+		_copy=$_core.fw-$_ver
+		if [ -n "$_ver" ] && [ -s "$_copy" ] && "$_bin" -G -f "$_copy" >/dev/null 2>&1; then
+			fwlog "ALARM: this version's sshd refuses $_core, written by another version: $(echo "$_why" | head -n 1). Starting from the copy this version wrote, $_copy, until the core writes its own"
+			echo "$_copy"
+			return 0
+		fi
+		fwlog "ALARM: this version's sshd refuses $_core, written by another version, and has no copy of its own that it takes: $(echo "$_why" | head -n 1). Starting from the image's own config until the core writes one"
+	fi
+	echo "$_own"
+}
+
+# Holds every login, before sshd and the consoles start, while a keep-auth file waits for this version
+# (A-1940): the core's boot apply writes the login cache from this version's own config, and the carry
+# replaces those users a moment later, so nobody may log in against them in between. The helpers
+# refuse while the hold stands; the core lifts it once the carry is decided, applied or refused, and
+# lifts it at once for a file that isn't this version's. A file whose version can't be read holds, as
+# the core then decides it. It lasts KEEPAUTH_HOLD_SECONDS by the boot clock at most (login.HoldSeconds),
+# so a core that never starts can't keep the box shut. No file, no hold, and nothing is added to the
+# boot. Arguments, for tests: the keep-auth file, the hold's file, this version, the boot clock's file.
+KEEPAUTH_HOLD_SECONDS=120
+keepauth_hold() {
+	_ka=${1:-/var/lib/flintwall/update/keep-auth.json}
+	_hold=${2:-/run/flintwall/login-hold}
+	_ver=${3:-$(sed -n 's/^version=//p' /usr/share/flintwall/manifest 2>/dev/null)}
+	_clock=${4:-/proc/uptime}
+	[ -e "$_ka" ] || return 0
+	_for=$(sed -n 's/^ *"for-version": *"\([^"]*\)".*/\1/p' "$_ka" 2>/dev/null | head -n 1)
+	[ -z "$_for" ] || [ "$_for" = "$_ver" ] || return 0
+	[ -e "$_hold" ] && return 0
+	_up=$(cut -d. -f1 "$_clock" 2>/dev/null)
+	case "$_up" in '' | *[!0-9]*) _up=0 ;; esac
+	mkdir -p "${_hold%/*}"
+	if printf 'until=%s\nset-by=boot\n' "$((_up + KEEPAUTH_HOLD_SECONDS))" >"$_hold.tmp" && chmod 644 "$_hold.tmp" && mv -f "$_hold.tmp" "$_hold"; then
+		fwlog "logins are held until the users and keys carried over from the newer version are applied, $KEEPAUTH_HOLD_SECONDS s at most"
+	else
+		fwlog "ALARM: logins could not be held while the users and keys carried over from the newer version are applied"
+	fi
+}
+
+# Gives each daemon's directory on the state dataset to its owner, as the build listed them, at every
+# boot. What is in it too, as an update may move a package's uid; but never through a link: chown -h
+# changes a link itself, and -R doesn't follow one into a directory. The image's BusyBox does the same
+# with -R alone (measured, OS test 02); -h says so, whatever chown this is, as a daemon that had a link
+# in its own directory followed would have root's file at the next boot (A-1966). A hard link to a file the daemon doesn't own is
+# refused by the kernel (fs.protected_hardlinks). A directory that is itself a link is said, and left.
+# Arguments, for tests: the list, and the directory the names are under.
+state_dirs_own() {
+	_list=${1:-/etc/flintwall/state-dirs}
+	_base=${2:-/var/lib/flintwall}
+	while read -r _name _owner _mode; do
+		[ -n "$_name" ] || continue
+		_d=$_base/$_name
+		if [ -L "$_d" ]; then
+			fwlog "ALARM: $_d is a link, so it was not given to $_owner"
+			continue
+		fi
+		mkdir -p "$_d"
+		chown -h -R "$_owner" "$_d"
+		chmod "$_mode" "$_d"
+	done <"$_list"
+}
+
+# Super I/O sensor drivers: each is tried, as the Super I/O watchdogs are, as the chip has no ID to
+# match. A driver that finds no chip doesn't load; one that loads with no chip bound to it is taken
+# out again, so only the one that binds stays. It runs before fw-seal. Says what it found (A-2721).
+hwmon_probe() {
+	_bound=
+	_tried=
+	for _m in $HWMON_PROBED; do
+		if ! grep -q "^$_m " /proc/modules; then
+			_err=$(modprobe "$_m" 2>&1) || {
+				_tried="$_tried $_m: ${_err##*: }."
+				continue
+			}
+		fi
+		_dev=
+		for _d in /sys/bus/platform/drivers/"$_m"/*.*; do
+			[ -e "$_d" ] && _dev=$_d
+		done
+		if [ -n "$_dev" ]; then
+			_bound="$_bound $_m"
+		else
+			rmmod "$_m" 2>/dev/null
+			_tried="$_tried $_m: loaded with no chip, so taken out again."
+		fi
+	done
+	_names=$(for _h in /sys/class/hwmon/hwmon*; do [ -r "$_h/name" ] && cat "$_h/name"; done | sort | tr '\n' ' ')
+	if [ -n "$_bound" ]; then
+		fwlog "sensors: Super I/O driver$_bound bound${_tried:+ (also tried$_tried)}. Sensors: ${_names% }"
+	else
+		fwlog "sensors: no Super I/O sensor chip found (tried$_tried) Sensors: ${_names:-none}"
+	fi
+}
+
+# The rest of this file is the watchdog. Which driver a box needs is in 08-os-platform.md.
+WATCHDOG_ALL="$WATCHDOG_MATCHED $WATCHDOG_PROBED ipmi_watchdog"
+
+# The arguments a driver takes for how long to wait.
+wd_param() {
+	case "$1" in
+	iTCO_wdt) echo "heartbeat=$((WATCHDOG_SECONDS / 2))" ;; # It resets on the second expiry
+	i6300esb | sp5100_tco) echo "heartbeat=$WATCHDOG_SECONDS" ;;
+	it87_wdt | w83627hf_wdt | f71808e_wdt | ipmi_watchdog) echo "timeout=$WATCHDOG_SECONDS" ;;
+	esac
+}
+# Loading a driver can stop a running timer, so whoever calls this opens the device straight after.
+# --ignore-install: modprobe.d stops anything else loading these by accident.
+wd_load_one() { modprobe --ignore-install "$1" $(wd_param "$1") 2>/dev/null; }
+wd_bound() { [ -n "$(ls /sys/class/watchdog 2>/dev/null)" ]; }
+
+# The same bytes in ZFSBootMenu's hook and in fw-platform. See A-78.
+board_id() {
+	for f in board_vendor board_name board_serial product_uuid; do
+		cat "/sys/class/dmi/id/$f" 2>/dev/null
+		echo '|'
+	done | sha256sum | cut -c1-16
+}
+
+# Prints the recorded driver, if there's a record and it's for this board.
+wd_recorded() {
+	for arg in $(cat /proc/cmdline); do
+		case "$arg" in
+		flintwall.watchdog=*)
+			rec=${arg#*=}
+			if [ "${rec#*@}" = "$(board_id)" ]; then
+				echo "${rec%@*}"
+			else
+				fwlog "ALARM: the recorded watchdog, $rec, is for another board, so it's ignored"
+			fi
+			;;
+		esac
+	done
+}
+
+# What matches this hardware's IDs. After hwdrivers, so lpc_ich or i2c_i801 has made iTCO_wdt's device.
+wd_matched() {
+	find /sys/devices -name modalias -type f -exec cat {} + 2>/dev/null | sort -u | while read -r alias; do
+		modprobe -R "$alias" 2>/dev/null
+	done | sort -u | while read -r m; do
+		case " $WATCHDOG_MATCHED " in
+		*" $m "*) echo "$m" ;;
+		esac
+	done
+}
+
+wd_probe() {
+	for m in $(wd_matched) $WATCHDOG_PROBED; do
+		wd_load_one "$m"
+	done
+	[ ! -e /sys/firmware/dmi/entries/38-0 ] || {
+		modprobe -q ipmi_si
+		wd_load_one ipmi_watchdog
+	}
+}
+
+# Loads the recorded driver and only that, or probes. Sets WD_PROVED if it's a recorded one.
+wd_choose() {
+	WD_PROVED=
+	rec=$(wd_recorded)
+	if [ -n "$rec" ]; then
+		wd_load_one "$rec"
+		if wd_bound; then
+			WD_PROVED=$rec
+			for m in $WATCHDOG_ALL; do
+				[ "$m" = "$rec" ] || ! grep -q "^$m " /proc/modules || rmmod "$m" 2>/dev/null
+			done
+			return 0
+		fi
+		fwlog "ALARM: the recorded watchdog, $rec, found no chip, so this boot probes for one"
+		rmmod "$rec" 2>/dev/null
+	fi
+	wd_probe
+}
+
+# Feeds every timer that's bound. The core feeds from its main loop when it takes over boot. Stops
+# when told, closing the device with the magic character, which is what a clean shutdown wants.
+wd_feed_all() {
+	WD_NAMES=
+	for w in /sys/class/watchdog/watchdog*; do
+		[ -e "$w" ] || continue
+		n=${w##*/}
+		name=$(cat "$w/identity" 2>/dev/null)
+		t=$WATCHDOG_SECONDS
+		case "$name" in iTCO*) t=$((WATCHDOG_SECONDS / 2)) ;; esac
+		start-stop-daemon --start --quiet --background --make-pidfile --pidfile "/run/fw-watchdog-$n.pid" \
+			--exec /sbin/watchdog -- -F -T "$t" -t "$WATCHDOG_FEED_SECONDS" "/dev/$n"
+		WD_NAMES="$WD_NAMES [$name]"
+	done
+	if [ -z "$WD_NAMES" ] && [ -e /dev/watchdog ]; then
+		start-stop-daemon --start --quiet --background --make-pidfile --pidfile /run/fw-watchdog-ipmi.pid \
+			--exec /sbin/watchdog -- -F -T "$WATCHDOG_SECONDS" -t "$WATCHDOG_FEED_SECONDS" /dev/watchdog
+		WD_NAMES=" [IPMI]"
+	fi
+}

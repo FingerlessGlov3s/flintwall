@@ -1,0 +1,40 @@
+# Break checks for the connection table walker (A-2073). Loaded by test/lab/mutate.pl. The tests are
+# Linux-only; they run on the VM.
+my $n = "internal/recon/netdev";
+return [
+ { name => "an interrupted dump is not noticed", file => "$n/ctwalk_linux.go", unit => "./$n",
+   from => 'info.Interrupted = true', to => 'info.Interrupted = false',
+   test => 'TestWalkerSaysAnInterruptedDump' },
+ { name => "the flag on the done message is not read", file => "$n/ctwalk_linux.go", unit => "./$n",
+   from => 'if m.Header.Flags&netlink.DumpInterrupted != 0 {', to => 'if m.Header.Flags&netlink.DumpInterrupted != 0 && m.Header.Type != netlink.Done {',
+   test => 'TestWalkerSaysAnInterruptedDump' },
+ { name => "ENOBUFS is not called by its name", file => "$n/ctwalk_linux.go", unit => "./$n",
+   from => 'if errors.Is(err, unix.ENOBUFS) {', to => 'if false {',
+   test => 'TestWalkerSaysENOBUFS' },
+ { name => "an error in the done message is dropped", file => "$n/ctwalk_linux.go", unit => "./$n",
+   from => 'e < 0 {', to => 'e < 0 && false {',
+   test => 'TestWalkerSaysAKernelErrorAndAMessageItCannotRead' },
+ { name => "a flow that can not be decoded is not said", file => "$n/flush_linux.go", unit => "./$n",
+   from => 'if info.Skipped > 0 {', to => 'if false {',
+   test => 'TestWalkerSaysAKernelErrorAndAMessageItCannotRead' },
+ { name => "a message longer than its datagram is accepted", file => "$n/ctwalk_linux.go", unit => "./$n",
+   from => 'if n < 16 || n > len(b) {', to => 'if n < 16 {',
+   test => 'TestWalkerSaysAKernelErrorAndAMessageItCannotRead' },
+ { name => "every flow walked is ended", file => "$n/flush_linux.go", unit => "./$n",
+   from => 'if pick(f) {', to => 'if pick(f) || true {',
+   test => 'TestWalkerSelectsExactlyWhatTheWholeTableSelectionDid' },
+ { name => "the walk goes on after its context ends", file => "$n/flush_linux.go", unit => "./$n",
+   from => "if ctx.Err() != nil {\n\t\t\t\treturn false", to => "if ctx.Err() != nil {\n\t\t\t\treturn true",
+   test => 'TestWalkerStopsWithItsContextMidWalk' },
+ { name => "the source-NAT filter is not asked for", file => "$n/ctwalk_linux.go", unit => "./$n",
+   from => "\tif srcNATOnly {\n\t\tst := uint32", to => "\tif false {\n\t\tst := uint32",
+   test => 'TestDumpRequestAsksForSourceNATedFlowsOnly' },
+ { name => "a kernel that refuses the filter gets no full walk", file => "$n/flush_linux.go", unit => "./$n",
+   from => 'if err != nil && srcNATOnly && info.Seen == 0 {', to => 'if false {',
+   test => 'TestKillNATedViaEndsOnlyWhatIsNATedToTheTarget' },
+ { name => "untranslated selectors get the filtered walk", file => "$n/flush_linux.go", unit => "./$n",
+   from => 'walkVictims(ctx, c, !untranslated, progress, func(f conntrack.Flow) bool {
+		end, werr', to => 'walkVictims(ctx, c, !untranslated || true, progress, func(f conntrack.Flow) bool {
+		end, werr',
+   test => 'TestWalkerSelectsExactlyWhatTheWholeTableSelectionDid' },
+];

@@ -1,0 +1,14 @@
+#!/bin/sh
+# One fact per line, for the tests to read
+. /usr/sbin/fw-common
+. /etc/flintwall-release
+echo "version=$FLINTWALL_VERSION"
+echo "root=$(current_be)"
+echo "bootfs=$(zpool get -H -o value bootfs "$POOL")"
+echo "root_opts=$(awk '$2 == "/" { print $4 }' /proc/mounts | cut -d, -f1)"
+echo "uptime=$(cut -d' ' -f1 /proc/uptime)"
+echo "trial_state=$(zfs get -H -o value org.flintwall:trial "$(current_be)")"
+efi=$(efibootmgr 2>/dev/null)
+echo "bootnext=$(echo "$efi" | awk '/^BootNext/ { print $2 }')"
+echo "bootcurrent=$(echo "$efi" | awk '/^BootCurrent/ { print $2 }')"
+echo "bootorder=$(echo "$efi" | awk '/^BootOrder/ { print $2 }')"

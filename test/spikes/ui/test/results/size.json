@@ -1,0 +1,437 @@
+{
+  "antd": {
+    "totalGzipKB": 587.4,
+    "totalBrotliKB": 450.2,
+    "totalRawKB": 2717.3,
+    "withoutProbeGzipKB": 481,
+    "stage1GzipKB": 364.2,
+    "stage1BrotliKB": 257.5,
+    "files": [
+      {
+        "file": "space.js",
+        "stage": 1,
+        "rawKB": 507.4,
+        "gzipKB": 162.6,
+        "brotliKB": 138.5
+      },
+      {
+        "file": "antd.css",
+        "stage": 1,
+        "rawKB": 1404.5,
+        "gzipKB": 162.2,
+        "brotliKB": 84.4
+      },
+      {
+        "file": "probe-antd.js",
+        "stage": 2,
+        "rawKB": 337.4,
+        "gzipKB": 106.4,
+        "brotliKB": 89.8
+      },
+      {
+        "file": "tree.js",
+        "stage": 2,
+        "rawKB": 160.5,
+        "gzipKB": 51.1,
+        "brotliKB": 44.5
+      },
+      {
+        "file": "grid-antd.js",
+        "stage": 2,
+        "rawKB": 128.8,
+        "gzipKB": 40.5,
+        "brotliKB": 35.8
+      },
+      {
+        "file": "antd.js",
+        "stage": 1,
+        "rawKB": 108.1,
+        "gzipKB": 34.2,
+        "brotliKB": 30
+      },
+      {
+        "file": "graph.js",
+        "stage": 2,
+        "rawKB": 51.2,
+        "gzipKB": 22.2,
+        "brotliKB": 20.1
+      },
+      {
+        "file": "jsx-runtime.js",
+        "stage": 1,
+        "rawKB": 8.6,
+        "gzipKB": 3.3,
+        "brotliKB": 2.9
+      },
+      {
+        "file": "prefs.js",
+        "stage": 1,
+        "rawKB": 3.9,
+        "gzipKB": 1.9,
+        "brotliKB": 1.7
+      },
+      {
+        "file": "lists.js",
+        "stage": 2,
+        "rawKB": 4,
+        "gzipKB": 1.4,
+        "brotliKB": 1.3
+      },
+      {
+        "file": "spark.js",
+        "stage": 2,
+        "rawKB": 1.4,
+        "gzipKB": 0.9,
+        "brotliKB": 0.8
+      },
+      {
+        "file": "graph.css",
+        "stage": 2,
+        "rawKB": 1.6,
+        "gzipKB": 0.7,
+        "brotliKB": 0.5
+      }
+    ]
+  },
+  "antd-naive": {
+    "totalGzipKB": 533.2,
+    "totalBrotliKB": 441.8,
+    "totalRawKB": 2294.3,
+    "withoutProbeGzipKB": 426.9,
+    "stage1GzipKB": 310.1,
+    "stage1BrotliKB": 249.1,
+    "files": [
+      {
+        "file": "space.js",
+        "stage": 1,
+        "rawKB": 507.1,
+        "gzipKB": 161.8,
+        "brotliKB": 138.3
+      },
+      {
+        "file": "antd-naive.css",
+        "stage": 1,
+        "rawKB": 981.8,
+        "gzipKB": 109,
+        "brotliKB": 76.3
+      },
+      {
+        "file": "probe-antd.js",
+        "stage": 2,
+        "rawKB": 337.4,
+        "gzipKB": 106.3,
+        "brotliKB": 89.8
+      },
+      {
+        "file": "tree.js",
+        "stage": 2,
+        "rawKB": 160.6,
+        "gzipKB": 51.1,
+        "brotliKB": 44.5
+      },
+      {
+        "file": "grid-antd.js",
+        "stage": 2,
+        "rawKB": 128.8,
+        "gzipKB": 40.5,
+        "brotliKB": 35.8
+      },
+      {
+        "file": "antd-naive.js",
+        "stage": 1,
+        "rawKB": 108,
+        "gzipKB": 34.2,
+        "brotliKB": 29.9
+      },
+      {
+        "file": "graph.js",
+        "stage": 2,
+        "rawKB": 51.2,
+        "gzipKB": 22.2,
+        "brotliKB": 20.1
+      },
+      {
+        "file": "jsx-runtime.js",
+        "stage": 1,
+        "rawKB": 8.6,
+        "gzipKB": 3.3,
+        "brotliKB": 2.9
+      },
+      {
+        "file": "prefs.js",
+        "stage": 1,
+        "rawKB": 3.9,
+        "gzipKB": 1.9,
+        "brotliKB": 1.7
+      },
+      {
+        "file": "lists.js",
+        "stage": 2,
+        "rawKB": 4,
+        "gzipKB": 1.4,
+        "brotliKB": 1.3
+      },
+      {
+        "file": "spark.js",
+        "stage": 2,
+        "rawKB": 1.4,
+        "gzipKB": 0.9,
+        "brotliKB": 0.8
+      },
+      {
+        "file": "graph.css",
+        "stage": 2,
+        "rawKB": 1.6,
+        "gzipKB": 0.7,
+        "brotliKB": 0.5
+      }
+    ]
+  },
+  "antd-runtime": {
+    "totalGzipKB": 428.4,
+    "totalBrotliKB": 369.1,
+    "totalRawKB": 1329.7,
+    "withoutProbeGzipKB": 322.1,
+    "stage1GzipKB": 205.3,
+    "stage1BrotliKB": 176.5,
+    "files": [
+      {
+        "file": "space.js",
+        "stage": 1,
+        "rawKB": 507.1,
+        "gzipKB": 161.8,
+        "brotliKB": 138.3
+      },
+      {
+        "file": "probe-antd.js",
+        "stage": 2,
+        "rawKB": 337.4,
+        "gzipKB": 106.3,
+        "brotliKB": 89.7
+      },
+      {
+        "file": "tree.js",
+        "stage": 2,
+        "rawKB": 160.6,
+        "gzipKB": 51.1,
+        "brotliKB": 44.5
+      },
+      {
+        "file": "grid-antd.js",
+        "stage": 2,
+        "rawKB": 128.8,
+        "gzipKB": 40.5,
+        "brotliKB": 35.8
+      },
+      {
+        "file": "antd-runtime.js",
+        "stage": 1,
+        "rawKB": 108,
+        "gzipKB": 34.2,
+        "brotliKB": 30
+      },
+      {
+        "file": "graph.js",
+        "stage": 2,
+        "rawKB": 51.2,
+        "gzipKB": 22.2,
+        "brotliKB": 20.1
+      },
+      {
+        "file": "antd-runtime.css",
+        "stage": 1,
+        "rawKB": 17.2,
+        "gzipKB": 4.2,
+        "brotliKB": 3.6
+      },
+      {
+        "file": "jsx-runtime.js",
+        "stage": 1,
+        "rawKB": 8.6,
+        "gzipKB": 3.3,
+        "brotliKB": 2.9
+      },
+      {
+        "file": "prefs.js",
+        "stage": 1,
+        "rawKB": 3.9,
+        "gzipKB": 1.9,
+        "brotliKB": 1.7
+      },
+      {
+        "file": "lists.js",
+        "stage": 2,
+        "rawKB": 4,
+        "gzipKB": 1.4,
+        "brotliKB": 1.3
+      },
+      {
+        "file": "spark.js",
+        "stage": 2,
+        "rawKB": 1.4,
+        "gzipKB": 0.9,
+        "brotliKB": 0.8
+      },
+      {
+        "file": "graph.css",
+        "stage": 2,
+        "rawKB": 1.6,
+        "gzipKB": 0.7,
+        "brotliKB": 0.5
+      }
+    ]
+  },
+  "antd-tanstack": {
+    "totalGzipKB": 564.1,
+    "totalBrotliKB": 425,
+    "totalRawKB": 2655.8,
+    "withoutProbeGzipKB": 408.5,
+    "stage1GzipKB": 362.3,
+    "stage1BrotliKB": 253.9,
+    "files": [
+      {
+        "file": "antd-tanstack.js",
+        "stage": 1,
+        "rawKB": 614.3,
+        "gzipKB": 194.9,
+        "brotliKB": 164.9
+      },
+      {
+        "file": "antd-tanstack.css",
+        "stage": 1,
+        "rawKB": 1404.5,
+        "gzipKB": 162.2,
+        "brotliKB": 84.4
+      },
+      {
+        "file": "probe-antd.js",
+        "stage": 2,
+        "rawKB": 496.9,
+        "gzipKB": 155.5,
+        "brotliKB": 129.3
+      },
+      {
+        "file": "graph.js",
+        "stage": 2,
+        "rawKB": 51.2,
+        "gzipKB": 22.2,
+        "brotliKB": 20.1
+      },
+      {
+        "file": "grid-tanstack.js",
+        "stage": 2,
+        "rawKB": 69.4,
+        "gzipKB": 21.1,
+        "brotliKB": 19.1
+      },
+      {
+        "file": "jsx-runtime.js",
+        "stage": 1,
+        "rawKB": 8.6,
+        "gzipKB": 3.3,
+        "brotliKB": 2.9
+      },
+      {
+        "file": "prefs.js",
+        "stage": 1,
+        "rawKB": 3.9,
+        "gzipKB": 1.9,
+        "brotliKB": 1.7
+      },
+      {
+        "file": "lists.js",
+        "stage": 2,
+        "rawKB": 4,
+        "gzipKB": 1.4,
+        "brotliKB": 1.3
+      },
+      {
+        "file": "spark.js",
+        "stage": 2,
+        "rawKB": 1.4,
+        "gzipKB": 0.9,
+        "brotliKB": 0.8
+      },
+      {
+        "file": "graph.css",
+        "stage": 2,
+        "rawKB": 1.6,
+        "gzipKB": 0.7,
+        "brotliKB": 0.5
+      }
+    ]
+  },
+  "mantine": {
+    "totalGzipKB": 266.4,
+    "totalBrotliKB": 229,
+    "totalRawKB": 985.5,
+    "withoutProbeGzipKB": 199.8,
+    "stage1GzipKB": 153.6,
+    "stage1BrotliKB": 130.7,
+    "files": [
+      {
+        "file": "mantine.js",
+        "stage": 1,
+        "rawKB": 366.2,
+        "gzipKB": 111.7,
+        "brotliKB": 95.9
+      },
+      {
+        "file": "probe-mantine.js",
+        "stage": 2,
+        "rawKB": 222.8,
+        "gzipKB": 66.6,
+        "brotliKB": 56.6
+      },
+      {
+        "file": "mantine.css",
+        "stage": 1,
+        "rawKB": 260.4,
+        "gzipKB": 38.6,
+        "brotliKB": 31.9
+      },
+      {
+        "file": "graph.js",
+        "stage": 2,
+        "rawKB": 51.2,
+        "gzipKB": 22.2,
+        "brotliKB": 20
+      },
+      {
+        "file": "grid-tanstack.js",
+        "stage": 2,
+        "rawKB": 69.4,
+        "gzipKB": 21,
+        "brotliKB": 19.1
+      },
+      {
+        "file": "jsx-runtime.js",
+        "stage": 1,
+        "rawKB": 8.6,
+        "gzipKB": 3.3,
+        "brotliKB": 2.9
+      },
+      {
+        "file": "lists.js",
+        "stage": 2,
+        "rawKB": 3.9,
+        "gzipKB": 1.4,
+        "brotliKB": 1.2
+      },
+      {
+        "file": "spark.js",
+        "stage": 2,
+        "rawKB": 1.4,
+        "gzipKB": 0.9,
+        "brotliKB": 0.8
+      },
+      {
+        "file": "graph.css",
+        "stage": 2,
+        "rawKB": 1.6,
+        "gzipKB": 0.7,
+        "brotliKB": 0.5
+      }
+    ]
+  }
+}

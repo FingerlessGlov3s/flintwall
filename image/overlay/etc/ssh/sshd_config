@@ -1,0 +1,33 @@
+# sshd's config until the core has written its own, from /system/service/ssh. That's only a first boot
+# before the core's first commit, or a boot with no state dataset: once written, the core's config is
+# /var/lib/flintwall/ssh/sshd_config, which /etc/conf.d/sshd points sshd at, and sshd keeps it while
+# the core is down (A-300). This is what the core writes from the defaults, so the core taking over
+# changes nothing anyone can see.
+#
+# Who may log in comes from the login cache, through flint-auth: users' keys and passwords. Root has
+# no login here, by key or password (A-300). D-77: passwords are allowed, through PAM.
+HostKey /run/flintwall/ssh/ssh_host_ed25519_key
+PidFile /run/sshd.pid
+LogLevel INFO
+PubkeyAuthentication yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM yes
+AuthorizedKeysFile none
+AuthorizedKeysCommand /usr/libexec/flintwall/flint-auth keys %u %C
+AuthorizedKeysCommandUser flintauth
+PermitRootLogin no
+MACs -hmac-sha1,hmac-sha1-etm@openssh.com
+DisableForwarding yes
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+PermitTunnel no
+PermitUserRC no
+PermitUserEnvironment no
+PermitEmptyPasswords no
+HostbasedAuthentication no
+PrintMotd no
+ExposeAuthInfo yes
+UseDNS no

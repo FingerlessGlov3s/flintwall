@@ -1,0 +1,103 @@
+# Break checks for A-1881 (addon packages and container files uploaded through the API) and A-1882
+# (keep-auth on activating an older version). All run as unit tests, so no VM is needed:
+# MUTATIONS=uploadskeepauth perl test/lab/mutate.pl
+my $u = "internal/upload";
+my $p = "internal/addon/pkg";
+my $a = "internal/recon/addon";
+my $c = "internal/recon/container";
+my $k = "internal/container/component";
+my $cm = "internal/commit";
+my $st = "internal/store";
+my $r = "internal/recon/update";
+[
+ # The upload directory.
+ { name => "an upload carries on from any offset", file => "$u/upload.go", unit => "./$u",
+   from => '} else if c.Offset != have {', to => '} else if false {',
+   test => '^TestReceive$' },
+ { name => "an upload may be any size", file => "$u/upload.go", unit => "./$u",
+   from => 'if size > k.Max {', to => 'if false {',
+   test => '^TestReceive$' },
+ { name => "the upload directory has no quota", file => "$u/upload.go", unit => "./$u",
+   from => 'if used := d.used(); d.Quota > 0 && used+int64(len(c.Data)) > d.Quota {', to => 'if used := d.used(); false && used > 0 {',
+   test => '^TestReceive$' },
+ { name => "an upload's header isn't checked", file => "$u/upload.go", unit => "./$u",
+   from => 'if k.Head != nil && have < int64(k.HeadMax) {', to => 'if false {',
+   test => '^TestReceive$' },
+ { name => "a file that ends inside its header is taken", file => "$u/upload.go", unit => "./$u",
+   from => 'if herr == nil && final && !decided {', to => 'if herr == nil && final && !decided && false {',
+   test => '^TestReceive$' },
+ { name => "a sha256 that doesn't match is taken", file => "$u/upload.go", unit => "./$u",
+   from => 'if c.SHA256 != "" && sum != c.SHA256 {', to => 'if false {',
+   test => '^TestReceive$' },
+ # The package's head.
+ { name => "a package's first member isn't checked", file => "$p/head.go", unit => "./$p",
+   from => 'if h.Name != indexName || h.Typeflag != tar.TypeReg {', to => 'if false {',
+   test => '^TestCheckHead$' },
+ { name => "a package's index format isn't checked", file => "$p/head.go", unit => "./$p",
+   from => 'if !bytes.Equal(body[:n], []byte(indexMagic)[:n]) {', to => 'if false && !bytes.Equal(body[:n], []byte(indexMagic)[:n]) {',
+   test => '^TestCheckHead$' },
+ { name => "a package's signature isn't checked on upload", file => "$p/head.go", unit => "./$p",
+   from => 'if err := p.checkSignature(o); err != nil {', to => 'if err := p.checkSignature(Options{Trust: o.Trust, AllowUnsigned: true}); err != nil {',
+   test => '^TestCheckHead$' },
+ { name => "the addon upload ignores the trust store", file => "$a/addon.go", unit => "./$a",
+   from => 'o := pkg.Options{Trust: s.trust(e), AllowUnsigned: allowUnsigned(e)}', to => 'o := pkg.Options{Trust: s.trust(e), AllowUnsigned: true}',
+   test => '^TestUploadThenInstall$' },
+ { name => "an upload needs no addon permission", file => "internal/schema/system/addon.go", unit => "./$a",
+   from => '{Name: "upload", Also: []schema.Need{{Perm: "addon"}}', to => '{Name: "upload", Also: []schema.Need{}',
+   test => '^TestUploadThenInstall$' },
+ { name => "a bundle's first member isn't checked", file => "$k/head.go", unit => "./$k",
+   from => 'if h.Name != indexName || h.Typeflag != tar.TypeReg || h.Size > maxIndex {', to => 'if false {',
+   test => '^TestCheckHead$' },
+ { name => "a container upload's header isn't checked", file => "$c/container.go", unit => "./$c",
+   from => '{Ext: ".fwc", Max: component.MaxBundle, Head: component.CheckHead, HeadMax: component.HeadMax},', to => '{Ext: ".fwc", Max: component.MaxBundle},',
+   test => '^TestUploadIntoTheUploadDir$' },
+ # keep-auth, the newer core's side.
+ { name => "keep-auth still needs ack=auth", file => "$r/be.go", unit => "./$r",
+   from => 'p.KeepAuth, p.Kept, p.Restored, p.Lost = true, kept, nil, nil', to => 'p.KeepAuth, p.Kept = true, kept',
+   test => '^TestBEActivateKeepAuth$' },
+ { name => "keep-auth to an older schema is taken", file => "$r/be.go", unit => "./$r",
+   from => 'if be.Schema < configSchema {', to => 'if false {',
+   test => '^TestBEActivateKeepAuth$' },
+ { name => "an activation without keep-auth leaves an older file", file => "$r/be.go", unit => "./$r",
+   from => '} else if env != nil && env.DropKeepAuth != nil {', to => '} else if false {',
+   test => '^TestBEActivateKeepAuth$' },
+ { name => "a refused activation leaves its file", file => "$r/be.go", unit => "./$r",
+   from => "\t\t\t\tundo()\n\t\t\t\treturn nil, fmt.Errorf(\"fw-update be activate:", to => "\t\t\t\treturn nil, fmt.Errorf(\"fw-update be activate:",
+   test => '^TestBEActivateKeepAuth$' },
+ { name => "a cancelled activation leaves its file", file => "$r/flow.go", unit => "./$r",
+   from => 'if cp.Activate && env != nil && env.DropKeepAuth != nil {', to => 'if false {',
+   test => '^TestBEActivateKeepAuth$' },
+ { name => "a commit after the activation isn't carried", file => "$cm/pipeline.go", unit => "./$cm",
+   from => "\te.refreshKeepAuth(rev, target)\n", to => "\n",
+   test => '^TestKeepAuthCarriesUsersToTheOlderVersion$' },
+ # keep-auth, the older core's side.
+ { name => "a file for another version is applied", file => "$cm/keepauth.go", unit => "./$cm",
+   from => 'if rerr == nil && doc.For != e.opts.Version {', to => 'if false {',
+   test => '^TestKeepAuthForAnotherVersionAndDrop$' },
+ { name => "an applied file is applied again", file => "$cm/keepauth.go", unit => "./$cm",
+   from => "\tos.Remove(f)\n\te.clearAlarm(keepAuthAlarm)", to => "\te.clearAlarm(keepAuthAlarm)",
+   test => '^TestKeepAuthCarriesUsersToTheOlderVersion$' },
+ { name => "an object that isn't a user's is taken", file => "$cm/keepauth.go", unit => "./$cm",
+   from => 'if !slices.Contains(KeepAuthPaths, p) {', to => 'if false {',
+   test => '^TestKeepAuthFailsClosed$' },
+ { name => "a refused file stays to be tried again", file => "$cm/keepauth.go", unit => "./$cm",
+   from => 'os.Rename(f, aside)', to => '_ = aside',
+   test => '^TestKeepAuthFailsClosed$' },
+ { name => "a refused file raises no alarm", file => "$cm/keepauth.go", unit => "./$cm",
+   from => 'e.raiseAlarm(keepAuthAlarm, detail)', to => '_ = detail',
+   test => '^TestKeepAuthFailsClosed$' },
+ { name => "a secret missing from the file is taken", file => "$cm/keepauth.go", unit => "./$cm",
+   from => 'if _, ok := doc.Secrets[ref]; !ok && !e.secrets.Has(ref) {', to => 'if false {',
+   test => '^TestKeepAuthFailsClosed$' },
+ { name => "the TOTP enrolments aren't written for the older version", file => "$cm/keepauth.go", unit => "./$cm",
+   from => 'doc.TOTP[r.Get("name").Str()] = raw', to => '_ = raw',
+   test => '^TestKeepAuthCarriesTOTP$' },
+ { name => "the TOTP enrolments aren't applied", file => "$cm/keepauth.go", unit => "./$cm",
+   from => "	if err := e.carryTOTP(totp); err != nil {
+		// The users are in", to => "	if err := error(nil); err != nil {
+		// The users are in",
+   test => '^TestKeepAuthCarriesTOTP$' },
+ { name => "a secret under another key is adopted", file => "$st/secrets.go", unit => "./$st",
+   from => "\tplain, err := aead.Open(nil, nonce, ct, []byte(id))\n\tif err != nil {\n\t\treturn fmt.Errorf(\"secrets: %s can't be decrypted with this box's master key\", ref)", to => "\tplain, _ := aead.Open(nil, nonce, ct, []byte(id))\n\tif false {\n\t\treturn fmt.Errorf(\"secrets: %s can't be decrypted with this box's master key\", ref)",
+   test => '^TestSealedAndAdopt$' },
+]

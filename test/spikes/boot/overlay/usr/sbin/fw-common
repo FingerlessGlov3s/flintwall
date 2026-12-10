@@ -1,0 +1,41 @@
+# Shared by the spike's services and tools. Sourced, not run.
+POOL=zroot
+current_be() { awk '$2 == "/" && $3 == "zfs" { print $1 }' /proc/mounts; }
+be_short() { echo "${1##*/}"; }
+# Is this fault requested on the kernel command line?
+fault() { grep -q "fw\.fault=$1\( \|$\)" /proc/cmdline; }
+# To the serial console and the shared log, so a failed trial leaves a trace
+blog() {
+	echo "flintwall: $*" >/dev/console
+	logger -t flintwall "$*" 2>/dev/null
+	echo "$(date -u +%FT%TZ) $(be_short "$(current_be)") $*" >>/var/log/flintwall-boot.log 2>/dev/null || true
+}
+
+# Loads whichever watchdog driver this hardware has. Loading one can stop a running timer, so
+# whoever calls this must open the device straight after. --ignore-install: modprobe.d stops anything
+# else loading these by accident.
+wd_load() {
+	# On Intel chipsets the TCO timer appears through one of these two, depending on the chipset
+	modprobe -q lpc_ich
+	modprobe -q i2c_i801
+	for m in i6300esb iTCO_wdt; do
+		modprobe --ignore-install "$m" heartbeat="$WATCHDOG_TIMEOUT" 2>/dev/null || continue
+		[ -e /dev/watchdog ] || mdev -s
+		[ -e /dev/watchdog ] && return 0
+	done
+	return 1
+}
+# Open, feed, close. Without the magic character, the close leaves the timer running.
+wd_poke() { printf '\0' >/dev/watchdog; }
+# Starts the feeding daemon. Used once there's no trial in progress.
+wd_feed_start() {
+	start-stop-daemon --start --quiet --background --make-pidfile --pidfile /run/fw-watchdog.pid \
+		--exec /sbin/watchdog -- -F -T "$WATCHDOG_TIMEOUT" -t "$WATCHDOG_FEED" /dev/watchdog
+}
+# fw.seal=1 stands in for /system/settings module-lock=yes. Nothing can load a module after this,
+# until the next boot. The real core does this after applying the firewall.
+seal_if_asked() {
+	if grep -q 'fw\.seal=1' /proc/cmdline; then
+		sysctl -q -w kernel.modules_disabled=1 && blog "module loading sealed, $(wc -l </proc/modules) modules loaded"
+	fi
+}

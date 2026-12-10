@@ -1,0 +1,92 @@
+# Break checks for the routing-scale work: the lean route read of a reconcile pass (A-1360) and the
+# flush on withdraw after the commit (A-1215). The kernel tests run as root on a lab VM, each in a
+# network namespace of its own that it makes.
+# Run with MUTATIONS=routingscale VM=... perl test/lab/mutate.pl
+my $n = "internal/recon/netdev";
+[
+ # A-1360, the lean read.
+ { name => "a reconcile pass doesn't mark its reads", file => "internal/commit/reconcile.go", unit => "./internal/commit",
+   from => "\tactx = recon.WithPass(actx, desired)\n", to => "",
+   test => 'TestReconcileMarksItsReadsAndACommitDoesNot' },
+ { name => "a pass that carried nothing reads lean", file => "internal/recon/recon.go", unit => "./internal/recon",
+   from => 'return d, ok && d != nil', to => 'return d, ok',
+   test => 'TestPassDesired' },
+ { name => "the lean read is taken before the first Verify", file => "$n/routeevents_linux.go", unit => "./$n",
+   from => 'if !ok || d == nil || s.k.routeEv.managed.Load() == nil {', to => 'if !ok || d == nil {',
+   test => 'TestLeanKeepFallsBackToTheFullRead|TestLeanReadOnTheKernel' },
+ { name => "the lean read leaves out another daemon's route at a wanted key", file => "$n/routeevents_linux.go", unit => "./$n",
+   from => "\t\tset[d.Routes[i].Key] = struct{}{}\n", to => "\t\t_ = d.Routes[i].Key\n",
+   test => 'TestLeanKeepKeepsWhatAPassReads|TestLeanReadOnTheKernel' },
+ { name => "the lean read leaves out the record's keys", file => "$n/routeevents_linux.go", unit => "./$n",
+   from => "\t\tfor k := range st.Routes {\n\t\t\tset[k] = struct{}{}\n\t\t}\n\t})\n\treturn func", to => "\t\tfor k := range st.Routes {\n\t\t\t_ = k\n\t\t}\n\t})\n\treturn func",
+   test => 'TestLeanKeepKeepsWhatAPassReads' },
+ { name => "the lean read keeps the local table", file => "$n/routeevents_linux.go", unit => "./$n",
+   from => 'if len(m) >= 12 && m[4] == unix.RT_TABLE_LOCAL {', to => 'if false {',
+   test => 'TestLeanKeepKeepsWhatAPassReads' },
+ { name => "the lean read keeps every route", file => "$n/routes_raw_linux.go", unit => "./$n",
+   from => "\t\t\tif keep(msg) {\n", to => "\t\t\tif keep(msg) || true {\n",
+   test => 'TestLeanReadOnTheKernel' },
+ { name => "a lean read serves a reader outside the pass", file => "$n/routeevents.go", unit => "./$n",
+   from => '&& (lean || !v.a.Lean)', to => '',
+   test => 'TestVerifiedReadServesOnlyWhileNothingMoved' },
+ # A-1215, the flush after the commit.
+ { name => "the withdrawal waits for its flush", file => "$n/routes_linux.go", unit => "./$n",
+   from => "\t\t\ts.k.flushQ.ask(key, flushes[key])\n", to => "\t\t\ts.k.flushQ.ask(key, flushes[key])\n\t\t\ts.k.flushQ.wg.Wait()\n",
+   test => 'TestWithdrawReturnsBeforeTheFlush' },
+ { name => "the flush is for the other family's address", file => "$n/flush_linux.go", unit => "./$n",
+   from => 'targets := flushTargets(addrs, keep, fam)', to => 'targets := flushTargets(addrs, keep, 10-fam)',
+   test => 'TestWithdrawReturnsBeforeTheFlush' },
+ { name => "a withdrawal during a run starts another at once", file => "$n/flush.go", unit => "./$n",
+   from => "\tif r.running {\n", to => "\tif false {\n",
+   test => 'TestFlushRunsOneAtATimePerRoute' },
+ { name => "a waiting run is only the last withdrawal's", file => "$n/flush.go", unit => "./$n",
+   from => 'r.waiting.join(job)', to => '*r.waiting = job',
+   test => 'TestFlushRunsOneAtATimePerRoute' },
+ { name => "the waiting run is dropped", file => "$n/flush.go", unit => "./$n",
+   from => "\tif r.waiting != nil {\n\t\tnext := *r.waiting", to => "\tif false {\n\t\tnext := *r.waiting",
+   test => 'TestFlushRunsOneAtATimePerRoute' },
+ { name => "a run's progress isn't shown", file => "$n/flush.go", unit => "./$n",
+   from => "\t\t\tr.progress = p\n", to => "\t\t\t_ = p\n",
+   test => 'TestFlushRunsOneAtATimePerRoute' },
+ { name => "a failed run reads as done", file => "$n/flush.go", unit => "./$n",
+   from => "\tcase r.last.Err != \"\":\n\t\treturn \"failed\"", to => "\tcase false:\n\t\treturn \"failed\"",
+   test => 'TestFlushFailureIsSaid' },
+ { name => "a failed run is no alarm", file => "$n/flush.go", unit => "./$n",
+   from => 'if r.last != nil && r.last.Err != "" {', to => 'if false {',
+   test => 'TestFlushFailureIsSaid|TestFlushAlarmText' },
+ { name => "a run has no deadline", file => "$n/flush.go", unit => "./$n",
+   from => 'context.WithTimeout(context.Background(), flushRunDeadline)', to => 'context.WithCancel(context.Background())',
+   test => 'TestFlushFailureIsSaid' },
+ # A-1658, the reads outside a pass.
+ { name => "the learned-defaults read never stands", file => "$n/routes_linux.go", unit => "./$n",
+   from => 'if !k.defaultsAt.IsZero() && k.defaultsSeq == seq &&', to => 'if false && k.defaultsSeq == seq &&',
+   test => 'TestDefaultsReadStandsUntilSomethingMoves' },
+ { name => "the learned-defaults read stands past an event", file => "$n/routes_linux.go", unit => "./$n",
+   from => 'if !k.defaultsAt.IsZero() && k.defaultsSeq == seq &&', to => 'if !k.defaultsAt.IsZero() &&',
+   test => 'TestDefaultsReadStandsUntilSomethingMoves' },
+ { name => "the DHCP client's default read counts every route", file => "internal/recon/dhcp/proc_linux.go", unit => "./internal/recon/dhcp",
+   from => 'if len(msg) < 12 || msg[1] != 0 || msg[7] != unix.RTN_UNICAST {', to => 'if len(msg) < 12 || msg[7] != unix.RTN_UNICAST {',
+   test => 'TestDefaultsReadsOnlyIPv6UnicastDefaults' },
+ { name => "the DHCP client's default read skips multipath hops", file => "internal/recon/dhcp/proc_linux.go", unit => "./internal/recon/dhcp",
+   from => "						idx[int(int32(binary.NativeEndian.Uint32(b[4:8])))] = true
+", to => "						_ = b[4:8]
+",
+   test => 'TestDefaultsReadsOnlyIPv6UnicastDefaults' },
+ { name => "callers of the defaults read each dump", file => "$n/routes_linux.go", unit => "./$n",
+   from => "	d, seq, ok := fresh()
+	if ok {
+", to => "	d, seq, ok := fresh()
+	if false && ok {
+",
+   test => 'TestDefaultsReadStandsUntilSomethingMoves' },
+ # A-1696, a learned WAN un-pinned by accept_ra.
+ { name => "a write of accept_ra is not said", file => "$n/kernel_linux.go", unit => "./$n",
+   from => "\t\ts.k.acceptRAWritten(n)\n", to => "\t\t_ = n\n",
+   test => 'TestAcceptRAOffUnpinsALearnedWANAtOnce' },
+ { name => "a write of accept_ra leaves the defaults read standing", file => "$n/routes_linux.go", unit => "./$n",
+   from => "func (k *Kernel) acceptRAWritten(string) { k.routeEv.seq.Add(1) }", to => "func (k *Kernel) acceptRAWritten(string) {}",
+   test => 'TestAcceptRAOffUnpinsALearnedWANAtOnce' },
+ { name => "a commit's write of accept_ra is not said (lab)", file => "$n/kernel_linux.go",
+   from => "\t\ts.k.acceptRAWritten(n)\n", to => "\t\t_ = n\n",
+   test => 'TestReturnTablesAreKeptCurrent' },
+]

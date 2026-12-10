@@ -1,0 +1,66 @@
+04:34:48.825  * Stopping sshd ... [ ok ]
+04:34:48.866  * Stopping busybox syslog ... [ ok ]
+04:34:49.012  * Unmounting loop devices
+04:34:49.014  * Unmounting filesystems
+04:34:49.034  *   Unmounting /config ... [ ok ]
+04:34:49.038  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+04:34:49.042  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+04:34:49.045  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+04:34:49.048  *   Unmounting /var/log ... [ ok ]
+04:34:49.051  *   Unmounting /var/tmp ... [ ok ]
+04:34:49.054  *   Unmounting /tmp ... [ ok ]
+04:34:49.127  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+04:34:49.153  * Stopping busybox mdev ... [ ok ]
+04:34:49.704  * Terminating remaining processes ...
+04:34:52.557 [=3h0
+04:34:55.769 BdsDxe: loading Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:34:55.774 BdsDxe: failed to load Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI: Unsupported
+04:34:55.824 BdsDxe: loading Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:34:55.839 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:34:58.355  ...
+04:34:59.059 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 3 seconds
+04:35:00.068 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+04:35:01.078 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+04:35:02.073 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+04:35:04.683 Alpine Init 3.14.1-r0
+04:35:04.721  * Loading boot drivers: [    1.754323] spl: loading out-of-tree module taints kernel.
+04:35:06.284 ok.
+04:35:06.309  * Mounting root: [    3.342558] SCSI subsystem initialized
+04:35:07.170 ok.
+04:35:07.215    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+04:35:07.223  * /proc is already mounted
+04:35:07.231  * Mounting /run ... [ ok ]
+04:35:07.232  * /run/openrc: creating directory
+04:35:07.235  * /run/lock: creating directory
+04:35:07.235  * /run/lock: correcting owner
+04:35:07.432  * Caching service dependencies ... [ ok ]
+04:35:07.451  * Remounting devtmpfs on /dev ... [ ok ]
+04:35:07.458  * Mounting /dev/mqueue ... [ ok ]
+04:35:07.497  * Mounting security filesystem ... [ ok ]
+04:35:07.501  * Mounting debug filesystem ... [ ok ]
+04:35:07.505  * Mounting trace filesystem ... [ ok ]
+04:35:07.508  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+04:35:07.542  * Mounting efivarfs filesystem ... [ ok ]
+04:35:07.548  * Mounting bpf filesystem ... [ ok ]
+04:35:07.606  * Starting watchdog ... [ ok ]
+04:35:07.651  * Loading modules ... [ ok ]
+04:35:07.663  * Starting busybox mdev ... [ ok ]
+04:35:07.830  * Scanning hardware for mdev ... [ ok ]
+04:35:07.858  * Checking local filesystems  ... [ ok ]
+04:35:07.878  * Remounting filesystems ... [ ok ]
+04:35:07.898  * Mounting local filesystems ... [ ok ]
+04:35:07.915  * Configuring kernel parameters ... [ ok ]
+04:35:07.976  * Mounting datasets ... [ ok ]
+04:35:07.996  * / is not writable; unable to clean up underlying /run
+04:35:08.000  * Creating user login records ... [ ok ]
+04:35:08.020  * Setting hostname to flintwall from /etc/hostname ... [ ok ]
+04:35:08.043  * Loading modules ... [ ok ]
+04:35:08.066  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+04:35:08.084  * Starting busybox syslog ... [ ok ]
+04:35:08.136  * Configuring eth0 ... [ ok ]
+04:35:08.167  * Starting sshd ... [ ok ]
+04:35:08.241 flintwall: ALARM: trial of zroot/ROOT/fw-1.1.0 did not complete, running zroot/ROOT/fw-1.0.0 instead
+04:35:08.789 flintwall login:
+04:34:57.123 [    0.975716] Module iTCO_wdt is blacklisted
+04:35:03.008 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.0.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 spl.spl_hostid=0x0f1157a1
+04:35:03.322 [    0.594447] LSM: initializing lsm=lockdown,capability,landlock,yama

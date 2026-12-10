@@ -1,0 +1,51 @@
+Subject: Don't read past the source item in rt_exporter_push()
+
+What it fixes: rt_exporter_push() copies item_size - 8 bytes from the item it's
+given, but lfjour_init() has rounded item_size up. For struct rt_pending_export,
+item_size is 48 and the struct is 40, so it reads 8 bytes past a local variable
+in rte_announce_to(), on every route import. With LTO and a fortified memcpy()
+the compiler can see the size, so the build traps with an illegal instruction on
+the first route. Without LTO it reads those bytes quietly.
+
+The fix keeps the size from before rounding, and copies that.
+
+How it was found: a build with CFLAGS unset died on its first route, on Alpine
+with fortify-headers. gdb stopped at the check in rte_announce_to(), and
+reading item_size at that point showed 48 against a sizeof of 40.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1.
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-05, checked at thread-next 1dcf07ff.
+
+---
+--- a/lib/lockfree.c
++++ b/lib/lockfree.c
+@@ -618,6 +618,7 @@
+   ASSERT_DIE(j->loop);
+   ASSERT_DIE(j->item_size >= sizeof(struct lfjour_item));
+ 
++  j->item_data_size = j->item_size;
+   j->item_size = BIRD_CPU_ALIGN(j->item_size);
+   j->item_count = (page_size - sizeof(struct lfjour_block)) / j->item_size;
+ 
+--- a/lib/lockfree.h
++++ b/lib/lockfree.h
+@@ -227,6 +227,7 @@
+   struct domain_generic *domain;		/* The journal itself belongs to this domain (if different from the loop) */
+   struct birdloop *loop;			/* Cleanup loop */
+   u32 item_size, item_count;			/* Allocation parameters */
++  u32 item_data_size;				/* Size of the item itself, before item_size is rounded up */
+   struct lfjour_block_list pending;		/* List of packed journal blocks */
+   struct lfjour_item * _Atomic first;		/* First journal item to announce */
+   struct lfjour_item *open;			/* Journal item in progress */
+--- a/nest/rt-export.c
++++ b/nest/rt-export.c
+@@ -484,7 +484,7 @@
+   SKIP_BACK_DECLARE(struct rt_export_item, it, li, lit);
+ 
+   /* Copy the data, keeping the header */
+-  memcpy(&it->data, &uit->data, e->journal.item_size - OFFSETOF(struct rt_export_item, data));
++  memcpy(&it->data, &uit->data, e->journal.item_data_size - OFFSETOF(struct rt_export_item, data));
+ 
+   /* Commit the update */
+   rtex_trace(e, D_ROUTES, "Announcing change %lu at %N: %p (%u) -> %p (%u)",

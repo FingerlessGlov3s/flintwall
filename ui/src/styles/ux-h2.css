@@ -1,0 +1,19 @@
+/* A title with the CLI path as its small subtitle, the Enabled switch in the title bar,
+   one tab and one section with no header over them, and the bottom bar's form buttons apart from its links. Loaded last. */
+.fw-win-name { font-family: var(--fw-font); display: flex; align-items: baseline; gap: 8px; }
+.fw-win-name > .fw-win-sub { font-family: var(--fw-mono); font-size: 11px; color: var(--fw-text-2); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fw-win-slot { flex: none; display: inline-flex; align-items: center; cursor: default; }
+.fw-win-slot:empty { display: none; }
+.fw-win-enabled { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fw-text-2); cursor: pointer; }
+.fw-popout-head .fw-win-name { flex: 1; min-width: 0; }
+
+.fw-tabs-one > .ant-tabs-nav { display: none; }
+.fw-section-bare > .fw-section-body { border-top: 0; }
+
+.fw-object-foot { gap: 8px 16px; }
+.fw-foot-form { flex: none; }
+.fw-foot-links { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 12px; border-left: 1px solid var(--fw-border-soft); }
+.fw-foot-links .fw-btn-row { gap: 4px 12px; }
+.fw-foot-links .ant-btn { border-color: transparent; background: transparent; box-shadow: none; color: var(--fw-accent); padding-inline: 4px; }
+.fw-foot-links .ant-btn:hover { text-decoration: underline; background: transparent; }
+.fw-link { border: 0; background: none; padding: 0; color: var(--fw-accent); cursor: pointer; font: inherit; text-decoration: underline; }

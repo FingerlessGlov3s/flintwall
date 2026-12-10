@@ -1,0 +1,5 @@
+UDP traffic device=sync0 status=RUNNING role=ACTIVE:
+                2576 Bytes sent                 1504 Bytes recv
+                  83 Pckts sent                   68 Pckts recv
+                   0 Error send                    0 Error recv
+

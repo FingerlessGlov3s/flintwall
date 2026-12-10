@@ -1,0 +1,5 @@
+/* The time zone picker, sensors that are ignored. */
+.fw-tz { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fw-tz-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.fw-tz-time { white-space: nowrap; }
+.fw-tz-now { overflow-wrap: anywhere; }

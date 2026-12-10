@@ -1,0 +1,26 @@
+Flintwall
+Copyright (c) the Flintwall authors
+
+Flintwall's own code is licensed under the GNU Affero General Public License, version 3 (see LICENSE),
+except the addon SDK in sdk/, which is licensed under the Apache License, version 2.0 (see sdk/LICENSE).
+
+This repository also carries code from other projects, under their own licences:
+
+  third_party/go-l2tp   go-l2tp v0.1.8, MIT licence, Copyright (c) 2020 Katalix Systems Ltd.
+                        Its l2tp package and internal/nll2tp only, with Flintwall's changes listed in
+                        third_party/go-l2tp/PATCHES.md. The licence is third_party/go-l2tp/LICENSE.
+
+  vendor/               The Go modules named in go.mod, vendored unmodified. Each module's licence is
+                        in its own directory under vendor/, and vendor/modules.txt lists the modules
+                        and versions.
+
+  ui/                   The web interface's npm packages, named with exact versions in ui/package.json and
+                        ui/package-lock.json, are fetched at build time. The built interface,
+                        internal/web/ui, carries the ones the page uses; their licences, MIT and
+                        0BSD, are in internal/web/ui/licences.txt, which the build writes.
+
+  rust/                 The Rust crates named in rust/Cargo.lock are fetched at build time under their
+                        own licences. test/lab/rust-audit.sh checks them.
+
+The image Flintwall builds installs Alpine Linux packages, the Linux kernel, ZFS and other software
+that is not part of this repository and is distributed under its own licences.

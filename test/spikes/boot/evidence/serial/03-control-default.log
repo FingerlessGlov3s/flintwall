@@ -1,0 +1,41 @@
+03:55:48.322  * Stopping sshd ... [ ok ]
+03:55:48.361  * Stopping busybox syslog ... [ ok ]
+03:55:48.496  * Unmounting loop devices
+03:55:48.498  * Unmounting filesystems
+03:55:48.518  *   Unmounting /config ... [ ok ]
+03:55:48.522  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+03:55:48.526  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+03:55:48.529  *   Unmounting /var/log ... [ ok ]
+03:55:48.533  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+03:55:48.536  *   Unmounting /var/tmp ... [ ok ]
+03:55:48.540  *   Unmounting /tmp ... [ ok ]
+03:55:48.607  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+03:55:48.632  * Stopping busybox mdev ... [ ok ]
+03:55:49.181  * Terminating remaining processes ...
+03:55:52.070 [=3h0
+03:55:55.302 BdsDxe: loading Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+03:55:55.317 BdsDxe: starting Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+03:55:57.812 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 60 s, stop_on_reboot -1
+03:55:57.814  ...
+03:55:58.589 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 3 seconds
+03:55:59.599 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+03:56:00.609 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+03:56:01.609 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0 ...
+03:56:04.230 Alpine Init 3.14.1-r0
+03:56:04.268  * Loading boot drivers: [    1.932387] spl: loading out-of-tree module taints kernel.
+03:56:05.831 ok.
+03:56:05.860  * Mounting root: [    3.524878] SCSI subsystem initialized
+03:56:06.721 ok.
+03:56:06.768    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+03:56:06.775  * /proc is already mounted
+03:56:06.782  * Mounting /run ... [ ok ]
+03:56:06.784  * /run/openrc: creating directory
+03:56:06.786  * /run/lock: creating directory
+03:56:06.787  * /run/lock: correcting owner
+03:56:06.977  * Caching service dependencies ... [ ok ]
+03:56:06.994  * Remounting devtmpfs on /dev ... [ ok ]
+03:56:07.001  * Mounting /dev/mqueue ... [ ok ]
+03:56:07.026 flintwall: fault: hanging in sysinit, before any watchdog driver loads
+03:55:56.895 [    1.270497] Module iTCO_wdt is blacklisted
+03:56:02.553 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.1.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 fw.fault=hang-sysinit spl
+03:56:02.863 [    0.590801] LSM: initializing lsm=lockdown,capability,landlock,yama

@@ -1,0 +1,1 @@
+/firewall/policy add from=LAN to=WAN default-action=drop

@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+# Runs the health check on a trial boot and decides: commit or go back.
+description="Boot environment trial"
+
+depend() {
+	need fw-mounts
+	after sshd fw-net
+}
+
+start() {
+	. /usr/sbin/fw-common
+	if fault panic-default; then
+		blog "fault: kernel panic in the default runlevel"
+		sync
+		echo c >/proc/sysrq-trigger
+	fi
+	# In the background: a slow check shouldn't hold up login, or the console for an operator
+	/usr/sbin/fw-trial-check </dev/null >/dev/null 2>&1 &
+	return 0
+}

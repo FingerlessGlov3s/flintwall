@@ -1,0 +1,2 @@
+# Host keys live in zroot/data/state, and fw-mounts makes them. The default would write to /etc.
+sshd_disable_keygen=yes

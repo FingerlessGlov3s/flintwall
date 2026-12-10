@@ -1,0 +1,22 @@
+name: Install the docs site's tools
+description: >
+  Installs Hugo and Pagefind at exactly the versions in site/tools.pins, from the URLs in that file, after
+  checking each download against its pinned SHA-256. Linux x86-64 runners only. site/build.sh then refuses any
+  other version, so this and the build can't drift apart.
+runs:
+  using: composite
+  steps:
+    - name: Download, verify and unpack
+      shell: sh
+      run: |
+        set -eu
+        . site/tools.pins
+        dir="$RUNNER_TEMP/docs-tools"
+        mkdir -p "$dir/bin"
+        curl -fsSL --retry 3 -o "$dir/hugo.tar.gz" "$HUGO_LINUX_AMD64_URL"
+        echo "$HUGO_LINUX_AMD64_SHA256  $dir/hugo.tar.gz" | sha256sum -c -
+        tar -xzf "$dir/hugo.tar.gz" -C "$dir/bin" hugo
+        curl -fsSL --retry 3 -o "$dir/pagefind.tar.gz" "$PAGEFIND_LINUX_AMD64_URL"
+        echo "$PAGEFIND_LINUX_AMD64_SHA256  $dir/pagefind.tar.gz" | sha256sum -c -
+        tar -xzf "$dir/pagefind.tar.gz" -C "$dir/bin" pagefind
+        echo "$dir/bin" >> "$GITHUB_PATH"

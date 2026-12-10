@@ -1,0 +1,31 @@
+{
+  "schema-version": 6,
+  "objects": {
+    "/system/identity": [{"id": "singleton", "fields": {"name": "golden-mgmt"}}],
+    "/interface/ethernet": [
+      {"id": "01J0000000000000000000E001", "fields": {"default-name": "eth1"}},
+      {"id": "01J0000000000000000000E002", "fields": {"default-name": "eth2"}}
+    ],
+    "/ip/settings": [{"id": "singleton", "fields": {"ipv4-forward": false, "ipv6-forward": false, "management-from": "config"}}],
+    "/ip/settings/interface": [
+      {"id": "01J0000000000000000000S001", "fields": {"interface": "eth1", "accept-ra": "2"}},
+      {"id": "01J0000000000000000000S002", "fields": {"interface": "eth2", "disable-ipv6": true}}
+    ],
+    "/ip/address": [
+      {"id": "01J0000000000000000000A001", "fields": {"address": "192.0.2.11/24", "interface": "eth1"}},
+      {"id": "01J0000000000000000000A002", "fields": {"address": "2001:db8:90::11/64", "interface": "eth1"}},
+      {"id": "01J0000000000000000000A003", "fields": {"address": "198.51.100.5/24", "interface": "eth2"}}
+    ],
+    "/routing/route": [
+      {"id": "01J0000000000000000000R001", "fields": {"dst-address": "0.0.0.0/0", "gateway": ["192.0.2.1"]}},
+      {"id": "01J0000000000000000000R002", "fields": {"dst-address": "::/0", "gateway": ["2001:db8:90::1"]}}
+    ],
+    "/firewall/zone": [
+      {"id": "01J0000000000000000000Z001", "fields": {"name": "management", "interfaces": ["eth1"], "management": ["ssh", "web"], "role": "management"}}
+    ],
+    "/firewall/rule": [
+      {"id": "01J0000000000000000000F001", "pos": "a", "fields": {"name": "management-ping", "from": "01J0000000000000000000Z001", "to": "self", "protocol": ["icmp"], "icmp-type": ["echo-request"]}},
+      {"id": "01J0000000000000000000F002", "pos": "b", "fields": {"name": "management-ping6", "from": "01J0000000000000000000Z001", "to": "self", "protocol": ["icmpv6"], "icmp-type": ["echo-request"]}}
+    ]
+  }
+}

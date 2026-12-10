@@ -1,0 +1,32 @@
+name: Feature request
+description: Something Flintwall should do that it does not.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need to do
+      description: The job to be done, not the implementation. What can't you do today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it might work
+      description: Optional. A sketch of the setting, command or screen.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do instead
+      description: Any workaround, and what is wrong with it.
+  - type: dropdown
+    id: family
+    attributes:
+      label: Address families
+      options:
+        - IPv4 and IPv6
+        - IPv4 only
+        - IPv6 only
+        - Not relevant
+    validations:
+      required: true

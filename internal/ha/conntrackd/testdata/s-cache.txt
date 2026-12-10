@@ -1,0 +1,20 @@
+cache:internal	active objects:		           4
+	active/total entries:		           4/           4
+	creation OK/failed:		           7/           0
+		no memory available:	           0
+		no space left in cache:	           0
+	update OK/failed:		           6/           0
+		entry not found:	           0
+	deletion created/failed:	           3/           0
+		entry not found:	           0
+
+cache:external	active objects:		           4
+	active/total entries:		           4/           4
+	creation OK/failed:		           4/           0
+		no memory available:	           0
+		no space left in cache:	           0
+	update OK/failed:		           4/           0
+		entry not found:	           0
+	deletion created/failed:	           0/           0
+		entry not found:	           0
+

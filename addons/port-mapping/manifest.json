@@ -1,0 +1,71 @@
+{
+  "name": "port-mapping",
+  "version": "0.1.0",
+  "api-version": 1,
+  "publisher": "flintwall",
+  "description": "NAT-PMP, PCP and UPnP IGD: devices open a port to themselves, within limits, through a port map the operator's rules use",
+  "license": "AGPL-3.0-or-later",
+  "processes": [{"name": "main", "binary": "bin/x86_64/port-mapping"}],
+  "capabilities": {
+    "publish": ["/firewall/port-map/entry"],
+    "events": ["interface.address", "neighbor", "dhcp.lease", "system.ha.state"],
+    "read": ["/ip/address", "/ipv6/address", "/interface/wireguard", "/addon/port-mapping"],
+    "network": {
+      "listen": [{"proto": "udp", "port": 5351, "why": "NAT-PMP and PCP requests from the networks served, and their announcements"},
+        {"proto": "udp", "port": 1900, "multicast": "239.255.255.250", "why": "UPnP's SSDP searches and announcements over IPv4, with upnp on"},
+        {"proto": "udp", "port": 1900, "multicast": "ff02::c", "why": "UPnP's SSDP searches and announcements over IPv6, with upnp on"},
+        {"proto": "tcp", "port": 5000, "why": "UPnP's description and control messages, with upnp on"}],
+      "outbound": [{"ports": ["tcp/any"], "why": "UPnP event callbacks, only to the subscriber's own address and only with upnp-eventing on: grant outbound-zones only then"}]
+    }
+  },
+  "resources": {"memory-max": "48M", "cpu-weight": 20, "pids-max": 32},
+  "objects": [
+    {"path": "instance", "kind": "collection", "key": "name", "title": "Port mapping",
+     "help": "Serves NAT-PMP and PCP on some interfaces for one WAN. Each mapping is an entry in port-map, which the operator's dest-nat and filter rows use, so nothing opens that the rules don't route. A device maps only itself.",
+     "fields": [
+       {"name": "name", "type": "label", "required": true, "help": "Its name."},
+       {"name": "disabled", "type": "bool", "default": false, "help": "Serve nothing. Its mappings go."},
+       {"name": "port-map", "type": "ref", "ref": "/firewall/port-map", "required": true, "help": "The port map its mappings go in, which the addon is granted."},
+       {"name": "wan", "type": "interface", "required": true, "help": "The WAN whose IPv4 address mappings are reached on. Requests are never taken on it."},
+       {"name": "interfaces", "type": "set", "elem": "interface", "max-len": 16, "required": true, "help": "The interfaces served: requests are taken only on their addresses, and only from devices in their prefixes. Their zones must be in the addon's listen-zones."},
+       {"name": "nat-pmp", "type": "bool", "default": true, "help": "Answer NAT-PMP (RFC 6886), IPv4 only."},
+       {"name": "pcp", "type": "bool", "default": true, "help": "Answer PCP MAP (RFC 6887), IPv4 mappings and IPv6 pinholes."},
+       {"name": "upnp", "type": "enum", "values": ["off", "igd1", "igd2"], "default": "off", "help": "UPnP IGD: off, igd1, or igd2, which answers IGD:1's searches and actions too and adds WANIPv6FirewallControl for IPv6 pinholes. The description has generic values, and a device sees and changes only its own mappings."},
+       {"name": "upnp-eventing", "type": "bool", "default": false, "help": "Answer UPnP SUBSCRIBE. A callback is only ever to the subscriber's own address (CVE-2020-12695), and needs the addon's outbound-zones to include the zone served."},
+       {"name": "ipv6-pinholes", "type": "bool", "default": false, "help": "Let devices open IPv6 pinholes to their own global address, by PCP or UPnP IGD:2. Off: only IPv4 mappings."},
+       {"name": "min-lifetime", "type": "duration", "min": 60, "max": 3600, "default": "120s", "help": "A shorter lifetime asked for is raised to this."},
+       {"name": "max-lifetime", "type": "duration", "min": 120, "max": 86400, "default": "2h", "help": "A longer one is cut to this; the device refreshes."},
+       {"name": "max-per-device", "type": "int", "min": 1, "max": 1000, "default": 16, "help": "Mappings one device may hold (PCP USER_EX_QUOTA)."},
+       {"name": "changes-per-minute", "type": "int", "min": 0, "max": 6000, "default": 60, "help": "How fast one device may make new mappings: each, and its delete later, is a write to the box, so a device making and deleting them fast would use up what every other device's mappings need. A device may make its quota and a few more at once, then this many a minute. 0 sets no limit."},
+       {"name": "total-changes-per-minute", "type": "int", "min": 0, "max": 60000, "default": 600, "help": "How fast every device together may make new mappings. A device is paced by its source address, so one that sends from many addresses is not paced by changes-per-minute; this holds the instance's writes to the box whatever the addresses. A minute of it may be made at once. 0 sets no limit."},
+       {"name": "max-total", "type": "int", "min": 1, "max": 1000, "default": 256, "help": "Mappings in all (PCP NO_RESOURCES). The core caps an addon's published rows at max-published too."},
+       {"name": "stale-after", "type": "duration", "min": 0, "max": 86400, "default": "10m", "help": "A device's mappings go once its address has been out of the neighbour table this long, and when its DHCP lease ends. 0 keeps them to their lifetime."},
+       {"name": "allow-low-ports", "type": "bool", "default": false, "help": "Let external ports below 1024 be mapped without a rule allowing them."},
+       {"name": "allow-private-external", "type": "bool", "default": false, "help": "Map while the WAN's address is private (behind another NAT), where a mapping opens nothing from outside."},
+       {"name": "reserved-ports", "type": "list", "elem": "string", "max-len": 64, "help": "Ports never mapped, as tcp/<port> or udp/<port>, beside the box's own: its WireGuard listen ports, its web and API ports, the ports an enabled addon's manifest declares it listens on and the ports a container publishes, which the core refuses in a port map. List here only a port that something else on the box listens on, which the core does not know of."}
+     ],
+     "status": [
+       {"name": "state", "type": "enum", "values": ["serving", "no-external-address", "private-external", "standby", "disabled", "error"], "watchable": true,
+        "help": "serving; no-external-address or private-external while IPv4 mappings are refused; standby on the passive box of an HA pair, which serves the protocols and makes no mappings; error when its config can't be used."},
+       {"name": "external-address", "type": "string", "help": "The WAN address reported to devices."},
+       {"name": "epoch", "type": "int", "help": "Seconds since its mapping state began; reset when the WAN address changes, with an announcement."},
+       {"name": "mappings", "type": "int", "help": "IPv4 mappings now."},
+       {"name": "pinholes", "type": "int", "help": "IPv6 pinholes now."},
+       {"name": "message", "type": "string", "help": "Why it's in this state."}
+     ],
+     "grants": [
+       {"from": "port-map", "publish": "/firewall/port-map/entry", "scope": "map"}
+     ]},
+    {"path": "rule", "kind": "ordered", "title": "Port mapping rules",
+     "help": "Which device may map which ports, in order: the first rule that matches decides. With none matching, external ports from 1024 are allowed, and lower ones only with allow-low-ports.",
+     "fields": [
+       {"name": "disabled", "type": "bool", "default": false, "help": "Skip this rule."},
+       {"name": "instance", "type": "ref", "ref": "/addon/port-mapping/instance", "required": true, "help": "The instance it's for."},
+       {"name": "action", "type": "enum", "values": ["allow", "deny"], "required": true, "help": "allow or deny."},
+       {"name": "addresses", "type": "list", "elem": "prefix", "max-len": 64, "help": "The devices it's for, by address or prefix. None: every device."},
+       {"name": "external-ports", "type": "string", "max-len": 11, "help": "lo-hi or one port. None: every port."},
+       {"name": "internal-ports", "type": "string", "max-len": 11, "help": "lo-hi or one port. None: every port."},
+       {"name": "comment", "type": "string", "max-len": 256, "help": "A note."}
+     ]}
+  ]
+}

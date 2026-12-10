@@ -1,0 +1,4 @@
+# Static musl builds link with the toolchain's own lld, so a cross-build needs no C toolchain:
+#   cargo build --release --target x86_64-unknown-linux-musl
+[target.x86_64-unknown-linux-musl]
+linker = "rust-lld"

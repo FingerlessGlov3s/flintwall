@@ -1,0 +1,1221 @@
+17:48:35.736 [    0.511194] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:48:35.737 [    0.512911] shpchp 0000:05:01.0: Slot initialization failed
+17:48:35.745 [    0.520334] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:48:35.747 [    0.522023] shpchp 0000:05:02.0: Slot initialization failed
+17:48:35.754 [    0.529709] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:48:35.756 [    0.531503] shpchp 0000:05:03.0: Slot initialization failed
+17:48:35.763 [    0.538457] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:48:35.764 [    0.540133] shpchp 0000:05:04.0: Slot initialization failed
+17:48:38.260 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:48:38.367 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:48:39.151 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:48:40.161 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:48:41.171 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:48:42.180 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:48:43.189 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:48:44.235 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:48:45.793 [    0.888083] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:48:45.795 [    0.890857] shpchp 0000:05:01.0: Slot initialization failed
+17:48:45.804 [    0.899807] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:48:45.805 [    0.901684] shpchp 0000:05:02.0: Slot initialization failed
+17:48:45.815 [    0.910701] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:48:45.816 [    0.912729] shpchp 0000:05:03.0: Slot initialization failed
+17:48:45.825 [    0.921575] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:48:45.827 [    0.923343] shpchp 0000:05:04.0: Slot initialization failed
+17:48:49.474 [    4.570777] sd 6:0:0:1: Power-on or device reset occurred
+17:48:49.475 [    4.570778] sd 6:0:0:0: Power-on or device reset occurred
+17:48:51.107  * Starting watchdog ...[    6.204274] it87_wdt: no device
+17:48:51.186 [    6.282670] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:48:51.333  * Starting sshd ... [ ok ]
+17:48:51.392  * Starting flintwalld ... [ ok ]
+17:48:52.457 [    7.554204] flintwall: the core took over the firewall, 1 s after it started
+17:48:55.013 [   10.110238] reboot: Power down
+17:49:12.658 [    0.516303] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:12.660 [    0.518119] shpchp 0000:05:01.0: Slot initialization failed
+17:49:12.668 [    0.525987] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:12.670 [    0.527810] shpchp 0000:05:02.0: Slot initialization failed
+17:49:12.678 [    0.535535] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:12.679 [    0.537225] shpchp 0000:05:03.0: Slot initialization failed
+17:49:12.687 [    0.544479] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:12.688 [    0.546229] shpchp 0000:05:04.0: Slot initialization failed
+17:49:13.077 [    0.935798] flintwall-install: starting, kernel 6.18.60-0-lts
+17:49:13.079 flintwall-install: starting, kernel 6.18.60-0-lts
+17:49:13.232 [    1.090111] sd 0:0:0:0: Power-on or device reset occurred
+17:49:13.234 [    1.092252] sd 0:0:0:1: Power-on or device reset occurred
+17:49:15.590 [    3.447562] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:49:15.592 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:49:15.594 [    3.451854] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:49:15.596 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:49:15.632 flintwall-install: answer file found on /dev/sr1
+17:49:15.647 flintwall-install: [17:49:14] preflight
+17:49:18.660 flintwall-install: install target: /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+17:49:18.661 flintwall-install: warning: /dev/sdb is 16 GiB, below the recommended 32
+17:49:18.663 flintwall-install: install target: /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+17:49:18.665 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:49:19.283 flintwall-install: [17:49:18] partitioning /dev/sdb and /dev/sda
+17:49:19.287 failed to open /dev/sdb2: No such file or directory
+17:49:21.333 failed to clear label for /dev/sdb2
+17:49:21.367 failed to open /dev/sda2: No such file or directory
+17:49:23.416 failed to clear label for /dev/sda2
+17:49:23.449 flintwall-install: [17:49:22] creating the pool
+17:49:23.525 flintwall-install: [17:49:22] creating datasets
+17:49:23.815   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504880640 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 flintwall.pool=10790155083734339615 zr
+17:49:23.839 flintwall-install: [17:49:22] installing the boot environment fw-1.0.0
+17:49:24.200 flintwall-install: [17:49:22] writing this box's own settings
+17:49:24.215 flintwall-install: [17:49:23] writing EFI partitions
+17:49:24.934 flintwall-install: [17:49:23] setting boot entries
+17:49:25.057 flintwall-install: [17:49:23] checking what was written
+17:49:25.364 flintwall-install: installed in 6 s
+17:49:25.420 flintwall-install: ---------------------------------------------------------
+17:49:25.421 flintwall-install: Flintwall 1.0.0 is installed on /dev/sdb and /dev/sda
+17:49:25.423 flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+17:49:25.425 flintwall-install: SSH host key: 256 SHA256:AEKn4a1am3K8oI6QVLD/46V30KD0wUg/irMrbXPwwc8 no comment (ED25519)
+17:49:25.426 flintwall-install: Log in as root with your key. No password works until one is set
+17:49:25.428 flintwall-install: ---------------------------------------------------------
+17:49:25.428 flintwall-install: DONE
+17:49:25.437 [   13.295732] reboot: Power down
+17:49:38.191 [    0.536498] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:38.192 [    0.538384] shpchp 0000:05:01.0: Slot initialization failed
+17:49:38.200 [    0.545926] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:38.202 [    0.547932] shpchp 0000:05:02.0: Slot initialization failed
+17:49:38.211 [    0.555437] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:38.212 [    0.558170] shpchp 0000:05:03.0: Slot initialization failed
+17:49:38.220 [    0.565052] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:38.222 [    0.567411] shpchp 0000:05:04.0: Slot initialization failed
+17:49:40.750 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:49:40.857 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:49:41.663 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:49:42.674 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:49:43.683 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:49:44.693 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:49:45.702 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:49:46.778 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:49:48.325 [    0.883714] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:48.327 [    0.885561] shpchp 0000:05:01.0: Slot initialization failed
+17:49:48.336 [    0.895171] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:48.338 [    0.896830] shpchp 0000:05:02.0: Slot initialization failed
+17:49:48.347 [    0.905836] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:48.348 [    0.907607] shpchp 0000:05:03.0: Slot initialization failed
+17:49:48.357 [    0.916276] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:48.359 [    0.918018] shpchp 0000:05:04.0: Slot initialization failed
+17:49:50.578  * Mounting root: [    3.138015] sd 6:0:0:1: Power-on or device reset occurred
+17:49:50.579 [    3.138017] sd 6:0:0:0: Power-on or device reset occurred
+17:49:52.292  * Starting watchdog ...[    4.852308] it87_wdt: no device
+17:49:52.378 [    4.936217] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:49:52.524  * Starting sshd ... [ ok ]
+17:49:52.583  * Starting flintwalld ... [ ok ]
+17:49:53.642 [    6.200696] flintwall: the core took over the firewall, 1 s after it started
+17:49:56.218 [    8.777937] reboot: Power down
+17:50:12.652 [    0.507133] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:12.654 [    0.508932] shpchp 0000:05:01.0: Slot initialization failed
+17:50:12.661 [    0.516502] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:12.663 [    0.518223] shpchp 0000:05:02.0: Slot initialization failed
+17:50:12.670 [    0.525564] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:12.672 [    0.527274] shpchp 0000:05:03.0: Slot initialization failed
+17:50:12.680 [    0.534947] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:12.681 [    0.536670] shpchp 0000:05:04.0: Slot initialization failed
+17:50:13.075 [    0.930585] flintwall-install: starting, kernel 6.18.60-0-lts
+17:50:13.076 flintwall-install: starting, kernel 6.18.60-0-lts
+17:50:13.264 [    1.120078] sd 0:0:0:0: Power-on or device reset occurred
+17:50:15.578 [    3.432701] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:50:15.580 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:50:15.582 [    3.437172] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:50:15.584 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:50:15.618 flintwall-install: answer file found on /dev/sr1
+17:50:15.630 flintwall-install: [17:50:14] preflight
+17:50:18.643 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:50:18.644 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:50:19.227 flintwall-install: [17:50:18] partitioning /dev/sda
+17:50:19.230 failed to open /dev/sda2: No such file or directory
+17:50:21.301 failed to clear label for /dev/sda2
+17:50:21.340 flintwall-install: [17:50:20] creating the pool
+17:50:21.399 flintwall-install: [17:50:20] creating datasets
+17:50:21.667   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504881152 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 flintwall.pool=5386375397385933729 zro
+17:50:21.693 flintwall-install: [17:50:20] installing the boot environment fw-1.0.0
+17:50:22.028 flintwall-install: [17:50:20] writing this box's own settings
+17:50:22.045 flintwall-install: [17:50:20] writing EFI partitions
+17:50:22.411 flintwall-install: [17:50:21] setting boot entries
+17:50:22.531 flintwall-install: [17:50:21] checking what was written
+17:50:22.734 flintwall-install: installed in 3 s
+17:50:22.790 flintwall-install: ---------------------------------------------------------
+17:50:22.791 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:50:22.794 flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+17:50:22.797 flintwall-install: SSH host key: 256 SHA256:RbsaFt2M64j2WCnY1k7w/U6RTntMMK+wUhMGOvfYAsc no comment (ED25519)
+17:50:22.801 flintwall-install: Log in as root with your key. No password works until one is set
+17:50:22.803 flintwall-install: ---------------------------------------------------------
+17:50:22.804 flintwall-install: DONE
+17:50:22.814 [   10.669772] reboot: Power down
+17:50:35.411 [    0.511967] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:35.413 [    0.513671] shpchp 0000:05:01.0: Slot initialization failed
+17:50:35.421 [    0.521148] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:35.422 [    0.522889] shpchp 0000:05:02.0: Slot initialization failed
+17:50:35.430 [    0.530561] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:35.432 [    0.532308] shpchp 0000:05:03.0: Slot initialization failed
+17:50:35.439 [    0.539444] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:35.440 [    0.541161] shpchp 0000:05:04.0: Slot initialization failed
+17:50:37.898 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:50:38.004 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:50:38.778 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:50:39.788 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:50:40.798 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:50:41.806 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:50:42.816 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:50:43.830 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:50:45.346 [    0.861568] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:45.348 [    0.864014] shpchp 0000:05:01.0: Slot initialization failed
+17:50:45.357 [    0.872755] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:45.358 [    0.874440] shpchp 0000:05:02.0: Slot initialization failed
+17:50:45.367 [    0.883214] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:45.369 [    0.885197] shpchp 0000:05:03.0: Slot initialization failed
+17:50:45.378 [    0.894046] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:45.379 [    0.895768] shpchp 0000:05:04.0: Slot initialization failed
+17:50:47.588  * Mounting root: [    3.104785] sd 6:0:0:0: Power-on or device reset occurred
+17:50:49.175  * Starting watchdog ...[    4.691933] it87_wdt: no device
+17:50:49.259 [    4.774865] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:50:49.405  * Starting sshd ... [ ok ]
+17:50:49.465  * Starting flintwalld ... [ ok ]
+17:50:50.532 [    6.048185] flintwall: the core took over the firewall, 1 s after it started
+17:50:53.140 [    8.656575] reboot: Power down
+17:51:08.000 ===== install: first config =====
+17:51:19.743 [    0.560341] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:19.745 [    0.562143] shpchp 0000:05:01.0: Slot initialization failed
+17:51:19.752 [    0.569406] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:19.754 [    0.571169] shpchp 0000:05:02.0: Slot initialization failed
+17:51:19.761 [    0.578260] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:19.762 [    0.579887] shpchp 0000:05:03.0: Slot initialization failed
+17:51:19.771 [    0.587655] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:19.772 [    0.589509] shpchp 0000:05:04.0: Slot initialization failed
+17:51:20.152 [    0.969829] flintwall-install: starting, kernel 6.18.60-0-lts
+17:51:20.153 flintwall-install: starting, kernel 6.18.60-0-lts
+17:51:20.314 [    1.132333] sd 0:0:0:0: Power-on or device reset occurred
+17:51:22.642 [    3.459418] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:51:22.644 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:51:22.648 [    3.464840] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:51:22.650 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:51:22.683 flintwall-install: answer file found on /dev/sr1
+17:51:22.698 flintwall-install: [17:51:21] preflight
+17:51:25.709 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:51:25.710 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:51:26.303 flintwall-install: [17:51:25] partitioning /dev/sda
+17:51:26.308 failed to open /dev/sda2: No such file or directory
+17:51:28.373 failed to clear label for /dev/sda2
+17:51:28.404 flintwall-install: [17:51:27] creating the pool
+17:51:28.462 flintwall-install: [17:51:27] creating datasets
+17:51:28.715   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504840704 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 flintwall.pool=16424664786874073106 zr
+17:51:28.743 flintwall-install: [17:51:27] installing the boot environment fw-1.0.0
+17:51:29.050 flintwall-install: [17:51:27] writing this box's own settings
+17:51:29.064 flintwall-install: [17:51:27] writing EFI partitions
+17:51:29.424 flintwall-install: [17:51:28] setting boot entries
+17:51:29.499 flintwall-install: [17:51:28] checking what was written
+17:51:29.661 flintwall-install: installed in 3 s
+17:51:29.709 flintwall-install: ---------------------------------------------------------
+17:51:29.710 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:51:29.712 flintwall-install: Management port mac:00:00:5e:00:53:0d: IPv4 192.0.2.11/24, IPv6 2001:db8:92::11/64
+17:51:29.714 flintwall-install: SSH host key: 256 SHA256:+tssXXYqgpSkewq3tA58La3lGJ02oC9iWTXMKtxtX0Y no comment (ED25519)
+17:51:29.716 flintwall-install: Log in as root with your password. Add a key, then turn SSH passwords off
+17:51:29.717 flintwall-install: ---------------------------------------------------------
+17:51:29.718 flintwall-install: DONE
+17:51:29.727 [   10.545426] reboot: Power down
+17:51:43.888 [    0.554850] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:43.890 [    0.556560] shpchp 0000:05:01.0: Slot initialization failed
+17:51:43.898 [    0.564563] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:43.899 [    0.566310] shpchp 0000:05:02.0: Slot initialization failed
+17:51:43.907 [    0.574087] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:43.909 [    0.575838] shpchp 0000:05:03.0: Slot initialization failed
+17:51:43.917 [    0.583523] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:43.918 [    0.585268] shpchp 0000:05:04.0: Slot initialization failed
+17:51:46.407 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:51:46.514 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:51:47.291 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:51:48.301 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:51:49.311 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:51:50.321 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:51:51.330 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:51:52.353 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:51:53.892 [    0.877905] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:53.894 [    0.880822] shpchp 0000:05:01.0: Slot initialization failed
+17:51:53.902 [    0.889389] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:53.904 [    0.891048] shpchp 0000:05:02.0: Slot initialization failed
+17:51:53.913 [    0.900222] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:53.915 [    0.902018] shpchp 0000:05:03.0: Slot initialization failed
+17:51:53.923 [    0.910458] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:53.925 [    0.912183] shpchp 0000:05:04.0: Slot initialization failed
+17:51:56.096  * Mounting root: [    3.083875] sd 6:0:0:0: Power-on or device reset occurred
+17:51:57.731  * Starting watchdog ...[    4.718867] it87_wdt: no device
+17:51:57.820 [    4.806144] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:51:57.975  * Starting sshd ... [ ok ]
+17:51:58.037  * Starting flintwalld ... [ ok ]
+17:51:59.097 [    6.084226] flintwall: the core took over the firewall, 1 s after it started
+17:53:59.000 ===== first config, reboot =====
+17:54:01.953 [  128.940596] reboot: Restarting system
+17:54:08.531 [    0.537008] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:54:08.533 [    0.538697] shpchp 0000:05:01.0: Slot initialization failed
+17:54:08.541 [    0.546207] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:54:08.542 [    0.547870] shpchp 0000:05:02.0: Slot initialization failed
+17:54:08.550 [    0.555296] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:54:08.551 [    0.556979] shpchp 0000:05:03.0: Slot initialization failed
+17:54:08.559 [    0.564789] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:54:08.561 [    0.566605] shpchp 0000:05:04.0: Slot initialization failed
+17:54:11.010 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:54:11.116 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:54:11.910 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:54:12.920 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:54:13.929 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:54:14.938 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:54:15.947 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:54:16.937 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:54:18.484 [    0.882760] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:54:18.485 [    0.884868] shpchp 0000:05:01.0: Slot initialization failed
+17:54:18.495 [    0.894091] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:54:18.497 [    0.895931] shpchp 0000:05:02.0: Slot initialization failed
+17:54:18.507 [    0.905808] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:54:18.509 [    0.908008] shpchp 0000:05:03.0: Slot initialization failed
+17:54:18.522 [    0.920514] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:54:18.524 [    0.922833] shpchp 0000:05:04.0: Slot initialization failed
+17:54:20.836  * Mounting root: [    3.235743] sd 6:0:0:0: Power-on or device reset occurred
+17:54:22.469  * Starting watchdog ...[    4.869112] it87_wdt: no device
+17:54:22.559 [    4.957746] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:54:22.703  * Starting sshd ... [ ok ]
+17:54:22.745  * Starting flintwalld ... [ ok ]
+17:54:23.781 [    6.180839] flintwall: the core took over the firewall, 1 s after it started
+17:55:21.455 [   63.855072] reboot: Restarting system
+17:55:27.996 [    0.545405] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:27.997 [    0.547315] shpchp 0000:05:01.0: Slot initialization failed
+17:55:28.005 [    0.554708] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:28.007 [    0.556552] shpchp 0000:05:02.0: Slot initialization failed
+17:55:28.014 [    0.563709] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:28.015 [    0.565458] shpchp 0000:05:03.0: Slot initialization failed
+17:55:28.023 [    0.572570] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:28.024 [    0.574359] shpchp 0000:05:04.0: Slot initialization failed
+17:55:30.500 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:55:30.606 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:55:31.396 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:55:32.407 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:55:33.416 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:55:34.425 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:55:35.436 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:55:36.493 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:55:37.981 [    0.819667] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:37.982 [    0.822305] shpchp 0000:05:01.0: Slot initialization failed
+17:55:37.991 [    0.831300] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:37.993 [    0.832987] shpchp 0000:05:02.0: Slot initialization failed
+17:55:38.003 [    0.842473] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:38.004 [    0.844352] shpchp 0000:05:03.0: Slot initialization failed
+17:55:38.013 [    0.852728] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:38.014 [    0.854382] shpchp 0000:05:04.0: Slot initialization failed
+17:55:40.228  * Mounting root: [    3.068691] sd 6:0:0:0: Power-on or device reset occurred
+17:55:41.842  * Starting watchdog ...[    4.683383] it87_wdt: no device
+17:55:41.918 [    4.757998] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:55:42.074  * Starting sshd ... [ ok ]
+17:55:42.117  * Starting flintwalld ... [ ok ]
+17:55:43.157 [    5.997648] flintwall: the core took over the firewall, 1 s after it started
+17:55:46.076 [    8.916447] reboot: Restarting system
+17:55:52.556 [    0.549282] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:52.557 [    0.551773] shpchp 0000:05:01.0: Slot initialization failed
+17:55:52.565 [    0.559857] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:52.566 [    0.561670] shpchp 0000:05:02.0: Slot initialization failed
+17:55:52.576 [    0.570359] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:52.577 [    0.572584] shpchp 0000:05:03.0: Slot initialization failed
+17:55:52.585 [    0.580473] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:52.587 [    0.582271] shpchp 0000:05:04.0: Slot initialization failed
+17:55:55.095 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:55:55.202 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:55:55.983 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:55:56.993 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:55:58.003 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:55:59.013 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:56:00.022 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:56:01.018 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:56:02.522 [    0.834717] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:02.523 [    0.837622] shpchp 0000:05:01.0: Slot initialization failed
+17:56:02.533 [    0.846709] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:02.534 [    0.848570] shpchp 0000:05:02.0: Slot initialization failed
+17:56:02.544 [    0.857800] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:02.545 [    0.859837] shpchp 0000:05:03.0: Slot initialization failed
+17:56:02.554 [    0.868743] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:02.556 [    0.870494] shpchp 0000:05:04.0: Slot initialization failed
+17:56:04.758  * Mounting root: [    3.073293] sd 6:0:0:0: Power-on or device reset occurred
+17:56:06.370  * Starting watchdog ...[    4.685455] it87_wdt: no device
+17:56:06.456 [    4.770342] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:56:06.616  * Starting sshd ... [ ok ]
+17:56:06.659  * Starting flintwalld ... [ ok ]
+17:56:07.701 [    6.015636] flintwall: the core took over the firewall, 1 s after it started
+17:56:10.445 [    8.760201] reboot: Restarting system
+17:56:16.954 [    0.518119] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:16.956 [    0.520198] shpchp 0000:05:01.0: Slot initialization failed
+17:56:16.964 [    0.528198] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:16.965 [    0.529997] shpchp 0000:05:02.0: Slot initialization failed
+17:56:16.973 [    0.537686] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:16.975 [    0.539537] shpchp 0000:05:03.0: Slot initialization failed
+17:56:16.983 [    0.546690] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:16.984 [    0.548762] shpchp 0000:05:04.0: Slot initialization failed
+17:56:19.446 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:56:19.552 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:56:20.334 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:56:21.344 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:56:22.355 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:56:23.364 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:56:24.373 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:56:25.366 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:56:26.837 [    0.808525] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:26.839 [    0.811000] shpchp 0000:05:01.0: Slot initialization failed
+17:56:26.848 [    0.820005] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:26.849 [    0.821766] shpchp 0000:05:02.0: Slot initialization failed
+17:56:26.860 [    0.830867] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:26.861 [    0.832982] shpchp 0000:05:03.0: Slot initialization failed
+17:56:26.870 [    0.842036] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:26.871 [    0.843770] shpchp 0000:05:04.0: Slot initialization failed
+17:56:29.096  * Mounting root: [    3.069053] sd 6:0:0:0: Power-on or device reset occurred
+17:56:30.721  * Starting watchdog ...[    4.694179] it87_wdt: no device
+17:56:30.799 [    4.770877] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:56:30.953  * Starting sshd ... [ ok ]
+17:56:31.003  * Starting flintwalld ... [ ok ]
+17:56:32.074 [    6.046135] flintwall: the core took over the firewall, 1 s after it started
+17:56:40.253 [   14.226258] reboot: Restarting system
+17:56:46.805 [    0.518963] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:46.806 [    0.520738] shpchp 0000:05:01.0: Slot initialization failed
+17:56:46.814 [    0.528436] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:46.816 [    0.530114] shpchp 0000:05:02.0: Slot initialization failed
+17:56:46.823 [    0.537540] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:46.825 [    0.539185] shpchp 0000:05:03.0: Slot initialization failed
+17:56:46.832 [    0.546358] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:46.834 [    0.547998] shpchp 0000:05:04.0: Slot initialization failed
+17:56:49.316 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:56:49.423 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:56:50.210 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:56:51.220 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:56:52.229 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:56:53.239 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:56:54.248 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:56:55.273 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:56:56.791 [    0.843147] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:56.792 [    0.845336] shpchp 0000:05:01.0: Slot initialization failed
+17:56:56.801 [    0.854055] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:56.803 [    0.855815] shpchp 0000:05:02.0: Slot initialization failed
+17:56:56.813 [    0.865648] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:56.814 [    0.867453] shpchp 0000:05:03.0: Slot initialization failed
+17:56:56.824 [    0.876927] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:56.826 [    0.878963] shpchp 0000:05:04.0: Slot initialization failed
+17:56:58.977  * Mounting root: [    3.030777] sd 6:0:0:0: Power-on or device reset occurred
+17:57:00.581  * Starting watchdog ...[    4.634361] it87_wdt: no device
+17:57:00.666 [    4.719023] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:57:00.822  * Starting sshd ... [ ok ]
+17:57:00.865  * Starting flintwalld ... [ ok ]
+17:57:01.935 [    5.987867] flintwall: the core took over the firewall, 1 s after it started
+17:57:52.898 [   56.951437] reboot: Restarting system
+17:57:59.558 [    0.555390] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:57:59.559 [    0.557215] shpchp 0000:05:01.0: Slot initialization failed
+17:57:59.567 [    0.564758] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:57:59.568 [    0.566509] shpchp 0000:05:02.0: Slot initialization failed
+17:57:59.576 [    0.573735] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:57:59.577 [    0.575486] shpchp 0000:05:03.0: Slot initialization failed
+17:57:59.585 [    0.582823] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:57:59.586 [    0.584573] shpchp 0000:05:04.0: Slot initialization failed
+17:58:02.079 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:58:02.186 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:58:02.973 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:58:03.981 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:58:04.991 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:58:06.001 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:58:07.010 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:58:08.042 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:58:09.490 [    0.798262] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:58:09.492 [    0.800081] shpchp 0000:05:01.0: Slot initialization failed
+17:58:09.502 [    0.810368] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:58:09.503 [    0.812061] shpchp 0000:05:02.0: Slot initialization failed
+17:58:09.513 [    0.820948] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:58:09.514 [    0.823134] shpchp 0000:05:03.0: Slot initialization failed
+17:58:09.523 [    0.831832] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:58:09.524 [    0.833507] shpchp 0000:05:04.0: Slot initialization failed
+17:58:11.729  * Mounting root: [    3.038116] sd 6:0:0:0: Power-on or device reset occurred
+17:58:13.380  * Starting watchdog ...[    4.689983] it87_wdt: no device
+17:58:13.465 [    4.773282] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:58:13.624  * Starting sshd ... [ ok ]
+17:58:13.666  * Starting flintwalld ... [ ok ]
+17:58:14.733 [    6.042534] flintwall: the core took over the firewall, 1 s after it started
+17:59:22.184 [   73.492889] flintwall: the core took over the firewall, 1 s after it started
+17:59:47.719 [   99.027880] flintwall: the core took over the firewall, 1 s after it started
+17:59:55.642 [  106.950479] flintwall: the core took over the firewall, 1 s after it started
+17:48:06.715 [   66.853457] flintwall: ALARM: The core isn't running, so no config can be applied or changed.
+17:48:06.720 [   66.856916] flintwall: ALARM: The fixed bootstrap firewall is in force: only management on the chosen port gets in, and nothing forwards. The config isn't applied.
+17:48:45.989 [  106.123726] flintwall: ALARM: the core stopped, exit 1. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: time=2026-11-06T17:48:39.802Z level=ERROR msg="flintwalld stopping" 
+17:48:48.216 [  108.349993] flintwall: ALARM: the core stopped, exit 1. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: time=2026-11-06T17:48:42.028Z level=ERROR msg="flintwalld stopping" 
+17:48:50.578 [  110.712058] flintwall: ALARM: the core stopped, exit 1. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: time=2026-11-06T17:48:44.390Z level=ERROR msg="flintwalld stopping" 
+17:48:53.064 [  113.198744] flintwall: ALARM: the core stopped, exit 1. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: time=2026-11-06T17:48:46.877Z level=ERROR msg="flintwalld stopping" 
+17:48:55.675 [  115.809985] flintwall: ALARM: the core stopped, exit 1. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: time=2026-11-06T17:48:49.488Z level=ERROR msg="flintwalld stopping" 
+17:48:58.411 [  118.545207] flintwall: ALARM: the core stopped, exit 1. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: time=2026-11-06T17:48:52.223Z level=ERROR msg="flintwalld stopping" 
+17:49:11.378 [  131.516515] flintwall: the core took over the firewall, 25 s after it started
+17:49:11.822 [  131.960248] flintwall: the core took over the firewall, 1 s after it started
+17:49:18.000 ===== the kernel refuses the firewall =====
+17:49:20.844 [  140.983074] reboot: Restarting system
+17:49:27.261 [    0.519937] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:27.263 [    0.521638] shpchp 0000:05:01.0: Slot initialization failed
+17:49:27.271 [    0.529247] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:27.272 [    0.530919] shpchp 0000:05:02.0: Slot initialization failed
+17:49:27.280 [    0.538446] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:27.281 [    0.540118] shpchp 0000:05:03.0: Slot initialization failed
+17:49:27.289 [    0.547598] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:27.291 [    0.549250] shpchp 0000:05:04.0: Slot initialization failed
+17:49:29.747 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:49:29.854 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:49:30.633 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:49:31.642 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:49:32.652 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:49:33.661 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:49:34.671 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:49:35.665 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:49:37.087 [    0.787686] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:37.089 [    0.790337] shpchp 0000:05:01.0: Slot initialization failed
+17:49:37.097 [    0.799168] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:37.099 [    0.800802] shpchp 0000:05:02.0: Slot initialization failed
+17:49:37.108 [    0.809853] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:37.110 [    0.811973] shpchp 0000:05:03.0: Slot initialization failed
+17:49:37.119 [    0.820751] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:37.120 [    0.822382] shpchp 0000:05:04.0: Slot initialization failed
+17:49:39.965 [    3.667261] sd 6:0:0:0: Power-on or device reset occurred
+17:49:42.726  * Starting watchdog ...[    6.428879] it87_wdt: no device
+17:49:42.807 [    6.508969] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:49:42.899  * Starting sshd ... [ ok ]
+17:49:42.955  * Starting flintwalld ... [ ok ]
+17:50:23.672 [   47.374002] reboot: Restarting system
+17:50:30.082 [    0.522858] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:30.083 [    0.524595] shpchp 0000:05:01.0: Slot initialization failed
+17:50:30.091 [    0.532130] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:30.092 [    0.533788] shpchp 0000:05:02.0: Slot initialization failed
+17:50:30.100 [    0.541304] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:30.101 [    0.542953] shpchp 0000:05:03.0: Slot initialization failed
+17:50:30.109 [    0.550365] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:30.111 [    0.552076] shpchp 0000:05:04.0: Slot initialization failed
+17:50:32.549 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:50:32.656 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:50:33.424 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:50:34.433 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:50:35.441 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:50:36.450 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:50:37.459 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:50:38.439 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:50:39.856 [    0.786665] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:39.859 [    0.788437] shpchp 0000:05:01.0: Slot initialization failed
+17:50:39.868 [    0.798315] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:39.869 [    0.799978] shpchp 0000:05:02.0: Slot initialization failed
+17:50:39.879 [    0.808568] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:39.880 [    0.810653] shpchp 0000:05:03.0: Slot initialization failed
+17:50:39.889 [    0.819120] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:39.890 [    0.820745] shpchp 0000:05:04.0: Slot initialization failed
+17:50:42.036  * Mounting root: [    2.966756] sd 6:0:0:0: Power-on or device reset occurred
+17:50:44.786  * Starting watchdog ...[    5.717226] it87_wdt: no device
+17:50:44.863 [    5.793170] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:50:44.956  * Starting sshd ... [ ok ]
+17:50:45.004  * Starting flintwalld ... [ ok ]
+17:50:46.128 [    7.059134] flintwall: the core took over the firewall, 1 s after it started
+17:50:53.055 [   13.985778] reboot: Power down
+17:51:07.388 [    0.544799] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:07.389 [    0.546508] shpchp 0000:05:01.0: Slot initialization failed
+17:51:07.397 [    0.554031] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:07.399 [    0.555700] shpchp 0000:05:02.0: Slot initialization failed
+17:51:07.406 [    0.563041] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:07.408 [    0.564740] shpchp 0000:05:03.0: Slot initialization failed
+17:51:07.415 [    0.572215] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:07.417 [    0.573903] shpchp 0000:05:04.0: Slot initialization failed
+17:51:09.852 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:51:09.959 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:51:10.744 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:51:11.753 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:51:12.763 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:51:13.772 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:51:14.782 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:51:15.773 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:51:17.290 [    0.879800] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:17.291 [    0.882813] shpchp 0000:05:01.0: Slot initialization failed
+17:51:17.300 [    0.891743] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:17.302 [    0.893438] shpchp 0000:05:02.0: Slot initialization failed
+17:51:17.312 [    0.902898] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:17.313 [    0.904703] shpchp 0000:05:03.0: Slot initialization failed
+17:51:17.322 [    0.913517] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:17.324 [    0.915168] shpchp 0000:05:04.0: Slot initialization failed
+17:51:19.433  * Mounting root: [    3.025060] sd 6:0:0:0: Power-on or device reset occurred
+17:51:22.172  * Starting watchdog ...[    5.764846] it87_wdt: no device
+17:51:22.246 [    5.836781] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:51:22.338  * Starting sshd ... [ ok ]
+17:51:22.390 [    5.977667] flintwall: ALARM: the management port was eth1 when the config was written, and it's eth0 now. The core isn't started, as its firewall wouldn't cover this port. Management still works here and nothing forwards. T
+17:51:22.392  * ERROR: flintwalld failed to start
+17:51:29.668 [   13.260245] reboot: Power down
+17:51:42.589 [    0.541054] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:42.591 [    0.542729] shpchp 0000:05:01.0: Slot initialization failed
+17:51:42.598 [    0.549679] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:42.599 [    0.551313] shpchp 0000:05:02.0: Slot initialization failed
+17:51:42.607 [    0.558739] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:42.608 [    0.560378] shpchp 0000:05:03.0: Slot initialization failed
+17:51:42.616 [    0.567344] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:42.617 [    0.569037] shpchp 0000:05:04.0: Slot initialization failed
+17:51:45.077 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:51:45.184 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:51:45.962 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:51:46.972 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:51:47.981 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:51:48.991 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:51:50.001 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:51:51.000 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:51:52.515 [    0.879803] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:52.517 [    0.882654] shpchp 0000:05:01.0: Slot initialization failed
+17:51:52.525 [    0.891316] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:52.527 [    0.892939] shpchp 0000:05:02.0: Slot initialization failed
+17:51:52.536 [    0.901745] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:52.537 [    0.903611] shpchp 0000:05:03.0: Slot initialization failed
+17:51:52.546 [    0.912215] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:52.548 [    0.913870] shpchp 0000:05:04.0: Slot initialization failed
+17:51:54.701  * Mounting root: [    3.067867] sd 6:0:0:0: Power-on or device reset occurred
+17:51:57.448  * Starting watchdog ...[    5.815130] it87_wdt: no device
+17:51:57.524 [    5.889823] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:51:57.617  * Starting sshd ... [ ok ]
+17:51:57.665  * Starting flintwalld ... [ ok ]
+17:51:58.793 [    7.159027] flintwall: the core took over the firewall, 1 s after it started
+17:52:01.263 [    9.629000] flintwall: the core took over the firewall, 1 s after it started
+17:52:04.371 [   12.737264] reboot: Power down
+17:52:23.534 [    0.507698] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:52:23.535 [    0.509420] shpchp 0000:05:01.0: Slot initialization failed
+17:52:23.543 [    0.516589] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:52:23.544 [    0.518246] shpchp 0000:05:02.0: Slot initialization failed
+17:52:23.552 [    0.525350] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:52:23.553 [    0.527122] shpchp 0000:05:03.0: Slot initialization failed
+17:52:23.561 [    0.534349] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:52:23.562 [    0.536200] shpchp 0000:05:04.0: Slot initialization failed
+17:52:26.004 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:52:26.110 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:52:26.894 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:52:27.903 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:52:28.913 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:52:29.922 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:52:30.933 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:52:31.925 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:52:33.389 [    0.822666] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:52:33.391 [    0.824372] shpchp 0000:05:01.0: Slot initialization failed
+17:52:33.400 [    0.833547] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:52:33.401 [    0.835167] shpchp 0000:05:02.0: Slot initialization failed
+17:52:33.410 [    0.843689] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:52:33.412 [    0.845385] shpchp 0000:05:03.0: Slot initialization failed
+17:52:33.420 [    0.853417] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:52:33.421 [    0.855037] shpchp 0000:05:04.0: Slot initialization failed
+17:52:35.525  * Mounting root: [    2.959258] sd 6:0:0:0: Power-on or device reset occurred
+17:52:38.268  * Starting watchdog ...[    5.702492] it87_wdt: no device
+17:52:38.347 [    5.780236] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:52:38.439  * Starting sshd ... [ ok ]
+17:52:38.486  * Starting flintwalld ... [ ok ]
+17:52:39.605 [    7.038733] flintwall: the core took over the firewall, 1 s after it started
+17:54:56.000 ===== install: base =====
+17:55:05.564 [    0.489866] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:05.566 [    0.491625] shpchp 0000:05:01.0: Slot initialization failed
+17:55:05.573 [    0.498865] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:05.574 [    0.500480] shpchp 0000:05:02.0: Slot initialization failed
+17:55:05.582 [    0.507424] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:05.583 [    0.509054] shpchp 0000:05:03.0: Slot initialization failed
+17:55:05.591 [    0.516775] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:05.593 [    0.518529] shpchp 0000:05:04.0: Slot initialization failed
+17:55:06.103 [    1.029336] flintwall-install: starting, kernel 6.18.60-0-lts
+17:55:06.104 flintwall-install: starting, kernel 6.18.60-0-lts
+17:55:06.249 [    1.175246] sd 0:0:0:0: Power-on or device reset occurred
+17:55:08.558 [    3.483510] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:55:08.562 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes[    3.487204] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:55:08.566 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:55:08.597 flintwall-install: answer file found on /dev/sr1
+17:55:08.611 flintwall-install: [17:55:07] preflight
+17:55:11.624 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:55:11.625 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:55:12.365 flintwall-install: [17:55:11] partitioning /dev/sda
+17:55:12.368 failed to open /dev/sda2: No such file or directory
+17:55:14.439 failed to clear label for /dev/sda2
+17:55:14.470 flintwall-install: [17:55:13] creating the pool
+17:55:14.530 flintwall-install: [17:55:13] creating datasets
+17:55:14.811   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504879104 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 memhp_default_state=online flintwall.p
+17:55:14.841 flintwall-install: [17:55:13] installing the boot environment fw-1.0.0
+17:55:15.247 flintwall-install: [17:55:14] writing this box's own settings
+17:55:15.265 flintwall-install: [17:55:14] writing EFI partitions
+17:55:15.627 flintwall-install: [17:55:14] setting boot entries
+17:55:15.700 flintwall-install: [17:55:14] checking what was written
+17:55:15.867 flintwall-install: installed in 3 s
+17:55:15.929 flintwall-install: ---------------------------------------------------------
+17:55:15.930 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:55:15.932 flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+17:55:15.935 flintwall-install: SSH host key: 256 SHA256:gKX3hbcG2y0LvydAD4Qj0/ap26gqj6VIDA6buA2BFIM no comment (ED25519)
+17:55:15.938 flintwall-install: Log in over SSH as admin, with your key, to the CLI
+17:55:15.941 flintwall-install: ---------------------------------------------------------
+17:55:15.943 flintwall-install: DONE
+17:55:15.953 [   10.879645] reboot: Power down
+17:55:27.500 [    0.512185] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:27.502 [    0.513958] shpchp 0000:05:01.0: Slot initialization failed
+17:55:27.509 [    0.521078] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:27.511 [    0.522819] shpchp 0000:05:02.0: Slot initialization failed
+17:55:27.518 [    0.529814] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:27.519 [    0.531479] shpchp 0000:05:03.0: Slot initialization failed
+17:55:27.528 [    0.539208] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:27.529 [    0.540961] shpchp 0000:05:04.0: Slot initialization failed
+17:55:29.951 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:55:30.058 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:55:30.833 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:55:31.843 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:55:32.852 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:55:33.862 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:55:34.871 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:55:35.868 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:55:37.328 [    0.836099] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:37.329 [    0.837872] shpchp 0000:05:01.0: Slot initialization failed
+17:55:37.339 [    0.847330] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:37.340 [    0.849032] shpchp 0000:05:02.0: Slot initialization failed
+17:55:37.350 [    0.857694] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:37.351 [    0.859680] shpchp 0000:05:03.0: Slot initialization failed
+17:55:37.359 [    0.867797] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:37.361 [    0.869507] shpchp 0000:05:04.0: Slot initialization failed
+17:55:39.500  * Mounting root: [    3.009304] sd 6:0:0:0: Power-on or device reset occurred
+17:55:40.614  * Mounting datasets ...[    4.122533] flintwall: the account files are the image's own, until the core writes them
+17:55:42.250  * Starting watchdog ...[    5.759408] it87_wdt: no device
+17:55:42.323 [    5.831362] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:55:42.408  * Starting sshd ... [ ok ]
+17:55:42.486  * Starting flintwalld ... [ ok ]
+17:55:43.619 [    7.127400] flintwall: the core took over the firewall, 1 s after it started
+17:55:54.891 [   18.399862] reboot: Power down
+17:56:12.601 [    0.581377] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:12.603 [    0.583157] shpchp 0000:05:01.0: Slot initialization failed
+17:56:12.610 [    0.590112] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:12.611 [    0.591831] shpchp 0000:05:02.0: Slot initialization failed
+17:56:12.619 [    0.598735] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:12.620 [    0.600646] shpchp 0000:05:03.0: Slot initialization failed
+17:56:12.628 [    0.607863] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:12.629 [    0.609696] shpchp 0000:05:04.0: Slot initialization failed
+17:56:15.099 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:56:15.207 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:56:15.982 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:56:16.991 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:56:18.000 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:56:19.009 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:56:20.019 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:56:21.005 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:56:22.539 [    0.876637] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:22.540 [    0.878403] shpchp 0000:05:01.0: Slot initialization failed
+17:56:22.550 [    0.887942] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:22.552 [    0.889691] shpchp 0000:05:02.0: Slot initialization failed
+17:56:22.561 [    0.898640] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:22.562 [    0.900316] shpchp 0000:05:03.0: Slot initialization failed
+17:56:22.571 [    0.908827] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:22.573 [    0.910591] shpchp 0000:05:04.0: Slot initialization failed
+17:56:24.708  * Mounting root: [    3.045985] sd 6:0:0:0: Power-on or device reset occurred
+17:56:27.581  * Starting watchdog ...[    5.919517] it87_wdt: no device
+17:56:27.650 [    5.987705] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:56:27.738  * Starting sshd ... [ ok ]
+17:56:27.786  * Starting flintwalld ... [ ok ]
+17:56:28.973 [    7.311479] flintwall: the core took over the firewall, 1 s after it started
+17:56:36.014 [   14.351693] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1207207510 wd_nsec: 1207207418
+17:56:42.811 [   21.149067] reboot: Restarting system
+17:56:48.781 [    0.593088] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:48.783 [    0.594812] shpchp 0000:05:01.0: Slot initialization failed
+17:56:48.790 [    0.601793] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:48.791 [    0.603430] shpchp 0000:05:02.0: Slot initialization failed
+17:56:48.799 [    0.610685] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:48.800 [    0.612331] shpchp 0000:05:03.0: Slot initialization failed
+17:56:48.807 [    0.619456] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:48.809 [    0.621134] shpchp 0000:05:04.0: Slot initialization failed
+17:56:51.321 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:56:51.428 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:56:52.205 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:56:53.215 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:56:54.225 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:56:55.234 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:56:56.244 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:56:57.238 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:56:58.521 [    0.653700] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:58.524 [    0.655473] shpchp 0000:05:01.0: Slot initialization failed
+17:56:58.533 [    0.665355] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:58.534 [    0.667073] shpchp 0000:05:02.0: Slot initialization failed
+17:56:58.543 [    0.675930] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:58.545 [    0.677826] shpchp 0000:05:03.0: Slot initialization failed
+17:56:58.553 [    0.686294] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:58.555 [    0.687943] shpchp 0000:05:04.0: Slot initialization failed
+17:57:00.709  * Mounting root: [    2.842632] sd 6:0:0:0: Power-on or device reset occurred
+17:57:03.600  * Starting watchdog ...[    5.734170] it87_wdt: no device
+17:57:03.680 [    5.812191] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:57:03.774  * Starting sshd ... [ ok ]
+17:57:03.822  * Starting flintwalld ... [ ok ]
+17:57:04.941 [    7.073769] flintwall: the core took over the firewall, 1 s after it started
+17:57:09.938 [   12.071949] reboot: Power down
+17:57:23.384 [    0.505740] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:57:23.385 [    0.507460] shpchp 0000:05:01.0: Slot initialization failed
+17:57:23.393 [    0.514862] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:57:23.394 [    0.516658] shpchp 0000:05:02.0: Slot initialization failed
+17:57:23.402 [    0.523845] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:57:23.403 [    0.525590] shpchp 0000:05:03.0: Slot initialization failed
+17:57:23.411 [    0.532963] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:57:23.412 [    0.534696] shpchp 0000:05:04.0: Slot initialization failed
+17:57:25.916 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:57:26.022 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:57:26.802 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:57:27.812 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:57:28.822 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:57:29.832 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:57:30.842 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:57:31.840 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:57:33.323 [    0.839182] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:57:33.325 [    0.840887] shpchp 0000:05:01.0: Slot initialization failed
+17:57:33.334 [    0.849919] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:57:33.335 [    0.851620] shpchp 0000:05:02.0: Slot initialization failed
+17:57:33.345 [    0.860212] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:57:33.346 [    0.862237] shpchp 0000:05:03.0: Slot initialization failed
+17:57:33.355 [    0.870685] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:57:33.356 [    0.872388] shpchp 0000:05:04.0: Slot initialization failed
+17:57:35.464  * Mounting root: [    2.980306] sd 6:0:0:0: Power-on or device reset occurred
+17:57:38.214  * Starting watchdog ...[    5.730586] it87_wdt: no device
+17:57:38.293 [    5.808913] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:57:38.385  * Starting sshd ... [ ok ]
+17:57:38.433  * Starting flintwalld ... [ ok ]
+17:57:39.547 [    7.063780] flintwall: the core took over the firewall, 1 s after it started
+17:48:18.349 [   67.442492] flintwall: ALARM: The core isn't running, so no config can be applied or changed.
+17:48:18.355 [   67.447303] flintwall: ALARM: The fixed bootstrap firewall is in force: only management on the chosen port gets in, and nothing forwards. The config isn't applied.
+17:49:03.437 [  112.530816] watchdog: watchdog1: watchdog did not stop!
+17:49:03.438 [  112.531909] watchdog: watchdog0: watchdog did not stop!
+17:49:05.923 [  115.017588] reboot: Restarting system
+17:49:28.000 ===== install: base =====
+17:49:37.901 [    0.453136] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:37.903 [    0.454824] shpchp 0000:05:01.0: Slot initialization failed
+17:49:37.910 [    0.462173] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:37.911 [    0.463829] shpchp 0000:05:02.0: Slot initialization failed
+17:49:37.919 [    0.470842] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:37.920 [    0.472526] shpchp 0000:05:03.0: Slot initialization failed
+17:49:37.928 [    0.479678] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:37.929 [    0.481403] shpchp 0000:05:04.0: Slot initialization failed
+17:49:38.489 [    1.041739] flintwall-install: starting, kernel 6.18.60-0-lts
+17:49:38.490 flintwall-install: starting, kernel 6.18.60-0-lts
+17:49:38.647 [    1.199505] sd 0:0:0:0: Power-on or device reset occurred
+17:49:40.952 [    3.503573] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:49:40.954 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:49:40.957 [    3.509149] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:49:40.961 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:49:41.034 flintwall-install: answer file found on /dev/sr1
+17:49:41.049 flintwall-install: [17:49:40] preflight
+17:49:44.061 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:49:44.062 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:49:44.788 flintwall-install: [17:49:44] partitioning /dev/sda
+17:49:44.791 failed to open /dev/sda2: No such file or directory
+17:49:46.862 failed to clear label for /dev/sda2
+17:49:46.891 flintwall-install: [17:49:46] creating the pool
+17:49:46.951 flintwall-install: [17:49:46] creating datasets
+17:49:47.282   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504887296 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 memhp_default_state=online flintwall.p
+17:49:47.308 flintwall-install: [17:49:46] installing the boot environment fw-1.0.0
+17:49:47.733 flintwall-install: [17:49:47] writing this box's own settings
+17:49:47.752 flintwall-install: [17:49:47] writing EFI partitions
+17:49:48.110 flintwall-install: [17:49:47] setting boot entries
+17:49:48.185 flintwall-install: [17:49:47] checking what was written
+17:49:48.356 flintwall-install: installed in 3 s
+17:49:48.423 flintwall-install: ---------------------------------------------------------
+17:49:48.424 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:49:48.426 flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+17:49:48.428 flintwall-install: SSH host key: 256 SHA256:InAH/mqOBD1m1NWSKyRDrwSM9QDLpO9bUnFIqbA1YEM no comment (ED25519)
+17:49:48.431 flintwall-install: Log in as admin with your password, on a console or over SSH, to the CLI
+17:49:48.433 flintwall-install: Or over SSH as admin, with your key
+17:49:48.434 flintwall-install: ---------------------------------------------------------
+17:49:48.435 flintwall-install: DONE
+17:49:48.445 [   10.997933] reboot: Power down
+17:49:59.828 [    0.496712] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:49:59.829 [    0.498675] shpchp 0000:05:01.0: Slot initialization failed
+17:49:59.837 [    0.506285] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:49:59.838 [    0.507988] shpchp 0000:05:02.0: Slot initialization failed
+17:49:59.846 [    0.515499] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:49:59.848 [    0.517203] shpchp 0000:05:03.0: Slot initialization failed
+17:49:59.855 [    0.524192] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:49:59.856 [    0.525866] shpchp 0000:05:04.0: Slot initialization failed
+17:50:02.257 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:50:02.364 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:50:03.140 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:50:04.149 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:50:05.158 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:50:06.167 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:50:07.176 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:50:08.169 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:50:09.638 [    0.840443] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:09.639 [    0.842187] shpchp 0000:05:01.0: Slot initialization failed
+17:50:09.648 [    0.851078] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:09.650 [    0.852713] shpchp 0000:05:02.0: Slot initialization failed
+17:50:09.659 [    0.861341] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:09.660 [    0.863183] shpchp 0000:05:03.0: Slot initialization failed
+17:50:09.668 [    0.871204] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:09.670 [    0.872861] shpchp 0000:05:04.0: Slot initialization failed
+17:50:11.817  * Mounting root: [    3.020619] sd 6:0:0:0: Power-on or device reset occurred
+17:50:12.979  * Mounting datasets ...[    4.182321] flintwall: the account files are the image's own, until the core writes them
+17:50:14.767  * Starting watchdog ...[    5.971072] it87_wdt: no device
+17:50:14.845 [    6.047186] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:50:14.930  * Starting sshd ... [ ok ]
+17:50:15.052  * Starting flintwalld ... [ ok ]
+17:50:16.235 [    7.438480] flintwall: the core took over the firewall, 1 s after it started
+17:50:31.000 ===== T-UPD-1, a kernel panic =====
+17:50:36.024 [   27.227813] reboot: Restarting system
+17:50:41.795 [    0.481172] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:41.796 [    0.482897] shpchp 0000:05:01.0: Slot initialization failed
+17:50:41.804 [    0.489911] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:41.805 [    0.491746] shpchp 0000:05:02.0: Slot initialization failed
+17:50:41.812 [    0.498556] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:41.814 [    0.500229] shpchp 0000:05:03.0: Slot initialization failed
+17:50:41.820 [    0.506720] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:41.822 [    0.508356] shpchp 0000:05:04.0: Slot initialization failed
+17:50:44.232 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 120 s, stop_on_reboot 0
+17:50:44.237 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+17:50:45.095 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-panic in 5 seconds
+17:50:46.107 Booting zroot/ROOT/fw-1.1.1-panic in 4 seconds
+17:50:47.118 Booting zroot/ROOT/fw-1.1.1-panic in 3 seconds
+17:50:48.130 Booting zroot/ROOT/fw-1.1.1-panic in 2 seconds
+17:50:49.142 Booting zroot/ROOT/fw-1.1.1-panic in 1 seconds
+17:50:49.942 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.1-panic ...
+17:50:51.123 [    0.762990] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:50:51.125 [    0.765372] shpchp 0000:05:01.0: Slot initialization failed
+17:50:51.134 [    0.774717] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:50:51.136 [    0.776492] shpchp 0000:05:02.0: Slot initialization failed
+17:50:51.146 [    0.785863] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:50:51.147 [    0.787823] shpchp 0000:05:03.0: Slot initialization failed
+17:50:51.156 [    0.796316] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:50:51.157 [    0.798079] shpchp 0000:05:04.0: Slot initialization failed
+17:50:51.183 [    0.823717] check access for rdinit=/init failed: -2, ignoring
+17:50:51.206 [    0.846366] Kernel panic - not syncing: VFS: Unable to mount root fs on "ZFS=zroot/ROOT/fw-1.1.1-panic" or unknown-block(0,0)
+17:50:51.212 [    0.853639]  vpanic+0xdb/0x2d0
+17:50:51.213 [    0.854383]  panic+0x6b/0x6b
+17:50:51.223 [    0.864285] Rebooting in 10 seconds..
+17:51:07.044 [    0.444276] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:07.045 [    0.445990] shpchp 0000:05:01.0: Slot initialization failed
+17:51:07.053 [    0.453481] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:07.054 [    0.455261] shpchp 0000:05:02.0: Slot initialization failed
+17:51:07.062 [    0.462629] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:07.064 [    0.464353] shpchp 0000:05:03.0: Slot initialization failed
+17:51:07.071 [    0.471664] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:07.073 [    0.473390] shpchp 0000:05:04.0: Slot initialization failed
+17:51:09.549 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:51:09.656 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:51:10.446 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:51:11.455 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:51:12.465 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:51:13.474 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:51:14.484 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:51:15.474 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:51:16.874 [    0.764789] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:16.875 [    0.766525] shpchp 0000:05:01.0: Slot initialization failed
+17:51:16.885 [    0.776070] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:16.886 [    0.777776] shpchp 0000:05:02.0: Slot initialization failed
+17:51:16.895 [    0.786459] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:16.897 [    0.788227] shpchp 0000:05:03.0: Slot initialization failed
+17:51:16.905 [    0.796101] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:16.906 [    0.797804] shpchp 0000:05:04.0: Slot initialization failed
+17:51:19.030  * Mounting root: [    2.921407] sd 6:0:0:0: Power-on or device reset occurred
+17:51:22.550 [    6.436827] flintwall: update: error: the update to 1.1.1-panic didn't commit, and zroot/ROOT/fw-1.0.0 is running again: the trial never reached its operating system; it stopped before the OS could record anything: a panic o
+17:51:22.733  * Starting watchdog ...[    6.624966] it87_wdt: no device
+17:51:22.808 [    6.699292] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:51:22.900  * Starting sshd ... [ ok ]
+17:51:22.950  * Starting flintwalld ... [ ok ]
+17:51:24.059 [    7.950406] flintwall: the core took over the firewall, 1 s after it started
+17:51:37.019 [   20.911047] reboot: Restarting system
+17:51:42.794 [    0.482088] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:42.795 [    0.483818] shpchp 0000:05:01.0: Slot initialization failed
+17:51:42.803 [    0.491352] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:42.804 [    0.493031] shpchp 0000:05:02.0: Slot initialization failed
+17:51:42.812 [    0.500410] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:42.814 [    0.502084] shpchp 0000:05:03.0: Slot initialization failed
+17:51:42.821 [    0.509628] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:42.823 [    0.511411] shpchp 0000:05:04.0: Slot initialization failed
+17:51:45.141 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 120 s, stop_on_reboot 0
+17:51:45.147 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+17:51:46.011 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.1-hang in 5 seconds
+17:51:47.021 Booting zroot/ROOT/fw-1.1.1-hang in 4 seconds
+17:51:48.031 Booting zroot/ROOT/fw-1.1.1-hang in 3 seconds
+17:51:49.042 Booting zroot/ROOT/fw-1.1.1-hang in 2 seconds
+17:51:50.052 Booting zroot/ROOT/fw-1.1.1-hang in 1 seconds
+17:51:51.042 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.1-hang ...
+17:51:52.421 [    0.750905] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:51:52.422 [    0.752730] shpchp 0000:05:01.0: Slot initialization failed
+17:51:52.432 [    0.762327] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:51:52.434 [    0.763997] shpchp 0000:05:02.0: Slot initialization failed
+17:51:52.443 [    0.772751] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:51:52.444 [    0.774584] shpchp 0000:05:03.0: Slot initialization failed
+17:51:52.452 [    0.782501] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:51:52.454 [    0.784174] shpchp 0000:05:04.0: Slot initialization failed
+17:51:54.608  * Mounting root: [    2.938320] sd 6:0:0:0: Power-on or device reset occurred
+17:53:50.937 [    0.492398] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:53:50.939 [    0.494078] shpchp 0000:05:01.0: Slot initialization failed
+17:53:50.946 [    0.501584] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:53:50.948 [    0.503234] shpchp 0000:05:02.0: Slot initialization failed
+17:53:50.955 [    0.510624] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:53:50.957 [    0.512461] shpchp 0000:05:03.0: Slot initialization failed
+17:53:50.965 [    0.519827] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:53:50.966 [    0.521637] shpchp 0000:05:04.0: Slot initialization failed
+17:53:53.399 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:53:53.506 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:53:54.283 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:53:55.293 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:53:56.303 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:53:57.313 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:53:58.323 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:53:59.312 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:54:00.694 [    0.743498] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:54:00.695 [    0.745224] shpchp 0000:05:01.0: Slot initialization failed
+17:54:00.705 [    0.754943] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:54:00.707 [    0.756591] shpchp 0000:05:02.0: Slot initialization failed
+17:54:00.716 [    0.765268] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:54:00.717 [    0.767346] shpchp 0000:05:03.0: Slot initialization failed
+17:54:00.726 [    0.775930] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:54:00.728 [    0.777779] shpchp 0000:05:04.0: Slot initialization failed
+17:54:02.839  * Mounting root: [    2.889729] sd 6:0:0:0: Power-on or device reset occurred
+17:54:06.308 [    6.353273] flintwall: update: error: the update to 1.1.1-hang didn't commit, and zroot/ROOT/fw-1.0.0 is running again: the trial never reached its operating system; it stopped before the OS could record anything: a panic or
+17:54:06.495  * Starting watchdog ...[    6.546216] it87_wdt: no device
+17:54:06.573 [    6.623023] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:54:06.665  * Starting sshd ... [ ok ]
+17:54:06.717  * Starting flintwalld ... [ ok ]
+17:54:07.830 [    7.880005] flintwall: the core took over the firewall, 1 s after it started
+17:54:14.194 [   14.244386] reboot: Restarting system
+17:54:19.955 [    0.482941] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:54:19.956 [    0.484621] shpchp 0000:05:01.0: Slot initialization failed
+17:54:19.964 [    0.492138] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:54:19.965 [    0.493813] shpchp 0000:05:02.0: Slot initialization failed
+17:54:19.973 [    0.500940] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:54:19.974 [    0.502639] shpchp 0000:05:03.0: Slot initialization failed
+17:54:19.982 [    0.509860] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:54:19.983 [    0.511612] shpchp 0000:05:04.0: Slot initialization failed
+17:54:22.434 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:54:22.541 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:54:23.330 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:54:24.340 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:54:25.350 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:54:26.359 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:54:27.369 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:54:28.362 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:54:29.745 [    0.753605] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:54:29.747 [    0.755440] shpchp 0000:05:01.0: Slot initialization failed
+17:54:29.757 [    0.764910] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:54:29.758 [    0.766566] shpchp 0000:05:02.0: Slot initialization failed
+17:54:29.767 [    0.775470] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:54:29.769 [    0.777364] shpchp 0000:05:03.0: Slot initialization failed
+17:54:29.778 [    0.786028] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:54:29.779 [    0.787687] shpchp 0000:05:04.0: Slot initialization failed
+17:54:31.928  * Mounting root: [    2.937232] sd 6:0:0:0: Power-on or device reset occurred
+17:54:34.888  * Starting watchdog ...[    5.897709] it87_wdt: no device
+17:54:34.971 [    5.979363] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:54:35.062  * Starting sshd ... [ ok ]
+17:54:35.112  * Starting flintwalld ... [ ok ]
+17:54:36.225 [    7.233811] flintwall: the core took over the firewall, 1 s after it started
+17:54:46.927 [   17.935662] reboot: Restarting system
+17:54:52.699 [    0.493299] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:54:52.701 [    0.495066] shpchp 0000:05:01.0: Slot initialization failed
+17:54:52.709 [    0.502436] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:54:52.710 [    0.504130] shpchp 0000:05:02.0: Slot initialization failed
+17:54:52.717 [    0.511087] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:54:52.719 [    0.512741] shpchp 0000:05:03.0: Slot initialization failed
+17:54:52.727 [    0.520491] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:54:52.728 [    0.522206] shpchp 0000:05:04.0: Slot initialization failed
+17:54:55.067 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 120 s, stop_on_reboot 0
+17:54:55.073 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+17:54:55.938 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 5 seconds
+17:54:56.948 Booting zroot/ROOT/fw-1.1.0 in 4 seconds
+17:54:57.957 Booting zroot/ROOT/fw-1.1.0 in 3 seconds
+17:54:58.967 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+17:54:59.976 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+17:55:00.964 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0 ...
+17:55:02.352 [    0.763033] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:02.354 [    0.764816] shpchp 0000:05:01.0: Slot initialization failed
+17:55:02.364 [    0.774534] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:02.365 [    0.776324] shpchp 0000:05:02.0: Slot initialization failed
+17:55:02.374 [    0.785186] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:02.376 [    0.787067] shpchp 0000:05:03.0: Slot initialization failed
+17:55:02.385 [    0.795666] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:02.386 [    0.797443] shpchp 0000:05:04.0: Slot initialization failed
+17:55:04.546  * Mounting root: [    2.957829] sd 6:0:0:0: Power-on or device reset occurred
+17:55:07.388  * Trial boot: watchdog left running, unfed, until the health check
+17:55:07.389 [    5.800535] flintwall: trial boot: watchdog left running, unfed
+17:55:07.475  * Starting sshd ... [ ok ]
+17:55:07.525  * Starting flintwalld ... [ ok ]
+17:55:08.734 [    7.145063] flintwall: the core took over the firewall, 1 s after it started
+17:55:10.473 [    8.883587] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:55:15.710 [   14.121828] reboot: Restarting system
+17:55:21.494 [    0.495451] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:21.496 [    0.497152] shpchp 0000:05:01.0: Slot initialization failed
+17:55:21.503 [    0.504708] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:21.505 [    0.506463] shpchp 0000:05:02.0: Slot initialization failed
+17:55:21.513 [    0.513820] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:21.514 [    0.515636] shpchp 0000:05:03.0: Slot initialization failed
+17:55:21.522 [    0.523097] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:21.523 [    0.524895] shpchp 0000:05:04.0: Slot initialization failed
+17:55:23.942 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:55:24.048 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:55:24.840 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:55:25.850 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:55:26.859 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:55:27.870 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:55:28.879 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:55:29.868 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:55:31.260 [    0.764835] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:31.262 [    0.766543] shpchp 0000:05:01.0: Slot initialization failed
+17:55:31.271 [    0.775892] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:31.272 [    0.777529] shpchp 0000:05:02.0: Slot initialization failed
+17:55:31.282 [    0.786201] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:31.283 [    0.788273] shpchp 0000:05:03.0: Slot initialization failed
+17:55:31.292 [    0.796539] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:31.293 [    0.798255] shpchp 0000:05:04.0: Slot initialization failed
+17:55:33.442  * Mounting root: [    2.947522] sd 6:0:0:0: Power-on or device reset occurred
+17:55:36.434  * Starting watchdog ...[    5.939377] it87_wdt: no device
+17:55:36.507 [    6.011764] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:55:36.582 [    6.085298] flintwall: ALARM: this version's sshd refuses /var/lib/flintwall/ssh/sshd_config, written by another version: /var/lib/flintwall/ssh/sshd_config line 13: unsupported PerSourcePenalties keyword invaliduser:5s
+17:55:36.584 . Starting from the copy this version wrote, /var/lib/flintwall/ssh/sshd_config.fw-1.0.0, until the core writes its own
+17:55:36.614  * Starting sshd ... [ ok ]
+17:55:36.666  * Starting flintwalld ... [ ok ]
+17:55:37.779 [    7.283894] flintwall: the core took over the firewall, 1 s after it started
+17:55:49.294 [   18.799441] reboot: Restarting system
+17:55:55.075 [    0.494945] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:55:55.076 [    0.496664] shpchp 0000:05:01.0: Slot initialization failed
+17:55:55.084 [    0.503610] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:55:55.085 [    0.505340] shpchp 0000:05:02.0: Slot initialization failed
+17:55:55.092 [    0.512284] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:55:55.094 [    0.513981] shpchp 0000:05:03.0: Slot initialization failed
+17:55:55.102 [    0.521489] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:55:55.103 [    0.523534] shpchp 0000:05:04.0: Slot initialization failed
+17:55:57.484 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 120 s, stop_on_reboot 0
+17:55:57.490 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+17:55:58.362 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0-2 in 5 seconds
+17:55:59.372 Booting zroot/ROOT/fw-1.1.0-2 in 4 seconds
+17:56:00.381 Booting zroot/ROOT/fw-1.1.0-2 in 3 seconds
+17:56:01.391 Booting zroot/ROOT/fw-1.1.0-2 in 2 seconds
+17:56:02.401 Booting zroot/ROOT/fw-1.1.0-2 in 1 seconds
+17:56:03.390 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0-2 ...
+17:56:04.782 [    0.761342] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:56:04.784 [    0.763133] shpchp 0000:05:01.0: Slot initialization failed
+17:56:04.793 [    0.772158] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:56:04.794 [    0.773805] shpchp 0000:05:02.0: Slot initialization failed
+17:56:04.803 [    0.782375] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:56:04.805 [    0.784284] shpchp 0000:05:03.0: Slot initialization failed
+17:56:04.813 [    0.792707] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:56:04.815 [    0.794369] shpchp 0000:05:04.0: Slot initialization failed
+17:56:06.963  * Mounting root: [    2.943119] sd 6:0:0:0: Power-on or device reset occurred
+17:56:09.798  * Trial boot: watchdog left running, unfed, until the health ch[    5.777618] flintwall: trial boot: watchdog left running, unfed
+17:56:09.885  * Starting sshd ... [ ok ]
+17:56:09.934  * Starting flintwalld ... [ ok ]
+17:56:11.048 [    7.027452] flintwall: the core took over the firewall, 1 s after it started
+17:56:12.556 [    8.535246] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:58:02.018 [  117.997567] reboot: Restarting system
+17:58:07.823 [    0.501527] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:58:07.825 [    0.503186] shpchp 0000:05:01.0: Slot initialization failed
+17:58:07.832 [    0.510097] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:58:07.833 [    0.511719] shpchp 0000:05:02.0: Slot initialization failed
+17:58:07.841 [    0.519292] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:58:07.842 [    0.521019] shpchp 0000:05:03.0: Slot initialization failed
+17:58:07.850 [    0.528259] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:58:07.851 [    0.529979] shpchp 0000:05:04.0: Slot initialization failed
+17:58:10.128 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 120 s, stop_on_reboot 0
+17:58:10.133 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+17:58:10.999 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:58:12.008 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:58:13.017 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:58:14.026 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:58:15.035 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:58:16.022 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:58:17.420 [    0.766243] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:58:17.422 [    0.768005] shpchp 0000:05:01.0: Slot initialization failed
+17:58:17.431 [    0.777184] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:58:17.433 [    0.778863] shpchp 0000:05:02.0: Slot initialization failed
+17:58:17.442 [    0.787421] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:58:17.443 [    0.789551] shpchp 0000:05:03.0: Slot initialization failed
+17:58:17.452 [    0.797646] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:58:17.453 [    0.799571] shpchp 0000:05:04.0: Slot initialization failed
+17:58:19.598  * Mounting root: [    2.944748] sd 6:0:0:0: Power-on or device reset occurred
+17:58:22.417  * Trial boot: watchdog left running, unfed, until the health check
+17:58:22.418 [    5.764401] flintwall: trial boot: watchdog left running, unfed
+17:58:22.490 [    5.834062] flintwall: ALARM: this version's sshd refuses /var/lib/flintwall/ssh/sshd_config, written by another version: /var/lib/flintwall/ssh/sshd_config line 13: unsupported PerSourcePenalties keyword invaliduser:5s
+17:58:22.492 . Starting from the copy this version wrote, /var/lib/flintwall/ssh/sshd_config.fw-1.0.0, until the core writes its own
+17:58:22.523  * Starting sshd ... [ ok ]
+17:58:22.574  * Starting flintwalld ... [ ok ]
+17:58:23.709 [    7.055576] flintwall: the core took over the firewall, 1 s after it started
+17:58:25.470 [    8.816194] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:58:35.000 ===== install: base =====
+17:58:45.044 [    0.490264] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:58:45.046 [    0.492074] shpchp 0000:05:01.0: Slot initialization failed
+17:58:45.054 [    0.499629] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:58:45.055 [    0.501331] shpchp 0000:05:02.0: Slot initialization failed
+17:58:45.063 [    0.508728] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:58:45.064 [    0.510464] shpchp 0000:05:03.0: Slot initialization failed
+17:58:45.072 [    0.517751] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:58:45.073 [    0.519448] shpchp 0000:05:04.0: Slot initialization failed
+17:58:45.631 [    1.077731] flintwall-install: starting, kernel 6.18.60-0-lts
+17:58:45.632 flintwall-install: starting, kernel 6.18.60-0-lts
+17:58:45.780 [    1.226032] sd 0:0:0:0: Power-on or device reset occurred
+17:58:48.088 [    3.533237] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+17:58:48.091 flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes[    3.536773] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:58:48.095 flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+17:58:48.165 flintwall-install: answer file found on /dev/sr1
+17:58:48.178 flintwall-install: [17:58:47] preflight
+17:58:51.190 flintwall-install: install target: /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+17:58:51.192 flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+17:58:51.910 flintwall-install: [17:58:51] partitioning /dev/sda
+17:58:51.914 failed to open /dev/sda2: No such file or directory
+17:58:53.984 failed to clear label for /dev/sda2
+17:58:54.012 flintwall-install: [17:58:53] creating the pool
+17:58:54.070 flintwall-install: [17:58:53] creating datasets
+17:58:54.398   $ zfs set org.zfsbootmenu:commandline=console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504887808 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 memhp_default_state=online flintwall.p
+17:58:54.423 flintwall-install: [17:58:53] installing the boot environment fw-1.0.0
+17:58:54.833 flintwall-install: [17:58:54] writing this box's own settings
+17:58:54.848 flintwall-install: [17:58:54] writing EFI partitions
+17:58:55.211 flintwall-install: [17:58:54] setting boot entries
+17:58:55.278 flintwall-install: [17:58:54] checking what was written
+17:58:55.445 flintwall-install: installed in 3 s
+17:58:55.511 flintwall-install: ---------------------------------------------------------
+17:58:55.512 flintwall-install: Flintwall 1.0.0 is installed on /dev/sda
+17:58:55.514 flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+17:58:55.517 flintwall-install: SSH host key: 256 SHA256:VIA+2lF6wtcOA/pGDg6v5ve2xrA9gZbw4Y/boOVElEo no comment (ED25519)
+17:58:55.519 flintwall-install: Log in as admin with your password, on a console or over SSH, to the CLI
+17:58:55.521 flintwall-install: Or over SSH as admin, with your key
+17:58:55.522 flintwall-install: ---------------------------------------------------------
+17:58:55.523 flintwall-install: DONE
+17:58:55.532 [   10.978470] reboot: Power down
+17:59:07.008 [    0.496327] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:59:07.010 [    0.498054] shpchp 0000:05:01.0: Slot initialization failed
+17:59:07.017 [    0.505390] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:59:07.019 [    0.507082] shpchp 0000:05:02.0: Slot initialization failed
+17:59:07.026 [    0.514455] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:59:07.028 [    0.516193] shpchp 0000:05:03.0: Slot initialization failed
+17:59:07.035 [    0.523285] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:59:07.036 [    0.524924] shpchp 0000:05:04.0: Slot initialization failed
+17:59:09.551 flintwall-zbm: watchdog: i6300ESB timer, active, timeout 120 s, fed until kexec
+17:59:09.657 flintwall-zbm: watchdog: iTCO_wdt, active, timeout 60 s, fed until kexec
+17:59:10.431 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 5 seconds
+17:59:11.441 Booting zroot/ROOT/fw-1.0.0 in 4 seconds
+17:59:12.450 Booting zroot/ROOT/fw-1.0.0 in 3 seconds
+17:59:13.460 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+17:59:14.469 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+17:59:15.464 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+17:59:16.938 [    0.844571] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:59:16.940 [    0.846317] shpchp 0000:05:01.0: Slot initialization failed
+17:59:16.949 [    0.855717] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:59:16.950 [    0.857351] shpchp 0000:05:02.0: Slot initialization failed
+17:59:16.959 [    0.865880] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:59:16.961 [    0.867817] shpchp 0000:05:03.0: Slot initialization failed
+17:59:16.969 [    0.876131] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:59:16.971 [    0.877774] shpchp 0000:05:04.0: Slot initialization failed
+17:59:19.125  * Mounting root: [    3.032657] sd 6:0:0:0: Power-on or device reset occurred
+17:59:20.268  * Mounting datasets ...[    4.174425] flintwall: the account files are the image's own, until the core writes them
+17:59:22.060  * Starting watchdog ...[    5.967992] it87_wdt: no device
+17:59:22.144 [    6.050703] flintwall: watchdog: [i6300ESB timer] [iTCO_wdt], fed every 10 s. None is proved by a real reset yet
+17:59:22.226  * Starting sshd ... [ ok ]
+17:59:22.341  * Starting flintwalld ... [ ok ]
+17:59:23.519 [    7.426292] flintwall: the core took over the firewall, 1 s after it started
+17:59:41.703 [   25.610432] reboot: Restarting system
+17:59:47.476 [    0.444096] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:59:47.477 [    0.445819] shpchp 0000:05:01.0: Slot initialization failed
+17:59:47.485 [    0.452865] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:59:47.486 [    0.454730] shpchp 0000:05:02.0: Slot initialization failed
+17:59:47.493 [    0.461741] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:59:47.495 [    0.463479] shpchp 0000:05:03.0: Slot initialization failed
+17:59:47.502 [    0.470223] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:59:47.503 [    0.471970] shpchp 0000:05:04.0: Slot initialization failed
+17:59:49.879 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 120 s, stop_on_reboot 0
+17:59:49.885 flintwall-zbm: watchdog armed: iTCO_wdt, timeout 60 s, stop_on_reboot 0
+17:59:50.747 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 5 seconds
+17:59:51.757 Booting zroot/ROOT/fw-1.1.0 in 4 seconds
+17:59:52.766 Booting zroot/ROOT/fw-1.1.0 in 3 seconds
+17:59:53.777 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+17:59:54.787 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+17:59:55.776 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0 ...
+17:59:57.158 [    0.752369] shpchp 0000:05:01.0: pci_hp_register failed with error -16
+17:59:57.160 [    0.754087] shpchp 0000:05:01.0: Slot initialization failed
+17:59:57.170 [    0.763881] shpchp 0000:05:02.0: pci_hp_register failed with error -16
+17:59:57.171 [    0.765614] shpchp 0000:05:02.0: Slot initialization failed
+17:59:57.181 [    0.774556] shpchp 0000:05:03.0: pci_hp_register failed with error -16
+17:59:57.182 [    0.776534] shpchp 0000:05:03.0: Slot initialization failed
+17:59:57.191 [    0.784955] shpchp 0000:05:04.0: pci_hp_register failed with error -16
+17:59:57.192 [    0.786647] shpchp 0000:05:04.0: Slot initialization failed

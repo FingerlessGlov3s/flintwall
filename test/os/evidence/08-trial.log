@@ -1,0 +1,58 @@
+--- 12:40:39 a clean start: a normal boot runs its full course, with no reset, for longer than any timer
+PASS: no reset in 200 s on a normal boot, feeding the watchdog: b9078b8d-8f9f-46e5-8d90-3009df662769
+PASS: fed by one process each: 2
+PASS: and the VM's driver is bound
+PASS: the kernel isn't feeding it itself: 0
+--- 12:44:22 the boot menu waits as long as anyone wants, with its timer armed and fed
+PASS: the hook found a timer in the menu's kernel
+PASS: armed, and fed from the menu's stage
+PASS: no reset in 200 s at the menu: 0
+PASS: and Enter boots
+--- 12:47:59 a trial: BootNext reaches it, and a plain reboot from it goes back
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: bootfs stays on the old version: zroot/ROOT/fw-1.0.0
+PASS: the trial's entry is outside BootOrder
+PASS: running the trial, 21 s after reboot
+PASS: BootCurrent is the trial's entry: 000C
+PASS: the firmware has cleared BootNext: 
+PASS: BootOrder hasn't moved: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: the mark is pending: pending
+PASS: the hook armed the watchdog
+PASS: with stop_on_reboot off
+PASS: no driver is loaded on a trial: 0
+PASS: nothing feeds it: 0
+PASS: and sealing waits: 0
+PASS: the trial uses its own config: zroot/data/config-fw-trial-b
+PASS: back on the old version by a plain reboot
+PASS: bootfs is unmoved: zroot/ROOT/fw-1.0.0
+--- 12:48:46 a trial left alone: nothing feeds it, the timer runs out, and the box comes back by itself
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: running the trial
+PASS: reset and back on the old version 126 s later, with nothing done to it
+PASS: firmware started again, so that was a reset
+PASS: and the kernel didn't ask for it
+--- 12:51:15 control: the same trial without stop_on_reboot=0. kexec stops the timer, and it stays up
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: running the trial
+PASS: control: no reset in 200 s, so the setting is what carries the timer: 79417596-bd23-44d8-b01d-63cb4f4fa2c2
+PASS: back
+--- 12:55:19 a commit, by hand: what M10's health check will do
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: running the trial
+PASS: control: sealing still waits, before the commit: 0
+ * WARNING: you are stopping a boot service
+ * Starting watchdog ... [ ok ]
+PASS: a timer is bound after the commit: 2
+PASS: the feeders started after the commit: 2
+PASS: the feeder holds it: no reset: 92ab0e32-46ba-4193-8ee7-cea905fbf022
+PASS: stays on the new version through a plain reboot
+PASS: and that's a normal boot now: sealed: 1
+PASS: fed: 2
+--- 12:58:36 back to the original, to leave things as they were
+PASS: back on the original
+PASS: only the original is left: zroot/ROOT/fw-1.0.0
+RESULT: all passed

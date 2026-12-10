@@ -1,0 +1,6 @@
+# Programs the core runs that this branch's image leaves out on purpose, "<path> <reason>" (A-603,
+# A-1699). check-helpers.sh warns about each on every build of this branch instead of failing.
+/usr/sbin/bird the v3.23 image is the cross-release test fixture (test 16); BIRD is our build for v3.24
+/usr/sbin/keepalived the v3.23 image is the cross-release test fixture (test 16); keepalived is our build for v3.24, and HA is unsupported on v3.23
+/usr/sbin/usbmuxd iPhone pairing is not on the v3.23 test branch, which only exists to test an upgrade; Alpine v3.23 has no usbmuxd
+/usr/bin/idevicepair iPhone pairing is not on the v3.23 test branch, which only exists to test an upgrade

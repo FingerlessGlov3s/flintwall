@@ -1,0 +1,60 @@
+### a trial: zroot/ROOT/fw-1.0.0, from 18:00:39
+== 18:00:37 root zroot/ROOT/fw-1.0.0, up 8.44 s
+-- listening
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                            
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd.pam",pid=2961,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd.pam",pid=2961,fd=7))
+-- services
+Runlevel: nonetwork
+Runlevel: default
+ flintwalld                                            [  started 00:00:03 (0) ]
+ fw-seal                                                           [  started  ]
+ fw-trial                                                          [  started  ]
+ fw-consoles                                                       [  started  ]
+Runlevel: boot
+ fw-mounts                                                         [  started  ]
+ fw-modules                                                        [  started  ]
+ sysctl                                                            [  started  ]
+ fw-misc                                                           [  started  ]
+ flintwall-logd                                        [  started 00:00:04 (0) ]
+ fw-net                                                            [  started  ]
+ sshd                                                              [  started  ]
+ fw-report                                                         [  started  ]
+ fw-watchdog                                                       [  started  ]
+ hostname                                                          [  started  ]
+ seedrng                                                           [  started  ]
+Runlevel: shutdown
+ killprocs                                                         [  stopped  ]
+ mount-ro                                                          [  stopped  ]
+Runlevel: sysinit
+ sysfs                                                             [  started  ]
+ devfs                                                             [  started  ]
+ fw-early                                                          [  started  ]
+ mdev                                                              [  started  ]
+ hwdrivers                                                         [  started  ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ fsck                                                              [  started  ]
+ root                                                              [  started  ]
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+-- processes
+PID   STAT COMMAND
+    1 S    /sbin/init
+    2 SW   [kthreadd]
+    3 SW   [pool_workqueue_]
+    4 IW<  [kworker/R-rcu_g]
+    5 IW<  [kworker/R-sync_]
+    6 IW<  [kworker/R-kvfre]
+    7 IW<  [kworker/R-slub_]
+    8 IW<  [kworker/R-netns]
+    9 IW   [kworker/0:0-eve]
+   10 IW<  [kworker/0:0H-ev]
+   11 IW   [kworker/0:1-eve]
+   12 IW   [kworker/u16:0-a]
+   13 IW<  [kworker/R-mm_pe]
+   14 IW   [kworker/u16:1-f]
+   15 SW   [ksoftirqd/0]
+   16 IW   [rcu_preempt]
+   17 SW   [rcu_exp_par_gp_]
+   18 SW   [rcu_exp_gp_kthr]

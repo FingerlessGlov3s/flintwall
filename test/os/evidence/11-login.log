@@ -1,0 +1,63 @@
+--- 08:07:08 a fresh install with a password, and no key at all
+PASS: unattended install finished in 17 s from power on
+PASS: sshd is up on both families
+PASS: control: the right password, IPv4: logged in, and ran a command
+PASS: control: the right password, IPv6: logged in, and ran a command
+PASS: a wrong password, IPv4: refused
+PASS: a wrong password, IPv4: by sshd, not by a dead connection
+PASS: a wrong password, IPv6: refused
+PASS: a wrong password, IPv6: by sshd, not by a dead connection
+PASS: no password, IPv4: refused
+PASS: no password, IPv4: by sshd, not by a dead connection
+PASS: no password, IPv6: refused
+PASS: no password, IPv6: by sshd, not by a dead connection
+PASS: root is the account: root
+PASS: no key is on the box: 0
+PASS: control: this host's key isn't what's getting in
+PASS: the log shows the failed attempts reached sshd
+PASS: and the good ones
+--- 08:08:40 OpenSSH's penalties: the only limit on guessing there is until M7's lockout
+PASS: after five wrong guesses in a row, even the right password is shut out
+PASS: and it lets the right password in again after about 20 s, so nothing is locked for good
+--- 08:09:12 an attempt from another interface doesn't reach sshd
+PASS: the other port has a link-local address: fe80::be24:11ff:fe78:f6ec
+PASS: the path itself works: the box answers ARP on the other port: 1
+PASS: IPv4 on the other port doesn't log in
+PASS: IPv6 on the other port doesn't log in
+PASS: IPv4 got no answer at all
+PASS: IPv6 got no answer at all
+PASS: control: the same attempt from the management port, IPv4: logged in, and ran a command
+PASS: control: the same attempt from the management port, IPv6: logged in, and ran a command
+PASS: sshd never heard from the other network
+PASS: or over its IPv6
+PASS: control: it heard the management port
+PASS: control: with the table gone, that same attempt logs in, so the table was what stopped it: TOKEN42
+--- 08:09:39 A-131: there's no key-only install, as a console takes only a password
+PASS: the installer stopped
+PASS: and says a password is needed
+PASS: before touching the disk
+--- 08:10:02 the password logs in on the console too, and nothing else does
+PASS: unattended install finished in 18 s from power on
+PASS: root's password field is a hash
+PASS: the console refuses a wrong password
+PASS: control: the console takes the right password
+--- 08:11:07 the operator adds a key and turns passwords off
+PASS: unattended install finished in 17 s from power on
+PASS: sshd is up on both families
+PASS: control: before, the password works, IPv4: logged in, and ran a command
+PASS: control: before, the password works, IPv6: logged in, and ran a command
+PASS: control: before, the key works: TOKEN42
+PASS: sshd says passwords are on: passwordauthentication yes
+PASS: sshd says passwords are off: passwordauthentication no
+PASS: the right password, once they're off, IPv4: refused
+PASS: the right password, once they're off, IPv4: by sshd, not by a dead connection
+PASS: the right password, once they're off, IPv6: refused
+PASS: the right password, once they're off, IPv6: by sshd, not by a dead connection
+PASS: the key still works, IPv4: TOKEN42
+PASS: the key still works, IPv6: TOKEN42
+--- 08:12:29 and that stays off through a reboot, and comes back when asked
+PASS: the right password after a reboot: refused
+PASS: the right password after a reboot: by sshd, not by a dead connection
+PASS: the console still takes the password
+PASS: control: with the setting gone, the password works again: logged in, and ran a command
+RESULT: all passed

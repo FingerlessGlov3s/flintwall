@@ -1,0 +1,10 @@
+# cargo-audit's configuration for rust/Cargo.lock, read by test/lab/rust-audit.sh (which runs from rust/)
+# and so by the rustaudit stage (A-1479). An entry here is a written answer to an advisory (A-1664), with
+# the date, the reason and what ends it. Nothing else is ignored.
+[advisories]
+ignore = [
+	# 2026-11-16. paste 1.0.15, unmaintained (not a vulnerability). A proc-macro that runs in the build only,
+	# pulled in by rustls-rustcrypto 0.1.0-pre.0, which is the newest release of the provider and still
+	# uses it; no code of it is in the binary. Ends when rustls-rustcrypto drops it or the provider changes.
+	"RUSTSEC-2024-0436",
+]

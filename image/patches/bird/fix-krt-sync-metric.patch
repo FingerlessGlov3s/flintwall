@@ -1,0 +1,101 @@
+Subject: Write a route whose kernel metric alone changed, and clear a freed id's synced bit
+
+What it fixes: a route whose kernel metric changes and nothing else (a BGP
+distance, a filter's krt_metric) can stay in the kernel at the old metric for
+good, while BIRD's table and "show route exported" have the new one. The
+kernel scan takes the table's best route for each of BIRD's kernel routes,
+marks its id seen, and writes it only if the id's synced bit is clear or the
+next hop differs: the metric is never compared. A reload of the filters
+changes the route (a new id, the lowest free one) and kicks a scan at the same
+moment. A scan that runs after the table has the new route and before the
+kernel protocol's export has handed it over marks the new id seen and, as the
+id's synced bit is still set from an earlier route that had it, takes the
+kernel's old-metric route for it. The export that follows is skipped as
+"already in kernel", and every later scan finds the same pair. Nothing
+repairs it until the route changes again or BIRD restarts.
+
+The fix: the scan also compares the kernel's metric with the route's
+(krt_same_metric(): the protocol's fixed metric when it has one, else the
+route's krt_metric, as nl_add_attr_u32(RTA_PRIORITY) writes it; nothing for
+MPLS), and writes the route when they differ (nl_allow_replace() then deletes
+the old route and adds the new). And krt_rt_notify() clears the synced bit of
+a route that leaves, beside its seen bit (fix-krt-seen-map-reused-id), so the
+bit only stands for a route written under that id. Either alone closes the
+case; both make the two bits mean what their comments say.
+
+How it was found: a review read it as the cause of a BGP
+distance left unapplied on one family after a four-hour run
+(TestEveryBGPSetting). The network lab's
+TestBGPKernelMetricChange ages the route ids (256 prefixes per family
+announced and withdrawn) and then changes distance-external 30 and back:
+on 3.4.0-r103 the kernel kept 30006 for 60 s while BIRD and its export had
+20006, on both families, in the second round.
+
+Known limit (read, not run): a route the scan writes before the export
+has handed it over, and which the table then replaces once more before that
+export runs, is never the "old" route of any krt_rt_notify() call, because the
+channel squashes the two updates into one. Its id is freed with both bits set.
+The seen bit heals at the next scan; the synced bit does not, so a later route
+that takes that id is taken as already written, and a change in an attribute
+the scan does not compare (set-pref-src, set-mtu) can be left out until the
+route changes again or BIRD restarts. It needs two changes of one prefix inside
+one scan. The metric and the next hop are compared by the scan and are not
+affected.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1
+after fix-krt-seen-map-reused-id.patch (whose krt_rt_notify() hunk it extends).
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-24, checked at master as fetched on 2026-11-05
+(krt_got_route() still compares the next hop alone, and nothing
+clears sync_map but a failed write).
+
+--- a/sysdep/unix/krt.c
++++ b/sysdep/unix/krt.c
+@@ -408,6 +408,21 @@
+ }
+ 
+ /*
++ * The kernel's metric of a route is its primary key with the net, and the
++ * scan reads it into the scanned route's krt_metric. Linux writes the
++ * protocol's fixed metric when it has one, else the route's own krt_metric
++ * (0 when unset), and none for MPLS.
++ */
++static int
++krt_same_metric(struct krt_proto *p, rte *k, rte *e)
++{
++  if ((p->af == AF_MPLS) || KRT_CF->sys.metric)
++    return 1;
++
++  return ea_get_int(k->attrs, &ea_krt_metric, 0) == ea_get_int(e->attrs, &ea_krt_metric, 0);
++}
++
++/*
+  *  This gets called back when the low-level scanning code discovers a route.
+  *  We expect that the route is a temporary rte and its attributes are uncached.
+  */
+@@ -468,8 +483,10 @@
+   /* Mark route as seen */
+   bmap_set(&p->seen_map, new->id);
+ 
+-  /* TODO: There also may be changes in route eattrs, we ignore that for now. */
+-  if (!bmap_test(&p->sync_map, new->id) || !krt_same_dest(e, new))
++  /* TODO: There also may be changes in route eattrs, we ignore that for now.
++   * The metric is not one of them: a route whose metric alone changed is in the
++   * kernel at the old metric, and is written. */
++  if (!bmap_test(&p->sync_map, new->id) || !krt_same_dest(e, new) || !krt_same_metric(p, e, new))
+     goto update;
+ 
+   goto seen;
+@@ -784,7 +801,12 @@
+    * look already installed, and the kernel would keep the old route until the
+    * next scan. A refeed passes the same route as old and new: keep that one. */
+   if (old && (!new || (old->id != new->id)))
++  {
+     bmap_clear(&p->seen_map, old->id);
++    /* The same for the synced bit: it stands for the route of that id having
++     * been written, and the next route to take the id has not been. */
++    bmap_clear(&p->sync_map, old->id);
++  }
+ 
+   switch (p->sync_state)
+   {

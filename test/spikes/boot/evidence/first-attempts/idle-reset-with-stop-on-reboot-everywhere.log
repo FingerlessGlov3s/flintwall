@@ -1,0 +1,9 @@
+# A normal boot, nothing armed on purpose, with watchdog.stop_on_reboot=0 on every ZFSBootMenu boot.
+# Two firmware starts, 126 s apart, on an idle box.
+01:21:54.000 ===== idle on build with stop_on_reboot=0 everywhere =====
+01:22:00.812 BdsDxe: starting Boot0009 "Flintwall" from HD(1,GPT,DAA356BB-4E2F-44C6-B2AA-F6C16F5FDAF8,0x800,0x
+01:22:07.186 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+01:22:14.011 flintwall login:
+01:24:07.057 BdsDxe: starting Boot0009 "Flintwall" from HD(1,GPT,DAA356BB-4E2F-44C6-B2AA-F6C16F5FDAF8,0x800,0x
+01:24:13.469 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+01:24:20.590 flintwall login:

@@ -1,0 +1,26 @@
+/* The Interfaces window's bar (a type filter and New), and a tunnel's Peers tab and its summary. */
+.fw-ifaces { display: flex; flex-direction: column; height: 100%; }
+.fw-iface-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 6px; border-bottom: 1px solid var(--fw-border-soft); min-width: 0; }
+.fw-iface-bar .fw-iface-type { flex: 1 1 140px; min-width: 110px; max-width: 260px; }
+.fw-ifaces > .fw-list { flex: 1; min-height: 0; height: auto; }
+.fw-peers { position: relative; }
+.fw-fill > .fw-list { height: 100%; }
+.fw-peers-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.fw-peers-summary .ant-btn-link { padding: 0 4px; height: auto; }
+
+/* A peers table too narrow for all its columns keeps the name and the state, and says the rest under the name, in a
+   second line: rows two lines tall, the name above and the endpoint, handshake, traffic and addresses below (A-5266). */
+.fw-grid-row.fw-grid-tall .fw-grid-cell { height: calc(var(--fw-row) * 2); line-height: calc(var(--fw-row) * 2 - 1px); }
+.fw-grid-row.fw-grid-tall .fw-grid-cell:has(.fw-fold) { line-height: normal; }
+.fw-fold { display: block; min-width: 0; }
+.fw-fold-main, .fw-fold-more { display: block; height: var(--fw-row); line-height: calc(var(--fw-row) - 1px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-fold-more { color: var(--fw-text-2); font-size: 0.92em; }
+
+/* A tab that hosts a sized list (a tunnel's Peers) fills the tab: every box from the tab's holder down to the list is
+   a column that gives the list the rest of the height, and the holder stops scrolling, so the list's own scrollbars sit
+   at the bottom of the tab, its rows scroll inside it and the horizontal bar is not left mid-tab (A-5441). The
+   list host carries fw-fill; one rule serves every such tab. */
+.fw-object-tabs > :is(.ant-tabs-content-holder, .ant-tabs-body-holder):has(:is(.ant-tabs-tabpane-active, .ant-tabs-content-active) .fw-fill) { display: flex; flex-direction: column; overflow: hidden; }
+.fw-object-tabs :is(.ant-tabs-content, .ant-tabs-body):has(:is(.ant-tabs-tabpane-active, .ant-tabs-content-active) .fw-fill) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.fw-object-tabs :is(.ant-tabs-tabpane-active, .ant-tabs-content-active):has(.fw-fill) { flex: 1 1 0; min-height: 0; padding-bottom: var(--fw-sp-1); }
+.fw-fill { flex: 1 1 0; min-height: 120px; }

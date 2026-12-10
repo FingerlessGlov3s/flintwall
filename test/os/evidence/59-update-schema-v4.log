@@ -1,0 +1,175 @@
+--- 21:24:14 a fresh install of the older image 1.0.0, with an IPv6 management address
+PASS: unattended install finished in 13 s from power on
+PASS: first boot answers SSH, as the first user and then as root
+PASS: on 1.0.0, installed from its image: zroot/ROOT/fw-1.0.0
+--- 21:25:05 the config in the older words, on the older image
+notice W-AUDIT-1: /system/logging/audit forward-action nothing is sent off the box, so a chain kept only here can't survive someone with root on it
+notice N-NTP-1: /system/ntp/client disabled no source: the clock runs free, and DNSSEC, NTS and certificates can fail with it. The ntp-no-source alarm stays up until there is one
+notice N-SSH-1: /system/service/ssh password-auth an administrator has a key now: turn passwords off, as advised
+notice N-SSH-2: /system/service/ssh root-login root can log in over SSH by key, from each key's allowed-from, while this is on: an alarm says so, and each root login is audited
+warning W-BAK-1: /system/backup schedule-enabled backups are kept only on this box: a dead disk loses them with the configuration. Add a target
+rc=0
+PASS: the older words and names are accepted and applied
+PASS: and nothing was refused
+PASS: older: left to right, the limit is off: off
+PASS: older: left to right, the rate is carried: 20/second:40
+PASS: older: left to right, the budget is off: off
+PASS: older: right to left, the limit is a number: 100
+PASS: older: right to left, the rate is off: off
+PASS: older: right to left, the budget is a rate: 1/second
+PASS: older: scrub-schedule is never: never
+PASS: older: smart-short-test is never: never
+PASS: older: smart-long-test is a weekday and time: sat 05:30
+PASS: older: schedule-enabled is yes: yes
+PASS: older: serial-enabled is yes: yes
+PASS: older: display-enabled is no: no
+PASS: older: the kernel's command line has no display console: 0
+PASS: older, the kernel: left to right has the rate and no count: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: older, the kernel: right to left has the count and no rate: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: control: the kernel reads see a difference (the 100 is not in the rate pair)
+the commit this box is at: 3
+--- 21:25:08 a backup file of that config, on the older image
+PASS: the backup is made
+PASS: backup fw-test-3-20261126T212507.000Z-1503ebe1.fwbak on the older box
+PASS: the file is a schema-3 backup (its header says so)
+PASS: a copy of the file is kept off the box: 4625 bytes
+--- 21:25:08 update to 1.1.0 (this build, schema 4), through the update flow
+PASS: lab key trusted
+PASS: settings committed
+PASS: update 1: install is accepted
+PASS: update 1: armed
+PASS: update 1: the box went down after the delay
+PASS: update 1: back up
+PASS: update 1: running 1.1.0: zroot/ROOT/fw-1.1.0
+PASS: update 1: on trial, waiting for keep
+--- 21:25:40 on trial: the config in the new words and names, the kernel as before
+PASS: on trial: the core runs and answers: 1
+PASS: on trial: left to right, the limit off is none: none
+PASS: on trial: left to right, the rate is carried: 20/second:40
+PASS: on trial: left to right, the budget off is none: none
+PASS: on trial: right to left, the limit is still 100 (control: a number is not a rename): 100
+PASS: on trial: right to left, the rate off is none: none
+PASS: on trial: right to left, the budget is still 1/second (control): 1/second
+PASS: on trial: scrub-schedule never is none: none
+PASS: on trial: smart-short-test never is none: none
+PASS: on trial: smart-long-test is still sat 05:30 (control): sat 05:30
+PASS: on trial: schedule-enabled is now schedule, yes: yes
+PASS: on trial: serial-enabled is now serial, yes: yes
+PASS: on trial: display-enabled is now display, no: no
+PASS: on trial: over IPv6, as the first user: left to right limit: none
+PASS: on trial: over IPv6: right to left rate: none
+PASS: on trial: over IPv6: right to left limit (control): 100
+PASS: on trial: over IPv6: scrub-schedule: none
+PASS: on trial: over IPv6: schedule: yes
+PASS: on trial: over IPv6: display: no
+PASS: on trial: the kernel, left to right: the rate on both families, no count: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: on trial: the kernel, right to left: the count on both families, no rate: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: on trial: the kernel's command line still has no display console: 0
+PASS: on trial: no alarm about the config: 0
+PASS: on trial: the old name schedule-enabled is not served
+PASS: on trial: the old name serial-enabled is not served
+PASS: on trial: the old name display-enabled is not served
+PASS: control: the old word off is refused now
+PASS: control: the old word never is refused now
+PASS: control: the new word none is taken
+PASS: and the storage's own state is untouched: none
+PASS: control: a limit on the first pair is applied
+PASS: control: the kernel then shows a count on the first pair, so the reads do see one: 2
+PASS: and none again takes it out: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+--- 21:25:45 revert: the older boot environment reads its own schema-3 config
+PASS: revert is accepted
+PASS: back on 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: reverted: the left to right limit is off again: off
+PASS: reverted: the right to left rate is off: off
+PASS: reverted: the budget is off: off
+PASS: reverted: scrub-schedule is never: never
+PASS: reverted: smart-short-test is never: never
+PASS: reverted: schedule-enabled is yes (the old name): yes
+PASS: reverted: display-enabled is no (the old name): no
+PASS: reverted: the kernel, left to right: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: reverted: the kernel, right to left: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: reverted: over IPv6, the old word: off
+--- 21:26:09 retry: the older config is migrated again, from where it was left
+PASS: retry is accepted
+PASS: retry armed
+PASS: running 1.1.0 again: zroot/ROOT/fw-1.1.0
+PASS: on trial again
+PASS: second trial: the core runs and answers: 1
+PASS: second trial: left to right, the limit off is none: none
+PASS: second trial: left to right, the rate is carried: 20/second:40
+PASS: second trial: left to right, the budget off is none: none
+PASS: second trial: right to left, the limit is still 100 (control: a number is not a rename): 100
+PASS: second trial: right to left, the rate off is none: none
+PASS: second trial: right to left, the budget is still 1/second (control): 1/second
+PASS: second trial: scrub-schedule never is none: none
+PASS: second trial: smart-short-test never is none: none
+PASS: second trial: smart-long-test is still sat 05:30 (control): sat 05:30
+PASS: second trial: schedule-enabled is now schedule, yes: yes
+PASS: second trial: serial-enabled is now serial, yes: yes
+PASS: second trial: display-enabled is now display, no: no
+PASS: second trial: over IPv6, as the first user: left to right limit: none
+PASS: second trial: over IPv6: right to left rate: none
+PASS: second trial: over IPv6: right to left limit (control): 100
+PASS: second trial: over IPv6: scrub-schedule: none
+PASS: second trial: over IPv6: schedule: yes
+PASS: second trial: over IPv6: display: no
+PASS: second trial: the kernel, left to right: the rate on both families, no count: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: second trial: the kernel, right to left: the count on both families, no rate: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: second trial: the kernel's command line still has no display console: 0
+PASS: second trial: no alarm about the config: 0
+PASS: second trial: the old name schedule-enabled is not served
+PASS: second trial: the old name serial-enabled is not served
+PASS: second trial: the old name display-enabled is not served
+--- 21:26:40 the older backup file restores on the new box
+PASS: the older box's backup is listed on the new one
+PASS: changes after the update are applied
+PASS: after the changes: the limit is 55: 55
+PASS: and the schedule is off: no
+notice N-SSH-2: /system/service/ssh root-login root can log in over SSH by key, from each key's allowed-from, while this is on: an alarm says so, and each root login is audited
+warning W-BAK-1: /system/backup schedule backups are kept only on this box: a dead disk loses them with the configuration. Add a target
+warning W-UPDATE-TRIAL: /system/update 1.1.0 is on trial, and a revert goes back to the version before it: this commit is lost by it. keep the update first, or accept that it can be lost
+rc=0
+PASS: the schema-3 backup is restored and committed
+PASS: and not refused
+PASS: restored: the limit off is none: none
+PASS: restored: the rate is the file's: 20/second:40
+PASS: restored: the budget off is none: none
+PASS: restored: right to left, the number is the file's (control): 100
+PASS: restored: scrub-schedule never is none: none
+PASS: restored: smart-short-test never is none: none
+PASS: restored: schedule-enabled yes is schedule yes: yes
+PASS: restored: display-enabled no is display no: no
+PASS: restored, the kernel: left to right: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: restored, the kernel: right to left: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: restored, over IPv6: the limit: none
+--- 21:26:43 keep, and the same after a reboot
+PASS: keep is accepted
+PASS: idle after keep
+PASS: still 1.1.0: zroot/ROOT/fw-1.1.0
+PASS: after keep and a reboot: the core runs and answers: 1
+PASS: after keep and a reboot: left to right, the limit off is none: none
+PASS: after keep and a reboot: left to right, the rate is carried: 20/second:40
+PASS: after keep and a reboot: left to right, the budget off is none: none
+PASS: after keep and a reboot: right to left, the limit is still 100 (control: a number is not a rename): 100
+PASS: after keep and a reboot: right to left, the rate off is none: none
+PASS: after keep and a reboot: right to left, the budget is still 1/second (control): 1/second
+PASS: after keep and a reboot: scrub-schedule never is none: none
+PASS: after keep and a reboot: smart-short-test never is none: none
+PASS: after keep and a reboot: smart-long-test is still sat 05:30 (control): sat 05:30
+PASS: after keep and a reboot: schedule-enabled is now schedule, yes: yes
+PASS: after keep and a reboot: serial-enabled is now serial, yes: yes
+PASS: after keep and a reboot: display-enabled is now display, no: no
+PASS: after keep and a reboot: over IPv6, as the first user: left to right limit: none
+PASS: after keep and a reboot: over IPv6: right to left rate: none
+PASS: after keep and a reboot: over IPv6: right to left limit (control): 100
+PASS: after keep and a reboot: over IPv6: scrub-schedule: none
+PASS: after keep and a reboot: over IPv6: schedule: yes
+PASS: after keep and a reboot: over IPv6: display: no
+PASS: after keep and a reboot: the kernel, left to right: the rate on both families, no count: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: after keep and a reboot: the kernel, right to left: the count on both families, no rate: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: after keep and a reboot: the kernel's command line still has no display console: 0
+PASS: after keep and a reboot: no alarm about the config: 0
+PASS: after keep and a reboot: the old name schedule-enabled is not served
+PASS: after keep and a reboot: the old name serial-enabled is not served
+PASS: after keep and a reboot: the old name display-enabled is not served
+RESULT: all passed

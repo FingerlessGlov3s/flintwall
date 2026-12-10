@@ -1,0 +1,284 @@
+  WARNING: Sum of all thin volume sizes (<202.06 GiB) exceeds the size of thin pool pve/data and the amount of free space in volume group (16.00 GiB).
+PASS: the disks are one size, so size can't tell them apart: 17179869184
+--- 08:13:21 both disks with their own serials, and a kernel name
+PASS: a kernel name with two same-size disks: the installer stopped
+PASS: a kernel name with two same-size disks: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sda is a kernel name, and those can change
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and lists '/dev/sda'
+PASS: and lists '/dev/sdb'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: the other kernel name: the installer stopped
+PASS: the other kernel name: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sdb is a kernel name, and those can change
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: a mirror by kernel names: the installer stopped
+PASS: a mirror by kernel names: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sda is a kernel name, and those can change
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: a wrong serial: the installer stopped
+PASS: a wrong serial: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: no disk has the serial "NOSUCHSERIAL"
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: a mirror with one wrong serial: the installer stopped
+PASS: a mirror with one wrong serial: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: no disk has the serial "NOSUCHSERIAL"
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: one serial and one kernel name: the installer stopped
+PASS: one serial and one kernel name: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sdb is a kernel name, and those can change
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+--- 08:31:51 two disks reporting one serial: neither is chosen
+PASS: a serial two disks report: the installer stopped
+PASS: a serial two disks report: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: 2 disks report the serial "DUPSERIAL", so it ca
+disks here:
+  /dev/sda       serial DUPSERIAL                model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial DUPSERIAL                model QEMU HARDDISK        16 GiB
+PASS: and lists 'DUPSERIAL'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: and a kernel name there: the installer stopped
+PASS: and a kernel name there: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sda is a kernel name, and those can change
+disks here:
+  /dev/sda       serial DUPSERIAL                model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial DUPSERIAL                model QEMU HARDDISK        16 GiB
+PASS: and lists 'DUPSERIAL'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+--- 08:37:59 two disks reporting none: there's nothing to name them by, so an answer file can't
+PASS: a kernel name: the installer stopped
+PASS: a kernel name: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sda is a kernel name, and those can change
+disks here:
+  /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial (no serial)              model QEMU HARDDISK        16 GiB
+PASS: and lists '(no serial)'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: any serial: the installer stopped
+PASS: any serial: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: no disk has the serial "FWLABDISKAAA01"
+disks here:
+  /dev/sda       serial (no serial)              model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial (no serial)              model QEMU HARDDISK        16 GiB
+PASS: and lists '(no serial)'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+--- 08:44:13 one reports a serial, the other none: the one with a serial can be named, the other can't
+PASS: the one with none, by its kernel name: the installer stopped
+PASS: the one with none, by its kernel name: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sdb is a kernel name, and those can change
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial (no serial)              model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists '(no serial)'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+--- 08:47:23 a dry run by serial sees the same disk, and changes nothing
+PASS: it picked the named disk, by its serial
+PASS: and passed
+PASS: first disk unchanged: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+--- 08:50:31 by serial: the second disk, named. It's wiped, and the first keeps its marker, whole
+PASS: installed by serial:FWLABDISKBBB02
+PASS: the log names the target by its serial
+PASS: the named disk has a partition table: EFI PART
+PASS: the named disk's marker is gone
+PASS: the other disk's marker is there: flintwall-marker-disk-a
+PASS: and the other disk is unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: by serial: it boots
+PASS: the pool is on the disk with that serial, read back from the kernel: FWLABDISKBBB02
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: fw-platform disks shows the serial of each
+PASS: and the other's
+--- 08:52:54 by serial, with the disks' places swapped: the same serial, another kernel name, the same disk
+PASS: installed by serial:FWLABDISKAAA01
+--- 08:54:04 this boot, the serial was on /dev/sdb
+PASS: the volume with that serial has a partition table: EFI PART
+PASS: the other volume's marker is there: flintwall-marker-disk-b
+PASS: and it's unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: swapped places: it boots
+PASS: the pool is on the disk with that serial: FWLABDISKAAA01
+--- 08:55:17 a mirror by serial
+PASS: installed by serial:FWLABDISKBBB02 serial:FWLABDISKAAA01
+PASS: both have a partition table, the first: EFI PART
+PASS: both have a partition table, the second: EFI PART
+PASS: a mirror: it boots
+PASS: a mirror
+PASS: on those two serials: FWLABDISKAAA01 FWLABDISKBBB02
+PASS: healthy: ONLINE
+PASS: two boot entries: 2
+--- 08:56:19 A-100: beside another system, partitions are named by serial too, and a kernel name is refused with two fixed disks
+PASS: beside, by kernel names: the installer stopped
+PASS: beside, by kernel names: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sda2 is a kernel name, and those can chang
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: beside, a wrong serial: the installer stopped
+PASS: beside, a wrong serial: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: serial:NOSUCHSERIAL:2: no disk has the serial "
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: beside, a partition that isn't there: the installer stopped
+PASS: beside, a partition that isn't there: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: /dev/sda has no partition 9
+disks here:
+  /dev/sda       serial FWLABDISKAAA01           model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial FWLABDISKBBB02           model QEMU HARDDISK        16 GiB
+PASS: and lists 'FWLABDISKAAA01'
+PASS: and lists 'FWLABDISKBBB02'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+PASS: beside, a serial two disks report: the installer stopped
+PASS: beside, a serial two disks report: says why
+flintwall-install: FAILED: preflight failed, and nothing was changed: serial:DUPSERIAL:2: 2 disks report the serial "
+disks here:
+  /dev/sda       serial DUPSERIAL                model QEMU HARDDISK        16 GiB
+  /dev/sdb       serial DUPSERIAL                model QEMU HARDDISK        16 GiB
+PASS: and lists 'DUPSERIAL'
+PASS: and sizes
+PASS: and nothing was partitioned
+PASS: first disk unchanged, whole: 0c2726d0ce1ed219fdc37f96bf52239c266beaf9366a264b34a0ae06d6fea63e
+PASS: second disk unchanged, whole: bb4579b3fb5cea4e3827e8900867aba95be6158d6dfc0383b1d0590ac2191d97
+PASS: first disk's marker: flintwall-marker-disk-a
+PASS: second disk's marker: flintwall-marker-disk-b
+--- 09:08:39 A-100: disk-attach by serial, with a third disk so a kernel name is a guess
+PASS: installed by serial:FWLABDISKBBB02
+  WARNING: Sum of all thin volume sizes (<218.06 GiB) exceeds the size of thin pool pve/data and the amount of free space in volume group (16.00 GiB).
+PASS: single disk, with two more beside it: it boots
+--- 09:09:35 this boot: B is /dev/sdc, A is /dev/sdb, C is /dev/sda
+PASS: control: each disk's name is read from its serial
+PASS: a new disk by kernel name, with two free: refused
+PASS: a new disk by kernel name, with two free: and lists the disks by serial
+PASS: a wrong serial: refused
+PASS: a wrong serial: and lists the disks by serial
+PASS: a source not in the pool, by serial: refused
+PASS: a source not in the pool, by serial: and lists the disks by serial
+PASS: the pool's own disk, by serial: refused
+PASS: the pool's own disk, by serial: and lists the disks by serial
+PASS: and the pool is as it was: FWLABDISKBBB02
+flintwall-install: attached /dev/sda: resilvering, see zpool status
+  $ umount /run/flintwall/esp-to
+  $ umount /run/flintwall/esp-from
+PASS: attached by serial, the pool's own disk by its name as it's the only one: on the serials named: FWLABDISKBBB02 FWLABDISKCCC03
+PASS: healthy, as a mirror: ONLINE
+PASS: the disk not named keeps its marker: flintwall-marker-disk-a
+--- 09:09:44 A-100: and beside by serial, as the control for the refusals above: the ESP on one disk, the pool on another
+PASS: beside: the pool's partition resolved from its serial
+PASS: and the ESP's
+PASS: and it finished
+PASS: the third disk is gone again: 
+--- 09:10:10 one disk with a kernel name still works, as there's nothing else it could mean, with or without a serial
+PASS: installed by /dev/sda
+PASS: one disk, no serial, by its name: it boots
+PASS: and fw-platform disks says it has none
+--- 09:11:08 put the VM back as it was: one disk, no serial
+scsi0: local-lvm:vm-902-disk-1,size=16G
+scsihw: virtio-scsi-pci
+RESULT: all passed

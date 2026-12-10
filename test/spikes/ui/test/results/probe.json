@@ -1,0 +1,817 @@
+{
+  "antd": {
+    "steps": [
+      {
+        "name": "load shell",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "open probe window",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "open table window",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal open",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "drawer open",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "drawer close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "message",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "notification",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "popconfirm",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "popconfirm close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "tooltip",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "dropdown",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "dropdown close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "select",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "select close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "date picker",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "date picker close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "textarea, fixed rows",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "tabs",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "collapse",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "theme to dark",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "density to comfy",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal in dark",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal in dark close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "back to light",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "BAD TextArea autoSize",
+        "violations": 1,
+        "works": true,
+        "error": "",
+        "sample": "style-src-attr"
+      }
+    ],
+    "afterLoad": 0,
+    "cleanTotal": 0,
+    "autosizeHelper": {
+      "strayTextareas": 1,
+      "strayBox": "{\"x\":0,\"y\":1080,\"width\":168,\"height\":36,\"top\":1080,\"right\":168,\"bottom\":1116,\"left\":0}",
+      "realHeight": 51,
+      "realScrollHeight": 60
+    },
+    "total": 1,
+    "console": 1,
+    "pageErrors": [],
+    "styleElementsLeft": 0,
+    "sources": [
+      "style-src-attr from space-DJVAyC0c.js"
+    ]
+  },
+  "mantine": {
+    "steps": [
+      {
+        "name": "load shell",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "open probe window",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "open table window",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal open",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "drawer open",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "drawer close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "popconfirm",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "popconfirm close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "tooltip",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "dropdown",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "dropdown close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "select",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "select close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "textarea, fixed rows",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "tabs",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "collapse",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "theme to dark",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "density to comfy",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal in dark",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "modal in dark close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "back to light",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": ""
+      },
+      {
+        "name": "BAD Modal scroll lock",
+        "violations": 1,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "BAD responsive layout",
+        "violations": 5,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "BAD fixed-span layout",
+        "violations": 4,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      }
+    ],
+    "afterLoad": 0,
+    "cleanTotal": 0,
+    "total": 10,
+    "console": 10,
+    "pageErrors": [],
+    "styleElementsLeft": 9,
+    "sources": [
+      "style-src-elem from probe-mantine-Cofn6ixY.js",
+      "style-src-elem from mantine-Lhj2M-HL.js"
+    ]
+  },
+  "antd-naive": {
+    "steps": [
+      {
+        "name": "load shell",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "open probe window",
+        "violations": 20,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "open table window",
+        "violations": 1,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal open",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "drawer open",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "drawer close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "message",
+        "violations": 1,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "notification",
+        "violations": 1,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "popconfirm",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "popconfirm close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "tooltip",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "dropdown",
+        "violations": 1,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "dropdown close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "select",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "select close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "date picker",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "date picker close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "textarea, fixed rows",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "tabs",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "collapse",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "theme to dark",
+        "violations": 31,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "density to comfy",
+        "violations": 31,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal in dark",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal in dark close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "back to light",
+        "violations": 31,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "BAD TextArea autoSize",
+        "violations": 32,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      }
+    ],
+    "afterLoad": 7,
+    "cleanTotal": 161,
+    "autosizeHelper": {
+      "strayTextareas": 1,
+      "strayBox": "{\"x\":0,\"y\":1080,\"width\":168,\"height\":36,\"top\":1080,\"right\":168,\"bottom\":1116,\"left\":0}",
+      "realHeight": 49,
+      "realScrollHeight": 57
+    },
+    "total": 162,
+    "console": 162,
+    "pageErrors": [],
+    "styleElementsLeft": 30,
+    "sources": [
+      "style-src-elem from space-6Sz6-Vh-.js",
+      "style-src-attr from space-6Sz6-Vh-.js"
+    ]
+  },
+  "antd-runtime": {
+    "steps": [
+      {
+        "name": "load shell",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "open probe window",
+        "violations": 68,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "open table window",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal open",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "drawer open",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "drawer close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "message",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "notification",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "popconfirm",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "popconfirm close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "tooltip",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "dropdown",
+        "violations": 2,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "dropdown close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "select",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "select close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "date picker",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "date picker close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "textarea, fixed rows",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "tabs",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "collapse",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "theme to dark",
+        "violations": 31,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "density to comfy",
+        "violations": 31,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal in dark",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "modal in dark close",
+        "violations": 0,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "back to light",
+        "violations": 31,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      },
+      {
+        "name": "BAD TextArea autoSize",
+        "violations": 32,
+        "works": true,
+        "error": "",
+        "sample": "style-src-elem"
+      }
+    ],
+    "afterLoad": 26,
+    "cleanTotal": 230,
+    "autosizeHelper": {
+      "strayTextareas": 1,
+      "strayBox": "{\"x\":0,\"y\":1642.65625,\"width\":168,\"height\":36,\"top\":1642.65625,\"right\":168,\"bottom\":1678.65625,\"left\":0}",
+      "realHeight": 51,
+      "realScrollHeight": 49
+    },
+    "total": 231,
+    "console": 231,
+    "pageErrors": [],
+    "styleElementsLeft": 101,
+    "sources": [
+      "style-src-elem from space-6Sz6-Vh-.js",
+      "style-src-attr from space-6Sz6-Vh-.js"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# Break checks for secret-text action arguments. Run with MUTATIONS=secretargs perl test/lab/mutate.pl
+# All of them run as unit tests, so no VM is needed.
+[
+ { name => "the registry accepts secret-text on a stored field", file => "internal/schema/object.go", unit => "./internal/schema",
+   from => "if c.Fields[i].SecretText {", to => "if c.Fields[i].SecretText && false {",
+   test => 'TestSecretTextIsPublishedAndChecked' },
+ { name => "the registry accepts secret-text on a non-text argument", file => "internal/schema/object.go", unit => "./internal/schema",
+   from => "if st, ok := x.Type.(StringType); !ok || st.Canon != nil || x.Default != nil {", to => "if st, ok := x.Type.(StringType); !ok && false || st.Canon != nil || x.Default != nil {",
+   test => 'TestSecretTextIsPublishedAndChecked' },
+ { name => "the schema does not publish secret-text", file => "internal/schema/object.go", unit => "./internal/schema",
+   from => "Secret: f.Secret(), SecretText: f.SecretText,", to => "Secret: f.Secret(),",
+   test => 'TestSecretTextIsPublishedAndChecked' },
+ { name => "the CLI asks for a secret-text argument that is optional", file => "internal/cli/objcmds.go", unit => "./internal/cli",
+   from => "if !x.SecretText || !x.Required {", to => "if !x.SecretText {",
+   test => 'TestSecretTextArgIsAskedForByTheMark' },
+ { name => "the CLI does not ask for a marked argument", file => "internal/cli/objcmds.go", unit => "./internal/cli",
+   from => "if !x.SecretText || !x.Required {", to => "if true {",
+   test => 'TestSecretTextArgIsAskedForByTheMark' },
+ { name => "the CLI scrubs by name only, not by the mark", file => "internal/cli/schema.go", unit => "./internal/cli",
+   from => "if x.SecretText || secretWord(x.Name) {", to => "if secretWord(x.Name) {",
+   test => 'TestSecretTextArgIsScrubbedFromHistory' },
+ { name => "the core leaves a secret in an action's error text", file => "internal/commit/reconcile.go", unit => "./internal/commit",
+   from => "if len(v) >= 4 {\n\t\t\tmsg = strings.ReplaceAll(msg, v, \"(secret)\")", to => "if len(v) >= 4 && false {\n\t\t\tmsg = strings.ReplaceAll(msg, v, \"(secret)\")",
+   test => 'TestHideSecretText' },
+ { name => "the web log holds the query", file => "internal/web/server.go", unit => "./internal/web",
+   from => '"path", r.URL.Path, "status", status,', to => '"path", r.URL.String(), "status", status,',
+   test => 'TestWebLogNeverHoldsASecretTextArgument' },
+ { name => "the set-password password is no longer marked", file => "internal/schema/system/user.go", unit => "./internal/schema/all",
+   from => '{SecretText: true, Name: "password", Type: schema.String(256), Required: true,', to => '{Name: "password", Type: schema.String(256), Required: true,',
+   test => 'TestPublishedSchemaMarksSecretTextArgs' },
+ { name => "a mistyped secret is quoted in the usage error", file => "internal/cli/objcmds.go", unit => "./internal/cli",
+   from => "if hasSecretArg(a) {
+				// A secret mistyped", to => "if false {
+				// A secret mistyped",
+   test => 'TestMistypedSecretIsNotQuoted' },
+ { name => "a secret that fails to pick a row is quoted", file => "internal/cli/objcmds.go", unit => "./internal/cli",
+   from => "if hasSecretArg(a) {
+				// The first word", to => "if false {
+				// The first word",
+   test => 'TestMistypedSecretIsNotQuoted' },
+ { name => "a bare word after a secret action reaches history", file => "internal/cli/loop.go", unit => "./internal/cli",
+   from => "if afterSecretAction && !ok && w != \"json\" {", to => "if afterSecretAction && !ok && w != \"json\" && false {",
+   test => 'TestMistypedSecretIsNotKeptInHistory' },
+ { name => "every bare word is hidden after any action", file => "internal/cli/loop.go", unit => "./internal/cli",
+   from => "if i > 0 && !ok && c.s != nil && c.s.secretActions[w] {", to => "if i > 0 && !ok && c.s != nil {",
+   test => 'TestMistypedSecretIsNotKeptInHistory' },
+]

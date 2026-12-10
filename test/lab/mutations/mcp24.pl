@@ -1,0 +1,42 @@
+# Break checks for A-5717 (MCP-24) and A-5718 (MCP-5): a failed commit's reason is held the same in the report,
+# the history and the audit log, and a result that points at a download says it can't be fetched over MCP.
+# All unit; no VM needed.
+#   MUTATIONS=mcp24 perl test/lab/mutate.pl
+[
+ { name => "the history list shows the reason to a path-limited reader", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "\tout, err := e.HistoryOf(limit, session)\n\te.holdHistory(a, out)", to => "\tout, err := e.HistoryOf(limit, session)",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "the history page shows the reason to a path-limited reader", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "\te.holdHistory(a, out)\n\treturn out, nil", to => "\treturn out, nil",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "one revision shows the reason to a path-limited reader", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "\te.holdHistory(a, one)\n", to => "",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "the audit read shows the reason to a path-limited reader", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "\tout = e.holdAudits(a, out)\n\tif a.Allow != nil {", to => "\tif a.Allow != nil {",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "the filtered audit read shows the reason to a path-limited reader", file => "internal/commit/auditlog.go", unit => "./internal/commit",
+   from => "\tout = e.holdAudits(a, out)\n\tif out == nil {", to => "\tif out == nil {",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "every reader is held from the reason, a reader of everything too", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "func (e *Engine) reasonHeld(a Actor) bool { return !e.readsAll(a) }", to => "func (e *Engine) reasonHeld(a Actor) bool { return true }",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "the held text does not say where to read it", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "const heldWhere = \": a user or token that may read every path is shown it here, and it is in the revision's history and the audit log\"",
+   to => "const heldWhere = \"\"",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "the audit's failed-commit entry is not held", file => "internal/commit/history.go", unit => "./internal/commit",
+   from => "if auditReasonEvents[en.Event] && en.Detail != \"\" {", to => "if false {",
+   test => 'TestAFailedCommitsReasonIsHeldTheSameInEveryReader' },
+ { name => "a download is not said to be unfetchable", file => "internal/mcp/rest.go", unit => "./internal/mcp",
+   from => "	noteDownload(v.(map[string]any))
+", to => "",
+   test => 'TestAnAnswerWithADownloadSaysItCannotBeFetchedOverMCP' },
+ { name => "every answer gets the download note", file => "internal/mcp/rest.go", unit => "./internal/mcp",
+   from => "; !strings.HasPrefix(href, downloadRoute) {", to => "; false && !strings.HasPrefix(href, downloadRoute) {",
+   test => 'TestAnAnswerWithADownloadSaysItCannotBeFetchedOverMCP' },
+ { name => "the ticket link stays in the answer", file => "internal/mcp/rest.go", unit => "./internal/mcp",
+   from => "		delete(file, \"href\")
+", to => "",
+   test => 'TestAnAnswerWithADownloadSaysItCannotBeFetchedOverMCP' },
+]

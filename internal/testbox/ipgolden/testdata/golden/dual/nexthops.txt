@@ -1,0 +1,42 @@
+{
+ "Connected": [
+  {
+   "Iface": "lan0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "lan0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "wan0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "wan0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "dmz0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "dmz0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "tun0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "tun0",
+   "Prefix": {}
+  },
+  {
+   "Iface": "lan0.20",
+   "Prefix": {}
+  }
+ ],
+ "Disabled": {},
+ "NHs": []
+}

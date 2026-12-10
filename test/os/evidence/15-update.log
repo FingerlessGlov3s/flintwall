@@ -1,0 +1,229 @@
+--- 12:58:59 a fresh install of 1.0.0
+PASS: unattended install finished in 13 s from power on
+PASS: first boot answers SSH, as the first user and then as root
+PASS: on 1.0.0, installed from its image: zroot/ROOT/fw-1.0.0
+PASS: with this build's fw-update, not an older image's: 3ba959690c50418bcee85c9dd1302df92c3274fb1e17303eeed6afeedaf058f3
+--- 12:59:50 setup: the lab's key, trusted as an operator key (A-604)
+PASS: the image itself trusts no project key yet: 
+PASS: lab key trusted
+PASS: status lists it as an operator key
+--- 12:59:51 staging: exec off local;setuid off local;devices off local;mountpoint /var/lib/flintwall/staging local;
+--- 12:59:51 staging's mount: zroot/data/update /var/lib/flintwall/staging zfs rw,nosuid,nodev,noexec,noatime,xattr,posixacl,casesensitive 0 0
+PASS: staging is mounted noexec
+PASS: staging is mounted nosuid
+PASS: staging is mounted nodev
+--- 12:59:52 mounted, for comparison: zroot/data/state: exec off local;setuid off local;devices off local;
+--- 12:59:52 mounted, for comparison: zroot/data/log: exec off local;setuid off local;devices off local;
+--- 12:59:52 mounted, for comparison: zroot/data/config-fw-1.0.0: exec off local;setuid off local;devices off local;
+--- 12:59:52 mounted: zroot/data/update: exec off local;setuid off local;devices off local;
+PASS: stored, read unmounted: exec, setuid and devices off, set locally by the installer: exec off local;setuid off local;devices off local;
+PASS: and it's mounted again: /var/lib/flintwall/staging
+PASS: mounted noexec from those
+PASS: mounted nosuid from those
+PASS: mounted nodev from those
+PASS: and holds 1 GiB at most: 1073741824
+--- 12:59:54 T-UPD-3: each refused file is refused with its code, and leaves nothing behind
+PASS: the control: the untampered file verifies
+PASS: payload refused with E-UPDATE-PAYLOAD
+PASS: manifest refused with E-UPDATE-SIG
+PASS: slot refused with E-UPDATE-SIG
+PASS: magic refused with E-UPDATE-FORMAT
+PASS: format2 refused with E-UPDATE-FORMAT
+PASS: truncated refused with E-UPDATE-PAYLOAD
+PASS: wrongkey refused with E-UPDATE-KEY
+PASS: stable refused with E-UPDATE-KEY
+PASS: no dataset was made or left: zroot
+zroot/ROOT
+zroot/ROOT/fw-1.0.0
+zroot/data
+zroot/data/config-fw-1.0.0
+zroot/data/ip-database
+zroot/data/log
+zroot/data/metrics
+zroot/data/state
+zroot/data/update
+zroot/reserved
+PASS: no BootNext: 
+PASS: BootOrder unchanged: 0004,0000,0001,0002,0003,0005,0006,0007,0008,0009,000A,000B
+--- 13:00:04 a migration the new version can't do stops the install before anything is armed
+PASS: refused with E-UPDATE-MIGRATION
+PASS: nothing left behind: zroot
+zroot/ROOT
+zroot/ROOT/fw-1.0.0
+zroot/data
+zroot/data/config-fw-1.0.0
+zroot/data/ip-database
+zroot/data/log
+zroot/data/metrics
+zroot/data/state
+zroot/data/update
+zroot/reserved
+--- 13:00:06 one state-changing fw-update at a time; a second is refused at once with E-UPDATE-BUSY
+PASS: control: the holder has the lock (a non-blocking lock is refused): 1
+PASS: cancel while it is held: refused with E-UPDATE-BUSY
+PASS: and not with success
+PASS: install while it is held: refused with E-UPDATE-BUSY
+PASS: keep while it is held: refused with E-UPDATE-BUSY
+PASS: revert while it is held: refused with E-UPDATE-BUSY
+PASS: retain 3 while it is held: refused with E-UPDATE-BUSY
+PASS: be activate fw-nothing while it is held: refused with E-UPDATE-BUSY
+PASS: be remove fw-nothing while it is held: refused with E-UPDATE-BUSY
+PASS: be pin fw-nothing while it is held: refused with E-UPDATE-BUSY
+PASS: status works while it is held
+PASS: be list works while it is held
+PASS: verify works while it is held
+PASS: and none of the three says busy
+PASS: the holder was killed by its recorded pid, and the lock is free again
+PASS: positive control: cancel is not refused for the lock now
+PASS: positive control: with no lock held, an install is not refused for it
+PASS: and it completes
+PASS: staging holds no extraction directory: 
+PASS: and it cleaned up after itself: zroot
+zroot/ROOT
+zroot/ROOT/fw-1.0.0
+zroot/data
+zroot/data/config-fw-1.0.0
+zroot/data/ip-database
+zroot/data/log
+zroot/data/metrics
+zroot/data/state
+zroot/data/update
+zroot/reserved
+--- 13:00:13 T-UPD-4, a core that exits
+PASS: T-UPD-4, a core that exits: armed on the trial entry: 000C
+PASS: T-UPD-4, a core that exits: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-4, a core that exits: back on 1.0.0 by itself, 148 s after the reboot
+PASS: T-UPD-4, a core that exits: marked failed: failed
+PASS: T-UPD-4, a core that exits: the alarm says why
+PASS: T-UPD-4, a core that exits: the boot line for it is an alarm, at error level (A-859)
+PASS: T-UPD-4, a core that exits: the trial's entry is out of BootOrder
+PASS: T-UPD-4, a core that exits: no BootNext left: 
+PASS: T-UPD-4, a core that exits: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-4, a core that exits: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-4, a core that exits: history has it
+PASS: the serial console saw the menu arm the timer
+--- 13:02:48 T-UPD-1, a kernel panic
+PASS: T-UPD-1, a kernel panic: armed on the trial entry: 000C
+PASS: T-UPD-1, a kernel panic: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a kernel panic: back on 1.0.0 by itself, 47 s after the reboot
+PASS: T-UPD-1, a kernel panic: marked failed: failed
+PASS: T-UPD-1, a kernel panic: the alarm says why
+PASS: T-UPD-1, a kernel panic: the boot line for it is an alarm, at error level (A-859)
+PASS: T-UPD-1, a kernel panic: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a kernel panic: no BootNext left: 
+PASS: T-UPD-1, a kernel panic: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a kernel panic: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a kernel panic: history has it
+--- 13:03:40 T-UPD-1, a hang in early boot
+PASS: T-UPD-1, a hang in early boot: armed on the trial entry: 000C
+PASS: T-UPD-1, a hang in early boot: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a hang in early boot: back on 1.0.0 by itself, 149 s after the reboot
+PASS: T-UPD-1, a hang in early boot: marked failed: failed
+PASS: T-UPD-1, a hang in early boot: the alarm says why
+PASS: T-UPD-1, a hang in early boot: the boot line for it is an alarm, at error level (A-859)
+PASS: T-UPD-1, a hang in early boot: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a hang in early boot: no BootNext left: 
+PASS: T-UPD-1, a hang in early boot: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a hang in early boot: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a hang in early boot: history has it
+--- 13:06:15 T-UPD-1, a health check that hangs, with revert and keep asked during it
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: armed on the trial entry: 000C
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: revert during a trial is not refused as busy
+PASS: revert during a trial is accepted
+PASS: keep during a trial is not refused as busy
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: back on 1.0.0 by itself, 150 s after the reboot
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: marked failed: failed
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: the alarm says why
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: the boot line for it is an alarm, at error level (A-859)
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: no BootNext left: 
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a health check that hangs, with revert and keep asked during it: history has it
+--- 13:08:52 T-UPD-1, a health check that hangs
+PASS: T-UPD-1, a health check that hangs: armed on the trial entry: 000C
+PASS: T-UPD-1, a health check that hangs: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: back on 1.0.0 by itself, 149 s after the reboot
+PASS: T-UPD-1, a health check that hangs: marked failed: failed
+PASS: T-UPD-1, a health check that hangs: the alarm says why
+PASS: T-UPD-1, a health check that hangs: the boot line for it is an alarm, at error level (A-859)
+PASS: T-UPD-1, a health check that hangs: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a health check that hangs: no BootNext left: 
+PASS: T-UPD-1, a health check that hangs: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a health check that hangs: history has it
+--- 13:11:28 T-UPD-1, no kernel
+PASS: T-UPD-1, no kernel: armed on the trial entry: 000C
+PASS: T-UPD-1, no kernel: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: back on 1.0.0 by itself, 149 s after the reboot
+PASS: T-UPD-1, no kernel: marked failed: failed
+PASS: T-UPD-1, no kernel: the alarm says why
+PASS: T-UPD-1, no kernel: the boot line for it is an alarm, at error level (A-859)
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 13:14:03 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 13:14:53 a backup on 1.0.0, before the floor rises, then a change after it
+PASS: backup fw-test-2-20261115T131445.296Z-939439be.fwbak made
+PASS: the change after it is committed: fw-after-backup
+--- 13:14:54 the control: the good release commits, its -floor copy, which carries the floor 1.0.5
+PASS: no floor before it: 
+PASS: on the trial of 1.1.0
+PASS: committed: committed
+PASS: bootfs is the new version: zroot/ROOT/fw-1.1.0-2
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-15T13:15:10.221215698Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+PASS: the root is the image's, checked against @image: 
+--- 13:15:24 written since @image: 8192 bytes
+PASS: the root is the image's: 8192 bytes written since @image, under 1 MiB
+--- 13:15:24 T-UPD-7: the security floor (A-810). 1.1.0 carried 1.0.5, which the commit kept
+PASS: the floor is the committed release's: 1.0.5
+PASS: status shows it
+PASS: 1.0.4, below the floor, with a higher counter: refused
+PASS: the control: 1.0.9, an ordinary downgrade above the floor, isn't refused for it
+PASS: and its check goes through, the downgrade shown as a warning
+PASS: nothing is left of the check: 
+PASS: -below-floor over SSH with no terminal: refused
+PASS: -below-floor over SSH with a terminal: asked for the console's code
+PASS: and a wrong code is refused
+PASS: nothing went below the floor: 
+PASS: the control: at the serial console, with the code it shows, the check goes through
+PASS: the console showed why
+PASS: recorded
+PASS: and raised
+PASS: the floor stays 1.0.5: 1.0.5
+--- 13:15:41 a backup taken before the floor rose, restored now, doesn't lower it
+PASS: the backup from 1.0.0 restored and committed
+PASS: the floor stays 1.0.5 after the restore: 1.0.5
+PASS: and 1.0.4 is still refused
+--- 13:15:42 going back to 1.0.0, below the floor: refused over SSH, then confirmed at the console
+PASS: activate 1.0.0 over SSH: refused
+PASS: and the default is still 1.1.0: zroot/ROOT/fw-1.1.0-2
+PASS: the control: at the console, confirmed
+PASS: activate with no trial: 1.0.0 is the default at once: zroot/ROOT/fw-1.0.0
+PASS: and nothing is armed: 
+PASS: back on 1.0.0 through a trial
+PASS: 1.0.0 committed again: zroot/ROOT/fw-1.0.0
+PASS: the floor stays 1.0.5 on 1.0.0, whose image has none: 1.0.5
+PASS: both activations below the floor are recorded: 2
+PASS: 1.0.0 runs its own config: zroot/data/config-fw-1.0.0
+--- 13:16:27 T-UPD-17: retention, with keep 1
+--- 13:16:27 previous versions before: zroot/ROOT/fw-1.1.0 zroot/ROOT/fw-1.1.0-2 
+--- 13:16:28 retain 1: removed fw-1.1.0
+PASS: keep 1 leaves the newest previous version, zroot/ROOT/fw-1.1.0-2: zroot/ROOT/fw-1.1.0-2
+PASS: and the running version: zroot/ROOT/fw-1.0.0
+PASS: an older previous version, zroot/ROOT/fw-1.1.0, removed with its config: 
+RESULT: all passed

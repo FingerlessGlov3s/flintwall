@@ -1,0 +1,23 @@
+{
+	"format": "flintwall-first-config",
+	"rows": [
+		{
+			"path": "/system/identity",
+			"fields": {
+				"name": "fw-golden"
+			}
+		},
+		{
+			"path": "/ip/settings",
+			"fields": {
+				"forward": false
+			}
+		},
+		{
+			"path": "/ipv6/settings",
+			"fields": {
+				"forward": false
+			}
+		}
+	]
+}

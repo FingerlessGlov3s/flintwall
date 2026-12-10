@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+# Spike stand-in for the core's network setup: one static address.
+description="Management address"
+
+depend() {
+	need fw-modules
+	before sshd
+}
+
+start() {
+	. /etc/flintwall/boot.conf
+	ebegin "Configuring $NET_IF"
+	ip link set lo up
+	ip link set "$NET_IF" up
+	ip addr replace "$NET_ADDR" dev "$NET_IF"
+	ip route replace default via "$NET_GW"
+	echo "nameserver $NET_DNS" >/run/resolv.conf
+	eend $?
+}

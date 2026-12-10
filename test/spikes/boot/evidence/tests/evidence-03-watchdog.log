@@ -1,0 +1,94 @@
+=== control 1: hang in sysinit, stop_on_reboot left at its default
+flintwall-zbm: watchdog armed: i6300ESB timer, timeout 60 s, stop_on_reboot -1
+[    0.590801] pid_max: default: 32768 minimum: 301
+flintwall: fault: hanging in sysinit, before any watchdog driver loads
+PASS: still hung after 120 s, firmware started once: nothing reset it
+recovering by power cycle, as an operator would have to:
+PASS: running zroot/ROOT/fw-1.0.0
+
+=== 1: same hang, with stop_on_reboot=0. The only change from the control
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+flintwall-zbm: watchdog armed: i6300ESB timer, timeout 60 s, stop_on_reboot 0
+[    0.593978] pid_max: default: 32768 minimum: 301
+flintwall: fault: hanging in sysinit, before any watchdog driver loads
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 89 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+seconds between reaching the hang and the box being back: 74
+18:03:58:57.326 BdsDxe: starting Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIA
+28:03:58:59.918 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 60 s, stop_on_reboot 0
+30:03:59:00.687 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 3 seconds
+31:03:59:01.696 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+32:03:59:02.706 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+213:03:59:04.961 [    0.593978] pid_max: default: 32768 minimum: 301
+914:03:59:09.173 flintwall: fault: hanging in sysinit, before any watchdog driver loads
+917:04:00:04.870 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTME
+928:04:00:08.117 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 3 seconds
+929:04:00:09.126 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+930:04:00:10.136 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+1112:04:00:12.463 [    0.665780] pid_max: default: 32768 minimum: 301
+1819:04:00:16.776  * Starting watchdog ... [ ok ]
+
+=== 2: hang in the initramfs: a cpio appended to it replaces /init with an endless sleep
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: reached the hang
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 88 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+
+=== 3: the health check gets stuck. The driver has loaded and nothing feeds it
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: running zroot/ROOT/fw-1.1.0
+reset 86 s after the check got stuck
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 107 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+
+=== 4: kernel panic with panic=10
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 48 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+
+=== 5: kernel panic with no panic= on the command line, so the kernel sits there. Watchdog only
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: running zroot/ROOT/fw-1.0.0
+back on the old version 87 s after reboot, firmware started 2 times
+PASS: bootfs is still the old version
+PASS: trial marked failed
+PASS: alarm raised
+
+=== 6: after a commit, stop feeding. Resets, and stays on the new version, since that's now the default
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: running zroot/ROOT/fw-1.1.0
+PASS: committed
+stopped feeder
+reset after 64 s
+PASS: running zroot/ROOT/fw-1.1.0
+
+=== 7: what loading the driver does to a running timer: trial boot, driver loaded in sysinit, device never opened, then a hang. See also 03b
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+BootNext: 0008
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: still hung after 120 s, firmware started once: nothing reset it
+RESULT: all passed

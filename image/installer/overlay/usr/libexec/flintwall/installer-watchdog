@@ -1,0 +1,11 @@
+#!/bin/sh
+# A watchdog during the install, when the answer file asks for it. If the installer hangs, the machine
+# resets. Before the disk is touched, it then goes back to whatever it normally boots. The drivers
+# were loaded when the installer started.
+. /usr/libexec/flintwall/common
+wd_feed_all
+if [ -z "$WD_NAMES" ]; then
+	echo "no watchdog on this machine" >&2
+	exit 1
+fi
+echo "feeding$WD_NAMES"

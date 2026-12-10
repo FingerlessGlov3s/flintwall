@@ -1,0 +1,67 @@
+04:46:10.016  * Stopping sshd ... [ ok ]
+04:46:10.057  * Stopping busybox syslog ... [ ok ]
+04:46:10.208  * Unmounting loop devices
+04:46:10.210  * Unmounting filesystems
+04:46:10.227  *   Unmounting /config ... [ ok ]
+04:46:10.231  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+04:46:10.235  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+04:46:10.239  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+04:46:10.243  *   Unmounting /var/log ... [ ok ]
+04:46:10.246  *   Unmounting /var/tmp ... [ ok ]
+04:46:10.250  *   Unmounting /tmp ... [ ok ]
+04:46:10.320  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+04:46:10.345  * Stopping busybox mdev ... [ ok ]
+04:46:10.896  * Terminating remaining processes ...
+04:46:13.727 [=3h0
+04:46:16.956 BdsDxe: loading Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:46:16.972 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:46:19.541  ...
+04:46:20.245 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.2.0 in 3 seconds
+04:46:21.254 Booting zroot/ROOT/fw-1.2.0 in 2 seconds
+04:46:22.263 Booting zroot/ROOT/fw-1.2.0 in 1 seconds
+04:46:23.212 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.2.0 ...
+04:46:25.713 Alpine Init 3.14.1-r0
+04:46:25.752  * Loading boot drivers: [    1.689328] spl: loading out-of-tree module taints kernel.
+04:46:27.302 ok.
+04:46:27.331  * Mounting root: [    3.269137] SCSI subsystem initialized
+04:46:28.013 ok.
+04:46:28.056    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+04:46:28.064  * /proc is already mounted
+04:46:28.070  * Mounting /run ... [ ok ]
+04:46:28.072  * /run/openrc: creating directory
+04:46:28.074  * /run/lock: creating directory
+04:46:28.075  * /run/lock: correcting owner
+04:46:28.264  * Caching service dependencies ... [ ok ]
+04:46:28.281  * Remounting devtmpfs on /dev ... [ ok ]
+04:46:28.287  * Mounting /dev/mqueue ... [ ok ]
+04:46:28.325  * Mounting security filesystem ... [ ok ]
+04:46:28.329  * Mounting debug filesystem ... [ ok ]
+04:46:28.333  * Mounting trace filesystem ... [ ok ]
+04:46:28.337  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+04:46:28.369  * Mounting efivarfs filesystem ... [ ok ]
+04:46:28.374  * Mounting bpf filesystem ... [ ok ]
+04:46:28.432  * Starting watchdog ... [ ok ]
+04:46:28.472  * Loading modules ... [ ok ]
+04:46:28.484  * Starting busybox mdev ... [ ok ]
+04:46:28.631  * Scanning hardware for mdev ... [ ok ]
+04:46:28.659  * Checking local filesystems  ... [ ok ]
+04:46:28.679  * Remounting filesystems ... [ ok ]
+04:46:28.698  * Mounting local filesystems ... [ ok ]
+04:46:28.714  * Configuring kernel parameters ... [ ok ]
+04:46:28.775  * Mounting datasets ... [ ok ]
+04:46:28.795  * / is not writable; unable to clean up underlying /run
+04:46:28.798  * Creating user login records ... [ ok ]
+04:46:28.818  * Setting hostname to flintwall from /etc/hostname ... [ ok ]
+04:46:28.836  * Loading modules ... [ ok ]
+04:46:28.858  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+04:46:28.876  * Starting busybox syslog ... [ ok ]
+04:46:28.927  * Configuring eth0 ... [ ok ]
+04:46:28.958  * Starting sshd ... [ ok ]
+04:46:29.004 flintwall: module loading sealed, 29 modules loaded
+04:46:29.579 flintwall login:
+04:46:18.248 [    0.968860] Module iTCO_wdt is blacklisted
+04:46:24.085 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.2.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 fw.seal=1 module.sig_enfo
+04:46:24.115 [    0.000000] Kernel is locked down from command line; see man kernel_lockdown.7
+04:46:24.264 [    0.031994] Kernel command line: root=ZFS=zroot/ROOT/fw-1.2.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 fw.seal=1 module.s
+04:46:24.403 [    0.580977] LSM: initializing lsm=lockdown,capability,landlock,yama
+04:46:25.691 [    1.628069] Lockdown: swapper/0: hibernation is restricted; see man kernel_lockdown.7

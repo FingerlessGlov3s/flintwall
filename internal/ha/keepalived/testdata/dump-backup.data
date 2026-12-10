@@ -1,0 +1,195 @@
+------< Global definitions >------
+ Network namespace = (default)
+ Network namespace ipvs = (main namespace)
+ Replace symlinks in script paths
+ Router ID = fw-box
+ Default smtp_alert = unset
+ Default smtp_alert_vrrp = unset
+ No test config before reload
+ keep script symlinks = false
+ Dynamic interfaces = false
+ FIFO write vrrp states on reload = false
+ VRRP notify priority changes = false
+ VRRP IPv4 mcast group = 224.0.0.18
+ VRRP IPv6 mcast group = ff02::12
+ Gratuitous ARP delay = 5
+ Gratuitous ARP repeat = 5
+ Gratuitous ARP refresh timer = 0
+ Gratuitous ARP refresh repeat = 1
+ Gratuitous ARP lower priority delay = 5
+ Gratuitous ARP lower priority repeat = 5
+ Num adverts before down = 3
+ Gratuitous ARP for each secondary VMAC = 0s
+ Send advert after receive lower priority advert = true
+ Send advert after receive higher priority advert = false
+ Gratuitous ARP interval = 0.000000
+ Gratuitous NA interval = 0.000000
+ VRRP default protocol version = 3
+ VRRP check unicast_src = false
+ VRRP skip check advert addresses = false
+ VRRP strict mode = false
+ Max auto priority = 0
+ Min auto priority delay = 1000000 usecs
+ VRRP process priority = 0
+ VRRP don't swap = false
+ VRRP realtime priority = 0
+ VRRP realtime limit = 10000
+ Script security disabled
+ Default script uid:gid 0:0
+ vrrp_netlink_cmd_rcv_bufs = 0
+ vrrp_netlink_cmd_rcv_bufs_force = 0
+ vrrp_netlink_monitor_rcv_bufs = 0
+ vrrp_netlink_monitor_rcv_bufs_force = 0
+ process_monitor_rcv_bufs = 0
+ process_monitor_rcv_bufs_force = 0
+ rx_bufs_multiples = 3
+ umask = 0177
+ json_version 1
+ iproute usr directory /usr/share/iproute2
+ iproute etc directory /etc/iproute2
+ state dump file /run/flintwall/ha/keepalived.data
+------< VRRP Topology >------
+ VRRP Instance = fw_01j0000000000000000000lan4
+   VRRP Version = 3
+   State = BACKUP
+   Master router = 192.0.2.2
+   Master priority = 150
+   Master advert interval = 200 milli-sec
+   Flags: none
+   Wantstate = BACKUP
+   Number of config faults = 0
+   Number of tracker faults = 0
+   Flags of interface faults - (none)
+   Number of track scripts init = 0
+   Last transition = 1794482486.115614 (Thu Nov 12 11:21:26.115614 2026)
+   Read timeout = 1794482490.719490 (Thu Nov 12 11:21:30.719490 2026)
+   Master down timer = 721875 usecs
+   Interface = vb
+   Using src_ip = 192.0.2.3
+   Multicast address 224.0.0.18
+   Gratuitous ARP delay = 5
+   Gratuitous ARP repeat = 5
+   Gratuitous ARP refresh = 0
+   Gratuitous ARP refresh repeat = 1
+   Gratuitous ARP lower priority delay = 5
+   Gratuitous ARP lower priority repeat = 5
+   Down timer adverts = 3
+   Send advert after receive lower priority advert = true
+   Send advert after receive higher priority advert = false
+   Virtual Router ID = 7
+   Priority = 100
+   Effective priority = 100
+   Total priority = 100
+   Advert interval = 200 milli-sec
+   Last advert sent = 0.000000
+   Preempt = enabled
+   Promote_secondaries = disabled
+   VRRPv3 uses VRRPv2 checksum = disabled
+   Virtual IP (1):
+     192.0.2.1/24 dev vb scope global
+   fd_in 14, fd_out 15
+   Using smtp notification = no
+   Notify deleted = Fault
+   Notify priority changes = false
+ VRRP Instance = fw_01j0000000000000000000lan6
+   VRRP Version = 3
+   Using Native IPv6
+   State = BACKUP
+   Master router = fe80::ff:fe00:a
+   Master priority = 150
+   Master advert interval = 200 milli-sec
+   Flags: none
+   Wantstate = BACKUP
+   Number of config faults = 0
+   Number of tracker faults = 0
+   Flags of interface faults - (none)
+   Number of track scripts init = 0
+   Last transition = 1794482487.813502 (Thu Nov 12 11:21:27.813502 2026)
+   Read timeout = 1794482490.755004 (Thu Nov 12 11:21:30.755004 2026)
+   Master down timer = 721875 usecs
+   Interface = vb
+   Using src_ip = fe80::ff:fe00:b
+   Multicast address ff02::12, ifindex 15
+   Gratuitous ARP delay = 5
+   Gratuitous ARP repeat = 5
+   Gratuitous ARP refresh = 0
+   Gratuitous ARP refresh repeat = 1
+   Gratuitous ARP lower priority delay = 5
+   Gratuitous ARP lower priority repeat = 5
+   Down timer adverts = 3
+   Send advert after receive lower priority advert = true
+   Send advert after receive higher priority advert = false
+   Virtual Router ID = 7
+   Priority = 100
+   Effective priority = 100
+   Total priority = 100
+   Advert interval = 200 milli-sec
+   Last advert sent = 0.000000
+   Preempt = enabled
+   Promote_secondaries = disabled
+   Virtual IP (2):
+     fe80::1/64 dev vb scope global preferred_lft forever
+     2001:db8:1::1/64 dev vb scope global preferred_lft forever
+   fd_in 16, fd_out 17
+   Using smtp notification = no
+   Notify deleted = Fault
+   Notify priority changes = false
+------< VRRP Sockpool >------
+ fd_in 14 fd_out = 15
+   Interface = vb
+   Family = IPv4
+   Protocol = VRRP
+   Type = Multicast
+   Rx buf size = 0
+   VRRP instances
+     fw_01j0000000000000000000lan4 vrid 7
+ fd_in 16 fd_out = 17
+   Interface = vb
+   Family = IPv6
+   Protocol = VRRP
+   Type = Multicast
+   Rx buf size = 0
+   VRRP instances
+     fw_01j0000000000000000000lan6 vrid 7
+------< Interfaces >------
+ Name = lo
+   index = 1
+   IPv4 address = (none)
+   IPv6 address = (none)
+   State = not UP, not RUNNING, no broadcast, loopback, no multicast
+   Seen up = 0
+   Delayed state change running = false
+   Up debounce timer = 0us
+   Down debounce timer = 0us
+   Group = 0
+   MTU = 65536
+   HW Type = LOOPBACK
+   NIC netlink status update
+   Reset ARP config counter 0
+   Original arp_ignore 0
+   Original arp_filter 0
+   Original promote_secondaries 0
+   Reset promote_secondaries counter 0
+ Name = vb
+   index = 15
+   IPv4 address = 192.0.2.3
+   IPv6 address = fe80::ff:fe00:b
+   MAC = 02:00:00:00:00:0b
+   MAC broadcast = ff:ff:ff:ff:ff:ff
+   State = UP, RUNNING
+   Seen up = 1
+   Delayed state change running = false
+   Up debounce timer = 0us
+   Down debounce timer = 0us
+   Group = 0
+   MTU = 1500
+   HW Type = ETHERNET
+   NIC netlink status update
+   Reset ARP config counter 0
+   Original arp_ignore 0
+   Original arp_filter 0
+   Original promote_secondaries 0
+   Reset promote_secondaries counter 0
+   Tracking VRRP instances :
+     fw_01j0000000000000000000lan4, weight 0
+     fw_01j0000000000000000000lan6, weight 0

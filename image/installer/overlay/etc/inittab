@@ -1,0 +1,4 @@
+# The installer. Everything happens in installer-init, which either runs the answer file or starts
+# the wizard on each console.
+::sysinit:/usr/libexec/flintwall/installer-init
+::ctrlaltdel:/sbin/reboot -f

@@ -1,0 +1,171 @@
+--- 06:58:58 the core set: what a normal boot loads, then sealed
+PASS: sealed: 1
+--- 06:58:58 br_netfilter stays out: with it, bridged packets would reach the firewall's hooks, and A-90 says they don't
+PASS: br_netfilter isn't on the allowlist
+PASS: it isn't loaded: 1
+PASS: control: that's how a loaded module looks: 0
+PASS: and it isn't in the image to load: 
+PASS: control: that finds a module that is: 1
+PASS: and nothing the image can load depends on it: 
+--- 06:58:59 what M5's suite loaded that isn't on the list by name: each is there as a dependency of what is
+PASS: ip6_udp_tunnel is in the image
+PASS: what needs it, wireguard, is on the list
+PASS: ip_tunnel is in the image
+PASS: what needs it, ip_gre, is on the list
+PASS: nf_defrag_ipv4 is in the image
+PASS: what needs it, nf_conntrack, is on the list
+PASS: nf_defrag_ipv6 is in the image
+PASS: what needs it, nf_conntrack, is on the list
+PASS: nf_reject_ipv4 is in the image
+PASS: what needs it, nft_reject_inet, is on the list
+PASS: nf_reject_ipv6 is in the image
+PASS: what needs it, nft_reject_inet, is on the list
+PASS: nfnetlink is in the image
+PASS: what needs it, nf_tables, is on the list
+PASS: kernel holds: flowtable ft
+PASS: kernel holds: flow add @ft
+PASS: kernel holds: numgen inc
+PASS: kernel holds: tproxy ip to
+PASS: kernel holds: tproxy ip6 to
+PASS: kernel holds: dnat ip to
+PASS: kernel holds: dnat ip6 to
+PASS: kernel holds: redirect to
+PASS: kernel holds: masquerade
+PASS: kernel holds: snat ip to
+PASS: kernel holds: snat ip6 to
+PASS: kernel holds: synproxy
+PASS: kernel holds: limit rate
+PASS: kernel holds: quota
+PASS: kernel holds: ct count
+PASS: kernel holds: log prefix "t4
+PASS: kernel holds: log prefix "t6
+PASS: kernel holds: fib saddr
+PASS: kernel holds: reject with icmp
+PASS: kernel holds: reject with icmpv6
+PASS: kernel holds: reject with tcp
+--- 06:59:00 conntrack and logging are real: an actual packet, on both families, leaves its mark
+PASS: an IPv4 log rule reached the kernel log
+PASS: an IPv6 log rule reached the kernel log
+--- 06:59:01 what the debugging tools and DHCP need, on the core set
+PASS: tcpdump captures an IPv4 packet, on a sealed box
+PASS: ss reads sockets through the kernel's diag interface, with a real backlog
+PASS: af_packet is loaded, for DHCP: 1
+--- 06:59:03 sealing is real: nothing more can load
+PASS: modprobe refused
+PASS: with the reason
+PASS: the seal can't be undone
+PASS: control: a tunnel whose module isn't loaded fails when sealed
+PASS: signed modules are enforced: Y
+PASS: ZFS is in, from the initramfs: 1
+PASS: ZFS isn't stored twice: 
+--- 06:59:04 stray devices: none, and the controls show each setting matters
+PASS: not sealed, as asked: 0
+PASS: control: the same load works unsealed
+PASS: dummy with our numdummies=0 adds no device: eth0 eth1 lo 
+PASS: control: numdummies=1 does add one: dummy0 eth0 eth1 lo 
+PASS: ifb with our numifbs=0 adds no device: eth0 eth1 lo 
+PASS: control: numifbs=1 does add one: eth0 eth1 ifb0 lo 
+PASS: bonding with our max_bonds=0 adds no device: eth0 eth1 lo 
+PASS: control: max_bonds=1 does add one: bond0 eth0 eth1 lo 
+PASS: tunnel modules add no device with the sysctl: eth0 eth1 lo 
+PASS: control: without it they appear: erspan0 eth0 eth1 gre0 gretap0 lo sit0 
+--- 06:59:31 preload all: every module on the allowlist, against the repo's list
+PASS: sealed: 1
+in the image, and not loaded, as expected here: coretemp
+in the image, and not loaded, as expected here: sp5100_tco
+in the image, and not loaded, as expected here: wdat_wdt
+in the image, and not loaded, as expected here: it87_wdt
+in the image, and not loaded, as expected here: w83627hf_wdt
+in the image, and not loaded, as expected here: f71808e_wdt
+in the image, and not loaded, as expected here: ipmi_watchdog
+in the image, and not loaded, as expected here: ipmi_si
+PASS: 103 modules on the allowlist are loaded or built in
+2026-11-06T06:59:52Z modules that did not load, preload=all: zfs spl coretemp ipmi_si
+Mem:           3844         317        3489           4          38        3385
+162
+PASS: no stray device with everything loaded: eth0 eth1 lo 
+--- 06:59:57 every interface kind, tunnel, qdisc and filter, with everything loaded and sealed
+PASS: veth
+PASS: dummy
+PASS: bridge
+PASS: bond, 802.3ad
+PASS: vlan
+PASS: macvlan
+PASS: vrf
+PASS: ifb
+PASS: wireguard
+PASS: gre
+PASS: gretap
+PASS: ip6gre
+PASS: ip6gretap
+PASS: ipip
+PASS: sit
+PASS: ip6tnl
+PASS: vxlan, IPv4
+PASS: vxlan, IPv6
+PASS: tun
+PASS: ppp device
+PASS: pppoe
+PASS: l2tp, IPv4
+PASS: l2tp, IPv6
+PASS: cake
+PASS: htb and fq_codel
+PASS: fq
+PASS: ingress, matchall, mirred, connmark
+PASS: fw and u32 filters
+PASS: bbr
+PASS: the whole firewall again
+PASS: conntrack netlink
+PASS: the ESP mounts, sealed
+PASS: efibootmgr works, sealed
+--- 07:00:01 which watchdog a box loads: only what it needs, once it knows
+with no record: i6300esb iTCO_wdt
+PASS: control: a box with no record probes, and finds its timer
+PASS: and it feeds every timer it found: 2
+PASS: and it says none is proved yet
+Takes effect at the next boot.
+PASS: with a record, exactly that driver is loaded: i6300esb
+PASS: one timer: 1
+PASS: one feeder: 1
+PASS: and it says it's the recorded one
+PASS: the record is on the OS's command line
+PASS: the hook and the OS agree on the board: 
+PASS: ZFSBootMenu's own command line has it
+Takes effect at the next boot.
+PASS: a record that finds no chip falls back to probing
+PASS: and raises an alarm
+PASS: and ZFSBootMenu said so too
+Takes effect at the next boot.
+PASS: another board's record is ignored, and the box probes
+PASS: and it says so
+PASS: as did ZFSBootMenu
+Takes effect at the next boot.
+PASS: clearing removes it
+--- 07:01:41 the catalogue's features all have their modules on the list
+PASS: wireguard needs wireguard, which is listed
+PASS: pppoe-client needs pppoe, which is listed
+PASS: l2tp-client needs l2tp_ppp, which is listed
+PASS: gre needs ip_gre, which is listed
+PASS: gretap needs ip_gre, which is listed
+PASS: ip6gre needs ip6_gre, which is listed
+PASS: ipip needs ipip, which is listed
+PASS: sit needs sit, which is listed
+PASS: vxlan needs vxlan, which is listed
+PASS: bridge needs bridge, which is listed
+PASS: bond needs bonding, which is listed
+PASS: vlan needs 8021q, which is listed
+PASS: loopback needs dummy, which is listed
+PASS: veth needs veth, which is listed
+PASS: cake needs sch_cake, which is listed
+PASS: htb needs sch_htb, which is listed
+PASS: fq_codel needs sch_fq_codel, which is listed
+PASS: ifb needs ifb, which is listed
+PASS: flow-offload needs nft_flow_offload, which is listed
+PASS: nat needs nft_chain_nat, which is listed
+PASS: masquerade needs nft_masq, which is listed
+PASS: conntrack needs nf_conntrack, which is listed
+PASS: connection-log needs nf_conntrack_netlink, which is listed
+PASS: log needs nf_log_syslog, which is listed
+PASS: synproxy needs nft_synproxy, which is listed
+PASS: tproxy needs nft_tproxy, which is listed
+RESULT: all passed

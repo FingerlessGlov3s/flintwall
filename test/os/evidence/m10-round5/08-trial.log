@@ -1,0 +1,67 @@
+--- 11:22:31 a clean start: a normal boot runs its full course, with no reset, for longer than any timer
+PASS: no reset in 200 s on a normal boot, feeding the watchdog: f73a6a54-637f-4412-adbf-0bdd58d78915
+PASS: fed by one process each: 2
+PASS: and the VM's driver is bound
+PASS: the kernel isn't feeding it itself: 0
+--- 11:26:19 the boot menu waits as long as anyone wants, with its timer armed and fed
+FAIL: no countdown
+FAIL: no menu
+PASS: the hook found a timer in the menu's kernel
+PASS: armed, and fed from the menu's stage
+PASS: no reset in 200 s at the menu: 0
+PASS: and Enter boots
+--- 11:31:29 a trial: BootNext reaches it, and a plain reboot from it goes back
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+FAIL: bootfs stays on the old version: got 'zroot/ROOT/fw-1.1.0', expected 'zroot/ROOT/fw-1.0.0'
+PASS: the trial's entry is outside BootOrder
+PASS: running the trial, 23 s after reboot
+PASS: BootCurrent is the trial's entry: 000C
+PASS: the firmware has cleared BootNext: 
+PASS: BootOrder hasn't moved: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: the mark is pending: pending
+PASS: the hook armed the watchdog
+PASS: with stop_on_reboot off
+FAIL: no driver is loaded on a trial: got '2', expected '0'
+FAIL: nothing feeds it: got '2', expected '0'
+FAIL: and sealing waits: got '1', expected '0'
+PASS: the trial uses its own config: zroot/data/config-fw-trial-b
+FAIL: not back: zroot/ROOT/fw-1.1.0
+FAIL: bootfs is unmoved: got 'zroot/ROOT/fw-1.1.0', expected 'zroot/ROOT/fw-1.0.0'
+--- 11:33:34 a trial left alone: nothing feeds it, the timer runs out, and the box comes back by itself
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: running the trial
+FAIL: still on zroot/ROOT/fw-trial-b after 240 s
+FAIL: firmware started again, so that was a reset: 'BdsDxe: starting' isn't in '11:34:00.534 [    7.188754] flintwall: the core took over the firewall, 1 s after it started
+11:34:00.562  * Sealing module loading ...[    7.217459] flintwall: module loading sealed, 105 modules loaded
+11:34:00.563  [ ok ]
+11:34:00.587  * Starting console logins ... [ ok ]
+11:34:01.183 login:'
+PASS: and the kernel didn't ask for it
+--- 11:38:01 control: the same trial without stop_on_reboot=0. kexec stops the timer, and it stays up
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: running the trial
+PASS: control: no reset in 200 s, so the setting is what carries the timer: 7fb83324-3eeb-43e2-bc17-8cf0349cb877
+FAIL: not back
+--- 11:43:19 a commit, by hand: what M10's health check will do
+BootNext: 000C
+BootOrder: 0003,0000,0001,0002,0004,0005,0006,0007,0008,0009,000A,000B
+PASS: running the trial
+FAIL: control: sealing still waits, before the commit: got '1', expected '0'
+ * WARNING: you are stopping a boot service
+ * Starting watchdog ... [ ok ]
+PASS: a timer is bound after the commit: 2
+PASS: the feeders started after the commit: 2
+PASS: the feeder holds it: no reset: c71b2d2b-529e-4e6e-aaff-d91366dbe134
+PASS: stays on the new version through a plain reboot
+PASS: and that's a normal boot now: sealed: 1
+PASS: fed: 2
+--- 11:46:46 back to the original, to leave things as they were
+cannot set property for 'zroot': no such pool or dataset
+FAIL: not back
+cannot destroy 'zroot/ROOT/fw-trial-b': dataset is busy
+FAIL: only the original is left: got 'zroot/ROOT/fw-1.1.0
+zroot/ROOT/fw-trial-b', expected 'zroot/ROOT/fw-1.0.0'
+RESULT: FAILED

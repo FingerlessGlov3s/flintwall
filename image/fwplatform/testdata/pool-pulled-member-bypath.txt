@@ -1,0 +1,4 @@
+zroot	63G	179M	62.8G	-	-	0%	0%	1.00x	DEGRADED	-
+	mirror-0	63G	179M	62.8G	-	-	0%	0.27%	-	DEGRADED	-
+	/dev/sda2	63.5G	-	-	-	-	-	-	-	ONLINE	-
+	/dev/sdc2	63.5G	-	-	-	-	-	-	-	REMOVED	-

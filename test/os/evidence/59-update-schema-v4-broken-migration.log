@@ -1,0 +1,43 @@
+--- 20:57:59 a fresh install of the older image 1.0.0, with an IPv6 management address
+PASS: unattended install finished in 14 s from power on
+PASS: first boot answers SSH, as the first user and then as root
+PASS: on 1.0.0, installed from its image: zroot/ROOT/fw-1.0.0
+--- 20:58:50 the config in the older words, on the older image
+notice W-AUDIT-1: /system/logging/audit forward-action nothing is sent off the box, so a chain kept only here can't survive someone with root on it
+notice N-NTP-1: /system/ntp/client disabled no source: the clock runs free, and DNSSEC, NTS and certificates can fail with it. The ntp-no-source alarm stays up until there is one
+notice N-SSH-1: /system/service/ssh password-auth an administrator has a key now: turn passwords off, as advised
+notice N-SSH-2: /system/service/ssh root-login root can log in over SSH by key, from each key's allowed-from, while this is on: an alarm says so, and each root login is audited
+warning W-BAK-1: /system/backup schedule-enabled backups are kept only on this box: a dead disk loses them with the configuration. Add a target
+rc=0
+PASS: the older words and names are accepted and applied
+PASS: and nothing was refused
+PASS: older: left to right, the limit is off: off
+PASS: older: left to right, the rate is carried: 20/second:40
+PASS: older: left to right, the budget is off: off
+PASS: older: right to left, the limit is a number: 100
+PASS: older: right to left, the rate is off: off
+PASS: older: right to left, the budget is a rate: 1/second
+PASS: older: scrub-schedule is never: never
+PASS: older: smart-short-test is never: never
+PASS: older: smart-long-test is a weekday and time: sat 05:30
+PASS: older: schedule-enabled is yes: yes
+PASS: older: serial-enabled is yes: yes
+PASS: older: display-enabled is no: no
+PASS: older: the kernel's command line has no display console: 0
+PASS: older, the kernel: left to right has the rate and no count: rate4=1 rate6=1 count4=0 count6=0 anycount=0
+PASS: older, the kernel: right to left has the count and no rate: rate4=0 rate6=0 count4=1 count6=1 anycount=2
+PASS: control: the kernel reads see a difference (the 100 is not in the rate pair)
+the commit this box is at: 3
+--- 20:58:53 a backup file of that config, on the older image
+PASS: the backup is made
+PASS: backup fw-test-3-20261126T205853.000Z-cd559aaa.fwbak on the older box
+PASS: the file is a schema-3 backup (its header says so)
+PASS: a copy of the file is kept off the box: 4625 bytes
+--- 20:58:53 update to 1.1.0 (this build, schema 4), through the update flow
+PASS: lab key trusted
+PASS: settings committed
+PASS: update 1: install is accepted
+FAIL: update 1: not armed: failed: E-UPDATE-MIGRATION: migrate: revision 4: E-TYPE /firewall/policy 01M8CTESM9XBCDKCHVHE3CWMX3 source-connection-limit: must be auto, none, or a count from 1 to 9999999; migrate: revision 4: E-TYPE /firewall/policy 01M8CTESMA2P2GCX410XF1M39P source-connection-rate: must be auto, none, or a rate such as 50/second or 600/minute, with an optional burst, as 50/second:500; migrate: revision 4: E-UNKNOWN /system/backup  schedule-enabled: no such field on /system/backup; migrate: revision 4: E-UNKNOWN /system/console  display-enabled: no such field on /system/console; migrate: revision 4: E-TYPE /system/disk singleton scrub-schedule: must be none, daily HH:MM, a weekday and HH:MM such as sun 03:00, or first- and a weekday, such as first-sun 04:00; migrate: revision 4: E-TYPE /system/disk/health singleton smart-short-test: must be none, daily HH:MM, a weekday and HH:MM such as sun 03:00, or first- and a weekday, such as first-sun 04:00; migrate: revision 4 has 6 problems this version can't read past: change them on the running version, and try again
+FAIL: update 1: the box did not reboot
+FAIL: update 1: no SSH after the reboot
+RESULT: FAILED

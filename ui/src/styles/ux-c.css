@@ -1,0 +1,16 @@
+/* Merged list cells (A-4542), the rules window's implicit switch (A-4541), and labels
+   that are never cut (A-4546). */
+
+.fw-merged { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.fw-mpart { display: inline-flex; align-items: center; }
+.fw-mpart + .fw-mpart::before { content: '\00b7'; color: var(--fw-text-2); margin-right: 4px; }
+.fw-mpart-label { color: var(--fw-text-2); margin-right: 2px; }
+.fw-mpart-name { padding: 0 5px; border: 1px solid var(--fw-border); border-radius: 3px; line-height: 1.3; }
+.fw-col-merged { font-style: italic; }
+
+/* A button, tab or chip is as wide as its label: never a fixed width, never cut with an ellipsis (A-4546). */
+.ant-btn > span:not(.anticon), .ant-tabs-tab-btn, .fw-chip { overflow: visible; text-overflow: clip; }
+.ant-btn { max-width: none; }
+.fw-palette-item { grid-template-columns: 8.5em minmax(0, 1fr) minmax(0, 1.2fr); }
+.fw-palette-kind { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fw-menu .ant-menu-item > .fw-ico, .fw-menu .ant-menu-submenu-title > .fw-ico { margin-inline-end: 8px; }

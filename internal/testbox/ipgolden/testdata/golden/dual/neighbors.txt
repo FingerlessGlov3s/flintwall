@@ -1,0 +1,64 @@
+{
+ "Entries": [
+  {
+   "Addr": "192.0.2.10",
+   "ExtLearned": false,
+   "Iface": "lan0",
+   "MAC": "02:00:00:00:00:10",
+   "Managed": false,
+   "Published": false,
+   "Router": false,
+   "State": "permanent"
+  },
+  {
+   "Addr": "2001:db8:1::10",
+   "ExtLearned": false,
+   "Iface": "lan0",
+   "MAC": "02:00:00:00:00:10",
+   "Managed": false,
+   "Published": false,
+   "Router": true,
+   "State": "permanent"
+  },
+  {
+   "Addr": "2001:db8:ff::99",
+   "ExtLearned": false,
+   "Iface": "wan0",
+   "MAC": "",
+   "Managed": false,
+   "Published": true,
+   "Router": false,
+   "State": "permanent"
+  },
+  {
+   "Addr": "198.51.100.99",
+   "ExtLearned": false,
+   "Iface": "wan0",
+   "MAC": "",
+   "Managed": false,
+   "Published": true,
+   "Router": false,
+   "State": "permanent"
+  },
+  {
+   "Addr": "198.51.100.1",
+   "ExtLearned": false,
+   "Iface": "wan0",
+   "MAC": "",
+   "Managed": true,
+   "Published": false,
+   "Router": false,
+   "State": "permanent"
+  },
+  {
+   "Addr": "2001:db8:ff::1",
+   "ExtLearned": true,
+   "Iface": "wan0",
+   "MAC": "",
+   "Managed": true,
+   "Published": false,
+   "Router": false,
+   "State": "permanent"
+  }
+ ]
+}

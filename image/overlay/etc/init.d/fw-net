@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+# The management port, from what the installer recorded in /config. sshd needs this through "net",
+# so it always reports success: anything that goes wrong raises an alarm, and SSH still starts.
+description="Management port"
+
+depend() {
+	provide net
+	after fw-mounts fw-modules fw-early hwdrivers
+	before sshd
+}
+
+start() {
+	ebegin "Bringing up the management port"
+	/usr/libexec/flintwall/net-apply /config/bootstrap/net.conf
+	eend 0
+	return 0
+}
+
+stop() {
+	# dhcpcd's client, if one is running. Addresses go with the box.
+	killall -q dhcpcd
+	return 0
+}

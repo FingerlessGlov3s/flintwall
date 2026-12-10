@@ -1,0 +1,136 @@
+/* A-4853 to A-4856: one Show advanced switch, the sections' chevrons, actions run in
+   their window, and the tools' typed results. */
+
+/* The form's one Show advanced switch: top right of the form, where it stays while the form scrolls and whatever
+   it shows. */
+.fw-form { display: flex; flex-direction: column; gap: var(--fw-sp-2); min-width: 0; }
+.fw-form-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: var(--fw-row);
+  background: var(--fw-surface);
+}
+.fw-form-bar:empty { display: none; }
+.fw-adv { display: inline-flex; align-items: center; gap: var(--fw-sp-2); color: var(--fw-text-2); white-space: nowrap; cursor: pointer; }
+
+/* Every section's head: a chevron left of its name, the same in every form, open or folded. */
+.fw-section-head h3 { display: flex; align-items: center; min-width: 0; }
+.fw-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fw-sp-2);
+  min-height: 24px;
+  min-width: 24px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.fw-section-toggle:hover { color: var(--fw-accent); }
+.fw-section-toggle:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: 2px; border-radius: 2px; }
+.fw-chevron { font-size: 0.8em; transition: transform 0.12s ease; }
+@media (prefers-reduced-motion: reduce) { .fw-chevron { transition: none; } }
+.fw-section-closed .fw-section-summary { font-weight: 400; }
+
+/* An action's panel, in its window: the form, its buttons, and its answer under it. */
+.fw-actpanel { margin: 0 0 var(--fw-sp-3); }
+.fw-actpanel .fw-card-head .fw-adv { margin-left: auto; }
+.fw-actpanel-help { margin: 0 0 var(--fw-sp-2); }
+.fw-action-form { display: block; container-type: inline-size; }
+@container (min-width: 70em) {
+  .fw-action-form { columns: 2; column-gap: var(--fw-sp-5); column-rule: 1px solid var(--fw-border-soft); }
+}
+.fw-actpanel-buttons { display: flex; flex-wrap: wrap; gap: var(--fw-sp-2); align-items: center; margin-top: var(--fw-sp-2); }
+.fw-actpanel-result { border-top: 1px solid var(--fw-card-border); padding: var(--fw-sp-3); display: flex; flex-direction: column; gap: var(--fw-sp-2); min-width: 0; }
+.fw-field-help { line-height: 1.35; }
+.fw-help-btn { border: 0; background: none; padding: 0 2px; margin-left: 2px; color: var(--fw-text-2); cursor: pointer; min-width: 24px; min-height: 20px; }
+.fw-help-btn:hover, .fw-help-btn:focus-visible { color: var(--fw-accent); }
+.fw-help-btn:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: 1px; }
+
+/* A confirmation inside the window: what it does, and the button that does it. */
+.fw-confirm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fw-sp-2) var(--fw-sp-3);
+  margin-top: var(--fw-sp-2);
+  padding: var(--fw-sp-2) var(--fw-sp-3);
+  border: 1px solid var(--fw-warn);
+  border-radius: var(--fw-radius);
+  background: var(--fw-warn-bg, var(--fw-surface-2));
+}
+.fw-kill-bar { margin: var(--fw-sp-2) 0; }
+
+/* A list's or an event's action: a panel under the toolbar, scrolling inside itself. */
+.fw-list-action, .fw-ev-action { max-height: 55%; overflow: auto; flex: none; padding: var(--fw-sp-2) var(--fw-sp-3) 0; }
+
+/* The small forms the menus open (Add to alias, Ignore sensor), as windows. */
+.fw-ctx-form { display: flex; flex-direction: column; gap: var(--fw-sp-2); padding: var(--fw-sp-3); }
+.fw-ctx-form label { display: flex; flex-direction: column; gap: var(--fw-sp-1); }
+.fw-ctx-buttons { margin-top: var(--fw-sp-2); }
+
+/* A tool's totals as cards. */
+.fw-stats { display: flex; flex-wrap: wrap; gap: var(--fw-sp-2); }
+.fw-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 6.5em;
+  padding: var(--fw-sp-1) var(--fw-sp-3);
+  border: 1px solid var(--fw-card-border);
+  border-radius: var(--fw-radius);
+  background: var(--fw-surface-2);
+}
+.fw-stat-label { color: var(--fw-text-2); font-size: 0.92em; }
+.fw-stat-value { font-size: 1.25em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fw-stat-unit { font-size: 0.75em; font-weight: 400; color: var(--fw-text-2); }
+.fw-stat-ok { border-color: var(--fw-ok); }
+.fw-stat-warn { border-color: var(--fw-warn); }
+.fw-stat-bad { border-color: var(--fw-bad); }
+
+/* A tool's rows: a table scrolling in its own box, never the pane sideways. */
+.fw-tool-table-wrap { max-height: 22em; overflow: auto; min-width: 0; border: 1px solid var(--fw-border-soft); border-radius: var(--fw-radius); }
+.fw-tool-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.fw-tool-table th, .fw-tool-table td { padding: 1px var(--fw-sp-3); text-align: left; border-bottom: 1px solid var(--fw-border-soft); white-space: nowrap; }
+.fw-tool-table th { position: sticky; top: 0; background: var(--fw-surface-2); font-weight: 600; }
+.fw-tool-table td.fw-num, .fw-tool-table th.fw-num { text-align: right; }
+.fw-tool-table .fw-mono { margin-right: var(--fw-sp-2); }
+.fw-tool-word { font-weight: 600; }
+.fw-tool-ok { color: var(--fw-ok); }
+.fw-tool-warn { color: var(--fw-warn); }
+.fw-tool-bad { color: var(--fw-bad); }
+.fw-tool-command { margin: 0; overflow-wrap: anywhere; }
+.fw-tool-raw summary { cursor: pointer; color: var(--fw-text-2); }
+.fw-tool-raw .fw-lines { max-height: 16em; overflow: auto; }
+.fw-tool-status { display: flex; flex-direction: column; gap: var(--fw-sp-3); }
+
+/* A window's pane keeps room for its scroll bar, so what is right-aligned (the Show advanced switch) does not move
+   when a form grows past the window's height and the bar appears (A-4853). */
+.fw-object-tabs > .ant-tabs-content-holder, .fw-object-tabs > .ant-tabs-body-holder, .fw-list-action, .fw-ev-action { scrollbar-gutter: stable; }
+.fw-tool-table-wrap:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: 1px; }
+
+/* A rule's Source and Destination side by side in a wide pane, stacked in a narrow one: one column each, never the
+   section body's two columns, so the same rows sit across from each other. */
+.fw-section-pair { display: flex; flex-direction: column; gap: var(--fw-sp-3); min-width: 0; }
+@container (min-width: 56em) {
+  .fw-section-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .fw-section-pair .fw-section-body { columns: 1; column-rule: none; }
+}
+/* The live traffic table: the window's pane is the one scroll, so the table is not a scroll area and its
+   header sticks to the top of the pane. Addresses wrap rather than push the pane sideways. */
+.fw-flat-table { width: 100%; }
+.fw-flat-table td, .fw-flat-table th { white-space: normal; overflow-wrap: anywhere; }
+.fw-flat-table td.fw-num, .fw-flat-table th.fw-num { white-space: nowrap; }
+.fw-flat-table th { z-index: 1; }
+.fw-flat-table td:nth-child(-n+2) { min-width: 14ch; }
+.fw-th-sort { all: unset; cursor: pointer; font-weight: 600; }
+.fw-th-sort:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: 1px; }
+.fw-traffic { display: flex; flex-direction: column; gap: var(--fw-sp-2); min-width: 0; }
+.fw-traffic-bar { display: flex; align-items: center; gap: var(--fw-sp-3); }

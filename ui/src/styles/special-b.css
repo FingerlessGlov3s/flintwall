@@ -1,0 +1,111 @@
+/* The special windows of M8 step 4b: terminal, tcpdump, traffic graphs, dashboard and network map. Colours are
+   the theme's tokens, so both themes read; nothing here is generated at run time, as the policy allows none. */
+
+html[data-theme="light"] {
+  --fw-graph-rx: #1f63b5;
+  --fw-graph-tx: #b35c00;
+  --fw-graph-axis: #515d69;
+  --fw-graph-grid: rgba(81, 93, 105, 0.18);
+  --fw-cap-syn: #1f63b5;
+  --fw-cap-synack: #116a2c;
+  --fw-cap-rst: #b3261e;
+  --fw-cap-fin: #6b3fa0;
+  --fw-cap-icmp: #8a5200;
+  --fw-cap-retrans-bg: #fdf0d3;
+  --fw-term-bg: #101418;
+}
+html[data-theme="dark"] {
+  --fw-graph-rx: #62aef5;
+  --fw-graph-tx: #f0a050;
+  --fw-graph-axis: #a4b0bc;
+  --fw-graph-grid: rgba(164, 176, 188, 0.16);
+  --fw-cap-syn: #62aef5;
+  --fw-cap-synack: #6fd28d;
+  --fw-cap-rst: #ff8d84;
+  --fw-cap-fin: #c4a3f0;
+  --fw-cap-icmp: #f0b458;
+  --fw-cap-retrans-bg: #3d2e12;
+  --fw-term-bg: #0a0d10;
+}
+
+.fw-err { color: var(--fw-bad); }
+.fw-warn-text { color: var(--fw-warn); }
+
+/* Terminal */
+.fw-term { display: flex; flex-direction: column; height: 100%; }
+.fw-term-box { flex: 1; min-height: 0; background: var(--fw-term-bg); padding: 4px; overflow: hidden; }
+.fw-term-host { width: 100%; height: 100%; }
+.fw-term-host .xterm { height: 100%; }
+fw-xterm-css { display: none; }
+
+/* tcpdump */
+.fw-cap { display: flex; flex-direction: column; height: 100%; }
+.fw-cap-bar { flex-wrap: wrap; height: auto; min-height: 34px; padding: 2px 6px; }
+.fw-cap-field { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fw-cap-if { width: 130px; }
+.fw-cap-field .ant-input-number { width: 110px; }
+.fw-cap-out-wrap { position: relative; flex: 1; min-height: 80px; display: flex; flex-direction: column; }
+.fw-cap-out { flex: 1; min-height: 0; overflow: auto; font-size: 12px; line-height: 18px; background: var(--fw-surface-2); border-top: 1px solid var(--fw-border-soft); }
+.fw-cap-line { position: absolute; left: 0; top: 0; white-space: pre; padding: 0 6px; }
+.fw-cap-new { position: absolute; right: 16px; top: 4px; z-index: 2; cursor: pointer; }
+.fw-cap-syn { color: var(--fw-cap-syn); font-weight: 600; }
+.fw-cap-synack { color: var(--fw-cap-synack); font-weight: 600; }
+.fw-cap-rst { color: var(--fw-cap-rst); font-weight: 600; }
+.fw-cap-fin { color: var(--fw-cap-fin); font-weight: 600; }
+.fw-cap-icmperr { color: var(--fw-cap-icmp); font-weight: 600; }
+.fw-cap-retrans { background: var(--fw-cap-retrans-bg); }
+.fw-cap-skipped { color: var(--fw-warn); font-style: italic; }
+.fw-cap-foot { padding: 2px 6px; min-height: 22px; }
+
+/* Graphs */
+.fw-graph { color: var(--fw-text); }
+.fw-graph .u-legend { font-size: 11px; color: var(--fw-text-2); }
+.fw-traffic-panel { display: flex; flex-direction: column; gap: 4px; }
+.fw-traffic-win { padding: 8px; height: 100%; box-sizing: border-box; }
+.fw-spark2 { display: block; color: var(--fw-text-2); }
+.fw-live-rates { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 8px; border-bottom: 1px solid var(--fw-border-soft); margin-bottom: 6px; }
+.fw-live-rate { display: flex; gap: 14px; align-items: baseline; }
+.fw-live-dir { width: 24px; font-weight: 600; }
+.fw-live-now { min-width: 96px; font-weight: 600; }
+.fw-live-graph { display: flex; align-items: flex-end; gap: 8px; }
+
+/* Dashboard */
+.fw-dash { display: flex; flex-direction: column; height: 100%; }
+.fw-dash-grid { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 30rem)); justify-content: start; gap: 8px; padding: 8px; align-content: start; container-type: inline-size; }
+.fw-dash-card { background: var(--fw-surface); border: 1px solid var(--fw-border-soft); border-radius: 4px; min-width: 0; }
+.fw-dash-wide { grid-column: span 1; }
+@container (min-width: 50rem) { .fw-dash-wide { grid-column: span 2; } }
+.fw-dash-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 8px; background: var(--fw-head); font-weight: 600; min-height: 26px; }
+.fw-dash-body { padding: 6px 8px; overflow: auto; max-height: 340px; }
+.fw-dash-table { border-collapse: collapse; width: 100%; }
+.fw-dash-table td { padding: 1px 6px; white-space: nowrap; }
+.fw-dash-list { margin: 0; padding-left: 16px; }
+.fw-dash-big { font-size: 28px; line-height: 34px; margin: 0; font-weight: 600; }
+.fw-dash-name { width: 120px; }
+
+/* Network map */
+.fw-netmap { display: flex; flex-direction: column; height: 100%; }
+.fw-netmap-scroll { flex: 1; overflow: auto; }
+.fw-map-zone { fill: var(--fw-surface-2); stroke: var(--fw-border); stroke-width: 1.5; }
+.fw-map-zone-name { fill: var(--fw-text); font-weight: 600; font-size: 13px; }
+.fw-map-node { fill: var(--fw-surface); stroke: var(--fw-border); stroke-width: 1; }
+.fw-map-tunnel { stroke-dasharray: 5 3; }
+.fw-map-down { stroke: var(--fw-bad); }
+.fw-map-disabled { fill: var(--fw-surface-2); stroke-dasharray: 2 2; }
+.fw-map-name { fill: var(--fw-text); font-size: 12px; font-weight: 600; }
+.fw-map-type { fill: var(--fw-text-2); font-weight: 400; }
+.fw-map-rate { fill: var(--fw-text-2); font-size: 11px; font-family: var(--fw-mono); }
+.fw-map-dot { stroke: none; fill: var(--fw-text-2); }
+.fw-map-dot-up { fill: var(--fw-ok); }
+.fw-map-dot-down { fill: var(--fw-bad); }
+.fw-map-dot-disabled { fill: transparent; stroke: var(--fw-text-2); }
+.fw-map-click { cursor: pointer; }
+.fw-zc-red { fill: var(--fw-z-red); stroke: var(--fw-z-red-b); }
+.fw-zc-orange { fill: var(--fw-z-orange); stroke: var(--fw-z-orange-b); }
+.fw-zc-yellow { fill: var(--fw-z-yellow); stroke: var(--fw-z-yellow-b); }
+.fw-zc-green { fill: var(--fw-z-green); stroke: var(--fw-z-green-b); }
+.fw-zc-teal { fill: var(--fw-z-teal); stroke: var(--fw-z-teal-b); }
+.fw-zc-blue { fill: var(--fw-z-blue); stroke: var(--fw-z-blue-b); }
+.fw-zc-purple { fill: var(--fw-z-purple); stroke: var(--fw-z-purple-b); }
+.fw-zc-pink { fill: var(--fw-z-pink); stroke: var(--fw-z-pink-b); }
+.fw-zc-grey { fill: var(--fw-z-grey); stroke: var(--fw-z-grey-b); }

@@ -1,0 +1,89 @@
+# Once a week, looks at everything Flintwall is built from (scripts/deps-check.sh), where the pinned Alpine
+# branch stands in Alpine's support calendar (scripts/alpine-lifecycle.sh) and which locked packages have a
+# security fix newer than the pin (scripts/alpine-secdb.sh), and writes the result into ONE issue titled
+# "Dependency watch", labelled "dependencies": created if there is none, updated in place if there is.
+# The job fails when the pinned branch, or one of its repositories, is past its end of support.
+name: deps-watch
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: deps-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Run the checks
+        id: checks
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/watch"
+          out="$RUNNER_TEMP/watch"
+          sh scripts/deps-check.sh >"$out/deps.txt" 2>&1
+          echo "deps=$?" >>"$GITHUB_OUTPUT"
+          sh scripts/alpine-lifecycle.sh >"$out/lifecycle.txt" 2>&1
+          echo "lifecycle=$?" >>"$GITHUB_OUTPUT"
+          sh scripts/alpine-secdb.sh >"$out/secdb.txt" 2>&1
+          echo "secdb=$?" >>"$GITHUB_OUTPUT"
+          {
+            echo "Updated $(date -u +%Y-%m-%dT%H:%MZ) by [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) at \`$GITHUB_SHA\`."
+            echo
+            echo "How to act on a row: .claude/skills/flintwall-deps-update/SKILL.md. \`<<\` is a newer upstream version."
+            echo
+            echo "### Alpine support calendar"
+            echo '```'; cat "$out/lifecycle.txt"; echo '```'
+            echo
+            echo "### Security fixes newer than the lockfile"
+            echo '```'; cat "$out/secdb.txt"; echo '```'
+            echo
+            echo "### Pins against upstream"
+            echo '```'; cat "$out/deps.txt"; echo '```'
+          } >"$out/body.md"
+          # An issue body holds 65536 characters at most.
+          if [ "$(wc -c <"$out/body.md")" -gt 60000 ]; then
+            head -c 59000 "$out/body.md" >"$out/body.trunc"
+            printf '\n```\n\n(cut: the full output is in the run'"'"'s log)\n' >>"$out/body.trunc"
+            mv "$out/body.trunc" "$out/body.md"
+          fi
+      - name: Create or update the issue
+        run: |
+          set -eu
+          body="$RUNNER_TEMP/watch/body.md"
+          gh label create dependencies --description "Dependency updates and watch" --color 0366d6 2>/dev/null || true
+          n=$(gh issue list --label dependencies --state open --search '"Dependency watch" in:title' --json number,title \
+            --jq '[.[] | select(.title == "Dependency watch")][0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file "$body"
+            echo "updated issue $n"
+          else
+            gh issue create --title "Dependency watch" --label dependencies --body-file "$body"
+          fi
+      - name: Fail when something has run out
+        env:
+          LIFECYCLE: ${{ steps.checks.outputs.lifecycle }}
+          SECDB: ${{ steps.checks.outputs.secdb }}
+        run: |
+          cat "$RUNNER_TEMP/watch/lifecycle.txt"
+          # 1: past end of support. 2: a calendar or database could not be read, which is never a pass.
+          [ "$LIFECYCLE" = 0 ] && [ "$SECDB" = 0 ]

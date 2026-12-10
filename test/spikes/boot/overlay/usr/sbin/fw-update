@@ -1,0 +1,128 @@
+#!/bin/sh
+# The update path on the box: docs/spec/09-updates.md, without the preflight checks.
+#
+#   fw-update install <file.fwi>     verify, then create the boot environment and its config
+#   fw-update trial <version>        make the next boot, and only the next, try that version
+#
+# A failure at any step leaves bootfs and BootOrder alone, so the running version stays the default.
+set -eu
+. /usr/sbin/fw-common
+. /etc/flintwall/zbm.conf
+# Tests can try a variation, such as leaving out watchdog.stop_on_reboot=0
+ZBM_CMDLINE=${ZBM_CMDLINE_OVERRIDE:-$ZBM_CMDLINE}
+# Only a trial's ZFSBootMenu keeps a watchdog running through kexec. Tests can set this empty.
+TRIAL_KEEP=${TRIAL_KEEP-watchdog.stop_on_reboot=0}
+
+KEY=/etc/flintwall/release.pub
+HEADER=4160 # See fwimage
+die() {
+	echo "fw-update: $*" >&2
+	exit 1
+}
+
+# The partition holding each ESP: partition 1 of every disk in the pool
+esp_devices() {
+	zpool list -vHP "$POOL" | awk '$1 ~ /^\/dev\// { print $1 }' | sed -E 's/p?[0-9]+$//' | while read -r disk; do
+		case "$disk" in
+		*nvme*) echo "${disk}p1" ;;
+		*) echo "${disk}1" ;;
+		esac
+	done
+}
+
+cmd_install() {
+	file=$1
+	start=$(date +%s)
+	# Nothing in the file is read as anything but bytes until this passes
+	manifest=$(fwimage verify "$KEY" "$file") || die "rejected $file, nothing changed"
+	verified=$(date +%s)
+	version=$(echo "$manifest" | sed -n 's/^version=//p')
+	be=fw-$version
+	ds=$POOL/ROOT/$be
+	zfs list "$ds" >/dev/null 2>&1 && die "$ds already exists"
+
+	mnt=$(mktemp -d)
+	zfs create -o canmount=noauto -o mountpoint=/ "$ds"
+	mount -t zfs -o zfsutil "$ds" "$mnt"
+	tail -c +$((HEADER + 1)) "$file" | tar -xpf - -C "$mnt"
+	umount "$mnt"
+	rmdir "$mnt"
+	zfs set readonly=on "$ds"
+	extracted=$(date +%s)
+
+	# Config per version: clone, so old and new never share it
+	old=$(be_short "$(current_be)")
+	snap=$POOL/data/config-$old@update-to-$be
+	zfs snapshot "$snap"
+	zfs clone -o canmount=noauto -o mountpoint=/config "$snap" "$POOL/data/config-$be"
+
+	echo "installed=$ds"
+	echo "verify_seconds=$((verified - start))"
+	echo "extract_seconds=$((extracted - verified))"
+	echo "be_used=$(zfs get -Hp -o value used "$ds")"
+	echo "be_logicalused=$(zfs get -Hp -o value logicalused "$ds")"
+}
+
+# Writes TRIAL.EFI to every ESP: ZFSBootMenu with zbm.prefer in its own embedded command line, so it
+# works whether or not the firmware passes arguments.
+write_trial_efi() {
+	ds=$1
+	for esp in $(esp_devices); do
+		dir=$(mktemp -d)
+		mount -t vfat "$esp" "$dir"
+		fwimage efi-cmdline "$dir/EFI/ZBM/ZFSBOOTMENU.EFI" "$dir/EFI/ZBM/TRIAL.EFI" \
+			"$ZBM_CMDLINE $TRIAL_KEEP zbm.prefer=$ds!"
+		sync
+		umount "$dir"
+		rmdir "$dir"
+	done
+}
+
+# Makes (or replaces) a boot entry that isn't in BootOrder: -C, not -c, which would put it first.
+# Only BootNext can reach it, and the firmware clears BootNext before using it.
+make_trial_entry() {
+	path=$1
+	args=${2:-}
+	efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} Flintwall trial.*/\1/p' | while read -r n; do
+		efibootmgr -q -B -b "$n"
+	done
+	first=$(esp_devices | head -n 1)
+	disk=$(echo "$first" | sed -E 's/p?1$//')
+	if [ -n "$args" ]; then
+		efibootmgr -q -C -d "$disk" -p 1 -L "Flintwall trial" -l "$path" -u "$args"
+	else
+		efibootmgr -q -C -d "$disk" -p 1 -L "Flintwall trial" -l "$path"
+	fi
+	efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} Flintwall trial.*/\1/p'
+}
+
+cmd_trial() {
+	version=$1
+	mode=${2:-copy}
+	ds=$POOL/ROOT/fw-$version
+	zfs list "$ds" >/dev/null || die "no such boot environment"
+	case "$mode" in
+	copy)
+		write_trial_efi "$ds"
+		entry=$(make_trial_entry '\EFI\ZBM\TRIAL.EFI')
+		;;
+	args)
+		entry=$(make_trial_entry '\EFI\ZBM\ZFSBOOTMENU.EFI' "$ZBM_CMDLINE $TRIAL_KEEP zbm.prefer=$ds!")
+		;;
+	args-only)
+		# What the research's first idea assumed: only the new argument. Shows what's lost.
+		entry=$(make_trial_entry '\EFI\ZBM\ZFSBOOTMENU.EFI' "zbm.prefer=$ds!")
+		;;
+	*) die "unknown mode $mode" ;;
+	esac
+	zfs set org.flintwall:trial=pending "$ds"
+	efibootmgr -q -n "$entry"
+	zpool sync "$POOL"
+	echo "trial=$ds entry=$entry"
+}
+
+case "${1:-}" in
+install) cmd_install "$2" ;;
+trial) cmd_trial "$2" "${3:-copy}" ;;
+*) die "usage: fw-update install <file> | trial <version> [copy|args|args-only]" ;;
+esac

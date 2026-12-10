@@ -1,0 +1,215 @@
+# The module allowlist in docs/spec/08-os-platform.md. The build keeps these and whatever they
+# depend on. A name that's built into the kernel is fine, and a name that doesn't exist fails the
+# build. Lines ending in "core" are loaded on every boot, as nothing can autoload after sealing.
+# The rest load when the config needs them, or all together with preload-modules=all.
+
+# Firewall core: core, every expression, because autoloading stops at the seal
+nf_tables core
+nft_ct core
+nft_nat core
+nft_masq core
+nft_redir core
+nft_log core
+nft_limit core
+nft_quota core
+nft_reject core
+nft_reject_inet core
+nft_fib core
+nft_fib_inet core
+nft_fib_ipv4 core
+nft_fib_ipv6 core
+nft_numgen core
+nft_synproxy core
+nft_flow_offload core
+nft_connlimit core
+nft_tproxy core
+# type nat chains: no NAT at all without it
+nft_chain_nat core
+# Where a log rule's packets go. A soft dependency, so nothing else pulls it in
+nf_log_syslog core
+
+# Conntrack and NAT
+nf_conntrack core
+nf_conntrack_netlink core
+nf_nat core
+nf_flow_table core
+# An inet flowtable fails without it
+nf_flow_table_inet core
+nfnetlink_log core
+# Connection tracking helpers and their NAT halves, all loaded at every boot, so adding a helper of a
+# new type never waits for a reboot (A-251). nft loads the conntrack half itself, never the NAT half.
+nf_conntrack_ftp core
+nf_nat_ftp core
+nf_conntrack_tftp core
+nf_nat_tftp core
+nf_conntrack_sip core
+nf_nat_sip core
+nf_conntrack_h323 core
+nf_nat_h323 core
+nf_conntrack_irc core
+nf_nat_irc core
+nf_conntrack_pptp core
+nf_nat_pptp core
+nf_conntrack_sane core
+nf_conntrack_snmp core
+nf_nat_snmp_basic core
+# amanda finds its commands with the kernel's text search, and asks for the algorithm's module as it
+# starts, ts_kmp by default. Without it in the image amanda won't load, and the core's boot apply fails.
+ts_kmp core
+ts_bm
+ts_fsm
+nf_conntrack_amanda core
+nf_nat_amanda core
+nf_conntrack_netbios_ns core
+
+# Sockets that aren't built in. dhcpcd, Kea, the DHCP relay, tcpdump and PPPoE discovery all need af_packet.
+# ss falls back to /proc without the diag modules, with half its columns empty.
+af_packet core
+inet_diag core
+tcp_diag core
+udp_diag core
+
+# Tunnels
+wireguard
+l2tp_core
+l2tp_netlink
+l2tp_ppp
+l2tp_ip
+l2tp_ip6
+l2tp_eth
+gre
+ip_gre
+ip6_gre
+ip6_tunnel
+ipip
+sit
+vxlan
+tun
+
+# PPP
+ppp_generic
+pppoe
+pppox
+ppp_async
+ppp_mppe
+
+# Interfaces
+8021q
+bridge
+bonding
+dummy
+veth
+macvlan
+vrf
+ifb core
+
+# Shaping. act_ctinfo was in the first list, and Alpine's kernel doesn't build it.
+sch_cake core
+sch_fq_codel core
+sch_htb core
+sch_fq core
+sch_ingress core
+act_mirred core
+act_connmark
+cls_matchall core
+cls_fw core
+cls_u32
+sch_fq_pie core
+sch_pie core
+sch_codel core
+sch_sfq core
+
+# TCP
+tcp_bbr
+
+# NICs: hardware autoload finds these, and none load without their hardware
+igb
+igc
+e1000e
+ixgbe
+i40e
+r8169
+mlx4_core
+mlx4_en
+mlx5_core
+virtio_net
+
+# Storage. zfs and spl stay in the initramfs: the root is on them.
+zfs
+spl
+nvme
+ahci
+sd_mod
+usb_storage
+xhci_pci
+virtio_blk
+virtio_scsi
+virtio_pci
+# Reading an answer file, or the installer, from an optical disc
+sr_mod
+isofs
+
+# Hardware
+i2c_i801
+# iTCO_wdt appears through this on older chipsets, and on a VM's q35
+lpc_ich
+tpm_tis
+tpm_crb
+coretemp
+# Sensors and memory error counts (A-1500): temperatures on AMD, fans and voltages from the Super I/O
+# chip, and EDAC drivers for the memory controllers of the CPU families the hardware guide lists. Each
+# loads only when its hardware is present.
+k10temp
+nct6775
+it87
+ie31200_edac
+igen6_edac
+amd64_edac
+skx_edac
+
+# Watchdogs. A box loads only the one it needs: see 08-os-platform.md. Matched by hardware ID:
+iTCO_wdt
+sp5100_tco
+wdat_wdt
+i6300esb
+# Found by probing, as they have no ID to match:
+it87_wdt
+w83627hf_wdt
+f71808e_wdt
+# Only with an IPMI device listed in SMBIOS:
+ipmi_watchdog
+ipmi_si
+
+# Keyboard for the display console
+usbhid
+hid_generic
+
+# The USB serial drivers (A-3053, A-3068): core, loaded before the seal on every boot, like the tether drivers
+# below, so an adapter plugged in at any time gets its port, with no restart, and a console on one
+# (console=ttyUSB<n>) works. The kernel cannot use such a port as its own early console: the login, and the
+# messages after the driver loads, are what the port carries. In load order.
+usbserial core
+ftdi_sio core
+pl2303 core
+cp210x core
+ch341 core
+# cdc_acm makes ttyACM ports, which the installer, console-set, securetty and the login's wait take like ttyUSB
+# ones (A-3290; A-3263 had dropped it while no console could use them).
+cdc_acm core
+
+# A phone's USB tethering (A-3077, A-3078): core, so a phone plugged in at any time makes its interface,
+# with no restart. In load order. A phone no row matches stays down, with no address and in no zone.
+usbnet core
+cdc_ether core
+rndis_host core
+cdc_ncm core
+ipheth core
+
+# Mounting the ESP and arming a trial. Without efivarfs, efibootmgr fails and no trial can be armed.
+efivarfs core
+vfat core
+nls_cp437 core
+nls_ascii core
+nls_iso8859_1 core
+# The FAT driver's default iocharset. Mounting fails with EINVAL without it
+nls_utf8 core

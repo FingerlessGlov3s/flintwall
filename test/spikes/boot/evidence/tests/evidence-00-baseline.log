@@ -1,0 +1,79 @@
+--- 04:56:03 first boot: no boot entries in NVRAM, only the firmware's automatic ones
+PASS: running zroot/ROOT/fw-1.0.0
+version=1.0.0
+root=zroot/ROOT/fw-1.0.0
+bootfs=zroot/ROOT/fw-1.0.0
+root_opts=ro
+uptime=6.24
+trial_state=-
+bootnext=
+bootcurrent=0002
+bootorder=0000,0001,0002,0003,0004,0005,0006
+--- 04:56:23 boot entry, as the installer would write it, first in BootOrder
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+Boot0007* Flintwall	HD(1,GPT,f4d92852-6ded-416d-9b27-5748540d1d53,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+--- 04:56:23 clean power off, to snapshot
+--- 04:56:29 boot time, five power-ons from a stopped VM
+run 1: power on to SSH: 18.940 s, kernel to SSH: 5.31 s
+  firmware hands over  04:56:35.532
+  menu countdown       04:56:38.773
+  kexec                04:56:41.791
+  OpenRC               04:56:47.008
+run 2: power on to SSH: 18.933 s, kernel to SSH: 5.40 s
+  firmware hands over  04:56:58.856
+  menu countdown       04:57:02.071
+  kexec                04:57:05.082
+  OpenRC               04:57:10.282
+run 3: power on to SSH: 18.911 s, kernel to SSH: 5.38 s
+  firmware hands over  04:57:22.246
+  menu countdown       04:57:25.469
+  kexec                04:57:28.468
+  OpenRC               04:57:33.650
+run 4: power on to SSH: 18.931 s, kernel to SSH: 5.33 s
+  firmware hands over  04:57:45.582
+  menu countdown       04:57:48.848
+  kexec                04:57:51.869
+  OpenRC               04:57:57.073
+run 5: power on to SSH: 18.934 s, kernel to SSH: 5.43 s
+  firmware hands over  04:58:08.935
+  menu countdown       04:58:12.151
+  kexec                04:58:15.153
+  OpenRC               04:58:20.342
+--- 04:58:26 update: start, then fetch the signed file
+transfer_seconds=2
+-rw-r--r--    1 root     root     330715200 Nov  5 04:58 /var/lib/flintwall/state/update.fwi
+--- 04:58:46 tamper checks first, on copies. Each must be refused, and leave no dataset behind.
+refused bad-sig: fwimage: signature does not match
+refused bad-manifest: fwimage: signature does not match
+refused bad-tar: fwimage: payload hash does not match
+refused short: fwimage: too short: unexpected EOF
+zroot/ROOT
+zroot/ROOT/fw-1.0.0
+PASS: all tampered files refused
+PASS: no dataset left behind
+--- 04:58:48 the real file
+installed=zroot/ROOT/fw-1.1.0
+verify_seconds=1
+extract_seconds=1
+be_used=304738304
+be_logicalused=341535232
+real	0m 2.91s
+user	0m 1.26s
+sys	0m 2.49s
+NAME                  USED  REFER  LREFER
+zroot/ROOT            582M    96K   42.5K
+zroot/ROOT/fw-1.0.0   291M   291M    326M
+zroot/ROOT/fw-1.1.0   291M   291M    326M
+zroot/ROOT/fw-1.1.0	on
+zroot/ROOT/fw-1.1.0	noauto
+zroot/ROOT/fw-1.1.0	/
+zroot/data/config-fw-1.1.0	zroot/data/config-fw-1.0.0@update-to-fw-1.1.0	noauto	/config
+zroot/data/state         13.5G    280.3M     13.2G   2% /var/lib/flintwall/state
+NAME    SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
+zroot    15G   864M  14.2G        -         -     1%     5%  1.00x    ONLINE  -
+PASS: 1.1.0 installed
+PASS: bootfs unchanged by install
+`-> base                        2026-11-05 04:56:28     no-description
+ `-> base2                      2026-11-05 04:58:56     no-description
+  `-> current                                           You are here!
+RESULT: all passed

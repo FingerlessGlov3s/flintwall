@@ -1,0 +1,28 @@
+# Break checks for the HA virtual MAC (A-3023). Run with MUTATIONS=havmac perl test/lab/mutate.pl
+# All of them run as unit tests, so no VM is needed; the pair run is test/net TestHAVMAC.
+[
+ { name => "the macvlan is in no zone", file => "internal/compile/nft/compile.go", unit => "./internal/compile/nft",
+   from => "\tc.addVMACs()\n", to => "",
+   test => 'TestVMACIsInItsParentsZone' },
+ { name => "the adverts' rows name the parent with a macvlan", file => "internal/compile/nft/ha.go", unit => "./internal/compile/nft",
+   from => "iface := schemaha.AdvertInterface(r)", to => "iface := r.Get(\"interface\").Str()",
+   test => 'TestVMACIsInItsParentsZone' },
+ { name => "vmac-xmit-base still puts the adverts on the macvlan", file => "internal/schema/ha/validate.go", unit => "./internal/compile/nft",
+   from => "if r.Get(\"vmac-xmit-base\").Bool() {\n\t\treturn r.Get(\"interface\").Str()", to => "if false {\n\t\treturn r.Get(\"interface\").Str()",
+   test => 'TestVMACIsInItsParentsZone' },
+ { name => "the macvlan keeps strict reverse-path filtering", file => "internal/recon/netdev/sysctl.go", unit => "./internal/recon/netdev",
+   from => "v[\"ipv4/conf/%s/rp_filter\"] = \"2\"", to => "v[\"ipv4/conf/%s/rp_filter\"] = \"1\"",
+   test => 'TestVMACSysctls' },
+ { name => "the macvlan answers ARP for the parent's address", file => "internal/recon/netdev/sysctl.go", unit => "./internal/recon/netdev",
+   from => "\t\t\td.Fixed[name] = \"1\"", to => "\t\t\td.Fixed[name] = \"0\"",
+   test => 'TestVMACSysctls' },
+ { name => "the VIPs are announced from the parent", file => "internal/recon/ha/ha.go", unit => "./internal/recon/ha",
+   from => "vi := schemaha.VIPInterface(r)", to => "vi := r.Get(\"interface\").Str()",
+   test => 'TestVMACIsWhereTheVIPsAre' },
+ { name => "the macvlan's link-local is left out of the heartbeat", file => "internal/recon/ha/ha.go", unit => "./internal/recon/ha",
+   from => "[]string{r.Get(\"interface\").Str(), schemaha.AdvertInterface(r)}", to => "[]string{r.Get(\"interface\").Str()}",
+   test => 'TestVMACIsWhereTheVIPsAre' },
+ { name => "the virtual MAC is refused again", file => "internal/schema/ha/validate.go", unit => "./internal/schema/ha",
+   from => "\t\tif r.Get(\"use-vmac\").Bool() {\n", to => "\t\tif r.Get(\"use-vmac\").Bool() {\n\t\t\tl.err(\"E-HA-53\", VRRPPath, r.ID, \"use-vmac\", \"unsupported\", \"no\")\n",
+   test => 'TestVMACIsAllowed' },
+]

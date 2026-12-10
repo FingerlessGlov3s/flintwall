@@ -1,0 +1,43 @@
+# Break checks for the addon sandbox's /proc (ADDON-2, A-815): no /proc by
+# default, and host-metrics showing six files of it and nothing more. Run with MUTATIONS=addon2 perl
+# test/lab/mutate.pl. The unit ones need no VM; the last three run TestAddonProcView in the lab, with
+# VM= and JUMP= as mutate.pl says.
+[
+ { name => "the sandbox mounts procfs again", file => "internal/addon/sandbox/spec.go", unit => "./internal/addon/sandbox",
+   from => q~		{Source: "/sys", Target: "/sys", Bind: true, ReadOnly: true, NoExec: true},
+		{Source: in.Socket~, to => q~		{Source: "proc", Target: "/proc", FSType: "proc", NoExec: true, Data: "hidepid=invisible"},
+		{Source: "/sys", Target: "/sys", Bind: true, ReadOnly: true, NoExec: true},
+		{Source: in.Socket~,
+   test => 'TestNoProcByDefault' },
+ { name => "host-metrics shows the connection table", file => "internal/addon/sandbox/spec.go", unit => "./internal/addon/sandbox",
+   from => q~"/proc/diskstats", "/proc/net/dev"}~, to => q~"/proc/diskstats", "/proc/net/dev", "/proc/net/tcp"}~,
+   test => 'TestHostMetricsShowsOnlyItsFiles' },
+ { name => "host-metrics binds the whole of /proc/net", file => "internal/addon/sandbox/spec.go", unit => "./internal/addon/sandbox",
+   from => q~"/proc/diskstats", "/proc/net/dev"}~, to => q~"/proc/diskstats", "/proc/net"}~,
+   test => 'TestHostMetricsShowsOnlyItsFiles' },
+ { name => "host-metrics binds a file writable", file => "internal/addon/sandbox/spec.go", unit => "./internal/addon/sandbox",
+   from => q~Mount{Source: f, Target: f, Bind: true, ReadOnly: true, NoExec: true}~, to => q~Mount{Source: f, Target: f, Bind: true, NoExec: true}~,
+   test => 'TestHostMetricsShowsOnlyItsFiles' },
+ { name => "the manifest's host-metrics never reaches the sandbox", file => "internal/addon/run/netinput.go", unit => "./internal/addon/run",
+   from => q~	in.HostMetrics = m.Capabilities.HostMetrics~, to => q~~,
+   test => 'TestHostMetricsFromTheManifest' },
+ { name => "every addon gets host-metrics", file => "internal/addon/run/netinput.go", unit => "./internal/addon/run",
+   from => q~	in.HostMetrics = m.Capabilities.HostMetrics~, to => q~	in.HostMetrics = true~,
+   test => 'TestHostMetricsFromTheManifest' },
+ { name => "host-metrics isn't on the approval screen", file => "internal/addon/manifest/manifest.go", unit => "./internal/addon/manifest",
+   from => q~		out = append(out, HostMetricsItem)~, to => q~~,
+   test => 'TestHostMetricsIsApproved' },
+ # In the lab: the real fw-addon-run and kernel.
+ { name => "the sandbox mounts procfs again, in the sandbox", file => "internal/addon/sandbox/spec.go",
+   from => q~		{Source: "/sys", Target: "/sys", Bind: true, ReadOnly: true, NoExec: true},
+		{Source: in.Socket~, to => q~		{Source: "proc", Target: "/proc", FSType: "proc", NoExec: true, Data: "hidepid=invisible"},
+		{Source: "/sys", Target: "/sys", Bind: true, ReadOnly: true, NoExec: true},
+		{Source: in.Socket~,
+   test => 'TestAddonProcView' },
+ { name => "host-metrics binds the whole of /proc/net, in the sandbox", file => "internal/addon/sandbox/spec.go",
+   from => q~"/proc/diskstats", "/proc/net/dev"}~, to => q~"/proc/diskstats", "/proc/net"}~,
+   test => 'TestAddonProcView' },
+ { name => "the manifest's host-metrics never reaches the sandbox, in the sandbox", file => "internal/addon/run/netinput.go",
+   from => q~	in.HostMetrics = m.Capabilities.HostMetrics~, to => q~~,
+   test => 'TestAddonProcView' },
+]

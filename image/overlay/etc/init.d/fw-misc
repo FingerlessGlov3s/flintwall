@@ -1,0 +1,58 @@
+#!/sbin/openrc-run
+# In place of OpenRC's bootmisc, doing what of it applies to this image (A-122). The rest of it is
+# for a writable root: it cleans what's under /run on the root itself, which here is a read-only
+# dataset with nothing under /run but the empty /run/lock the packages make, and on every boot it
+# warned that it couldn't. /tmp and /var/tmp are tmpfs, so there's nothing to wipe, /var/run and
+# /var/lock are links into /run from the packages, and fw-mounts makes /var/lib/misc on the state
+# dataset.
+description="Login records and the boot's kernel log"
+
+depend() {
+	need localmount fw-mounts
+	before logger
+	after clock sysctl
+	keyword -prefix -timeout
+}
+
+mkutmp() {
+	: >"$1" && chgrp utmp "$1" 2>/dev/null
+	chmod 0664 "$1"
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	# With the state dataset here, the last stamp can raise the floor too.
+	/usr/libexec/flintwall/fw-clock floor || fwlog "ALARM: the clock floor could not be applied"
+	ebegin "Creating user login records"
+	mkutmp /run/utmp
+	# /var/log is a dataset. If it didn't mount, fw-mounts has said so, and there's nowhere to write.
+	if mountpoint -q /var/log; then
+		[ -e /var/log/wtmp ] || mkutmp /var/log/wtmp
+		dmesg >/var/log/dmesg
+		chmod 640 /var/log/dmesg
+	fi
+	eend 0
+	# The controllers addons and containers are limited by, passed down from the root cgroup, so a limit
+	# they set is a file that exists (A-1747). One at a time: a controller the kernel lacks fails the
+	# whole write. The core does the same when it starts one, and says so if it can't.
+	if [ -w /sys/fs/cgroup/cgroup.subtree_control ]; then
+		for c in cpu memory pids io; do
+			echo "+$c" >/sys/fs/cgroup/cgroup.subtree_control 2>/dev/null ||
+				fwlog "the $c cgroup controller could not be enabled at the root: limits on it won't apply"
+		done
+	else
+		fwlog "no cgroup2 root to enable controllers on: addons and containers will have no limits"
+	fi
+	return 0
+}
+
+stop() {
+	# The clock's last good time, for the floor at the next boot. The state dataset is still mounted:
+	# this stops before fw-mounts does.
+	/usr/libexec/flintwall/fw-clock stamp 2>/dev/null
+	# A shutdown record, as bootmisc wrote
+	if [ "$RC_RUNLEVEL" = shutdown ] && mountpoint -q /var/log; then
+		halt -w
+	fi
+	return 0
+}

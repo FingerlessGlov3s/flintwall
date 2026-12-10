@@ -1,0 +1,55 @@
+# Break checks for the lab tests of the decisions audit's code: E-HA-9 and nptv6's proxy-ndp-hold and
+# proxy-ndp-addresses. Run with MUTATIONS=decisionsaudit VM=... DIR=... RUN=... perl test/lab/mutate.pl
+# Each runs the net test on the VM (the unit tests have their own break checks).
+my $ha = "internal/schema/ha/validate.go";
+my $nft = "internal/compile/nft/nat_mangle.go";
+my $want = "internal/recon/fw/nptproxy_want.go";
+[
+ { name => "a DHCP network handing out the box's own address is accepted", file => $ha,
+   from => 'if (only != "" && iface != only) || containsAddr(vips, a)', to => 'if true || (only != "" && iface != only) || containsAddr(vips, a)',
+   test => 'TestHADHCPOwnAddress' },
+ { name => "the VIP is refused as the box's own address", file => $ha,
+   from => '|| containsAddr(vips, a) ||', to => '|| false ||', unit => "./internal/schema/ha",
+   test => 'TestNearMisses' },
+ { name => "a DHCPv4 resolver is not checked", file => $ha,
+   from => 'check("/ip/dhcp-server/network", r.ID, "dns-server", r.Get("dns-server"), "")', to => '_ = r',
+   test => 'TestHADHCPOwnAddress' },
+ { name => "a DHCPv6 server is not checked", file => $ha,
+   from => "if r.Enabled() {\n\t\t\tcheck(\"/ipv6/dhcp-server\"", to => "if false {\n\t\t\tcheck(\"/ipv6/dhcp-server\"",
+   test => 'TestHADHCPOwnAddress' },
+ { name => "proxy-ndp-addresses are never answered for", file => $want,
+   from => 'for _, a := range r.Always {', to => 'for _, a := range []netip.Addr(nil) {',
+   test => 'TestNPTv6ProxyNDPHoldAndAddresses' },
+ { name => "a host named by its inside address gets an entry on the inside address", file => $nft,
+   from => 'p.Always = append(p.Always, fw.MapPrefix(a, in, out))', to => 'p.Always = append(p.Always, a)',
+   test => 'TestNPTv6ProxyNDPHoldAndAddresses' },
+ { name => "an entry never goes after its hold", file => $want,
+   from => 'r.Forever || now.Sub(at) < r.Hold', to => 'r.Forever || true || now.Sub(at) < r.Hold',
+   test => 'TestNPTv6ProxyNDPHoldAndAddresses' },
+ { name => "forever is no hold at all", file => $nft,
+   from => "p.Forever = true\n", to => "p.Forever = false\n",
+   test => 'TestNPTv6ProxyNDPHoldAndAddresses' },
+ { name => "the hold is ignored, and entries go at the next sweep", file => $want,
+   from => 'r.Forever || now.Sub(at) < r.Hold', to => 'r.Forever || (at.IsZero() && false)',
+   test => 'TestNPTv6ProxyNDPHoldAndAddresses' },
+ { name => "the default hold is 30s", file => "internal/schema/firewall/firewall.go",
+   from => '"5m", live, "NPTv6", "nptv6 with proxy-ndp: how long', to => '"30s", live, "NPTv6", "nptv6 with proxy-ndp: how long',
+   test => 'TestNPTv6ProxyNDPHoldAndAddresses' },
+ { name => "a row's proxy-ndp-max is ignored by the proxy", file => $want,
+   from => "			if r.Max > 0 {
+				return r.Max, i", to => "			if false {
+				return r.Max, i",
+   test => 'TestNPTv6ProxyNDPMax' },
+ { name => "proxy-ndp-max does not reach the proxy", file => $nft,
+   from => ', Max: int(fw.Get(&fw.NAT, r, "proxy-ndp-max").Int())}', to => '}',
+   test => 'TestNPTv6ProxyNDPMax' },
+ { name => "the DHCPv6 client ignores its delegation-min-length", file => "internal/recon/dhcp/state.go",
+   from => 'return d[0], d[1]', to => 'return DefaultDelegationMin, d[1]',
+   test => 'TestDHCPv6ClientDelegationLengths' },
+ { name => "the DHCPv6 client ignores its delegation-max-length", file => "internal/recon/dhcp/state.go",
+   from => 'return d[0], d[1]', to => 'return d[0], DefaultDelegationMax',
+   test => 'TestDHCPv6ClientDelegationLengths' },
+ { name => "a delegation at the edge of the lengths is refused", file => "internal/recon/dhcp/accept.go",
+   from => 'case p.Bits() < minLen || p.Bits() > maxLen:', to => 'case p.Bits() <= minLen || p.Bits() >= maxLen:',
+   test => 'TestDHCPv6ClientDelegationLengths' },
+]

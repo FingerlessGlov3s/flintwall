@@ -1,0 +1,25 @@
+# Break checks for the web UI: packet sizes shown whole, and a list that opens with what names its rows.
+# Run with MUTATIONS=m8uxf2 perl test/lab/mutate.pl. All of them run as unit tests, so no VM is needed.
+[
+ { name => "the CLI scales an MTU to KiB", file => "internal/cli/statusvalues.go", unit => "./internal/cli",
+   from => "return strconv.FormatInt(int64(math.Round(f)), 10)", to => "return scale(f, 1024, []string{\"B\", \"KiB\", \"MiB\", \"GiB\", \"TiB\", \"PiB\"}, \" \")",
+   test => 'TestStatusKindsText' },
+ { name => "the interface MTU is declared in scaled bytes", file => "internal/schema/iface/iface.go", unit => "./internal/schema/all",
+   from => "mtuStatus = schema.Gauge(\"bytes-whole\")", to => "mtuStatus = schema.Gauge(\"bytes\")",
+   test => 'TestPacketSizesAreNeverScaled' },
+ { name => "a path MTU probe is declared in scaled bytes", file => "internal/schema/tool/tool.go", unit => "./internal/schema/all",
+   from => "st(\"mtu-tried\", schema.Gauge(\"bytes-whole\")", to => "st(\"mtu-tried\", schema.Gauge(\"bytes\")",
+   test => 'TestPacketSizesAreNeverScaled' },
+ { name => "bytes-whole is not a status unit", file => "internal/schema/statustypes.go", unit => "./internal/schema/all",
+   from => "\"bytes-whole\",", to => "\"bytes-wholes\",",
+   test => 'TestStatusUnitsClosed|TestPacketSizesAreNeverScaled' },
+ { name => "the interface view opens with its rates and no name", file => "internal/schema/iface/iface.go", unit => "./internal/schema/all",
+   from => "ListColumns: []string{\"status:name\", \"status:default-name\"", to => "ListColumns: []string{\"status:rx-rate\", \"status:default-name\"",
+   test => 'TestEveryListLeadsWithWhatNamesTheRow' },
+ { name => "the declared list columns are not applied", file => "internal/schema/all/all.go", unit => "./internal/schema/all",
+   from => "\tapplyListColumns(out)\n", to => "",
+   test => 'TestEveryListLeadsWithWhatNamesTheRow' },
+ { name => "a wireguard peer list opens with its interface", file => "internal/schema/all/listcolumns.go", unit => "./internal/schema/all",
+   from => "{\"public-key\", \"name\", \"interface\",", to => "{\"interface\", \"public-key\", \"name\",",
+   test => 'TestEveryListLeadsWithWhatNamesTheRow' },
+]

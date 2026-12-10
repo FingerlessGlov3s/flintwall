@@ -1,0 +1,25 @@
+# Break checks for m8-fix-ow1 (A-5470): the box's own link-local addresses in the web service's Host check, the
+# origin check and the redirect. Run with MUTATIONS=ow1 perl test/lab/mutate.pl. All run as unit tests.
+[
+ { name => "a zone is taken on a global address", file => "internal/web/hosts.go", unit => "./internal/web",
+   from => "!a.Is6() || a.Is4In6() || !a.IsLinkLocalUnicast() || !zoneShaped(h[i+1:])", to => "!a.Is6() || a.Is4In6() || !zoneShaped(h[i+1:])",
+   test => 'TestHostCheckLinkLocal' },
+ { name => "anything after the percent sign is a zone", file => "internal/web/hosts.go", unit => "./internal/web",
+   from => "!a.IsLinkLocalUnicast() || !zoneShaped(h[i+1:])", to => "!a.IsLinkLocalUnicast() || false",
+   test => 'TestHostCheckLinkLocal' },
+ { name => "a Host with a zone is refused, as before", file => "internal/web/hosts.go", unit => "./internal/web",
+   from => "if err != nil || !a.Is6() || a.Is4In6()", to => "if true || err != nil || !a.Is6() || a.Is4In6()",
+   test => 'TestHostCheckLinkLocal' },
+ { name => "the origin check compares the zone in two spellings", file => "internal/web/request.go", unit => "./internal/web",
+   from => "strings.EqualFold(zoneDecoded(u.Host), zoneDecoded(r.Host))", to => "strings.EqualFold(u.Host, r.Host)",
+   test => 'TestOriginLinkLocal' },
+ { name => "the redirect drops the client's zone", file => "internal/web/server.go", unit => "./internal/web",
+   from => "host = \"[\" + host + hostZone(r.Host) + \"]\"", to => "host = \"[\" + host + \"]\"",
+   test => 'TestRedirectLinkLocal' },
+ { name => "the Host list has no link-local address", file => "internal/recon/web/web.go", unit => "./internal/recon/web",
+   from => "range s.o.LinkLocalAddrs(name)", to => "range s.o.LinkLocalAddrs(\"\")",
+   test => 'TestDesiredHostsLinkLocal' },
+ { name => "the link-local source's other addresses are taken", file => "internal/recon/web/web.go", unit => "./internal/recon/web",
+   from => "if a.IsLinkLocalUnicast() {\n\t\t\t\tadd(a.WithZone", to => "if true {\n\t\t\t\tadd(a.WithZone",
+   test => 'TestDesiredHostsLinkLocal' },
+]

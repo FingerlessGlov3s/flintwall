@@ -1,0 +1,27 @@
+#!/sbin/openrc-run
+# Mounts the shared datasets and this boot environment's own config. A missing dataset isn't fatal
+# here: it's the health check's job to notice, and a trial then goes back.
+description="Mount Flintwall datasets"
+
+depend() {
+	need sysfs localmount
+	before syslog bootmisc sshd
+}
+
+start() {
+	. /usr/sbin/fw-common
+	ebegin "Mounting datasets"
+	rc=0
+	zfs mount -a || rc=1
+	# config-<be> has canmount=noauto, so zfs mount -a leaves every version's config alone
+	zfs mount "$POOL/data/config-$(be_short "$(current_be)")" || rc=1
+	# Host identity survives updates and rollbacks
+	if mountpoint -q /var/lib/flintwall/state; then
+		mkdir -p /var/lib/flintwall/state/ssh
+		if [ ! -f /var/lib/flintwall/state/ssh/ssh_host_ed25519_key ]; then
+			ssh-keygen -q -t ed25519 -N '' -f /var/lib/flintwall/state/ssh/ssh_host_ed25519_key || rc=1
+		fi
+	fi
+	eend $rc
+	return 0
+}

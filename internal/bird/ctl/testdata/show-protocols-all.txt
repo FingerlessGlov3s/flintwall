@@ -1,0 +1,54 @@
+2002-Name       Proto      Table      State  Since         Info
+1002-bgp_01j00000000000000000000008 BGP        ---        up     2026-11-07 11:30:01.250  Established   
+1006-  Description:    primary
+   BGP state:          Established
+     Neighbor address: 203.0.113.1%ppp0
+     Neighbor AS:      64500
+     Local AS:         64512
+     Neighbor ID:      203.0.113.1
+     Local capabilities
+       Multiprotocol
+         AF announced: ipv4 ipv6
+       Route refresh
+       Graceful restart
+       4-octet AS numbers
+     Neighbor capabilities
+       Multiprotocol
+         AF announced: ipv4 ipv6
+       4-octet AS numbers
+     Session:          external AS4
+     Source address:   203.0.113.2
+     Hold timer:       7.123/9
+     Keepalive timer:  1.500/3
+     Send hold timer:  16.200/18
+     TX pending:       0 bytes
+   Channel ipv4
+     State:          UP
+     Table:          master4
+     Preference:     100
+     Input filter:   bgp_01j00000000000000000000008_in4
+     Output filter:  bgp_01j00000000000000000000008_out4
+     Receive limit:  1000
+       Action:       disable
+     Routes:         1 imported, 3 filtered, 1 exported, 1 preferred
+     Route change stats:     received   rejected   filtered    ignored   RX limit      limit   accepted
+       Import updates:              4          0          3          0          0          0          1
+       Import withdraws:            0          0        ---          0        ---                     0
+       Export updates:              2          0          1        ---        ---          0          1
+       Export withdraws:            0        ---        ---        ---        ---                     0
+     BGP Next hop:   203.0.113.2
+   Channel ipv6
+     State:          UP
+     Table:          master6
+     Routes:         1 imported, 0 exported, 1 preferred
+ 
+1002-bgp_01j00000000000000000000009 BGP        ---        start  2026-11-07 11:30:01.250  Active        Socket: Connection refused
+1006-  Description:    backup
+   BGP state:          Active
+     Neighbor address: 203.0.113.5
+     Neighbor AS:      64501
+     Local AS:         64512
+     Connect delay:    3.000/5
+     Last error:       Socket: Connection refused
+ 
+0000 

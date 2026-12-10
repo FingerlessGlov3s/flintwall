@@ -1,0 +1,25 @@
+# Break checks for A-861, a masquerade with no address of its family. Run with
+# MUTATIONS=masqaddr perl test/lab/mutate.pl. The first five are unit tests, the last two need a VM.
+[
+ { name => "masqaddr: an IPv4 masquerade is warned of for IPv6", file => "internal/schema/firewall/masqaddr.go", unit => "./internal/schema/firewall",
+   from => "\t\tif !mc.V6 {\n\t\t\tcontinue\n\t\t}", to => "\t\tif false {\n\t\t\tcontinue\n\t\t}",
+   test => 'TestEachCodeFiresAndHasANearMiss' },
+ { name => "masqaddr: SLAAC doesn't count as a source of an address", file => "internal/schema/firewall/masqaddr.go", unit => "./internal/schema/firewall",
+   from => 'if yesDefault(r, "ipv6-autoconf") && yesDefault(r, "accept-ra") {', to => 'if false {',
+   test => 'TestEachCodeFiresAndHasANearMiss' },
+ { name => "masqaddr: a DHCPv6 request for an address doesn't count", file => "internal/schema/firewall/masqaddr.go", unit => "./internal/schema/firewall",
+   from => 'if it.Str() == "address" {', to => 'if it.Str() == "" {',
+   test => 'TestEachCodeFiresAndHasANearMiss' },
+ { name => "masqaddr: a deprecated address counts as one", file => "internal/recon/fw/masqaddr.go", unit => "./internal/recon/fw",
+   from => 'if !a.Global || a.Deprecated {', to => 'if !a.Global {',
+   test => 'TestMasqMissing' },
+ { name => "masqaddr: an IPv4 gap is reported for an IPv6-only row", file => "internal/recon/fw/masqaddr.go", unit => "./internal/recon/fw",
+   from => 'if mc.V4 && !has4 {', to => 'if !has4 {',
+   test => 'TestMasqMissing' },
+ { name => "masqaddr: the status never lists a family", file => "internal/recon/fw/views.go",
+   from => 'out["no-address"] = append([]string{}, masqMissing(w, mc)...)', to => '_ = w',
+   test => 'TestMasqueradeNoAddress' },
+ { name => "masqaddr: no alarm is raised", file => "internal/recon/fw/fw.go",
+   from => 'out = append(out, masqAlerts(w, d.Masq)...)', to => '_ = w',
+   test => 'TestMasqueradeNoAddress' },
+]

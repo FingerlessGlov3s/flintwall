@@ -1,0 +1,10 @@
+/interface/ethernet add default-name=eth1
+/interface/ethernet add default-name=eth2
+/ip/address add interface=eth1 address=192.0.2.1/24
+/ipv6/address add interface=eth1 address=2001:db8:a::1/64 no-dad=yes
+/interface/pppoe-client add name=ppp0 interface=eth2 user=lab password=lab add-default-route=yes
+/ip/settings set forward=yes
+/ipv6/settings set forward=yes
+/firewall/zone add name=LAN interfaces=eth1
+/firewall/zone add name=WAN interfaces=ppp0 role=wan
+/ip/route add dst-address=198.51.100.0/24 gateway=ppp0 comment="the lab VM's own default goes to its management network"

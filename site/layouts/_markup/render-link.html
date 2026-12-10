@@ -1,0 +1,9 @@
+{{- /*
+  Every Markdown link. A link written from the site's root ("/reference/") is made relative to where the
+  site is served: the box serves it under /docs/<version>/, and the same pages are published at another
+  base, so no page may hold a path from the root of the host. Anything else (a fragment, a relative path, a
+  full address) is left as written.
+*/ -}}
+{{- $d := .Destination -}}
+{{- if and (strings.HasPrefix $d "/") (not (strings.HasPrefix $d "//")) }}{{ $d = relURL (strings.TrimPrefix "/" $d) }}{{ end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

@@ -1,0 +1,23 @@
+{
+ "Config": [
+  "",
+  ""
+ ],
+ "Drifted": [
+  false,
+  false
+ ],
+ "Out": {
+  "Classes": {},
+  "Config4": "",
+  "Config6": "",
+  "Interfaces4": [],
+  "Interfaces6": [],
+  "Servers": {}
+ },
+ "RogueOff": {},
+ "Running": [
+  false,
+  false
+ ]
+}

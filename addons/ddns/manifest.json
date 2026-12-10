@@ -1,0 +1,84 @@
+{
+  "name": "ddns",
+  "version": "0.1.0",
+  "api-version": 1,
+  "publisher": "flintwall",
+  "description": "Dynamic DNS: keeps names pointing at the box's changing addresses, by dyndns2, RFC 2136 or an HTTP form",
+  "license": "AGPL-3.0-or-later",
+  "processes": [{"name": "main", "binary": "bin/x86_64/ddns"}],
+  "capabilities": {
+    "events": ["interface.address", "system.ha.state"],
+    "read": ["/ip/address", "/ipv6/address", "/ipv6/pool", "/firewall/alias-list", "/addon/ddns"],
+    "secrets": true,
+    "network": {
+      "outbound": [
+        {"ports": ["tcp/443", "tcp/80"], "why": "dyndns2 services, HTTP APIs and check URLs"},
+        {"ports": ["udp/53", "tcp/53"], "why": "RFC 2136 updates, and asking a name's authoritative servers what they answer"}
+      ]
+    }
+  },
+  "resources": {"memory-max": "48M", "cpu-weight": 20, "pids-max": 32},
+  "objects": [
+    {"path": "record", "kind": "collection", "key": "name", "title": "Dynamic DNS records",
+     "help": "A name kept pointing at addresses that change: a WAN's, a delegated prefix's, a LAN host's in it, or what a check URL sees. Sent on a change, no more than once per min-interval, and again every refresh.",
+     "fields": [
+       {"name": "name", "type": "label", "required": true, "help": "Its name."},
+       {"name": "disabled", "type": "bool", "default": false, "help": "Send nothing. What DNS holds stays."},
+       {"name": "hostname", "type": "string", "max-len": 253, "required": true, "help": "The name to keep up to date, such as home.example.net."},
+       {"name": "protocol", "type": "enum", "values": ["dyndns2", "rfc2136", "http"], "required": true,
+        "help": "dyndns2: the update URL most dynamic DNS services take. rfc2136: a DNS UPDATE signed with TSIG, to the zone's primary server. http: a URL template, method, headers and body for a provider's own API or a tunnel broker's endpoint."},
+       {"name": "ipv4-from", "type": "list", "elem": "string", "max-len": 8,
+        "help": "Where the A record's addresses come from, each one address: <interface> (its primary address), web:<interface> (what check-url sees from it, behind another NAT), or an address. None: the A record isn't touched."},
+       {"name": "ipv6-from", "type": "list", "elem": "string", "max-len": 8,
+        "help": "Where the AAAA record's addresses come from: <interface> (its oldest stable global address, never a temporary, deprecated, tentative, link-local or ULA one), <interface>@<pool> (the same, inside the pool's prefix), alias:<name> (a dynamic-ipv6-host alias, a LAN host in the delegated prefix), web:<interface>, or an address. None: the AAAA record isn't touched."},
+       {"name": "include-ula", "type": "bool", "default": false, "help": "Let <interface> sources give a ULA address, for a name only the inside resolves."},
+       {"name": "on-loss", "type": "enum", "values": ["keep", "remove"], "default": "keep", "help": "When a family has no address: keep what DNS has, or (rfc2136 only) delete the family's records."},
+       {"name": "min-interval", "type": "duration", "min": 30, "max": 86400, "default": "60s", "help": "The least time between updates. A change inside it waits."},
+       {"name": "refresh", "type": "duration", "min": 3600, "max": 31536000, "default": "25d", "help": "Send again after this long with no change, as some services expire a name not updated for about a month."},
+       {"name": "check-interval", "type": "duration", "min": 60, "max": 86400, "default": "5m", "help": "How often web sources and the authoritative servers are asked."},
+       {"name": "verify", "type": "bool", "default": true, "help": "Ask the name's authoritative servers what they answer, and show a mismatch in status."},
+       {"name": "check-server", "type": "ip", "help": "The server to ask for verify. Unset: rfc2136's server, or the name's NS records through the box's resolver."},
+       {"name": "check-url", "type": "string", "max-len": 1024, "help": "For web: sources, a URL that answers with the address the request came from. Asked over each family from the interface's own address. Use https: its answer is published for the name, so it is refused when it is not a public address (private, shared, loopback, link-local), and a plain http:// URL needs allow-plain-http."},
+       {"name": "url", "type": "string", "max-len": 2048, "group": "HTTP",
+        "help": "dyndns2: the update URL, such as https://ddns.example.net/nic/update. http: the URL template, with {hostname}, {ipv4}, {ipv6}, {ip}, {username} and {password}, each query-escaped."},
+       {"name": "username", "type": "string", "max-len": 256, "group": "HTTP", "help": "dyndns2 and http: the login, sent with basic auth."},
+       {"name": "password", "type": "secret", "group": "HTTP", "help": "dyndns2 and http: the password or token."},
+       {"name": "myip", "type": "enum", "values": ["first", "comma", "separate"], "default": "first", "group": "HTTP",
+        "help": "dyndns2: one address in myip (the first IPv4, else the first IPv6), every address comma separated, or the first IPv4 in myip and the first IPv6 in myipv6. What isn't sent shows in status as dropped."},
+       {"name": "allow-plain-http", "type": "bool", "default": false, "group": "HTTP", "help": "Allow an http:// url, which sends the credentials in the clear, and an http:// check-url, whose answer anyone on the path could forge and so choose the address published."},
+       {"name": "method", "type": "enum", "values": ["get", "post", "put", "patch"], "default": "get", "group": "HTTP", "help": "http: the method."},
+       {"name": "headers", "type": "list", "elem": "string", "max-len": 16, "group": "HTTP", "help": "http: headers, each Name: value, with placeholders."},
+       {"name": "body", "type": "text", "max-len": 4096, "group": "HTTP", "help": "http: the body, with placeholders escaped for content-type."},
+       {"name": "content-type", "type": "string", "max-len": 128, "group": "HTTP", "help": "http: the body's type. application/json and application/x-www-form-urlencoded escape placeholders to fit."},
+       {"name": "auth", "type": "enum", "values": ["basic", "none"], "default": "basic", "group": "HTTP", "help": "http: basic auth with username and password, or none, for a token in a header or the URL."},
+       {"name": "success-status", "type": "set", "elem": "int", "max-len": 16, "group": "HTTP", "help": "http: the statuses that mean success. Unset: any 2xx."},
+       {"name": "success-text", "type": "string", "max-len": 256, "group": "HTTP", "help": "http: text the body must also hold to be a success."},
+       {"name": "fatal-status", "type": "set", "elem": "int", "max-len": 16, "group": "HTTP", "help": "http: statuses that stop the record until its config changes. Unset: 401 and 403. Other failures back off."},
+       {"name": "server", "type": "ip", "group": "RFC 2136", "help": "rfc2136: the zone's primary server, on port 53."},
+       {"name": "zone", "type": "string", "max-len": 253, "group": "RFC 2136", "help": "rfc2136: the zone the name is in."},
+       {"name": "tsig-key-name", "type": "string", "max-len": 253, "group": "RFC 2136", "help": "rfc2136: the TSIG key's name."},
+       {"name": "tsig-algorithm", "type": "enum", "values": ["hmac-sha256", "hmac-sha384", "hmac-sha512", "hmac-sha1"], "default": "hmac-sha256", "group": "RFC 2136",
+        "help": "rfc2136: the TSIG algorithm. hmac-sha1 works and isn't recommended (RFC 8945), so status warns. HMAC-MD5 isn't offered."},
+       {"name": "tsig-secret", "type": "secret", "group": "RFC 2136", "help": "rfc2136: the key, base64, as tsig-keygen writes it."},
+       {"name": "transport", "type": "enum", "values": ["udp", "tcp"], "default": "udp", "group": "RFC 2136", "help": "rfc2136: UDP, with TCP when a reply is cut short, or TCP alone."},
+       {"name": "ttl", "type": "int", "min": 1, "max": 86400, "default": 60, "group": "RFC 2136", "help": "rfc2136: the records' TTL, in seconds."}
+     ],
+     "status": [
+       {"name": "state", "type": "enum", "values": ["ok", "waiting", "backoff", "stopped", "no-address", "error", "disabled", "standby"], "watchable": true,
+        "help": "ok; waiting while a change is held for min-interval; backoff after the server's trouble; stopped after a refusal such as badauth, until the config changes or update-now; no-address when no source has one; error when a source can't be read or the config is wrong; standby on the passive box of an HA pair, which sends nothing until it becomes the active box."},
+       {"name": "ipv4", "type": "list", "elem": "string", "help": "The A addresses last sent."},
+       {"name": "ipv6", "type": "list", "elem": "string", "help": "The AAAA addresses last sent."},
+       {"name": "last-update", "type": "string", "help": "When the server last took an update."},
+       {"name": "last-result", "type": "string", "help": "The server's last answer, such as good or NOERROR."},
+       {"name": "next-try", "type": "string", "help": "When it may send next, while waiting or backing off."},
+       {"name": "message", "type": "string", "help": "Why it's in this state."},
+       {"name": "dropped", "type": "list", "elem": "string", "help": "Addresses the protocol couldn't send, such as a second one to a dyndns2 service taking one."},
+       {"name": "dns-answer", "type": "list", "elem": "string", "help": "What the name's authoritative servers answer now."},
+       {"name": "dns-match", "type": "enum", "values": ["yes", "no", "unknown"], "watchable": true, "help": "Whether they answer what was sent."},
+       {"name": "notes", "type": "list", "elem": "string", "help": "Warnings, such as a private address published or hmac-sha1."}
+     ],
+     "actions": [
+       {"name": "update-now", "help": "Send now, whatever min-interval, backoff or a stop say."}
+     ]}
+  ]
+}

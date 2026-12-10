@@ -1,0 +1,256 @@
+=== line 123
+PASS: T-UPD-1, a hang in early boot: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a hang in early boot: history has it
+--- 19:02:24 T-UPD-1, a health check that hangs
+PASS: T-UPD-1, a health check that hangs: armed on the trial entry: 000C
+PASS: T-UPD-1, a health check that hangs: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: back on 1.0.0 by itself, 156 s after the reboot
+PASS: T-UPD-1, a health check that hangs: marked failed: failed
+PASS: T-UPD-1, a health check that hangs: the alarm says why
+PASS: T-UPD-1, a health check that hangs: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a health check that hangs: no BootNext left: 
+PASS: T-UPD-1, a health check that hangs: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a health check that hangs: history has it
+--- 19:05:09 T-UPD-1, no kernel
+PASS: T-UPD-1, no kernel: armed on the trial entry: 000C
+PASS: T-UPD-1, no kernel: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: back on 1.0.0 by itself, 155 s after the reboot
+PASS: T-UPD-1, no kernel: marked failed: failed
+PASS: T-UPD-1, no kernel: the alarm says why
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:07:53 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+=== line 124
+PASS: T-UPD-1, a hang in early boot: history has it
+--- 19:02:24 T-UPD-1, a health check that hangs
+PASS: T-UPD-1, a health check that hangs: armed on the trial entry: 000C
+PASS: T-UPD-1, a health check that hangs: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: back on 1.0.0 by itself, 156 s after the reboot
+PASS: T-UPD-1, a health check that hangs: marked failed: failed
+PASS: T-UPD-1, a health check that hangs: the alarm says why
+PASS: T-UPD-1, a health check that hangs: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a health check that hangs: no BootNext left: 
+PASS: T-UPD-1, a health check that hangs: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a health check that hangs: history has it
+--- 19:05:09 T-UPD-1, no kernel
+PASS: T-UPD-1, no kernel: armed on the trial entry: 000C
+PASS: T-UPD-1, no kernel: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: back on 1.0.0 by itself, 155 s after the reboot
+PASS: T-UPD-1, no kernel: marked failed: failed
+PASS: T-UPD-1, no kernel: the alarm says why
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:07:53 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+=== line 125
+--- 19:02:24 T-UPD-1, a health check that hangs
+PASS: T-UPD-1, a health check that hangs: armed on the trial entry: 000C
+PASS: T-UPD-1, a health check that hangs: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: back on 1.0.0 by itself, 156 s after the reboot
+PASS: T-UPD-1, a health check that hangs: marked failed: failed
+PASS: T-UPD-1, a health check that hangs: the alarm says why
+PASS: T-UPD-1, a health check that hangs: the trial's entry is out of BootOrder
+PASS: T-UPD-1, a health check that hangs: no BootNext left: 
+PASS: T-UPD-1, a health check that hangs: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, a health check that hangs: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, a health check that hangs: history has it
+--- 19:05:09 T-UPD-1, no kernel
+PASS: T-UPD-1, no kernel: armed on the trial entry: 000C
+PASS: T-UPD-1, no kernel: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: back on 1.0.0 by itself, 155 s after the reboot
+PASS: T-UPD-1, no kernel: marked failed: failed
+PASS: T-UPD-1, no kernel: the alarm says why
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:07:53 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+=== line 135
+PASS: T-UPD-1, a health check that hangs: history has it
+--- 19:05:09 T-UPD-1, no kernel
+PASS: T-UPD-1, no kernel: armed on the trial entry: 000C
+PASS: T-UPD-1, no kernel: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: back on 1.0.0 by itself, 155 s after the reboot
+PASS: T-UPD-1, no kernel: marked failed: failed
+PASS: T-UPD-1, no kernel: the alarm says why
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:07:53 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:09:18.14305683Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+FAIL: the root is the image's, checked against @image: got 'Cannot diff an unmounted snapshot: operation not applicable to datasets of this type', expected ''
+=== line 136
+--- 19:05:09 T-UPD-1, no kernel
+PASS: T-UPD-1, no kernel: armed on the trial entry: 000C
+PASS: T-UPD-1, no kernel: bootfs still 1.0.0: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: back on 1.0.0 by itself, 155 s after the reboot
+PASS: T-UPD-1, no kernel: marked failed: failed
+PASS: T-UPD-1, no kernel: the alarm says why
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:07:53 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:09:18.14305683Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+FAIL: the root is the image's, checked against @image: got 'Cannot diff an unmounted snapshot: operation not applicable to datasets of this type', expected ''
+FAIL: the root is the image's: nothing written since @image: got '8192', expected '0'
+=== line 142
+PASS: T-UPD-1, no kernel: the trial's entry is out of BootOrder
+PASS: T-UPD-1, no kernel: no BootNext left: 
+PASS: T-UPD-1, no kernel: bootfs unmoved: zroot/ROOT/fw-1.0.0
+PASS: T-UPD-1, no kernel: TRIAL.EFI boots the normal menu now: 
+PASS: T-UPD-1, no kernel: history has it
+--- 19:07:53 a pending version chosen at the menu isn't a trial, isn't committed, and is fed (M10's audit, item 17)
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:09:18.14305683Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+FAIL: the root is the image's, checked against @image: got 'Cannot diff an unmounted snapshot: operation not applicable to datasets of this type', expected ''
+FAIL: the root is the image's: nothing written since @image: got '8192', expected '0'
+--- 19:11:07 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+PASS: counter 1 below 2: refused
+PASS: with force, a check passes
+PASS: the counter is still 2: 2
+--- 19:11:12 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+FAIL: activate with no trial needs nothing armed
+=== line 148
+PASS: booted the pending version by bootfs
+PASS: not committed: pending
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:09:18.14305683Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+FAIL: the root is the image's, checked against @image: got 'Cannot diff an unmounted snapshot: operation not applicable to datasets of this type', expected ''
+FAIL: the root is the image's: nothing written since @image: got '8192', expected '0'
+--- 19:11:07 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+PASS: counter 1 below 2: refused
+PASS: with force, a check passes
+PASS: the counter is still 2: 2
+--- 19:11:12 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+FAIL: activate with no trial needs nothing armed
+PASS: back on 1.0.0 through a trial
+PASS: 1.0.0 committed again: zroot/ROOT/fw-1.0.0
+PASS: the counter stays 2: 2
+PASS: 1.0.0 runs its own config: zroot/data/config-fw-1.0.0
+--- 19:11:45 T-UPD-17: retention, with keep 1
+FAIL: keep 1 removes nothing more with one previous version: got 'removed fw-1.1.0', expected ''
+=== line 150
+PASS: fed as a normal boot: 2
+PASS: no health check ran: 
+--- 19:08:55 the control: the good release commits
+FAIL: not on the trial: zroot/ROOT/fw-1.1.0-2
+FAIL: committed: got 'failed', expected 'committed'
+FAIL: bootfs is the new version: got 'zroot/ROOT/fw-1.1.0-2', expected 'zroot/ROOT/fw-1.1.0'
+PASS: the trial's entry is out of BootOrder (T-UPD-12)
+PASS: one watchdog feeder after the hand-over: 2
+PASS: module loading sealed: 1
+PASS: history: committed
+PASS: the counter is the release's
+PASS: downtime recorded: from 0001-01-01T00:00:00Z to forwarding at 2026-11-07T19:09:18.14305683Z (T-UPD-18 in a VM)
+PASS: the old version is kept: zroot/ROOT/fw-1.0.0
+PASS: and its config, unchanged: zroot/data/config-fw-1.0.0
+PASS: the new config is a clone of the old one's update snapshot
+FAIL: the root is the image's, checked against @image: got 'Cannot diff an unmounted snapshot: operation not applicable to datasets of this type', expected ''
+FAIL: the root is the image's: nothing written since @image: got '8192', expected '0'
+--- 19:11:07 T-UPD-7: an older counter is refused, and a revert doesn't lower it
+PASS: counter 1 below 2: refused
+PASS: with force, a check passes
+PASS: the counter is still 2: 2
+--- 19:11:12 going back: activate 1.0.0 through a trial, which commits, and the counter stays
+FAIL: activate with no trial needs nothing armed
+PASS: back on 1.0.0 through a trial
+PASS: 1.0.0 committed again: zroot/ROOT/fw-1.0.0
+PASS: the counter stays 2: 2
+PASS: 1.0.0 runs its own config: zroot/data/config-fw-1.0.0
+--- 19:11:45 T-UPD-17: retention, with keep 1
+FAIL: keep 1 removes nothing more with one previous version: got 'removed fw-1.1.0', expected ''
+cannot open 'zroot/ROOT/fw-1.1.0': dataset does not exist
+FAIL: 1.1.0 is still there: got '', expected 'zroot/ROOT/fw-1.1.0'

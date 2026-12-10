@@ -1,0 +1,16 @@
+[package]
+name = "flintwall-connlog"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "The connection log's capture, join and encoding, as a helper the core runs (A-765)"
+license.workspace = true
+publish.workspace = true
+
+# No dependencies: the system calls are declared by hand against the C library Rust's own std links,
+# so the build needs only the toolchain and its musl target.
+[dependencies]
+
+[[bin]]
+name = "flintwall-connlog"
+path = "src/main.rs"

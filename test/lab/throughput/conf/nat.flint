@@ -1,0 +1,1 @@
+/firewall/nat add name=masq action=masquerade family=both out-interface=eth2

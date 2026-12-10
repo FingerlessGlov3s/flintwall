@@ -1,0 +1,14 @@
+#!/bin/sh
+# What getty runs, with -n so the login program asks for the name. getty passes "--" and no name,
+# which flint-auth login doesn't need.
+# A serial port's parity, data bits and stop bits (A-2430): getty-loop passes them, and getty has
+# set 8N1 by now. The kernel's console= has the first two, and flintwall.stopbits the third.
+case "$FW_LINE" in
+e7*) stty parenb -parodd cs7 ;;
+o7*) stty parenb parodd cs7 ;;
+e8*) stty parenb -parodd cs8 ;;
+o8*) stty parenb parodd cs8 ;;
+n7*) stty -parenb cs7 ;;
+esac
+case "$FW_STOP" in 2) stty cstopb ;; esac
+exec /usr/libexec/flintwall/flint-auth login

@@ -1,0 +1,100 @@
+{
+  "ipv4": {
+    "dropped-by-kernel": 0,
+    "flows": [
+      {
+        "dst-address": "198.51.100.9",
+        "dst-port": 5360,
+        "family": "ipv4",
+        "first-seen": "2026-12-04T13:13:14Z",
+        "ip-protocol": "tcp",
+        "rx": 7776430,
+        "rx-packets": 22,
+        "src-address": "192.0.2.9",
+        "src-port": 56376,
+        "tx": 0,
+        "tx-packets": 0
+      },
+      {
+        "dst-address": "192.0.2.9",
+        "dst-port": 56376,
+        "family": "ipv4",
+        "first-seen": "2026-12-04T13:13:14Z",
+        "ip-protocol": "tcp",
+        "rx": 0,
+        "rx-packets": 0,
+        "src-address": "198.51.100.9",
+        "src-port": 5360,
+        "tx": 3081,
+        "tx-packets": 7
+      }
+    ],
+    "flows-folded": 0,
+    "flows-held": 2,
+    "fragments": 0,
+    "malformed": 0,
+    "other": {
+      "rx": 0,
+      "rx-packets": 0,
+      "tx": 0,
+      "tx-packets": 0
+    },
+    "seconds": 1.08000599,
+    "time": "2026-12-04T13:13:17Z",
+    "total": {
+      "rx": 7776430,
+      "rx-packets": 22,
+      "tx": 3081,
+      "tx-packets": 7
+    }
+  },
+  "ipv6": {
+    "dropped-by-kernel": 0,
+    "flows": [
+      {
+        "dst-address": "2001:db8:51::9",
+        "dst-port": 5361,
+        "family": "ipv6",
+        "first-seen": "2026-12-04T13:13:22Z",
+        "ip-protocol": "tcp",
+        "rx": 7779970,
+        "rx-packets": 22,
+        "src-address": "2001:db8:50::9",
+        "src-port": 46108,
+        "tx": 0,
+        "tx-packets": 0
+      },
+      {
+        "dst-address": "2001:db8:50::9",
+        "dst-port": 46108,
+        "family": "ipv6",
+        "first-seen": "2026-12-04T13:13:22Z",
+        "ip-protocol": "tcp",
+        "rx": 0,
+        "rx-packets": 0,
+        "src-address": "2001:db8:51::9",
+        "src-port": 5361,
+        "tx": 4266,
+        "tx-packets": 7
+      }
+    ],
+    "flows-folded": 0,
+    "flows-held": 2,
+    "fragments": 0,
+    "malformed": 0,
+    "other": {
+      "rx": 0,
+      "rx-packets": 0,
+      "tx": 0,
+      "tx-packets": 0
+    },
+    "seconds": 1.080008195,
+    "time": "2026-12-04T13:13:25Z",
+    "total": {
+      "rx": 7779970,
+      "rx-packets": 22,
+      "tx": 4266,
+      "tx-packets": 7
+    }
+  }
+}

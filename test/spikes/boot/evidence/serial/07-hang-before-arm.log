@@ -1,0 +1,20 @@
+04:35:33.812  * Stopping sshd ... [ ok ]
+04:35:33.853  * Stopping busybox syslog ... [ ok ]
+04:35:33.998  * Unmounting loop devices
+04:35:34.001  * Unmounting filesystems
+04:35:34.021  *   Unmounting /config ... [ ok ]
+04:35:34.025  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+04:35:34.029  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+04:35:34.033  *   Unmounting /var/log ... [ ok ]
+04:35:34.037  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+04:35:34.040  *   Unmounting /var/tmp ... [ ok ]
+04:35:34.043  *   Unmounting /tmp ... [ ok ]
+04:35:34.117  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+04:35:34.143  * Stopping busybox mdev ... [ ok ]
+04:35:34.695  * Terminating remaining processes ...
+04:35:37.566 [=3h0
+04:35:40.833 BdsDxe: loading Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:35:40.849 BdsDxe: starting Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:35:41.844 sh: cannot set terminal process group (-1): Inappropriate ioctl for device
+04:35:41.845 sh: no job control in this shell
+04:35:42.345 sh-5.3#

@@ -1,0 +1,41 @@
+04:59:23.953 flintwall login:
+04:59:24.419  * Stopping sshd ... [ ok ]
+04:59:24.459  * Stopping busybox syslog ... [ ok ]
+04:59:24.606  * Unmounting loop devices
+04:59:24.608  * Unmounting filesystems
+04:59:24.628  *   Unmounting /config ... [ ok ]
+04:59:24.643  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+04:59:24.647  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+04:59:24.651  *   Unmounting /var/log ... [ ok ]
+04:59:24.655  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+04:59:24.658  *   Unmounting /var/tmp ... [ ok ]
+04:59:24.662  *   Unmounting /tmp ... [ ok ]
+04:59:24.731  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+04:59:24.756  * Stopping busybox mdev ... [ ok ]
+04:59:25.308  * Terminating remaining processes ...
+04:59:28.162 [=3h0
+04:59:31.392 BdsDxe: loading Boot0007 "Flintwall" from HD(1,GPT,F4D92852-6DED-416D-9B27-5748540D1D53,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:59:31.409 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,F4D92852-6DED-416D-9B27-5748540D1D53,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:59:33.911  ...
+04:59:34.613 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 3 seconds
+04:59:35.088 ───────────────────────────────────────────────────────�
+04:59:35.093 ┌──────────────────────────────────────────────────────�
+04:59:35.093 │
+04:59:35.094  │
+04:59:35.094 │
+04:59:35.095  │
+04:59:35.099 └──────────────────────────────────────────────────────�
+04:59:35.105  [ Boot Environments ] - Snapshots - Kernels - Pool Status
+04:59:35.106  Sorted by: Name
+04:59:35.139 BE >
+04:59:35.141 > zroot/ROOT/fw-1.0.0
+04:59:35.144   zroot/ROOT/fw-1.1.0
+04:59:35.167  < 2/2
+04:59:35.171       [RETURN] boot        [CTRL+K] kernels           [CTRL+P] pool status
+04:59:35.175       [CTRL+D] set bootfs  [CTRL+J] jump into chroot  [CTRL+L] view logs
+04:59:35.179       [CTRL+S] snapshots   [CTRL+R] recovery shell    [CTRL+X] power menu
+04:59:35.183       [CTRL+E] edit kcl                               [CTRL+H] help
+04:59:35.185               zroot/ROOT/fw-1.0.0 (default, r/o) - vmlinuz-lts
+04:59:35.188 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on
+04:59:35.190 1/2
+04:59:33.004 [    1.281673] Module iTCO_wdt is blacklisted

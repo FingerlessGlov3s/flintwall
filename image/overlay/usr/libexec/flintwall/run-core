@@ -1,0 +1,55 @@
+#!/bin/sh
+# The core, under its supervisor. It's here so that the core ending in any way, a kill -9 as much as
+# an error, is said where someone will see it: the kernel's rules stay when it goes, so nothing else
+# would show. A clean stop by the supervisor says nothing, as someone asked for that.
+#
+# The core also ends itself by design, to load an addon's new objects (A-666): it writes a note
+# to the marker file first and exits 0. That is run again here, in the same supervised process, so the
+# supervisor never sees an exit to count towards its respawn limit, and it is said as information, not
+# as an alarm. More than ten of them within two minutes are not by design: the last ends
+# this script as any other exit does, and the supervisor's limits apply. The paths are the image's own;
+# a test names others.
+. "${FW_COMMON:-/usr/libexec/flintwall/common}"
+
+core=${FW_CORE_BIN:-/usr/sbin/flintwalld}
+marker=${FW_CORE_MARKER:-/run/flintwall/core-restart}
+pid=
+by_hand=
+
+# Seconds since boot, which a step of the wall clock does not move: the window that bounds the core's own
+# restarts is counted on it, so a clock set back does not hold the window open, nor one set forward close it
+# A reading that can't be had counts as no time passed, which keeps the window as it was.
+uptime_s() {
+	_u=$(cut -d. -f1 "${FW_UPTIME:-/proc/uptime}" 2>/dev/null)
+	case "$_u" in '' | *[!0-9]*) _u=0 ;; esac
+	echo "$_u"
+}
+
+trap 'by_hand=1; [ -z "$pid" ] || kill -TERM "$pid" 2>/dev/null; [ -z "$pid" ] || wait "$pid"; exit 0' TERM INT
+
+window_start=$(uptime_s)
+restarts=0
+while :; do
+	rm -f "$marker"
+	"$core" "$@" &
+	pid=$!
+	wait "$pid"
+	rc=$?
+	pid=
+	if [ "$rc" -eq 0 ] && [ -z "$by_hand" ] && [ -s "$marker" ]; then
+		now=$(uptime_s)
+		if [ $((now - window_start)) -gt 120 ]; then
+			window_start=$now
+			restarts=0
+		fi
+		restarts=$((restarts + 1))
+		if [ "$restarts" -le 10 ]; then
+			fwlog "the core restarted itself: $(head -n 1 "$marker" | cut -c1-200)"
+			continue
+		fi
+	fi
+	break
+done
+why=$(tail -n 1 "$(service_log flintwalld.log)" 2>/dev/null | cut -c1-200)
+fwlog "ALARM: the core stopped, exit $rc. What's in the kernel stays as it was, and the supervisor will try again a few times. Last log line: $why"
+exit "$rc"

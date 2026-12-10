@@ -1,0 +1,93 @@
+04:06:19.339  * Stopping sshd ... [ ok ]
+04:06:19.380  * Stopping busybox syslog ... [ ok ]
+04:06:19.520  * Unmounting loop devices
+04:06:19.522  * Unmounting filesystems
+04:06:19.545  *   Unmounting /config ... [ ok ]
+04:06:19.549  *   Unmounting /var/lib/flintwall/metrics ... [ ok ]
+04:06:19.553  *   Unmounting /var/lib/flintwall/ip-database ... [ ok ]
+04:06:19.557  *   Unmounting /var/log ... [ ok ]
+04:06:19.561  *   Unmounting /var/lib/flintwall/state ... [ ok ]
+04:06:19.564  *   Unmounting /var/tmp ... [ ok ]
+04:06:19.567  *   Unmounting /tmp ... [ ok ]
+04:06:19.639  * Setting hardware clock using the system clock [UTC] ... [ ok ]
+04:06:19.664  * Stopping busybox mdev ... [ ok ]
+04:06:20.215  * Terminating remaining processes ...
+04:06:23.058 [=3h0
+04:06:26.317 BdsDxe: loading Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:06:26.332 BdsDxe: starting Boot0008 "Flintwall trial" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\TRIAL.EFI
+04:06:28.870 flintwall-zbm: watchdog armed: i6300ESB timer, timeout 60 s, stop_on_reboot 0
+04:06:28.874  ...
+04:06:29.641 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.1.0 in 3 seconds
+04:06:30.651 Booting zroot/ROOT/fw-1.1.0 in 2 seconds
+04:06:31.661 Booting zroot/ROOT/fw-1.1.0 in 1 seconds
+04:06:32.653 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.1.0 ...
+04:06:35.013 Alpine Init 3.14.1-r0
+04:06:35.054  * Loading boot drivers: [    1.668323] spl: loading out-of-tree module taints kernel.
+04:06:36.657 ok.
+04:06:36.685  * Mounting root: [    3.300065] SCSI subsystem initialized
+04:06:37.549 ok.
+04:06:37.594    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+04:06:37.601  * /proc is already mounted
+04:06:37.608  * Mounting /run ... [ ok ]
+04:06:37.610  * /run/openrc: creating directory
+04:06:37.612  * /run/lock: creating directory
+04:06:37.613  * /run/lock: correcting owner
+04:06:37.797  * Caching service dependencies ... [ ok ]
+04:06:37.816  * Remounting devtmpfs on /dev ... [ ok ]
+04:06:37.823  * Mounting /dev/mqueue ... [ ok ]
+04:06:37.847 flintwall: fault: kernel panic in sysinit
+04:07:30.583 [=3h0
+04:07:33.814 BdsDxe: loading Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:07:33.830 BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+04:07:36.370  ...
+04:07:37.070 %G[RETURN] boot now [ESCAPE] boot menuBooting zroot/ROOT/fw-1.0.0 in 3 seconds
+04:07:38.080 Booting zroot/ROOT/fw-1.0.0 in 2 seconds
+04:07:39.090 Booting zroot/ROOT/fw-1.0.0 in 1 seconds
+04:07:40.082 Booting /boot/vmlinuz-lts for zroot/ROOT/fw-1.0.0 ...
+04:07:42.713 Alpine Init 3.14.1-r0
+04:07:42.751  * Loading boot drivers: [    1.756053] spl: loading out-of-tree module taints kernel.
+04:07:44.305 ok.
+04:07:44.331  * Mounting root: [    3.336250] SCSI subsystem initialized
+04:07:45.178 ok.
+04:07:45.228    OpenRC 0.63.2 is starting up Linux 6.18.60-0-lts (x86_64)
+04:07:45.236  * /proc is already mounted
+04:07:45.244  * Mounting /run ... [ ok ]
+04:07:45.245  * /run/openrc: creating directory
+04:07:45.248  * /run/lock: creating directory
+04:07:45.249  * /run/lock: correcting owner
+04:07:45.445  * Caching service dependencies ... [ ok ]
+04:07:45.463  * Remounting devtmpfs on /dev ... [ ok ]
+04:07:45.470  * Mounting /dev/mqueue ... [ ok ]
+04:07:45.509  * Mounting security filesystem ... [ ok ]
+04:07:45.512  * Mounting debug filesystem ... [ ok ]
+04:07:45.516  * Mounting trace filesystem ... [ ok ]
+04:07:45.520  * Mounting persistent storage (pstore) filesystem ... [ ok ]
+04:07:45.559  * Mounting efivarfs filesystem ... [ ok ]
+04:07:45.565  * Mounting bpf filesystem ... [ ok ]
+04:07:45.627  * Starting watchdog ... [ ok ]
+04:07:45.672  * Loading modules ... [ ok ]
+04:07:45.683  * Starting busybox mdev ... [ ok ]
+04:07:45.846  * Scanning hardware for mdev ... [ ok ]
+04:07:45.874  * Checking local filesystems  ... [ ok ]
+04:07:45.895  * Remounting filesystems ... [ ok ]
+04:07:45.914  * Mounting local filesystems ... [ ok ]
+04:07:45.932  * Configuring kernel parameters ... [ ok ]
+04:07:45.993  * Mounting datasets ... [ ok ]
+04:07:46.013  * / is not writable; unable to clean up underlying /run
+04:07:46.017  * Creating user login records ... [ ok ]
+04:07:46.037  * Setting hostname to flintwall from /etc/hostname ... [ ok ]
+04:07:46.061  * Loading modules ... [ ok ]
+04:07:46.085  * Setting system clock using the hardware clock [UTC] ... [ ok ]
+04:07:46.103  * Starting busybox syslog ... [ ok ]
+04:07:46.155  * Configuring eth0 ... [ ok ]
+04:07:46.185  * Starting sshd ... [ ok ]
+04:07:46.260 flintwall: ALARM: trial of zroot/ROOT/fw-1.1.0 did not complete, running zroot/ROOT/fw-1.0.0 instead
+04:07:46.805 flintwall login:
+04:06:27.614 [    0.967652] Module iTCO_wdt is blacklisted
+04:06:33.323 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.1.0 console=tty0 console=ttyS0,115200 fw.fault=panic-sysinit spl.spl_hostid=0x0f1157a1
+04:06:33.638 [    0.315157] LSM: initializing lsm=lockdown,capability,landlock,yama
+04:06:37.849 [    4.463361] Kernel panic - not syncing: sysrq triggered crash
+04:06:37.884 [    4.498211] ---[ end Kernel panic - not syncing: sysrq triggered crash ]---
+04:07:35.099 [    0.963167] Module iTCO_wdt is blacklisted
+04:07:41.034 [    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.0.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490733568 init_on_free=1 spl.spl_hostid=0x0f1157a1
+04:07:41.346 [    0.600160] LSM: initializing lsm=lockdown,capability,landlock,yama

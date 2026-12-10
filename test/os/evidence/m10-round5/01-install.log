@@ -1,0 +1,144 @@
+--- 11:01:59 refusals
+PASS: no wipe=yes: the installer stopped
+PASS: no wipe=yes: says why
+PASS: no wipe=yes: the disk is as it was: flintwall-test-marker
+PASS: no disks: the installer stopped
+PASS: no disks: says why
+PASS: no disks: the disk is as it was: flintwall-test-marker
+PASS: an unknown key: the installer stopped
+PASS: an unknown key: says why
+PASS: an unknown key: the disk is as it was: flintwall-test-marker
+PASS: no credential: the installer stopped
+PASS: no credential: says why
+PASS: no credential: the disk is as it was: flintwall-test-marker
+PASS: a key and no password (A-131): the installer stopped
+PASS: a key and no password (A-131): says why
+PASS: a key and no password (A-131): the disk is as it was: flintwall-test-marker
+PASS: a crypt hash, as admin's password is argon2id (A-460): the installer stopped
+PASS: a crypt hash, as admin's password is argon2id (A-460): says why
+PASS: a crypt hash, as admin's password is argon2id (A-460): the disk is as it was: flintwall-test-marker
+PASS: a zone in a management address: the installer stopped
+PASS: a zone in a management address: says why
+PASS: a zone in a management address: the disk is as it was: flintwall-test-marker
+PASS: a mapped IPv6 address: the installer stopped
+PASS: a mapped IPv6 address: says why
+PASS: a mapped IPv6 address: the disk is as it was: flintwall-test-marker
+PASS: a disk that isn't here: the installer stopped
+PASS: a disk that isn't here: says why
+PASS: a disk that isn't here: the disk is as it was: flintwall-test-marker
+PASS: a disk too small for a mirror's name: the installer stopped
+PASS: a disk too small for a mirror's name: says why
+PASS: a disk too small for a mirror's name: the disk is as it was: flintwall-test-marker
+--- 11:06:29 a good install, with a password as well as the key
+PASS: unattended install finished in 18 s from power on
+PASS: first boot answers SSH, as the first user and then as root
+PASS: control: a good install does overwrite the marker
+--- 11:07:39 disk layout, read from the disk
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048         1050623   512.0 MiB   EF00  ESP
+   2         1050624        33554398   15.5 GiB    BF00  zroot
+PASS: ESP type: EF00
+PASS: pool partition type: BF00
+PASS: ESP size, 512 MiB in 512-byte sectors: 1048576
+PASS: ESP filesystem label: FLINTWALL
+--- 11:07:40 pool settings
+PASS: ashift: 12
+PASS: autotrim: on
+PASS: compatibility: openzfs-2.3-linux
+FAIL: bootfs: got 'zroot/ROOT/fw-1.1.0', expected 'zroot/ROOT/fw-1.0.0'
+PASS: hostid in the kernel: f1157a1
+PASS: the pool isn't suspended or degraded: ONLINE
+PASS: only the features OpenZFS 2.3 knows, as the setting asks: 
+--- 11:07:42 datasets
+cannot open 'zroot/ROOT/fw-1.0.0': dataset does not exist
+FAIL: the boot environment is read-only, set locally: got '', expected 'on local'
+cannot open 'zroot/ROOT/fw-1.0.0': dataset does not exist
+FAIL: the boot environment doesn't auto-mount: got '', expected 'noauto'
+PASS: compression: lz4
+PASS: atime: off
+PASS: xattr: sa
+cannot open 'zroot/data/config-fw-1.0.0': dataset does not exist
+FAIL: config mountpoint: got '', expected '/config'
+cannot open 'zroot/data/config-fw-1.0.0': dataset does not exist
+FAIL: config doesn't auto-mount: got '', expected 'noauto'
+PASS: log compression: zstd
+PASS: log sync, so a message logd acknowledges is on disk (A-432): standard
+PASS: state mountpoint: /var/lib/flintwall
+PASS: metrics quota, 512 MiB: 536870912
+PASS: reservation, 512 MiB: 536870912
+cannot open 'zroot/ROOT/fw-1.0.0': dataset does not exist
+FAIL: root prefix for the boot menu: got '', expected 'root=ZFS='
+FAIL: / is that dataset: got 'zroot/ROOT/fw-1.1.0', expected 'zroot/ROOT/fw-1.0.0'
+--- 11:07:46 this box's settings
+PASS: hostname came from the answer, through the state dataset: fw-test
+PASS: and the file the core uses holds it: fw-test
+PASS: ARC cap, in the kernel, from platform.conf's formula: 503841792
+--- 11:07:47 no secret in the install's own log
+PASS: control: the log is there, and has the install in it
+PASS: no password hash in the log
+PASS: no password hash on serial, since this test's install
+PASS: no SSH key in the log
+PASS: the fingerprint was shown
+PASS: and it's this box's key
+--- 11:07:47 boot entries
+BootCurrent: 0004
+BootOrder: 0004,0000,0001,0002,0003,0005,0006,0007,0008,0009,000A,000B
+Boot0000* BootManagerMenuApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a
+Boot0001* EFI Firmware Setup	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a
+Boot0002* UEFI QEMU QEMU HARDDISK 	PciRoot(0x0)/Pci(0x1e,0x0)/Pci(0x1,
+Boot0003* UEFI PXEv4 (MAC:BC241178F6EC)	PciRoot(0x0)/Pci(0x1e,0x0)/Pci
+Boot0004* Flintwall	HD(1,GPT,a4a39bda-40fb-429b-a410-d3cc50813c4c,0x80
+Boot0005* UEFI PXEv6 (MAC:BC241178F6EC)	PciRoot(0x0)/Pci(0x1e,0x0)/Pci
+Boot0006* UEFI HTTPv4 (MAC:BC241178F6EC)	PciRoot(0x0)/Pci(0x1e,0x0)/Pc
+Boot0007* UEFI HTTPv6 (MAC:BC241178F6EC)	PciRoot(0x0)/Pci(0x1e,0x0)/Pc
+Boot0008* UEFI PXEv4 (MAC:BC2411C290BE)	PciRoot(0x0)/Pci(0x1e,0x0)/Pci
+Boot0009* UEFI PXEv6 (MAC:BC2411C290BE)	PciRoot(0x0)/Pci(0x1e,0x0)/Pci
+Boot000A* UEFI HTTPv4 (MAC:BC2411C290BE)	PciRoot(0x0)/Pci(0x1e,0x0)/Pc
+Boot000B* UEFI HTTPv6 (MAC:BC2411C290BE)	PciRoot(0x0)/Pci(0x1e,0x0)/Pc
+PASS: our entry is first in BootOrder
+PASS: and it's what booted: 0004
+PASS: and it points at ZFSBootMenu
+PASS: control: network entries are in NVRAM: 0003 0005 0006 0007 0008 0009 000A 000B 
+--- 11:07:47 the installer set BootOrder to 0004,0002,0003,0000,0001
+PASS: firmware went to the disk, with no network attempt
+--- 11:08:13 the USB image: an answer file on the stick itself, and a disk the stick isn't
+  WARNING: Sum of all thin volume sizes (203.06 GiB) exceeds the size of thin pool pve/data and the amount of free space in volume group (16.00 GiB).
+blkdiscard: Operation forced, data will be lost!
+PASS: the install from the USB image worked
+PASS: and it read the answer from the stick
+PASS: up
+PASS: with that answer's name: fw-from-usb
+--- 11:09:19 motd and issue are ours
+FAIL: motd names Flintwall: 'Flintwall 1.0.0' isn't in 'Flintwall 1.1.0
+
+Read-only root: software changes only through a signed image.'
+PASS: motd doesn't send anyone to setup-alpine
+--- 11:09:19 the installer's disc left in: the box boots from its disk anyway
+PASS: up, from the disk
+PASS: the installer did not run again
+--- 11:09:55 boot time, five power-ons
+run 1: power on to SSH: 24.89 s, kernel to SSH: 7.90 s
+run 2: power on to SSH: 23.97 s, kernel to SSH: 7.11 s
+run 3: power on to SSH: 24.14 s, kernel to SSH: 7.24 s
+run 4: power on to SSH: 24.10 s, kernel to SSH: 7.18 s
+run 5: power on to SSH: 24.09 s, kernel to SSH: 7.27 s
+--- 11:12:20 sizes
+cannot open 'zroot/ROOT/fw-1.0.0': dataset does not exist
+68.7M	/boot
+7.2M	/lib/modules
+total 70351
+lrwxrwxrwx    1 root     root             1 Nov  7 11:08 boot -> .
+-rw-------    1 root     root      57729705 Nov  7 10:55 initramfs-lts
+-rw-r--r--    1 root     root      14607360 Nov  7 10:55 vmlinuz-lts
+/tmp/e/EFI/BOOT:
+total 67792
+-rwxr-xr-x    1 root     root      69416960 Nov  7 11:08 BOOTX64.EFI
+
+/tmp/e/EFI/ZBM:
+total 67792
+-rwxr-xr-x    1 root     root      69416960 Nov  7 11:08 ZFSBOOTMENU.EFI
+/dev/sda1               523260    135600    387660  26% /tmp/e
+              total        used        free      shared  buff/cache   available
+Mem:           3844         441        3350           4          53        3253
+105
+RESULT: FAILED

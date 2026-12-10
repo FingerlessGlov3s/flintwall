@@ -1,0 +1,51 @@
+/* pickers, references shown by name, values worked out here, the rules window by
+   from zone. Only the tokens of shell.css; nothing written by script (the strict policy). */
+
+.fw-pick-opt { display: inline-flex; align-items: center; gap: 6px; }
+.fw-pick-not { font-size: 0.85em; color: var(--fw-text-2); text-transform: uppercase; }
+.fw-pick-tag { display: inline-flex; align-items: center; gap: 2px; margin: 1px 4px 1px 0; padding: 0 2px 0 4px; border: 1px solid var(--fw-border-soft); border-radius: 3px; background: var(--fw-surface-2); max-width: 100%; }
+.fw-pick-tag-zone { padding-left: 0; border: 0; background: none; }
+.fw-pick-x { border: 0; background: none; color: var(--fw-text-2); cursor: pointer; padding: 0 3px; font: inherit; line-height: 1; min-width: 24px; min-height: 24px; }
+/* The box the next name is typed in is a target of its own (WCAG 2.5.8): at least 24 px each way, whatever its text. */
+.fw-pick-tags.fw-pick-tags .ant-select-content, .fw-pick-tags.fw-pick-tags input { min-height: 24px; }
+.fw-pick-tags.fw-pick-tags input { min-width: 24px !important; }
+/* A disabled select's placeholder is text a person reads (the default a computed value shows): it keeps the
+   secondary text colour, which meets the contrast the disabled colour does not. */
+.ant-select-disabled .ant-select-placeholder { color: var(--fw-text-2); }
+.fw-pick-x:hover, .fw-pick-x:focus-visible { color: inherit; }
+
+.fw-refcell { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 0; overflow: hidden; }
+.fw-refcell-sep { color: var(--fw-text-2); }
+.fw-derived { font-style: italic; color: var(--fw-text-2); }
+
+.fw-rules-toolbar { flex-wrap: wrap; row-gap: 4px; height: auto; min-height: 34px; padding-top: 3px; padding-bottom: 3px; }
+.fw-rules-kbd { margin: 2px 0 4px; }
+.fw-rules-search { width: 200px; }
+.fw-rules-zfilter { min-width: 150px; }
+.fw-rules-zone { border: 1px solid var(--fw-border); border-radius: 4px; margin: 8px 0; }
+.fw-rules-zhead { display: flex; align-items: center; gap: 8px; padding: 3px 6px; background: var(--fw-head); border-left: 6px solid var(--fw-border); flex-wrap: wrap; }
+.fw-rules-ztos { display: inline-flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.fw-rules-zbody { padding: 0 6px 4px 18px; }
+.fw-rules-flat td { white-space: nowrap; }
+.fw-matrix-zbtn { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
+.fw-matrix-zbtn:focus-visible { outline: 2px solid var(--fw-accent); }
+@media (max-width: 700px) {
+  .fw-rules-search { width: 140px; }
+}
+
+/* The zone matrix (U2): a cell with no zone policy reads muted; the more button and the finding chip sit beside the cell's button. */
+.fw-matrix-cellwrap { display: flex; flex-direction: row; align-items: stretch; }
+.fw-matrix-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.fw-matrix-implicit .fw-matrix-btn .fw-act { font-weight: 400; }
+.fw-matrix-implicit .fw-matrix-btn { color: var(--fw-text-2); }
+.fw-matrix-more { flex: none; align-self: flex-start; border: 0; background: none; color: var(--fw-text-2); cursor: pointer; padding: 0 5px; min-width: 24px; min-height: 24px; line-height: 1; font: inherit; }
+.fw-matrix-more:hover, .fw-matrix-more:focus-visible { background: var(--fw-hover); color: inherit; outline: none; }
+.fw-matrix-chipbtn { border: 0; background: none; padding: 0 0 2px; cursor: pointer; font: inherit; }
+.fw-matrix-chipbtn:focus-visible { outline: 2px solid var(--fw-accent); }
+.fw-rules-findings { margin: 4px 0; padding: 4px 8px; border-left: 3px solid var(--fw-warn, #d89614); }
+.fw-rules-findings ul { margin: 2px 0 0; padding-left: 18px; }
+/* A-5431: a flex item's leading space is not drawn, so the gap is what parts the path from the name, and the name may
+   shrink below its text (min-width 0) inside a cell no wider than the column, so it ends in an ellipsis, not a clip. */
+.fw-objref { display: inline-flex; align-items: baseline; gap: 0.4em; max-width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.fw-objref-path { flex: none; color: var(--fw-text-2); }
+.fw-objref-name { flex: 0 1 auto; min-width: 0; color: inherit; overflow: hidden; text-overflow: ellipsis; }

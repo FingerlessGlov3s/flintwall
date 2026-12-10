@@ -1,0 +1,5 @@
+1013-ospf_01j00000000000000000000000:
+ Router ID   	Pri	     State     	DTime	Interface  Router IP
+ 192.0.2.9	  1	Full/PtP  	32.000	eth1       192.0.2.9
+ 192.0.2.10	  1	ExStart/DR	35.000	eth2       192.0.2.10
+0000 

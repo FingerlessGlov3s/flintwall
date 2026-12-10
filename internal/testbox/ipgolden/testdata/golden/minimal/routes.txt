@@ -1,0 +1,15 @@
+{
+ "Announced": [],
+ "CheckProves": {},
+ "CheckStart": {},
+ "Connected": [],
+ "DropBoot": false,
+ "Local": [],
+ "NATKeep": [],
+ "Return": [],
+ "Routed": {},
+ "Routes": [],
+ "SNATTo": [],
+ "Tables": [],
+ "WayOut": []
+}

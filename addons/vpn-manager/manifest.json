@@ -1,0 +1,65 @@
+{
+  "name": "vpn-manager",
+  "version": "0.1.0",
+  "api-version": 1,
+  "publisher": "flintwall",
+  "description": "Keeps WireGuard VPN tunnels connected to a provider's servers, with forwarded ports",
+  "license": "AGPL-3.0-or-later",
+  "processes": [{"name": "main", "binary": "bin/x86_64/vpn-manager"}],
+  "capabilities": {
+    "claims": [{"path": "/interface/wireguard", "fields": ["private-key"]}],
+    "publish": ["/interface/wireguard/peer", "/ip/address", "/ipv6/address", "/ip/dns/view-server"],
+    "read": ["/interface/wireguard", "/ip/address", "/ipv6/address", "/addon/vpn-manager"],
+    "events": ["system.ha.state"],
+    "notify": true,
+    "set-ports": true,
+    "network": {
+      "outbound": [{"ports": ["tcp/443", "udp/any"], "why": "the provider's API, and its WireGuard servers"}, {"ports": ["udp/53"], "why": "a probe through the tunnel to the provider's resolver"}]
+    }
+  },
+  "resources": {"memory-max": "64M", "cpu-weight": 50, "pids-max": 32},
+  "objects": [
+    {"path": "", "kind": "singleton", "title": "VPN manager", "help": "The provider and its login, for every tunnel.",
+     "fields": [
+       {"name": "provider", "type": "enum", "values": ["fake"], "default": "fake", "help": "Which provider's driver. This package has the fake one alone; a provider's own package adds its driver."},
+       {"name": "username", "type": "string", "max-len": 128, "help": "The login's name."},
+       {"name": "password", "type": "secret", "help": "The login's password or token."}
+     ]},
+    {"path": "tunnel", "kind": "collection", "key": "name", "title": "Managed tunnels",
+     "help": "A WireGuard tunnel this addon keeps connected: it puts the server's peer and the tunnel's addresses on it, and with port-forward, the forwarded port as the ports of a dynamic service.",
+     "fields": [
+       {"name": "name", "type": "label", "required": true, "help": "Its name."},
+       {"name": "interface", "type": "ref", "ref": "/interface/wireguard", "required": true, "help": "The tunnel, which the addon is granted: its peer, its addresses and, for key-rotation, its private key."},
+       {"name": "region", "type": "string", "max-len": 64, "help": "Only servers in this region. Any if unset."},
+       {"name": "country", "type": "string", "max-len": 64, "help": "Only servers in this country. Any if unset."},
+       {"name": "features", "type": "set", "elem": "enum", "values": ["port-forward", "ipv6"], "help": "What a server must offer. port-forward is added by port-forward=yes."},
+       {"name": "port-forward", "type": "bool", "default": false, "help": "Ask the provider for a forwarded port, and keep it as port-service's ports."},
+       {"name": "port-service", "type": "ref", "ref": "/firewall/service-list", "help": "The dynamic service the forwarded port goes in, which the addon is granted: a /firewall/service-list row with owner=addon:vpn-manager and the protocols wanted, such as tcp,udp. Its ports are the provider's port and change with it, with no commit, and none while there's no port. Your own dest-nat and filter rows name it with dst-service; with to-ports=same the inside program listens on the provider's port, which a peer-to-peer program needs, and any other mapping is your rule's."},
+       {"name": "resolver-view", "type": "ref", "ref": "/ip/dns/view", "help": "The resolver view the provider's in-tunnel resolvers go in, which the addon is granted: the view's zone's names then go through the tunnel."},
+       {"name": "handshake-timeout", "type": "duration", "min": 30, "max": 3600, "default": "190s", "help": "Change server after this long with no handshake."},
+       {"name": "min-switch-interval", "type": "duration", "min": 60, "max": 86400, "default": "5m", "help": "The least time between server changes."},
+       {"name": "port-refresh", "type": "duration", "min": 60, "max": 3600, "default": "599s", "help": "How often the forwarded port is refreshed."},
+       {"name": "key-rotation", "type": "duration", "min": 0, "max": 31536000, "default": "0s", "help": "How often the client key is replaced, the new one registered first. 0 is never."},
+       {"name": "keepalive", "type": "int", "min": 0, "max": 65535, "default": 25, "help": "The peer's persistent keepalive, in seconds."},
+       {"name": "notify-url", "type": "string", "max-len": 512, "help": "An http or https URL told of each new forwarded port, by a POST of JSON with the tunnel, the port and the server, sent by the box's webhook sender and retried for an hour, so the program behind the port can follow it."},
+       {"name": "probe-interval", "type": "duration", "min": 0, "max": 3600, "default": "30s", "help": "How often a lookup goes through the tunnel to the provider's resolver, beside the handshake. None answered for handshake-timeout changes server. 0 is no probe."}
+     ],
+     "status": [
+       {"name": "state", "type": "enum", "values": ["connected", "degraded", "not-connected", "standby", "disabled"], "help": "disabled while the tunnel row is disabled, which holds no connection to the provider; connected; degraded while the handshake is stale or the provider isn't answering; not-connected before a server is chosen; standby on a box that is not the active one of its pair, or whose role is not heard yet, which holds no connection to the provider.", "watchable": true},
+       {"name": "message", "type": "string", "help": "What it is doing, or why it is not connected."},
+       {"name": "server", "type": "string", "help": "The server it's connected to."},
+       {"name": "port", "type": "int", "help": "The forwarded port now, or 0."},
+       {"name": "switches", "type": "int", "help": "Server changes since it started."},
+       {"name": "provider-mtu", "type": "int", "help": "The MTU the provider advises for the tunnel, 0 for none. The tunnel's mtu stays the operator's to set."},
+       {"name": "probe", "type": "string", "help": "The last probe through the tunnel: ok, off, or why it failed."}
+     ],
+     "grants": [
+       {"from": "interface", "fields": ["private-key"]},
+       {"from": "interface", "publish": "/interface/wireguard/peer", "scope": "interface"},
+       {"from": "interface", "publish": "/ip/address", "scope": "interface", "scope-by": "name"},
+       {"from": "interface", "publish": "/ipv6/address", "scope": "interface", "scope-by": "name"},
+       {"from": "port-service", "set-ports": true},
+       {"from": "resolver-view", "publish": "/ip/dns/view-server", "scope": "view"}
+     ]}
+  ]
+}

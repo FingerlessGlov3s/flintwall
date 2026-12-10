@@ -1,0 +1,16 @@
+# What runs on a box beside the firewall, for the scaling step's real-box load: a DHCPv4 server on
+# LAN, the DNS resolver, and HA as a lone primary whose peer isn't there (keepalived with an
+# instance on each test port, conntrackd syncing every connection to a peer on its own link). Needs
+# the core started with DHCP (NODHCP=0 for router.sh).
+/interface/veth add name=sync0 peer-name=sync0p
+/ipv6/address add interface=sync0 address=2001:db8:ff::1/64 no-dad=yes
+/ip/pool add name=lan4 ranges=192.0.2.100-192.0.2.199
+/ip/dhcp-server add name=lan interface=eth1 address-pool=lan4
+/ip/dhcp-server/network add address=192.0.2.0/24 gateway=self dns-server=self
+/ip/dns set disabled=no servers=198.51.100.53 listen-address=192.0.2.1,2001:db8:a::1
+/ip/dns/access add src-type=prefix prefix=192.0.2.0/24 action=allow
+/ip/dns/access add src-type=prefix prefix=2001:db8:a::/64 action=allow
+/system/ha set disabled=no config-role=primary peer-certificate=0000000000000000000000000000000000000000000000000000000000000001 active-only=/ip/dhcp-server:lan
+/system/ha/sync set interface=sync0 local-address=2001:db8:ff::1 peer-address=2001:db8:ff::2
+/system/ha/vrrp add name=lan4 interface=eth1 virtual-router-id=1 virtual-address=192.0.2.254/24 priority=150
+/system/ha/vrrp add name=wan4 interface=eth2 virtual-router-id=2 virtual-address=198.51.100.254/24 priority=150

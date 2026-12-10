@@ -1,0 +1,66 @@
+# Codes raised from more than one package, each of one meaning (see TestACodeIsOneMeaning).
+E-ADDON addons/port-mapping internal/commit
+E-BODY internal/api internal/commit internal/mcp
+E-CANDIDATE internal/api internal/commit internal/mcp
+E-CERT-3 internal/recon/certificate internal/schema/system
+E-CERT-6 internal/recon/certificate internal/schema/system
+E-CPU-2 internal/recon/platform internal/schema/system
+E-CT-11 internal/container/sign internal/schema/container
+E-CT-13 internal/container/oci internal/schema/container
+E-CT-30 internal/recon/container internal/schema/container
+E-CT-31 cmd/flintwall-ctr internal/recon/container internal/schema/container
+E-CT-78 internal/recon/container internal/schema/container
+E-DISK-3 image/fwplatform internal/recon/disk
+E-EVENTS-4 internal/api internal/commit
+E-FILE-1 internal/api internal/commit
+E-FW-33 internal/recon/fw internal/schema/firewall
+E-FW-98 internal/commit internal/recon/fw
+E-HA-20 internal/ha/replica internal/schema/ha
+E-HA-50 internal/commit internal/schema/ha
+E-IF-REF internal/schema/iface internal/schema/routing
+E-LOG-9 internal/commit internal/recon/logging
+E-MAXPUB addons/port-mapping internal/commit
+E-OWNER addons/port-mapping internal/commit
+E-PAGE-1 internal/api internal/mcp
+E-PATH internal/api internal/commit internal/mcp
+E-PERM internal/api internal/commit internal/recon/addon
+E-RATE addons/port-mapping internal/commit
+E-READONLY internal/commit internal/schema
+E-REF internal/schema internal/schema/firewall
+E-REQUIRED internal/api internal/commit internal/mcp internal/schema internal/schema/routing internal/schema/system
+E-REV internal/api internal/commit
+E-REVISION internal/api internal/commit
+E-ROW internal/api internal/commit
+E-RULE-SERVICE internal/schema/firewall internal/schema/routing
+E-SECOND-FACTOR internal/api internal/commit
+E-SECRET internal/cli internal/commit
+E-SECRET-3 internal/commit internal/schema/system
+E-SESSION internal/api internal/commit
+E-SHELL internal/api internal/commit
+E-TERM-1 internal/api internal/commit
+E-TRAFFIC-1 internal/recon/tool internal/traffic
+E-TRAFFIC-2 internal/recon/tool internal/traffic
+E-TYPE internal/api internal/commit internal/mcp internal/schema internal/schema/firewall
+E-UNKNOWN internal/api internal/commit internal/mcp internal/schema
+E-UPDATE-ARCH internal/update/preflight internal/update/release
+E-UPDATE-BUSY internal/commit internal/recon/update internal/update/box internal/update/preflight
+E-UPDATE-DOWNLOAD internal/recon/update internal/update/fetch
+E-UPDATE-ESP internal/update/box internal/update/preflight
+E-UPDATE-FLOOR internal/update/box internal/update/fetch internal/update/preflight
+E-UPDATE-INDEX-CONFIG internal/recon/update internal/update/fetch
+E-UPDATE-INDEX-FETCH internal/recon/update internal/update/fetch
+E-UPDATE-KEY internal/recon/update internal/update/release
+E-UPDATE-MIGRATION internal/update/box internal/update/preflight
+E-UPDATE-NO-TRIAL internal/update/box internal/update/preflight
+E-UPDATE-PAYLOAD internal/update/box internal/update/release
+E-UPDATE-PREFLIGHT internal/update/box internal/update/preflight
+E-UPDATE-STATE internal/recon/update internal/update/box
+E-UPDATE-UNBUILT internal/recon/update internal/schema/system
+E-UPDATE-USB internal/recon/update internal/update/usb
+E-USER-8 internal/cli internal/commit
+E-USER-9 internal/cli internal/commit
+E-VIEW internal/api internal/commit
+E-WHEN internal/schema internal/schema/firewall
+W-CT-3 internal/recon/container internal/schema/container
+W-FW-20 internal/recon/fw internal/schema/firewall
+W-FW-38 internal/cli internal/commit internal/schema/firewall

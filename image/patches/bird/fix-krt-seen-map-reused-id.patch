@@ -1,0 +1,53 @@
+Subject: Clear the kernel protocol's seen bit of a route that leaves the kernel
+
+What it fixes: after a route changes, the kernel can keep the old route for
+up to one kernel scan (the scan time, 20 s on the box) although BIRD has
+chosen and "exported" the new one. The kernel protocol notes, in seen_map,
+the ids of the routes it found in the kernel at its last scan, and until the
+next scan krt_rt_notify() skips a new route whose id is in seen_map, as one
+already installed. Route ids are reused: the table hands a new route the
+lowest free id (hmap_first_zero()), and an id is freed as soon as every
+exporter is done with the old route. So a new route that takes the id of a
+route the scan saw, freed since, is taken for that route and never sent to
+the kernel; the next scan finds the kernel's route different and puts it
+right.
+
+The fix clears the seen bit of the old route whenever the kernel protocol
+replaces or withdraws it with a different route, so a seen bit only ever
+stands for the route that is in the kernel. A refeed after a scan passes the
+same route as old and new, and keeps its bit, so nothing already in the
+kernel is written again.
+
+How it was found: the network lab's TestEveryBGPRouters reads, with
+igp-metric at its default, which of two internal BGP routes (next hops
+reached over OSPF at metrics 20 and 110) the kernel uses. It failed in 4 of
+6 full runs on 3.2.4 and 3.4.0: BIRD's best and "show route exported" were
+the cheaper path, the kernel's route the dearer one. With "debug kernel4_254
+{ routes, packets }": the unreachable route for the prefix (id 39) was seen
+by a scan, the dearer path replaced it (id 38, sent to the kernel), and two
+seconds later the cheaper path got id 39 again, was logged as "replaced" by
+the channel and not sent; the next scan logged "updating" and fixed the
+kernel 15 s later.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1
+after fix-gr-shutdown-keeps-interfaces.patch (which also changes krt.c).
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-23, checked at thread-next and
+stable-v3.4 (krt_rt_notify() still skips on seen_map alone).
+
+--- a/sysdep/unix/krt.c
++++ b/sysdep/unix/krt.c
+@@ -779,6 +779,13 @@
+     return;
+ #endif
+ 
++  /* The old route leaves the kernel here, and its id is freed and handed to
++   * the next new route. A seen bit left on that id would make the new route
++   * look already installed, and the kernel would keep the old route until the
++   * next scan. A refeed passes the same route as old and new: keep that one. */
++  if (old && (!new || (old->id != new->id)))
++    bmap_clear(&p->seen_map, old->id);
++
+   switch (p->sync_state)
+   {
+     case KPS_INIT:

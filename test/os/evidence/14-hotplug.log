@@ -1,0 +1,27 @@
+PASS: unattended install finished in 18 s from power on
+PASS: first boot answers SSH
+--- 09:28:40 memory and CPU hotplug on, 4096 MiB, 2 of 4 vCPUs
+PASS: control: QEMU gave 6 memory devices, past the first 1 GiB
+PASS: the command line has the option
+PASS: new memory comes online by default: online
+PASS: no memory block is offline: 0
+--- 09:29:19 the kernel is at 0x1bd000000, inside a hotplugged memory device of 512 MiB, which is lost to it
+PASS: the box has the memory it was given, less what's said above: 3426 MiB of 4096, more than 2969
+PASS: the ARC cap is what the platform's rule gives for this memory: 449138176
+PASS: and more than the floor a 1 GiB box gets: 428 MiB
+PASS: max-entries is sized from all of it: 219305
+--- 09:29:20 a CPU added while running stays offline, as no kernel option brings it up
+PASS: CPUs at boot are all online: 0-1
+PASS: the added CPUs are present: 0-3
+PASS: and offline: 0-1
+--- 09:29:24 control: the same boot without the option comes up short
+PASS: the stored command line has it
+PASS: the command line hasn't got it
+PASS: control: 20 memory blocks are offline without it
+PASS: control: the box has only 866 MiB of 4096 without it
+PASS: the command line is back: console=tty0 console=ttyS0,115200n8 loglevel=5 panic=10 zfs.zfs_arc_max=504879616 init_on_free=1 module.sig_enforce=1 watchdog.handle_boot_enabled=0 memhp_default_state=online flintwall.pool=6264013719907416424
+PASS: the VM's memory is as it was: 4096
+PASS: and its hotplug setting: 
+PASS: the box boots with its option again
+PASS: and no memory block is offline: 0
+RESULT: all passed

@@ -1,0 +1,8 @@
+/* Mantine density has no global switch, so it is our own rem scale and per-component sizes. */
+html[data-density="compact"] .mantine-NavLink-root { padding-block: 2px; min-height: 24px; }
+html[data-density="compact"] .mantine-NavLink-label { font-size: 12px; }
+html[data-density="compact"] .mantine-NavLink-children { padding-left: 8px; }
+html[data-density="comfortable"] .mantine-NavLink-root { padding-block: 5px; min-height: 32px; }
+html[data-density="comfortable"] .mantine-NavLink-label { font-size: 14px; }
+html[data-density="comfortable"] .mantine-NavLink-children { padding-left: 12px; }
+html[data-density="compact"] .mantine-SegmentedControl-label { padding-block: 0; font-size: 11px; line-height: 18px; }

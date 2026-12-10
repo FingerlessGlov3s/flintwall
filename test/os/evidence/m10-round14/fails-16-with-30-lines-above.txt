@@ -1,0 +1,2 @@
+=== line 1
+FAIL: another test is driving VM 902 (holding /root/flintwall-m1/vm-902.lock): 1547562 bash -c cd /root/flintwall-m1; sh tests/16-alpine.sh 2>&1 | tee /root/flintwall-m1/evidence-16-alpine.log;1547563 sh tests/16-alpine.sh;1547570 sh tests/16-alpine.sh;

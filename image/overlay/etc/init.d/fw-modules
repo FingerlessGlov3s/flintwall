@@ -1,0 +1,51 @@
+#!/sbin/openrc-run
+# Loads the modules the box needs before sealing. Sealing comes later, in fw-seal, because a trial
+# boot has to load the watchdog driver after this. With in-use, the list is the core set and the
+# modules the running config needs, which the core works out at each commit and writes to
+# /config/bootstrap/modules.in-use; with all, every module the image allows.
+description="Load allowed kernel modules"
+
+depend() {
+	need sysfs
+	after fw-mounts fw-early hwdrivers
+	before fw-net fw-watchdog fw-seal
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	ebegin "Loading modules"
+	preload=in-use
+	if [ -r /config/bootstrap/boot.conf ]; then
+		value=$(sed -n 's/^PRELOAD_MODULES=//p' /config/bootstrap/boot.conf)
+		[ -n "$value" ] && preload=$value
+	fi
+	list=/etc/flintwall/modules.core
+	[ "$preload" = all ] && list=/etc/flintwall/modules.allow
+	failed=
+	# Load-time parameters the core wrote for the helper modules, a line a module (A-251).
+	opts=/config/bootstrap/module-options
+	while read -r m; do
+		[ -n "$m" ] || continue
+		# shellcheck disable=SC2046
+		modprobe -q "$m" $([ -r "$opts" ] && sed -n "s/^$m //p" "$opts") || failed="$failed $m"
+	done <"$list"
+	# The modules the config needs. A name the image does not allow is not loaded, whatever the file says.
+	inuse=/config/bootstrap/modules.in-use
+	if [ "$preload" != all ] && [ -r "$inuse" ]; then
+		while read -r m; do
+			[ -n "$m" ] || continue
+			if ! awk -v m="$m" '$1 == m { f = 1 } END { exit !f }' /etc/flintwall/modules.allow; then
+				fwlog "ALARM: modules.in-use names $m, which the image does not allow"
+				continue
+			fi
+			# shellcheck disable=SC2046
+			modprobe -q "$m" $([ -r "$opts" ] && sed -n "s/^$m //p" "$opts") || failed="$failed $m"
+		done <"$inuse"
+	fi
+	# With "all", hardware that isn't here fails to load, and that's not news. The core set is.
+	[ -z "$failed" ] || fwlog "ALARM: modules that did not load, preload=$preload:$failed"
+	# The board's own sensors, whose chips can only be probed for (A-2721).
+	hwmon_probe
+	eend 0
+	return 0
+}

@@ -1,0 +1,156 @@
+#!/bin/sh
+# Brings up the management port from a plain settings file: net-apply <file>. The boot and the
+# installer both use this, so a test of one covers the other. fw-platform wrote and checked the file.
+# With /ip/settings management-from=boot the core keeps what this sets as it is; with config the port's
+# address and defaults are config rows, and the core takes this file's away at its first apply (A-121 to
+# A-5133). Either way this runs on every boot, so a box whose core won't start is reached as before.
+# Defaults are written with protocol 243, Flintwall's boot, so the core can tell them from anyone else's.
+#
+# It never stops for long, and it finishes whatever else fails, because SSH on this port may be the
+# only way into a box with no console. The file is read line by line, and never run.
+. /usr/libexec/flintwall/common
+
+conf=$1
+[ -r "$conf" ] || {
+	fwlog "ALARM: no management settings at $conf, so no network"
+	exit 1
+}
+
+MGMT_PORT=
+MGMT_IPV4=none
+MGMT_GATEWAY4=
+MGMT_IPV6=none
+MGMT_GATEWAY6=
+DNS=
+while IFS='=' read -r key value; do
+	case "$key" in
+	MGMT_PORT) MGMT_PORT=$value ;;
+	MGMT_IPV4) MGMT_IPV4=$value ;;
+	MGMT_GATEWAY4) MGMT_GATEWAY4=$value ;;
+	MGMT_IPV6) MGMT_IPV6=$value ;;
+	MGMT_GATEWAY6) MGMT_GATEWAY6=$value ;;
+	DNS) DNS=$value ;;
+	esac
+done <"$conf"
+
+[ -n "$MGMT_PORT" ] || exit 0
+
+# The port's real address decides, as kernel names can change with the hardware or the driver order.
+find_port() {
+	case "$MGMT_PORT" in
+	name:*)
+		[ -e "/sys/class/net/${MGMT_PORT#name:}" ] && echo "${MGMT_PORT#name:}"
+		;;
+	mac:*)
+		for dev in /sys/class/net/*; do
+			[ -e "$dev/device" ] || continue
+			if [ "$(cat "$dev/address")" = "${MGMT_PORT#mac:}" ]; then
+				echo "${dev##*/}"
+				return
+			fi
+		done
+		;;
+	esac
+}
+
+# A driver may still be finding its hardware.
+tries=0
+IF=$(find_port)
+while [ -z "$IF" ] && [ "$tries" -lt 30 ]; do
+	sleep 1
+	tries=$((tries + 1))
+	IF=$(find_port)
+done
+if [ -z "$IF" ]; then
+	fwlog "ALARM: management port $MGMT_PORT not found, so no network"
+	exit 1
+fi
+
+# The firewall loads before anything is started. If it won't load, nothing is: no interface comes up,
+# the management port included, the core isn't started (core-prepare reads the marker below), and an
+# alarm says so (A-73). Being locked out of a box is the price; the console is for debugging, and a
+# port up with nothing filtering it isn't an option. One retry first, as a module may still be loading.
+mkdir -p /run/flintwall
+rm -f /run/flintwall/bootstrap-failed
+echo "$IF" >/run/flintwall/management-port
+# The name goes into sed's replacement, where & and \ and the delimiter mean something.
+qif=$(printf '%s' "$IF" | sed 's|[\\&/]|\\&|g')
+sed "s/@IF@/$qif/g" /etc/flintwall/bootstrap.nft.in >/run/flintwall/bootstrap.nft
+if ! out=$(nft -f /run/flintwall/bootstrap.nft 2>&1); then
+	sleep 1
+	out=$(nft -f /run/flintwall/bootstrap.nft 2>&1) || {
+		echo "${out:-nft failed with no message}" | head -n 1 >/run/flintwall/bootstrap-failed
+		fwlog "ALARM: the bootstrap firewall did not load, so no interface was started, the management port included, and the core won't start. Fix it from the console, then run net-apply again and restart flintwalld: $out"
+		exit 1
+	}
+fi
+
+ip link set lo up
+case "$MGMT_IPV6" in
+none)
+	# No link-local either, so nothing answers on this family
+	sysctl -q -w "net.ipv6.conf.$IF.disable_ipv6=1"
+	;;
+auto)
+	# 2, as at 1 the kernel ignores advertisements once anything turns forwarding on, and a later
+	# commit doing that shouldn't lose the management port its address
+	sysctl -q -w "net.ipv6.conf.$IF.disable_ipv6=0" "net.ipv6.conf.$IF.accept_ra=2" "net.ipv6.conf.$IF.autoconf=1"
+	;;
+dhcp)
+	# dhcpcd handles router advertisements itself
+	sysctl -q -w "net.ipv6.conf.$IF.disable_ipv6=0" "net.ipv6.conf.$IF.accept_ra=0"
+	;;
+*)
+	sysctl -q -w "net.ipv6.conf.$IF.disable_ipv6=0" "net.ipv6.conf.$IF.accept_ra=0" "net.ipv6.conf.$IF.autoconf=0"
+	;;
+esac
+
+ip link set "$IF" up || fwlog "ALARM: could not bring $IF up"
+
+rc=0
+case "$MGMT_IPV4" in
+none) ;;
+dhcp) ;;
+*)
+	# broadcast +, as an /ip/address row's broadcast=auto has it, so the core takes the address over as it
+	# is rather than removing and adding it (A-5131)
+	ip addr replace "$MGMT_IPV4" broadcast + dev "$IF" || ip addr replace "$MGMT_IPV4" dev "$IF" || {
+		fwlog "ALARM: could not set $MGMT_IPV4 on $IF"
+		rc=1
+	}
+	if [ -n "$MGMT_GATEWAY4" ]; then
+		ip route replace default via "$MGMT_GATEWAY4" dev "$IF" proto 243 || ip route replace default via "$MGMT_GATEWAY4" dev "$IF" || {
+			fwlog "ALARM: could not route through $MGMT_GATEWAY4"
+			rc=1
+		}
+	fi
+	;;
+esac
+case "$MGMT_IPV6" in
+none | auto | dhcp) ;;
+*)
+	ip -6 addr replace "$MGMT_IPV6" dev "$IF" nodad || {
+		fwlog "ALARM: could not set $MGMT_IPV6 on $IF"
+		rc=1
+	}
+	if [ -n "$MGMT_GATEWAY6" ]; then
+		ip -6 route replace default via "$MGMT_GATEWAY6" dev "$IF" proto 243 || ip -6 route replace default via "$MGMT_GATEWAY6" dev "$IF" || {
+			fwlog "ALARM: could not route through $MGMT_GATEWAY6"
+			rc=1
+		}
+	fi
+	;;
+esac
+
+: >/run/resolv.conf
+for server in $DNS; do
+	echo "nameserver $server" >>/run/resolv.conf
+done
+
+# -b: don't wait for a server. A DHCP server being down mustn't hold the boot, or stop SSH on the
+# other family. One client per family, so only the family that asked for it runs.
+[ "$MGMT_IPV4" = dhcp ] && dhcpcd -4 -b -f /etc/flintwall/dhcpcd.conf "$IF"
+[ "$MGMT_IPV6" = dhcp ] && dhcpcd -6 -b -f /etc/flintwall/dhcpcd.conf "$IF"
+
+fwlog "management port $IF: IPv4 $MGMT_IPV4, IPv6 $MGMT_IPV6"
+exit "$rc"

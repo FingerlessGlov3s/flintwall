@@ -1,0 +1,21 @@
+/* An interface's Status tab as cards. Loaded last. */
+.fw-ifs { margin-top: var(--fw-sp-2); }
+.fw-ifs .fw-card-head { gap: var(--fw-sp-2); flex-wrap: wrap; }
+.fw-ifs-summary { margin: 0 0 var(--fw-sp-2); }
+.fw-ifs-state { white-space: normal; text-align: left; gap: 6px; padding: 2px 8px; font-weight: 600; max-width: 100%; }
+.fw-ifs-list { margin-top: var(--fw-sp-2); min-width: 0; }
+.fw-ifs-list > h4 { margin: 0 0 var(--fw-sp-1); font-size: inherit; font-weight: 600; color: var(--fw-text-2); }
+.fw-ifs-list > p { margin: 0; }
+.fw-ifs-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--fw-sp-1); min-width: 0; }
+.fw-ifs-chips > .fw-chip { gap: 0.35em; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+.fw-ifs-use { border-color: var(--fw-ok); color: var(--fw-ok); font-weight: 600; }
+.fw-ifs-plain { margin: var(--fw-sp-1) 0 0; padding-left: 1.2em; overflow-wrap: anywhere; }
+.fw-dl dd > .fw-chip[tabindex] { cursor: help; }
+.fw-ifs-offloads > summary { cursor: pointer; min-height: 24px; color: var(--fw-text-2); }
+.fw-ifs-search { display: block; box-sizing: border-box; width: 100%; max-width: 24em; margin: var(--fw-sp-2) 0; padding: 2px 8px; min-height: 28px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--fw-border); border-radius: 3px; }
+.fw-ifs-queue-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap: var(--fw-sp-3); min-width: 0; }
+.fw-ifs-queues { min-width: 0; }
+.fw-ifs-queues > h4 { margin: 0 0 var(--fw-sp-1); font-size: inherit; font-weight: 600; color: var(--fw-text-2); }
+.fw-ifs .fw-data-table th, .fw-ifs .fw-data-table td { padding-left: 4px; padding-right: 4px; }
+.fw-ifs .fw-data-table tbody th { text-align: left; font-weight: 400; color: inherit; background: transparent; position: static; }
+.fw-ifs-total th, .fw-ifs-total td { font-weight: 600; border-top: 1px solid var(--fw-border); }

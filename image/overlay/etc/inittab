@@ -1,0 +1,9 @@
+# Logins come from fw-consoles, which reads the command line, so changing a port or a speed
+# doesn't change this file. The root filesystem can't change anyway.
+::sysinit:/sbin/openrc sysinit
+::sysinit:/sbin/openrc boot
+::wait:/sbin/openrc default
+# The kernel hands Ctrl-Alt-Del to init, as kernel.ctrl-alt-del is 0, and this reboots or doesn't, as
+# /system/console ctrl-alt-del says. With no file yet, it reboots, as the default does (A-184).
+::ctrlaltdel:/usr/libexec/flintwall/flint-auth ctrl-alt-del /run/flintwall/console.env
+::shutdown:/sbin/openrc shutdown

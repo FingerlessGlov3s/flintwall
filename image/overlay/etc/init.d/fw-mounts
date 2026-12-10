@@ -1,0 +1,154 @@
+#!/sbin/openrc-run
+# Mounts the shared datasets and this boot environment's own config, then fills in what daemons
+# expect on the state dataset. Nothing here stops the boot: a missing dataset raises an alarm,
+# and networking and SSH still come up. A trial's health check fails on it, and the trial reverts.
+description="Mount Flintwall datasets"
+
+depend() {
+	need sysfs localmount
+	before syslog fw-misc hostname seedrng
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	ebegin "Mounting datasets"
+	zfs mount -a || fwlog "ALARM: zfs mount -a failed"
+	# config-<be> has canmount=noauto, so zfs mount -a leaves every version's config alone
+	be=$(be_short "$(current_be)")
+	zfs mount "$POOL/data/config-$be" 2>/dev/null
+	mountpoint -q /config || fwlog "ALARM: /config is not mounted, from $POOL/data/config-$be"
+	# Nothing written at runtime can be run, set up as a program, or be a device (A-453). The installer
+	# makes them so. A boot environment's config made since, such as a trial's clone, gets it here.
+	# The staging dataset too (M10), where a box installed before it has none until fw-report makes it.
+	# The capture dataset (A-1571): a box installed before it gets one here. It holds traffic contents, so
+	# it has a quota, no snapshots, and belongs to the capture user alone (uid 989, mode 0700). Saving a
+	# capture is refused without it, so a failure here is an alarm and nothing else.
+	if ! zfs list -H -o name "$POOL/data/capture" >/dev/null 2>&1; then
+		zfs create -o mountpoint=/var/lib/flintwall/capture -o quota=1G -o com.sun:auto-snapshot=false -o exec=off -o setuid=off -o devices=off "$POOL/data/capture" &&
+			fwlog "made $POOL/data/capture, where saved packet captures go" ||
+			fwlog "ALARM: could not make $POOL/data/capture: captures can't be saved"
+	fi
+	if mountpoint -q /var/lib/flintwall/capture; then
+		chown 989:989 /var/lib/flintwall/capture && chmod 0700 /var/lib/flintwall/capture ||
+			fwlog "ALARM: could not give /var/lib/flintwall/capture to the capture user"
+	fi
+	# The parents of the datasets addons use (A-1747): the core makes one of its own under each for every addon, and
+	# they inherit where these are mounted, which the pool's data dataset (mountpoint none) would not give. The
+	# package one allows programs to run, as the addon's own run from it; the data one does not.
+	if ! zfs list -H -o name "$POOL/data/addon" >/dev/null 2>&1; then
+		zfs create -o mountpoint=/var/lib/flintwall/addon-data -o exec=off -o setuid=off -o devices=off -o com.sun:auto-snapshot=false "$POOL/data/addon" &&
+			fwlog "made $POOL/data/addon, where addons' data goes" ||
+			fwlog "ALARM: could not make $POOL/data/addon: addons can't be installed"
+	fi
+	if ! zfs list -H -o name "$POOL/data/addon-pkg" >/dev/null 2>&1; then
+		zfs create -o mountpoint=/var/lib/flintwall/addon-pkg -o setuid=off -o devices=off -o com.sun:auto-snapshot=false "$POOL/data/addon-pkg" &&
+			fwlog "made $POOL/data/addon-pkg, where addons' packages go" ||
+			fwlog "ALARM: could not make $POOL/data/addon-pkg: addons can't be installed"
+	fi
+	# The traffic history writes 24-byte buckets in place (A-4351): 16K records, not 128K, so a flush rewrites less. On a box
+	# installed with 128K it applies to files made from now on; a file already there keeps its records until it is made again.
+	if zfs list -H -o name "$POOL/data/metrics" >/dev/null 2>&1 && [ "$(zfs get -H -o value recordsize "$POOL/data/metrics" 2>/dev/null)" != 16K ]; then
+		zfs set recordsize=16K "$POOL/data/metrics" && fwlog "$POOL/data/metrics now has recordsize=16K, for files made from now on" ||
+			fwlog "could not set recordsize=16K on $POOL/data/metrics: the traffic history writes larger records"
+	fi
+	# metrics and ip-database too: a box installed before they were made so has them on.
+	for ds in "$POOL/data/config-$be" "$POOL/data/log" "$POOL/data/state" "$POOL/data/update" "$POOL/data/capture" "$POOL/data/metrics" "$POOL/data/ip-database"; do
+		case "$ds" in */update | */capture | */metrics | */ip-database) zfs list -H -o name "$ds" >/dev/null 2>&1 || continue ;; esac
+		for prop in exec setuid devices; do
+			# A "temporary" value is the mount's, not the dataset's: the mount is checked below.
+			case "$(zfs get -H -o value,source "$prop" "$ds" 2>/dev/null)" in off* | *temporary) continue ;; esac
+			zfs set "$prop=off" "$ds" && fwlog "$ds had $prop on, and now has it off" ||
+				fwlog "ALARM: could not set $prop=off on $ds"
+		done
+		# The property can be off while the mount isn't: rounds 8 and 9 read the staging dataset as
+		# exec, suid and dev with source "temporary", the mount's own options overriding the stored
+		# properties, and setting an unchanged property doesn't remount. So the mount itself is read,
+		# and if it allows any of them, the dataset is unmounted and mounted again by zfs, which takes
+		# its options from the properties, so nothing is left temporary. A plain remount if that fails.
+		mp=$(awk -v d="$ds" '$1 == d { print $2 }' /proc/mounts)
+		opts=$(awk -v d="$ds" '$1 == d { print $4 }' /proc/mounts)
+		[ -n "$mp" ] || continue
+		safe=yes
+		for o in noexec nosuid nodev; do
+			case ",$opts," in *",$o,"*) ;; *) safe= ;; esac
+		done
+		[ -n "$safe" ] && continue
+		if { [ "$ds" = "$POOL/data/update" ] || [ "$ds" = "$POOL/data/capture" ]; } && zfs unmount "$ds" 2>/dev/null && zfs mount "$ds"; then
+			fwlog "$ds was mounted $opts, and is mounted again by zfs, from its properties"
+		elif mount -o remount,noexec,nosuid,nodev "$mp"; then
+			fwlog "$ds was mounted $opts, and is remounted noexec,nosuid,nodev"
+		else
+			fwlog "ALARM: could not remount $mp noexec,nosuid,nodev"
+		fi
+	done
+
+	if mountpoint -q /var/lib/flintwall; then
+		# Traversable, as daemons that drop to their own user, such as chronyd, keep their state under it.
+		chmod 0755 /var/lib/flintwall
+		# The account files /etc links to. The core writes them from the base and its users. Until it
+		# has, the base, first, as everything after this looks accounts up through /etc, so sshd and its helpers have their accounts on a box whose core never started.
+		if [ ! -s /var/lib/flintwall/accounts/passwd ]; then
+			mkdir -p /var/lib/flintwall/accounts
+			for f in passwd group shadow; do
+				[ -s "/var/lib/flintwall/accounts/$f" ] || cp /usr/share/flintwall/accounts/$f "/var/lib/flintwall/accounts/$f"
+			done
+			chmod 600 /var/lib/flintwall/accounts/shadow
+			fwlog "the account files are the image's own, until the core writes them"
+		fi
+		# A boot that ended with no shutdown says so on the next. A box resetting in a loop, because
+		# a firmware timer ran out before anything could take it over, shows here (A-83).
+		now=$(date +%s)
+		# The file being there is what says so. What's in it can be cut short by the very reset it
+		# records, so it's read with care, and its absence isn't an error.
+		if [ -e /var/lib/flintwall/boot-running ]; then
+			count= started=
+			read -r count started </var/lib/flintwall/boot-running || :
+			case "$count" in "" | *[!0-9]*) count=0 ;; esac
+			case "$started" in "" | *[!0-9]*) ago="at a time not recorded" ;; *) ago="about $((now - started)) s after it started" ;; esac
+			count=$((count + 1))
+			fwlog "ALARM: the last boot ended with no shutdown, $ago, $count in a row. If this keeps happening at the same interval, see Watchdogs in the docs"
+		else
+			count=0
+		fi
+		echo "$count $now" >/var/lib/flintwall/boot-running
+		# Directories for daemons, listed by the build with their owners. /var/lib/<name> in the
+		# image is a symlink to here. Never through a link a daemon left in its own (A-1966).
+		state_dirs_own
+		# Host identity survives updates and rollbacks
+		mkdir -p /var/lib/flintwall/ssh
+		ssh_host_key_ensure /var/lib/flintwall/ssh/ssh_host_ed25519_key
+		mkdir -p /run/flintwall/ssh
+		ln -sf /var/lib/flintwall/ssh/ssh_host_ed25519_key /run/flintwall/ssh/ssh_host_ed25519_key
+		# sshd always runs from the file the core writes, so the core's reload rereads it. Until the core
+		# has written it, the image's own, which is what the core writes from the defaults (A-300).
+		[ -s /var/lib/flintwall/ssh/sshd_config ] || cp /etc/ssh/sshd_config /var/lib/flintwall/ssh/sshd_config
+		# Before sshd and the consoles start: logins held while a keep-auth carry waits (A-1940).
+		keepauth_hold
+	else
+		fwlog "ALARM: the state dataset is not mounted: SSH has a throwaway host key this boot"
+		mkdir -p /run/flintwall/ssh
+		ssh-keygen -q -t ed25519 -N '' -C '' -f /run/flintwall/ssh/ssh_host_ed25519_key ||
+			fwlog "ALARM: could not make an SSH host key"
+	fi
+
+	# The ARC cap comes from this image's constants, whatever the command line said at install, unless
+	# /system/disk arc-max is a number: then the core left it in this file, for the next boot. Anything
+	# in it that is not a number of at least 64 MiB is ignored.
+	if arc=$(/usr/sbin/fw-platform arc-max) && [ -e /sys/module/zfs/parameters/zfs_arc_max ]; then
+		if [ -s /var/lib/flintwall/arc-max ]; then
+			want=$(cat /var/lib/flintwall/arc-max)
+			case "$want" in
+			'' | *[!0-9]*) fwlog "ALARM: /var/lib/flintwall/arc-max is not a number, so the image's ARC cap is used" ;;
+			*) if [ "$want" -ge 67108864 ]; then arc=$want; else fwlog "ALARM: /var/lib/flintwall/arc-max is under 64 MiB, so the image's ARC cap is used"; fi ;;
+			esac
+		fi
+		echo "$arc" >/sys/module/zfs/parameters/zfs_arc_max || fwlog "ALARM: could not set the ARC cap"
+	fi
+	eend 0
+	return 0
+}
+
+stop() {
+	rm -f /var/lib/flintwall/boot-running
+	return 0
+}

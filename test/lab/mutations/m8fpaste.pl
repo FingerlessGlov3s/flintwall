@@ -1,0 +1,36 @@
+# Break checks for the CLI's held bracketed paste (A-4429). Unit tests only, no VM:
+#   MUTATIONS=m8fpaste perl test/lab/mutate.pl
+my $f = "internal/cli/term.go";
+my $u = "./internal/cli";
+[
+ { name => "a pasted newline runs the line at once (the old behaviour)", file => $f, unit => $u,
+   from => "\t\t\t\t\tt.holdLineLocked()\n", to => "\t\t\t\t\tt.holdLineLocked()\n\t\t\t\t\tt.pasting = false\n\t\t\t\t\tt.queue = append(t.queue, t.held...)\n\t\t\t\t\tt.held = nil\n",
+   test => 'TestEditorPasteHeldUntilEnter|TestEditorPasteAndHelp' },
+ { name => "Enter after a paste runs only the first line", file => $f, unit => $u,
+   from => "\t\t\t\tt.queue = lines[1:]\n", to => "\t\t\t\tt.queue = nil\n",
+   test => 'TestEditorPasteHeldUntilEnter' },
+ { name => "Enter after a paste runs the lines out of order", file => $f, unit => $u,
+   from => "\t\t\t\tt.queue = lines[1:]\n", to => "\t\t\t\tslices.Reverse(lines[1:])\n\t\t\t\tt.queue = lines[1:]\n",
+   test => 'TestEditorPasteHeldUntilEnter' },
+ { name => "a trailing empty line is run too", file => $f, unit => $u,
+   from => "\t\t\t\tif len(t.buf) == 0 {\n\t\t\t\t\tlines = lines[:len(lines)-1]", to => "\t\t\t\tif false {\n\t\t\t\t\tlines = lines[:len(lines)-1]",
+   test => 'TestEditorPasteHeldUntilEnter' },
+ { name => "a CR LF pair is two line ends", file => $f, unit => $u,
+   from => "if r == '\x5cn' && lastCR {", to => "if false && r == '\x5cn' && lastCR {",
+   test => 'TestEditorPasteHeldUntilEnter' },
+ { name => "Ctrl-C leaves the held paste to run", file => $f, unit => $u,
+   from => "\t\t\tt.dropHeldLocked()\n\t\t\tt.buf, t.cursor = nil, 0", to => "\t\t\tt.buf, t.cursor = nil, 0",
+   test => 'TestEditorPasteEditing' },
+ { name => "backspace at the start of the last line does nothing", file => $f, unit => $u,
+   from => "} else if len(t.held) > 0 && len(t.buf) == 0 {", to => "} else if false {",
+   test => 'TestEditorPasteEditing' },
+ { name => "Ctrl-D ends the session with a paste held", file => $f, unit => $u,
+   from => "if len(t.buf) == 0 && len(t.held) == 0 {", to => "if len(t.buf) == 0 {",
+   test => 'TestEditorPasteEditing' },
+ { name => "a pasted control character reaches the terminal as itself", file => $f, unit => $u,
+   from => "\t\tcase r < 0x20 || r == 0x7f || (r >= 0x80 && r < 0xa0):\n\t\t\tb.WriteByte('.')", to => "\t\tcase false:\n\t\t\tb.WriteByte('.')",
+   test => 'TestEditorPasteAndHelp' },
+ { name => "the held lines are not drawn", file => $f, unit => $u,
+   from => "\tt.renderLocked()\n\tfmt.Fprint(t.out, \"\x5cr\x5cn\")\n\tt.held = append", to => "\tfmt.Fprint(t.out, \"\x5cr\x5cn\")\n\tt.held = append",
+   test => 'TestEditorPasteHeldUntilEnter' },
+]

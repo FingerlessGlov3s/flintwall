@@ -1,0 +1,33 @@
+/* A-5250 to A-5259: an object's actions as one button and a More menu. */
+.fw-actions .ant-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.fw-amenu {
+  position: fixed;
+  z-index: 3100;
+  min-width: 160px;
+  max-width: min(320px, calc(100vw - 8px));
+  max-height: 70vh;
+  overflow: auto;
+  padding: 4px 0;
+  background: var(--fw-surface);
+  border: 1px solid var(--fw-border);
+  border-radius: 4px;
+  box-shadow: var(--fw-shadow-active);
+}
+.fw-amenu-item {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 12px;
+  border: 0;
+  background: none;
+  color: var(--fw-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fw-amenu-item:hover, .fw-amenu-item:focus-visible { background: var(--fw-hover); outline: none; }
+.fw-amenu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--fw-accent); }
+.fw-amenu-on { font-weight: 600; }
+.fw-amenu-danger { color: var(--fw-bad); }
+.fw-amenu-off { color: var(--fw-text-2); cursor: not-allowed; }
+.fw-amenu-sep { height: 1px; margin: 4px 0; background: var(--fw-border); }

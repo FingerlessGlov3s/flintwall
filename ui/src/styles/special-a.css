@@ -1,0 +1,128 @@
+/* M8 step 4a's special windows: Diff and commit, the bar's commit part, safe mode, History, Firewall rules, the zone
+   matrix, the simulator and the alias lookup. Only the tokens of shell.css; nothing written by script (the strict
+   policy). */
+
+.fw-impact { font-family: var(--fw-mono); font-size: 0.9em; line-height: 1.4; }
+.fw-impact-live { color: var(--fw-text-2); }
+.fw-impact-mid { color: var(--fw-warn); border-color: var(--fw-warn); background: var(--fw-warn-bg); }
+.fw-impact-high { color: var(--fw-bad); border-color: var(--fw-bad); font-weight: 600; }
+.fw-op { font-weight: 600; min-width: 4.5em; display: inline-block; }
+.fw-op-add { color: var(--fw-ok); }
+.fw-op-remove { color: var(--fw-bad); }
+.fw-op-update { color: var(--fw-accent); }
+
+.fw-commitwin, .fw-histwin, .fw-ruleswin, .fw-matrixwin, .fw-simwin, .fw-aliaswin { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.fw-commit-body, .fw-hist-body, .fw-rules-list, .fw-matrix-scroll, .fw-aliases-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 10px 10px; }
+.fw-commit-body h3, .fw-hist-body h3, .fw-aliases-body h3 { font-size: 1em; margin: 10px 0 4px; }
+.fw-commit-foot .fw-commit-msg { flex: 1 1 16rem; min-width: 10rem; }
+.fw-commit-foot .fw-commit-confirm { width: 6rem; }
+.fw-commit-foot .fw-commit-pw { width: 12rem; }
+.fw-diff { display: flex; flex-direction: column; gap: 6px; }
+.fw-diff-object h4 { margin: 4px 0; font-weight: 600; }
+.fw-diff-row { border-left: 3px solid var(--fw-pending); padding: 2px 0 2px 8px; margin: 2px 0; }
+.fw-diff-rowhead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fw-diff-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-diff-fields { border-collapse: collapse; margin: 2px 0 2px 1em; }
+.fw-diff-fields th, .fw-diff-fields td { padding: 1px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--fw-border-soft); }
+.fw-diff-old { color: var(--fw-text-2); text-decoration: line-through; }
+.fw-diff-new { font-weight: 600; }
+.fw-ack { margin: 2px 0; }
+.fw-impact-lines { margin: 2px 0; padding-left: 1.4em; }
+.fw-plan { margin: 2px 0; }
+.fw-plan summary { cursor: pointer; }
+.fw-plan-ops { border-collapse: collapse; margin-left: 1em; }
+.fw-plan-ops td { padding: 1px 6px; border-bottom: 1px solid var(--fw-border-soft); vertical-align: top; }
+.fw-compiled { margin: 6px 0; }
+.fw-auto-on { color: var(--fw-accent); }
+.fw-commit-last { cursor: pointer; font: inherit; background: none; }
+.fw-commit-ok { color: var(--fw-ok); border-color: var(--fw-ok); cursor: default; }
+.fw-confirm-wait { gap: 6px; font-variant-numeric: tabular-nums; }
+
+.fw-safe { white-space: nowrap; }
+.fw-safe-on { background: var(--fw-warn-bg) !important; color: var(--fw-warn) !important; border-color: var(--fw-warn) !important; font-weight: 600; }
+.fw-safe-failed { background: var(--fw-bad) !important; color: #fff !important; }
+.fw-safe-guard { margin-left: 6px; font-weight: 400; font-size: 0.9em; }
+.fw-safe-other { display: inline-flex; align-items: center; gap: 6px; color: var(--fw-warn); font-weight: 600; }
+.fw-safe-notice { position: absolute; top: 4px; right: 16px; z-index: 2500; max-width: min(36rem, calc(100vw - 32px)); }
+
+.fw-hist-table { border-collapse: collapse; width: 100%; }
+.fw-hist-table th, .fw-hist-table td { padding: 1px var(--fw-cell-x); text-align: left; border-bottom: 1px solid var(--fw-border-soft); vertical-align: top; }
+.fw-hist-table tbody tr[data-testid="hist-row"] { cursor: default; }
+.fw-hist-table tbody tr[data-testid="hist-row"]:hover { background: var(--fw-hover); }
+.fw-hist-table tr.fw-selected { background: var(--fw-accent-soft); }
+.fw-hist-run td { background: var(--fw-surface-2); font-style: italic; }
+.fw-hist-inrun td:nth-child(2) { padding-left: 1.2em; }
+.fw-hist-notapplied td { color: var(--fw-text-2); }
+.fw-hist-auto { margin-left: 4px; font-size: 0.85em; }
+.fw-hist-rollback { margin-top: 10px; border-top: 1px solid var(--fw-border); }
+
+.fw-rules-filter { min-width: 220px; }
+.fw-rules-unzoned { margin: 4px 10px 0; }
+.fw-rules-pair { border: 1px solid var(--fw-border-soft); border-radius: 4px; margin: 6px 0; }
+.fw-rules-head { display: flex; align-items: center; gap: 8px; padding: 2px 6px; background: var(--fw-head); border-left: 4px solid var(--fw-border); }
+.fw-rules-z-red { border-left-color: var(--fw-z-red-b); }
+.fw-rules-z-orange { border-left-color: var(--fw-z-orange-b); }
+.fw-rules-z-yellow { border-left-color: var(--fw-z-yellow-b); }
+.fw-rules-z-green { border-left-color: var(--fw-z-green-b); }
+.fw-rules-z-teal { border-left-color: var(--fw-z-teal-b); }
+.fw-rules-z-blue { border-left-color: var(--fw-z-blue-b); }
+.fw-rules-z-purple { border-left-color: var(--fw-z-purple-b); }
+.fw-rules-z-pink { border-left-color: var(--fw-z-pink-b); }
+.fw-rules-z-grey { border-left-color: var(--fw-z-grey-b); }
+.fw-rules-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 2px; }
+.fw-rules-toggle:focus-visible { outline: 2px solid var(--fw-accent); }
+.fw-rules-meta { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.fw-rules-body { padding: 2px 6px 6px; overflow-x: auto; }
+.fw-rules-table { border-collapse: collapse; width: 100%; }
+.fw-rules-table td { padding: 1px var(--fw-cell-x); border-bottom: 1px solid var(--fw-border-soft); vertical-align: middle; white-space: nowrap; }
+.fw-rules-text { max-width: 28rem; overflow: hidden; text-overflow: ellipsis; color: var(--fw-text-2); }
+.fw-rules-implicit td { color: var(--fw-text-2); background: var(--fw-surface-2); }
+.fw-rules-default td { font-weight: 600; background: var(--fw-surface-2); }
+.fw-rules-rule { cursor: grab; }
+.fw-rules-rule:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: -2px; }
+.fw-rules-rule:hover { background: var(--fw-hover); }
+.fw-dragging { opacity: 0.5; }
+.fw-rules-grip { width: 1.2em; color: var(--fw-text-2); }
+.fw-rules-ctr { margin-right: 6px; }
+.fw-rules-move { display: inline-flex; }
+
+/* The grid's scroller is as tall as its grid and no taller, so a sideways scroll bar sits under the grid, not at the foot of a tall window (A-5194). */
+.fw-matrix-scroll { flex: 0 1 auto; }
+.fw-matrix { border-collapse: collapse; }
+.fw-matrix th, .fw-matrix td { border: 1px solid var(--fw-border-soft); padding: 2px; text-align: center; vertical-align: middle; }
+.fw-matrix-corner { color: var(--fw-text-2); font-weight: 400; font-size: 0.9em; }
+.fw-matrix-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 7.5rem; width: 100%; padding: 3px 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fw-matrix-btn:hover, .fw-matrix-btn:focus-visible { background: var(--fw-hover); outline: none; }
+.fw-matrix-implicit { background: var(--fw-surface-2); border-style: dashed; }
+.fw-matrix-none { background: var(--fw-surface-2); }
+.fw-matrix-track, .fw-matrix-n { font-size: 0.9em; color: var(--fw-text-2); }
+.fw-matrix-legend { flex: none; padding: 4px 10px; }
+.fw-matrix-lint { margin: 4px 10px; }
+
+.fw-sim-form { flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; padding: 6px 10px; border-bottom: 1px solid var(--fw-border-soft); }
+.fw-sim-field { display: flex; flex-direction: column; gap: 1px; font-size: 0.92em; color: var(--fw-text-2); min-width: 7rem; }
+.fw-sim-field .ant-input, .fw-sim-field .ant-select { color: var(--fw-text); }
+.fw-sim-addr { min-width: 18rem; }
+.fw-sim-port { min-width: 5rem; max-width: 7rem; }
+.fw-sim-out { flex: 1; min-height: 0; overflow: auto; padding: 6px 10px; }
+.fw-sim-answer { border: 1px solid var(--fw-border-soft); border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; }
+.fw-linkbtn { border: 0; background: none; color: var(--fw-accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+.fw-aliases-addr { width: 22rem; }
+.fw-sim-assumed { font-weight: 600; margin-bottom: 6px; }
+
+/* A header row opens and closes its section wherever it is clicked; the action is a column of its own, in a fixed
+   width so the words line up from one pair to the next. */
+.fw-rules-clickable { cursor: pointer; }
+.fw-rules-clickable button, .fw-rules-clickable a, .fw-rules-clickable .ant-switch { cursor: pointer; }
+.fw-rules-table td.fw-rules-act { width: 7.5em; min-width: 7.5em; text-align: left; }
+.fw-rules-table td.fw-rules-act .fw-act { display: inline-flex; align-items: center; gap: 4px; }
+.fw-rules-table td.fw-rules-act .fw-act > .anticon { flex: none; width: 1em; }
+/* A pair's table has fixed columns, so the action starts at the same place in every pair's table. */
+.fw-rules-table:not(.fw-rules-flat) { table-layout: fixed; min-width: 78em; }
+.fw-rules-table:not(.fw-rules-flat) td { overflow: hidden; text-overflow: ellipsis; }
+.fw-rules-table:not(.fw-rules-flat) td:nth-child(1) { width: 1.8em; }
+.fw-rules-table:not(.fw-rules-flat) td:nth-child(2) { width: 5.5em; }
+.fw-rules-table:not(.fw-rules-flat) td:nth-child(3) { width: 14em; }
+.fw-rules-table:not(.fw-rules-flat) td:nth-child(4) { width: 7.5em; }
+.fw-rules-table:not(.fw-rules-flat) td:nth-child(6) { width: 21em; }
+.fw-rules-table:not(.fw-rules-flat) td:nth-child(7) { width: 18em; }

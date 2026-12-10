@@ -1,0 +1,37 @@
+#!/sbin/openrc-run
+# Stops any further module loading, until the next boot (D-19). After the watchdog driver has loaded,
+# and after the core has applied the firewall, which needs its modules in. On a trial the driver loads
+# at the health check, so sealing waits for M10's check.
+description="Seal kernel module loading"
+
+depend() {
+	after fw-modules fw-watchdog fw-net sshd flintwalld
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	# Open only for exactly no. Anything else seals, and a value that is neither yes nor no is said:
+	# a stray carriage return or a corrupt line must not leave the box open.
+	case "$(module_lock_value)" in
+	no)
+		fwlog "module loading left open, module-lock=no"
+		return 0
+		;;
+	other)
+		fwlog "ALARM: MODULE_LOCK in /config/bootstrap/boot.conf is neither yes nor no, so module loading is sealed"
+		;;
+	esac
+	if on_trial; then
+		fwlog "trial boot: sealing waits for the health check"
+		return 0
+	fi
+	ebegin "Sealing module loading"
+	if sysctl -q -w kernel.modules_disabled=1; then
+		fwlog "module loading sealed, $(wc -l </proc/modules) modules loaded"
+		eend 0
+	else
+		fwlog "ALARM: could not seal module loading"
+		eend 0
+	fi
+	return 0
+}

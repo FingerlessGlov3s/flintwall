@@ -1,0 +1,7 @@
+# This line is what keeps root read-only. Without an "ro" here, OpenRC's root service runs
+# mount -o remount,rw /, and that overrides readonly=on on the dataset: zfs get reports
+# "readonly off temporary" and / is writable. The device field isn't used, as the initramfs mounted /.
+none		/		zfs	ro						0 0
+# Everything else writable is a tmpfs here, or a dataset under zroot/data. See fw-mounts.
+tmpfs		/tmp		tmpfs	rw,nosuid,nodev,noexec,mode=1777,size=256m	0 0
+tmpfs		/var/tmp	tmpfs	rw,nosuid,nodev,noexec,mode=1777,size=64m	0 0

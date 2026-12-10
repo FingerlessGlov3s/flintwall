@@ -1,0 +1,35 @@
+{{- /*
+  Every Markdown table. Raw HTML is off in the pages, so the table's look is decided here:
+
+  - the table sits in a box that scrolls inside itself when it truly cannot fit, so the page never does;
+  - every column gets a class from its heading (c-method, c-notes), and the cells of a Method column a
+    class from their value (m-get, m-post), which the stylesheet colours;
+  - a table whose first heading is Field is a fields table (class fields);
+  - inside code, a break opportunity (a wbr, which has no character, so copying and searching see the
+    text unchanged) goes after each / - . and _ so a long path can wrap only at a separator;
+  - on an object's reference page, the cell of a field's name is the anchor of that field: the page's own
+    "#<name>" is what the web interface's help links open. The configured fields (a table with a Default
+    column) take the bare name; the read-only status fields, which may repeat a name, take "status-<name>".
+*/ -}}
+{{- $heads := slice -}}
+{{- range .THead }}{{ range . }}{{ $heads = $heads | append (urlize (plainify (string .Text))) }}{{ end }}{{ end -}}
+{{- $cfg := in $heads "default" -}}
+{{- $obj := strings.HasPrefix .Page.Path "/reference/objects/" -}}
+{{- $first := "" -}}{{- with index $heads 0 }}{{ $first = . }}{{ end -}}
+<div class="tablewrap"><table{{ if eq $first "field" }} class="fields"{{ end }}>
+<thead>
+{{- range .THead }}
+<tr>{{ range $i, $c := . }}<th class="c-{{ index $heads $i }}">{{ $c.Text }}</th>{{ end }}</tr>
+{{- end }}
+</thead>
+<tbody>
+{{- range .TBody }}
+<tr>
+{{- range $i, $c := . }}
+{{- $h := index $heads $i }}
+{{- $id := "" -}}{{- if and $obj (eq $h "field") (eq $first "field") -}}{{- $n := lower (strings.TrimSpace (plainify (string $c.Text))) -}}{{- if findRE `^[a-z0-9][a-z0-9-]*$` $n -}}{{- $used := $.Page.Store.Get "fid" | default dict -}}{{- range seq 1 9 -}}{{- if not $id -}}{{- $try := cond (eq . 1) (cond $cfg $n (printf "status-%s" $n)) (cond (eq . 2) (printf "arg-%s" $n) (printf "arg-%s-%d" $n .)) -}}{{- if not (index $used $try) -}}{{- $id = $try -}}{{- end -}}{{- end -}}{{- end -}}{{- if $id -}}{{- $.Page.Store.SetInMap "fid" $id true -}}{{- end -}}{{- end -}}{{- end }}
+<td{{ with $id }} id="{{ . }}"{{ end }} class="c-{{ $h }}{{ if eq $h "method" }} m-{{ lower (plainify (string $c.Text)) }}{{ end }}">{{ if and (eq $h "field") (eq $first "field") }}{{ $c.Text }}{{ else }}{{ partial "wbr.html" (string $c.Text) | safeHTML }}{{ end }}</td>
+{{- end }}</tr>
+{{- end }}
+</tbody>
+</table></div>

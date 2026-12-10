@@ -1,0 +1,15 @@
+# Packages v3.23 names differently from the default branch (A-603): "<ours> <v3.23's>".
+#
+# v3.24 split chrony into chrony-common and chrony-nts. v3.23 has one chrony, 4.8-r2, which links
+# gnutls and nettle, so it has NTS built in (pkgs.alpinelinux.org, read 2026-11-07). Every other
+# package in packages.txt is in v3.23's main, from its APKINDEX read the same day.
+chrony-nts chrony
+# BIRD and keepalived are our own builds (D-78), made on a v3.24 builder against v3.24's libraries.
+# The v3.23 image is the cross-release test fixture (test 16), which runs neither, so it leaves them
+# out rather than carry builds made for another branch (A-1699).
+bird
+keepalived
+# iPhone pairing is on the default branch only: v3.23 is the upgrade test's older image, with no
+# deployments (A-3302). v3.23 has no usbmuxd.
+usbmuxd@community
+libimobiledevice-progs@community

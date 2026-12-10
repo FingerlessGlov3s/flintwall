@@ -1,0 +1,23 @@
+// The strings: the Interfaces window, and a WireGuard tunnel's peers. No internal ids in these strings.
+export const enUxU7 = {
+  'ifaces.all': 'All interfaces',
+  'ifaces.group.types': 'Interface types',
+  'ifaces.group.tables': 'Tables and settings',
+  'ifaces.type': 'Show interfaces of type',
+  'ifaces.new': 'New',
+  'form.tab.peers': 'Peers',
+  'form.tab.peers.n': 'Peers ({n})',
+  'peers.fold.traffic': '{rx} in, {tx} out',
+  'peers.never': 'never',
+  'peers.just-now': 'just now',
+  'peers.ago': '{v} ago',
+  'peers.learned': 'learned from its first packet',
+  'peers.yes': 'yes',
+  'peers.no': 'no',
+  'peers.peer': 'peer',
+  'peers.peers': 'peers',
+  'peers.summary': '{n} {peers}, {recent} with a recent handshake. {rx} received, {tx} sent.',
+  'peers.summary.loading': 'Reading the peers.',
+  'peers.summary.none': 'No peers on this tunnel.',
+  'peers.open': 'Show peers',
+} as const;

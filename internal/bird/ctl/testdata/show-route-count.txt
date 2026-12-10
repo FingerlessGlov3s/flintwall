@@ -1,0 +1,2 @@
+0001 BIRD 3.4.0 ready.
+0014 1 of 3 routes for 3 networks in table master4

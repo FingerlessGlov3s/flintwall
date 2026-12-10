@@ -1,0 +1,20 @@
+{
+  "about": "Firewall log rows of ICMP packets as the log holds them (the fields are the log's own words: type and code), and the body the Why tab sends the simulator for each. ui/src/special/sim/why.test.ts checks the page builds these bodies; internal/recon/fw/whyicmp_test.go gives them to the simulator itself, so the two sides cannot drift apart.",
+  "events": [
+    {
+      "name": "IPv4 echo request",
+      "row": { "id": "1", "time": "2026-11-30T12:00:00Z", "topic": "firewall", "severity": "warning", "message": "fw", "program": "kernel", "object": "default-drop", "fields": "action=drop rule=default-drop zone-pair=INTERNET->self in=ether2 proto=icmp src=198.51.100.7 dst=192.0.2.1 len=84 ttl=57 type=8 code=0 ct=new" },
+      "body": { "src": "198.51.100.7", "dst": "192.0.2.1", "proto": "icmp", "icmp-type": "8", "in-interface": "ether2" }
+    },
+    {
+      "name": "IPv6 multicast listener report",
+      "row": { "id": "2", "time": "2026-11-30T12:00:01Z", "topic": "firewall", "severity": "warning", "message": "fw", "program": "kernel", "object": "default-drop", "fields": "action=drop rule=default-drop zone-pair=INTERNET->self in=ether2 proto=icmpv6 src=2001:db8:5::7 dst=ff02::16 len=76 hlim=1 type=143 code=0 ct=new" },
+      "body": { "src": "2001:db8:5::7", "dst": "ff02::16", "proto": "icmp", "icmp-type": "143", "in-interface": "ether2" }
+    },
+    {
+      "name": "IPv6 TCP, the control: no ICMP type is sent",
+      "row": { "id": "3", "time": "2026-11-30T12:00:02Z", "topic": "firewall", "severity": "warning", "message": "fw", "program": "kernel", "object": "default-drop", "fields": "action=drop rule=default-drop zone-pair=INTERNET->self in=ether2 proto=tcp src=2001:db8:5::7 spt=61000 dst=2001:db8:1::1 dpt=22 len=80 hlim=58 flags=SYN ct=new" },
+      "body": { "src": "2001:db8:5::7", "dst": "2001:db8:1::1", "proto": "tcp", "sport": 61000, "dport": 22, "in-interface": "ether2" }
+    }
+  ]
+}

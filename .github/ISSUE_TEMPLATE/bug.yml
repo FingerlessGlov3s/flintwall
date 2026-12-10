@@ -1,0 +1,56 @@
+name: Bug report
+description: Something does not work, or a rule does not behave as configured.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use documentation addresses only (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`) and private AS numbers. Remove real addresses, hostnames, keys and credentials from anything you paste. Security vulnerabilities go through private reporting, not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The configuration involved (redacted), and the commands or clicks, in order.
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Address family
+      description: Different kernel code runs for each, so say which you saw it on.
+      options:
+        - IPv4 only
+        - IPv6 only
+        - Both
+        - Not relevant
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Flintwall version
+      description: Shown by the CLI and on the web interface's about page, or the commit if you built it yourself.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options:
+        - Hardware
+        - Virtual machine
+        - Lab or test run
+        - Other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and kernel state
+      description: Relevant log lines, and what the kernel shows (`nft list ruleset`, `ip -6 route`, and so on), redacted.
+      render: text

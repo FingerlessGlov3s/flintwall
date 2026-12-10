@@ -1,0 +1,18 @@
+#!/bin/sh
+# udhcpc's script for a simulated host (farm.sh): the lease's address and default route on the namespace's eth0,
+# and the address in /run/netlab/addr/<host>.v4 for the agent. Never touches the farm's own resolv.conf.
+ns=$(ip netns identify $$)
+case "$1" in
+deconfig)
+	ip -4 addr flush dev "$interface" scope global
+	rm -f "/run/netlab/addr/$ns.v4"
+	;;
+bound | renew)
+	ip -4 addr flush dev "$interface" scope global
+	ip addr add "$ip/${mask:-24}" dev "$interface"
+	[ -z "$router" ] || ip route replace default via "${router%% *}" dev "$interface"
+	mkdir -p /run/netlab/addr
+	echo "$ip" >"/run/netlab/addr/$ns.v4"
+	;;
+esac
+exit 0

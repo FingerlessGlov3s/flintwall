@@ -1,0 +1,8 @@
+0001 BIRD 3.4.0 ready.
+1000-BIRD 3.4.0
+1011-Router ID is 192.0.2.1
+ Hostname is flintwall
+ Current server time is 2026-11-07 12:00:00.000
+ Last reboot on 2026-11-07 11:00:00.000
+ Last reconfiguration on 2026-11-07 11:30:00.000
+0013 Daemon is up and running

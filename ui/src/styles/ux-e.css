@@ -1,0 +1,54 @@
+/* The address window's cards, a rule shown from where it is named, the flags column. */
+
+/* ------------------------------------------------------------------ the address window */
+.fw-address { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.fw-addr-id { flex: none; padding: var(--fw-sp-3) var(--fw-sp-4) var(--fw-sp-2); display: flex; flex-direction: column; gap: var(--fw-sp-1); min-width: 0; }
+.fw-addr-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-2) var(--fw-sp-3); min-width: 0; }
+.fw-addr-line .fw-flag { width: 24px; height: 18px; }
+.fw-addr-big { font-size: 1.5em; font-weight: 700; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; word-break: break-all; }
+.fw-addr-fam { font-weight: 600; background: var(--fw-info-bg); }
+.fw-addr-sub { overflow-wrap: anywhere; }
+.fw-addr-toolbar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-2); padding: var(--fw-sp-2) var(--fw-sp-4) var(--fw-sp-3); border-bottom: 1px solid var(--fw-border-soft); }
+.fw-addr-body { flex: 1; min-height: 0; overflow: auto; padding: var(--fw-sp-3) var(--fw-sp-4) var(--fw-sp-3); display: flex; flex-direction: column; gap: var(--fw-sp-3); container-type: inline-size; }
+.fw-addr-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21em), 1fr)); gap: var(--fw-sp-3); align-items: start; min-width: 0; }
+.fw-addr-cards > .fw-card { min-width: 0; }
+.fw-addr-cards .fw-card-body { display: flex; flex-direction: column; gap: var(--fw-sp-2); }
+.fw-addr-cards .fw-dl { align-items: baseline; }
+.fw-addr-nodb.ant-alert { padding: 2px var(--fw-sp-3); font-size: 0.92em; }
+.fw-addr-stack { gap: var(--fw-sp-3) !important; }
+.fw-addr-sub-h { margin: 0 0 var(--fw-sp-1); font-size: 0.85em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fw-text-2); }
+.fw-addr-list { display: flex; flex-direction: column; gap: var(--fw-sp-1); min-width: 0; }
+.fw-addr-item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fw-sp-1) var(--fw-sp-2); min-width: 0; }
+.fw-addr-alias { max-width: 100%; overflow-wrap: anywhere; white-space: normal; background: var(--fw-surface-2); }
+.fw-addr-why { min-width: 0; overflow-wrap: anywhere; }
+.fw-addr-pairs { display: inline-flex; flex-wrap: wrap; gap: var(--fw-sp-1) var(--fw-sp-2); }
+.fw-addr-go.ant-btn { padding-inline: 4px; height: 24px; }
+.fw-addr-go.ant-btn-link, .fw-rule-link.ant-btn-link, .fw-rel-rule.ant-btn-link { color: var(--fw-link); }
+.fw-address .fw-attribution { margin: var(--fw-sp-1) 0 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------------ a rule's name as a link */
+.fw-rule-link.ant-btn { padding-inline: 4px; height: 24px; min-width: 24px; overflow-wrap: anywhere; white-space: normal; text-align: left; }
+.fw-rel-item { display: flex; align-items: center; }
+.fw-rel-item > .fw-rel-row { flex: 1; min-width: 0; }
+.fw-rel-rule.ant-btn { flex: none; margin-right: var(--fw-sp-2); height: 24px; }
+
+/* A rule shown from elsewhere is marked for a few seconds: a band that fades, and never colour alone (the row is
+   scrolled to, and its marker is also in the DOM for a screen reader's sake). */
+@keyframes fw-flash-fade { 0%, 70% { background: var(--fw-accent-soft); box-shadow: inset 4px 0 0 var(--fw-accent); } 100% { background: transparent; box-shadow: inset 4px 0 0 transparent; } }
+.fw-rules-table tr.fw-flash > td { animation: fw-flash-fade 4.5s ease-out 1; }
+@media (prefers-reduced-motion: reduce) { .fw-rules-table tr.fw-flash > td { animation: none; background: var(--fw-accent-soft); } }
+.fw-rules-table tr.fw-flash > td:first-child { box-shadow: inset 4px 0 0 var(--fw-accent); }
+
+/* ------------------------------------------------------------------ the flags column */
+.fw-grid-cell.fw-flags { display: flex; align-items: center; gap: 2px; letter-spacing: 0; }
+.fw-flagmark { display: inline-flex; align-items: center; justify-content: center; min-width: 12px; height: 16px; padding: 0 2px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.8em; line-height: 1; cursor: help; color: var(--fw-text-2); }
+.fw-flagmark-R { color: var(--fw-ok); }
+.fw-flagmark-D { color: var(--fw-text-2); text-decoration: line-through; }
+.fw-flagmark-Y { color: var(--fw-accent); }
+.fw-flagmark-M { color: var(--fw-tint-object); }
+.fw-flagmark-P { color: var(--fw-warn); }
+.fw-flagmark-G { color: var(--fw-text-2); border-style: dashed; }
+.fw-flagmark-S { color: var(--fw-text-2); }
+.fw-flagmark-C { color: var(--fw-ok); }
+.fw-flagmark-F { color: var(--fw-bad); }
+.fw-flagwords { margin-inline-start: 4px; color: var(--fw-text-2); font-size: 0.85em; white-space: nowrap; }

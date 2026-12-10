@@ -1,0 +1,45 @@
+#!/sbin/openrc-run
+# Normal boot: load the driver this box needs, or find one, and start feeding.
+#
+# Trial boot: leave everything alone. The timer armed in ZFSBootMenu is still running, and no driver
+# is loaded, so nothing feeds it. A hang anywhere in boot, in any service, runs it out. M10's health
+# check takes over from here, and until it does, a trial always runs out and goes back.
+description="Hardware watchdog"
+
+depend() {
+	need devfs sysfs
+	after fw-mounts fw-modules
+	before fw-seal
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	if on_trial; then
+		einfo "Trial boot: watchdog left running, unfed, until the health check"
+		fwlog "trial boot: watchdog left running, unfed"
+		return 0
+	fi
+	ebegin "Starting watchdog"
+	wd_choose
+	wd_feed_all
+	if [ -n "$WD_PROVED" ]; then
+		fwlog "watchdog:$WD_NAMES, the one recorded for this board, fed every $WATCHDOG_FEED_SECONDS s"
+	elif [ -n "$WD_NAMES" ]; then
+		fwlog "watchdog:$WD_NAMES, fed every $WATCHDOG_FEED_SECONDS s. None is proved by a real reset yet"
+	else
+		fwlog "ALARM: no watchdog here: a hang needs a power cycle"
+	fi
+	eend 0
+	return 0
+}
+
+stop() {
+	# BusyBox closes the device with the magic character on SIGTERM, which stops the timer. That's
+	# what a clean shutdown wants.
+	for pid in /run/fw-watchdog-*.pid; do
+		[ -e "$pid" ] || continue
+		start-stop-daemon --stop --quiet --pidfile "$pid" --exec /sbin/watchdog
+		rm -f "$pid"
+	done
+	return 0
+}

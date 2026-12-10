@@ -1,0 +1,19 @@
+{
+ "companion-label": {},
+ "connection-mark": {},
+ "conntrack-zone": {},
+ "container-userns": {},
+ "container-veth": {},
+ "dhcp-subnet": {},
+ "htb-class": {},
+ "ipv6-subnet-id": {},
+ "nexthop": {},
+ "packet-mark": {},
+ "return-path": {},
+ "routing-mark": {},
+ "routing-table": {},
+ "tin-mark": {},
+ "uid": {},
+ "wireguard-port": {},
+ "zone": {}
+}

@@ -1,0 +1,42 @@
+/* The top bar's live readings (A-4570 to A-4579): version and uptime, load and memory meters, the temperature, the
+   WANs, and the overflow popover. Colours are the shell's tokens, so both themes read. */
+.fw-topstat { flex: 1 1 0; min-width: 28px; display: flex; align-items: center; gap: 8px; overflow: hidden; margin-left: 4px; }
+.fw-topstat-item { flex: none; display: inline-flex; align-items: center; }
+.fw-topstat-more { flex: none; min-width: 24px; min-height: 24px; }
+.fw-vu { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; color: var(--fw-text-2); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+.fw-vu-up:focus-visible { outline: 2px solid var(--fw-accent); }
+.fw-meter { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; min-width: 24px; padding: 0 6px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: var(--fw-text); font: inherit; font-size: 0.92em; white-space: nowrap; cursor: pointer; font-variant-numeric: tabular-nums; }
+.fw-meter:hover { border-color: var(--fw-border); background: var(--fw-hover); }
+.fw-meter:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: 1px; }
+.fw-meter-name { color: var(--fw-text-2); }
+.fw-meter-bar { display: inline-block; width: 34px; height: 6px; border-radius: 3px; background: var(--fw-border); overflow: hidden; }
+.fw-meter-fill { display: block; height: 100%; background: var(--fw-accent); }
+.fw-meter-warning .fw-meter-fill { background: var(--fw-warn); }
+.fw-meter-error .fw-meter-fill { background: var(--fw-bad); }
+.fw-meter-warning .fw-meter-value, .fw-meter-warning .fw-meter-mark { color: var(--fw-warn); }
+.fw-meter-error .fw-meter-value, .fw-meter-error .fw-meter-mark { color: var(--fw-bad); }
+.fw-meter-value { min-width: 3ch; text-align: right; }
+.fw-wan-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fw-text-2); flex: none; }
+.fw-wan-up .fw-wan-dot { background: var(--fw-ok); }
+.fw-wan-down .fw-wan-dot { background: var(--fw-bad); }
+.fw-wan-up .fw-wan-state { color: var(--fw-ok); }
+.fw-wan-down .fw-wan-state { color: var(--fw-bad); }
+.fw-wan-unknown .fw-wan-state { color: var(--fw-text-2); }
+.fw-wan .fw-meter-value { min-width: 0; }
+.fw-topstat-pop { display: flex; flex-direction: column; gap: 4px; min-width: 200px; max-width: calc(100vw - 48px); }
+.fw-topstat-pop .fw-meter { flex-wrap: wrap; white-space: normal; height: auto; padding-top: 2px; padding-bottom: 2px; }
+.fw-topstat-pop .fw-meter { width: 100%; justify-content: flex-start; border-color: var(--fw-border-soft, var(--fw-border)); }
+.fw-topstat-pop .fw-meter-value { margin-left: auto; }
+.fw-topstat-pop .fw-vu { flex-wrap: wrap; }
+[data-paused="yes"] .fw-meter-value, [data-paused="yes"] .fw-vu-up { opacity: 0.8; }
+/* Room for the readings' button when the bar is crowded: tighter gaps below 1000 px, and on a phone the search button (the menu has its own search) gives way. */
+@media (max-width: 999px) { .fw-top { gap: 5px; } .fw-top [data-testid="reset-positions"] { display: none; } }
+@media (max-width: 759px) { .fw-top [data-testid="search-button"] { display: none; } }
+/* Between a phone and a laptop the theme and density choices are tightened and the search button (Ctrl+K and the menu's own search remain) gives way, so the comfortable bar is not cut at 700 px (INT-PHONE-BAR). */
+@media (min-width: 700px) and (max-width: 899px) { .fw-top .ant-segmented .ant-segmented-item .ant-segmented-item-label { padding-inline: 6px; } }
+/* On a phone the popover is a sheet under the bar, the whole width of the window. */
+@media (max-width: 699px) {
+  .fw-topstat-popover { position: fixed !important; left: 8px !important; right: 8px !important; top: calc(var(--fw-bar) + 6px) !important; width: auto !important; max-width: none !important; }
+  .fw-topstat-popover .ant-popover-arrow { display: none; }
+  .fw-topstat-popover .fw-topstat-pop { max-width: none; }
+}

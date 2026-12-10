@@ -1,0 +1,458 @@
+[
+  {
+    "variant": "antd",
+    "name": "big screen layout is drawn as given",
+    "pass": true,
+    "detail": "5 windows, all inside 2384x1380"
+  },
+  {
+    "variant": "antd",
+    "name": "view is saved with its intended geometry",
+    "pass": true,
+    "detail": "547 bytes"
+  },
+  {
+    "variant": "antd",
+    "name": "live resize to 1920x1080: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 1744x1020"
+  },
+  {
+    "variant": "antd",
+    "name": "live resize to 1024x700: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 848x640"
+  },
+  {
+    "variant": "antd",
+    "name": "every step of a slow shrink from 2560x1440 to 800x560",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "back on 2560x1440, the original layout returned exactly",
+    "pass": true,
+    "detail": "[{\"x\":60,\"y\":40,\"w\":1500,\"h\":800},{\"x\":1740,\"y\":960,\"w\":620,\"h\":420},{\"x\":1860,\"y\":30,\"w\":500,\"h\":300},{\"x\":40,\"y\":1140,\"w\":700,\"h\":240},{\"x\":1100,\"y\":1160,\"w\":560,\"h\":220}]"
+  },
+  {
+    "variant": "antd",
+    "name": "the saved view is byte for byte unchanged",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "view opened at 1920x1080: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 1744x1020"
+  },
+  {
+    "variant": "antd",
+    "name": "view opened at 1920x1080: no two windows exactly on top of each other",
+    "pass": true,
+    "detail": "60,40 1124,600 1244,30 40,780 1100,800"
+  },
+  {
+    "variant": "antd",
+    "name": "view opened at 1024x700: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 848x640"
+  },
+  {
+    "variant": "antd",
+    "name": "view opened at 1024x700: no two windows exactly on top of each other",
+    "pass": true,
+    "detail": "0,0 228,220 348,30 40,400 288,420"
+  },
+  {
+    "variant": "antd",
+    "name": "that view, grown back to 2560x1440, is the original",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "session reload at 1024x700: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 848x640"
+  },
+  {
+    "variant": "antd",
+    "name": "that session, grown back to 2560x1440, is the original",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "dragging a clamped window moves that one for good (control)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "and leaves every other window as saved",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "with protection off, title bars do leave the workspace (control)",
+    "pass": true,
+    "detail": "conn@60,40 1500x800; conn@1740,960 620x420; graph@1860,30 500x300; interfaces@40,1160 700x240; routes@1100,1180 560x220"
+  },
+  {
+    "variant": "antd",
+    "name": "reset at 1024x700 (cascade or tile): all fit, none stacked",
+    "pass": true,
+    "detail": "0,0 508x384 | 28,28 508x384 | 56,56 508x384 | 84,84 508x384 | 112,112 508x384"
+  },
+  {
+    "variant": "antd",
+    "name": "reset at 1920x1080 (tile): all fit, none stacked",
+    "pass": true,
+    "detail": "8,8 570x498 | 586,8 570x498 | 1164,8 570x498 | 8,514 570x498 | 586,514 570x498"
+  },
+  {
+    "variant": "antd",
+    "name": "reset leaves the saved view alone",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "reset with 20 windows at 1024x700: all inside, none stacked",
+    "pass": true,
+    "detail": "20 windows, all inside 848x640"
+  },
+  {
+    "variant": "antd",
+    "name": "20 tiled windows squeezed to 1024x700: all inside, none stacked",
+    "pass": true,
+    "detail": "20 windows, all inside 848x640"
+  },
+  {
+    "variant": "antd",
+    "name": "before: the later window is on top",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "clicking a taskbar entry raises that window",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "minimise hides the window",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "its taskbar entry stays, marked as minimised",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "clicking the entry brings it back on top",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "\"Bring back to centre\" centres that window",
+    "pass": true,
+    "detail": "{\"x\":174,\"y\":170,\"w\":500,\"h\":300}"
+  },
+  {
+    "variant": "antd",
+    "name": "title bar and taskbar entry show the same icon, for each window type",
+    "pass": true,
+    "detail": "conn,graph,interfaces,routes,log,zones"
+  },
+  {
+    "variant": "antd",
+    "name": "those icons are all one size",
+    "pass": true,
+    "detail": "13 px"
+  },
+  {
+    "variant": "antd",
+    "name": "each window type has its own icon",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "at phone width there is one full-screen window, inside",
+    "pass": true,
+    "detail": "1 windows, all inside 390x764"
+  },
+  {
+    "variant": "antd",
+    "name": "a new user sees Firewall open and IP closed (control)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "the tree changes when clicked",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "the tree survives a reload",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "and a new tab",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "antd",
+    "name": "no CSP violations on this page",
+    "pass": true,
+    "detail": "0"
+  },
+  {
+    "variant": "antd",
+    "name": "no console or page errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "big screen layout is drawn as given",
+    "pass": true,
+    "detail": "5 windows, all inside 2384x1380"
+  },
+  {
+    "variant": "mantine",
+    "name": "view is saved with its intended geometry",
+    "pass": true,
+    "detail": "547 bytes"
+  },
+  {
+    "variant": "mantine",
+    "name": "live resize to 1920x1080: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 1744x1020"
+  },
+  {
+    "variant": "mantine",
+    "name": "live resize to 1024x700: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 848x640"
+  },
+  {
+    "variant": "mantine",
+    "name": "every step of a slow shrink from 2560x1440 to 800x560",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "back on 2560x1440, the original layout returned exactly",
+    "pass": true,
+    "detail": "[{\"x\":60,\"y\":40,\"w\":1500,\"h\":800},{\"x\":1740,\"y\":960,\"w\":620,\"h\":420},{\"x\":1860,\"y\":30,\"w\":500,\"h\":300},{\"x\":40,\"y\":1140,\"w\":700,\"h\":240},{\"x\":1100,\"y\":1160,\"w\":560,\"h\":220}]"
+  },
+  {
+    "variant": "mantine",
+    "name": "the saved view is byte for byte unchanged",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "view opened at 1920x1080: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 1744x1020"
+  },
+  {
+    "variant": "mantine",
+    "name": "view opened at 1920x1080: no two windows exactly on top of each other",
+    "pass": true,
+    "detail": "60,40 1124,600 1244,30 40,780 1100,800"
+  },
+  {
+    "variant": "mantine",
+    "name": "view opened at 1024x700: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 848x640"
+  },
+  {
+    "variant": "mantine",
+    "name": "view opened at 1024x700: no two windows exactly on top of each other",
+    "pass": true,
+    "detail": "0,0 228,220 348,30 40,400 288,420"
+  },
+  {
+    "variant": "mantine",
+    "name": "that view, grown back to 2560x1440, is the original",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "session reload at 1024x700: every title bar inside",
+    "pass": true,
+    "detail": "5 windows, all inside 848x640"
+  },
+  {
+    "variant": "mantine",
+    "name": "that session, grown back to 2560x1440, is the original",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "dragging a clamped window moves that one for good (control)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "and leaves every other window as saved",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "with protection off, title bars do leave the workspace (control)",
+    "pass": true,
+    "detail": "conn@60,40 1500x800; conn@1740,960 620x420; graph@1860,30 500x300; interfaces@40,1160 700x240; routes@1100,1180 560x220"
+  },
+  {
+    "variant": "mantine",
+    "name": "reset at 1024x700 (cascade or tile): all fit, none stacked",
+    "pass": true,
+    "detail": "0,0 508x384 | 28,28 508x384 | 56,56 508x384 | 84,84 508x384 | 112,112 508x384"
+  },
+  {
+    "variant": "mantine",
+    "name": "reset at 1920x1080 (tile): all fit, none stacked",
+    "pass": true,
+    "detail": "8,8 570x498 | 586,8 570x498 | 1164,8 570x498 | 8,514 570x498 | 586,514 570x498"
+  },
+  {
+    "variant": "mantine",
+    "name": "reset leaves the saved view alone",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "reset with 20 windows at 1024x700: all inside, none stacked",
+    "pass": true,
+    "detail": "20 windows, all inside 848x640"
+  },
+  {
+    "variant": "mantine",
+    "name": "20 tiled windows squeezed to 1024x700: all inside, none stacked",
+    "pass": true,
+    "detail": "20 windows, all inside 848x640"
+  },
+  {
+    "variant": "mantine",
+    "name": "before: the later window is on top",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "clicking a taskbar entry raises that window",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "minimise hides the window",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "its taskbar entry stays, marked as minimised",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "clicking the entry brings it back on top",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "\"Bring back to centre\" centres that window",
+    "pass": true,
+    "detail": "{\"x\":174,\"y\":170,\"w\":500,\"h\":300}"
+  },
+  {
+    "variant": "mantine",
+    "name": "title bar and taskbar entry show the same icon, for each window type",
+    "pass": true,
+    "detail": "conn,graph,interfaces,routes,log,zones"
+  },
+  {
+    "variant": "mantine",
+    "name": "those icons are all one size",
+    "pass": true,
+    "detail": "13 px"
+  },
+  {
+    "variant": "mantine",
+    "name": "each window type has its own icon",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "at phone width there is one full-screen window, inside",
+    "pass": true,
+    "detail": "1 windows, all inside 390x764"
+  },
+  {
+    "variant": "mantine",
+    "name": "a new user sees Firewall open and IP closed (control)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "the tree changes when clicked",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "the tree survives a reload",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "and a new tab",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "variant": "mantine",
+    "name": "no CSP violations on this page",
+    "pass": true,
+    "detail": "0"
+  },
+  {
+    "variant": "mantine",
+    "name": "no console or page errors",
+    "pass": true,
+    "detail": ""
+  }
+]

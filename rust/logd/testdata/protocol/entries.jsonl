@@ -1,0 +1,5 @@
+{"id":1,"time":"2026-11-12T12:00:00.5Z","source":"core","topic":"commit","severity":"notice","facility":3,"program":"flintwalld","message":"committed"}
+{"id":2,"time":"2026-11-12T13:00:00.5+01:00","source":"syslog","topic":"auth","severity":"warning","facility":4,"program":"sshd","pid":42,"uid":992,"message":"Failed password for \"root\" \u003cfrom\u003e 192.0.2.10 \u0026 more"}
+{"id":3,"time":"2026-11-12T12:00:00.623456789Z","source":"nflog","topic":"firewall","severity":"warning","facility":0,"program":"kernel","object":"deny-iot","message":"fw","fields":{"action":"drop","rule":"deny-iot","zone-pair":"iot-\u003elan","src":"2001:db8::10","dpt":"443"}}
+{"id":4,"time":"2026-11-12T12:00:00.5Z","source":"core","topic":"connection","severity":"info","facility":16,"host":"fw2","event":"connection-start","message":"tab\there line\nbreak \u0001 é€😀 \u2028","fields":{"id":"7","empty":"","q":"say \"hi\""}}
+{"id":18446744073709551615,"time":"2026-11-12T12:00:00.5Z","source":"logd","topic":"logging","severity":"debug","facility":-1,"pid":-5,"message":""}

@@ -1,0 +1,24 @@
+# SHA-256 of every file the package builds download, so the build compares before it uses them (A-890). Format: "<sha256>  <component>/<file>". The recipes are aports commit
+# ad6be0faa8ca2707e8b32faeb95b24d2f70aedee (bird, keepalived) and e15f85eaef7839e4970f79a067b818a266529c0b
+# (libnetfilter_conntrack, 3.24-stable), both fetched 2026-11-14; crun is aports commit
+# 267ae2d4995f339f1d9fa82cb5bdab2510e28329 (build-container-component.sh), fetched 2026-11-18. The recipes' own sha512sums pin the
+# upstream tarballs, so pinning the recipe pins the source. The bird/upstream-* files are upstream's
+# four fixes by commit. To move to a newer recipe: fetch it, read the diff, and replace the lines here.
+550eaa8fa81f77acba4b53949634d6b0fa16ea2f65580861093ad49a4db27ed2  bird/APKBUILD
+c163d9c2a36a5540a00ca01a5d0310d59e2da68a39bb47be69afba609dbbb03a  bird/bird.confd
+4e3239d8b654d1ea22a39305abaab52383586acc16f835d37fd0aeefbd453bd8  bird/bird.initd
+b490c2e7fc6e8415e65f7bbe2cc94aa38939e6e84e6a478f4f9e3594ddae01b1  bird/bird.pre-install
+b490c2e7fc6e8415e65f7bbe2cc94aa38939e6e84e6a478f4f9e3594ddae01b1  bird/bird.pre-upgrade
+391d59879990d4573c8d0176e9da45a0fe27e8144855d8e175502eb8d2d0d306  bird/disable-test.patch
+764904bcc343276b0db3ee8ce3d55b04c438b4d5a0277592e5859346c2d3dbd8  bird/fix-stack-overflow-in-bt_fmt_bytestr.patch
+0f53f640e7511f18a15af369ba62154c7157c8e03149476373babefe489a5668  bird/upstream-40e011d04.patch
+4b940e40e9e482fc5b02f7089c410388a6b9a3ef7a491f50a6e87348c62ca981  bird/upstream-c341848eb.patch
+bb9a17b710e254728c50bb95992acc7682605628d2a8142e717ccff0c4188d94  bird/upstream-c5f368437.patch
+482224b7821464fd96f10a226fcaf110fe5a0898a6931333fc9f76c1e19d6ddb  bird/upstream-ca89e524d.patch
+6ffbf7e32336a8809484afda7eb505d1554174fcb6c13f88836b7a6b5b9c9f2c  keepalived/APKBUILD
+3af18bc59d187229b33f1088db91e3020086f126acbd9a4c49afa5f6a3c45779  keepalived/always-use-pid-dir.patch
+5666fc6fab7c5cdc1022f5c1da25665991c4715df63167a6789390cf87a0b245  keepalived/keepalived.confd
+ff53ac15c8e9cb4eb890bee3482b0f84ba2894cb4ca48d2edebb2e370f989ed1  keepalived/keepalived.post-upgrade
+8597fa7597aa7e58e25fe9c0767774dc743e515432d3c565306f14affbf54d2b  keepalived/keepalived.initd
+5b1bdfb0b01e21ee92c3bd3b46ba491e797abca48ccf9d4ad5e1e36e803bbf9e  libnfct/APKBUILD
+eb6f15148999767f56e9d81602880327c2daff47db019d5147f09b6a81356c04  crun/APKBUILD

@@ -1,0 +1,134 @@
+--- 11:48:20 the old system, built on the builder
+total 19764
+-rwxr-xr-x 1 root root 20237312 Nov  7 11:48 BOOTX64.EFI
+PASS: built
+PASS: the old system is up
+--- 11:49:08 phase: prepare
+--- 11:49:08 tools on the old system, and the installer on its ESP
+BootCurrent: 0002
+BootOrder: 0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000A
+PASS: the installer's copy on the ESP: 292922880
+PASS: its hash: acf32ff139f9c905e218e55a2739de47a21f170963a4bee5bd1334645ceb9e92
+/dev/sda1               523244    305840    217404  58% /boot/efi
+RESULT: all passed
+phase prepare: exit 0
+PASS: the disk reports a serial, as the phases name it by that
+--- 11:49:15 phase: wd-firmware
+--- 11:49:15 no watchdog driver, nothing feeding, for 20 s
+PASS: no reset in 20 s: the firmware doesn't arm a timer by itself
+RESULT: all passed
+phase wd-firmware: exit 0
+--- 11:49:36 phase: wd-reset
+--- 11:49:36 a real watchdog reset, from the old system: open the device, write, close without the magic
+watchdog0
+i6300ESB timer
+30
+inactive
+0
+--- 11:49:36 armed. Nothing feeds it, and nothing else is asked to reboot
+active
+PASS: the board reset by itself, and came back 42 s after arming, 5 s into the new boot: so it reset about 37 s after arming, less firmware time
+ 11:50:16 up 0 min,  0 users,  load average: 0.00, 0.00, 0.00
+PASS: back on the old system
+RESULT: all passed
+phase wd-reset: exit 0
+--- 11:50:18 the firmware reaches the installer by accident, with no answer file: nothing happens by itself
+PASS: it says there's no answer file
+PASS: and waits for someone at a console
+PASS: and touches no disk
+PASS: the old system boots, untouched
+--- 11:51:18 a wipe answer that fails its preflight doesn't stay behind, armed
+PASS: the installer says it removed it
+PASS: the old system boots, untouched
+PASS: the answer isn't on the ESP any more
+--- 11:51:46 phase: dry-run
+--- 11:51:46 the installer, once, by BootNext. It changes no disk, and reboots to the old system
+BootNext: 000B
+BootOrder: 0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000A
+PASS: the installer is up, and answers SSH on the same address, with the same key
+PASS: firmware honoured BootNext: BootCurrent: 000B
+PASS: and cleared it: 
+flintwall-install: [11:51:56] dry run: nothing on any disk will change
+6.18.60-0-lts
+microcode	: 0xfa
+zfs i2c_i801 ahci sd_mod iTCO_wdt intel_pmc_bxt iTCO_vendor_support lpc_ich 
+lo               UNKNOWN        <mac> <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             <mac> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth1             DOWN           <mac> <BROADCAST,MULTICAST> 
+i6300ESB timer
+inactive
+[    1.132712] iTCO_vendor_support: vendor-support=0
+[    1.137253] iTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+[    1.137395] iTCO_wdt iTCO_wdt.1.auto: initialized. heartbeat=30 sec (nowayout=0)
+[    3.428962] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it o
+ttyS0                -W- (EC  p a)    4:64
+tty0                 -WU (E   p  )    4:1
+no pools available
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048         1050623   512.0 MiB   EF00  esp
+   2         1050624         9439231   4.0 GiB     8200  swap
+   3         9439232        33554398   11.5 GiB    8300  root
+PASS: no reset in 0 s at the installer
+PASS: back on the system that was there, with no action from outside
+PASS: the installer's entry is gone again
+PASS: no answer file is left on the ESP
+RESULT: all passed
+phase dry-run: exit 0
+[    1.032326] flintwall-install: starting, kernel 6.18.60-0-lts
+flintwall-install: starting, kernel 6.18.60-0-lts
+[    3.423385] flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install t
+flintwall-install: watchdog: i6300ESB timer, inactive, fed by the kernel until the install takes it over
+[    3.428962] flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes i
+flintwall-install: watchdog: iTCO_wdt, inactive, fed by the kernel until the install takes it over
+flintwall-install: answer file found on /dev/sda1
+flintwall-install: [11:51:56] dry run: nothing on any disk will change
+flintwall-install: install target: /dev/sda       serial FWLABREHEARSAL           model QEMU HARDDISK      
+flintwall-install: warning: /dev/sda is 16 GiB, below the recommended 32
+flintwall-install: dry run: preflight passed
+flintwall-install: dry run: holding for 300 s, or until /run/flintwall/dry-run-finish exists
+--- 11:52:14 phase: beside
+--- 11:52:14 the installer writes a pool beside the old system, on the spare partition
+/dev/sda2:  TYPE="swap"
+BootNext: 000B
+BootOrder: 0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000A
+PASS: back on the old system
+BootCurrent: 0002
+BootOrder: 0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000A
+Boot000B* Flintwall installer	HD(1,GPT,255545fc-a724-4ea9-aa70-00d813cb4109,0x800,0x100000
+Boot000C* Flintwall beside	HD(1,GPT,255545fc-a724-4ea9-aa70-00d813cb4109,0x800,0x100000)/\
+Boot000D* Flintwall beside trial	HD(1,GPT,255545fc-a724-4ea9-aa70-00d813cb4109,0x800,0x100
+PASS: the entries are there
+PASS: the installer's entry is gone again
+PASS: no answer file is left on the ESP
+PASS: the firmware still boots the old system by the same entry: 0002
+total 135584
+-rwxr-xr-x    1 root     root      69416960 Nov  7 11:52 TRIAL.EFI
+-rwxr-xr-x    1 root     root      69416960 Nov  7 11:52 ZFSBOOTMENU.EFI
+/dev/sda1               523244    441432     81812  84% /boot/efi
+RESULT: all passed
+phase beside: exit 0
+flintwall-install: ---------------------------------------------------------
+flintwall-install: Flintwall 1.1.0 is installed on /dev/sda2, beside what's there
+flintwall-install: Management port mac:00:00:5e:00:53:01: IPv4 203.0.113.11/24, IPv6 none
+flintwall-install: SSH host key: 256 SHA256:x1dZiWDlHD+70h8Uqwt2ztSZvg/rRDlkUFwgLWt/wYU no comment (ED25519
+flintwall-install: Log in as admin with your password, on a console or over SSH, to the CLI
+flintwall-install: Or over SSH as admin, with your key
+flintwall-install: ---------------------------------------------------------
+flintwall-install: DONE
+--- 11:52:45 phase: trial
+--- 11:52:45 the trial EFI: watchdog armed in ZFSBootMenu, through kexec, and nothing feeds it
+PASS: the OS is up by way of the trial, 31 s after the reboot: SSH on the same address, admin with the same key, root with this harness's
+PASS: BootCurrent is the trial's entry: 000D
+root: zroot/ROOT/fw-1.1.0, read-only: on local
+PASS: the mark is pending: pending
+FAIL: no driver is loaded in the OS: got '1', expected '0'
+FAIL: nothing feeds it: got '2', expected '0'
+microcode	: 0xfa
+ahci 
+ 11:53:15 up 0 min,  0 users,  load average: 0.32, 0.06, 0.02
+--- 11:53:18 waiting for the timer. Nothing is being asked to reboot
+FAIL: still up after 300 s: the timer didn't survive kexec, or never ran
+FAIL: not on the old system
+RESULT: FAILED
+phase trial: exit 1
+RESULT: FAILED

@@ -1,0 +1,5 @@
+# The built web UI is committed as built, byte for byte: its compressed copies and hashes must not be touched by
+# line-ending conversion. Its sources are LF everywhere, so the source hash is the same on every checkout.
+internal/web/ui/** -text
+ui/** text eol=lf
+ui/package-lock.json text eol=lf

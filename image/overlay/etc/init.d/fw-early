@@ -1,0 +1,35 @@
+#!/sbin/openrc-run
+# What has to happen before anything else in the boot.
+description="Flintwall early setup"
+
+depend() {
+	need sysfs
+	after devfs
+	before hwdrivers mdev
+}
+
+start() {
+	. /usr/libexec/flintwall/common
+	ebegin "Early setup"
+	# The spec's noexec. OpenRC mounts /run without it.
+	mount -o remount,noexec,nosuid,nodev /run || fwlog "ALARM: could not make /run noexec"
+	# Before any tunnel module loads. The boot runlevel's sysctl service is too late.
+	sysctl -q -p /etc/sysctl.d/10-flintwall.conf ||
+		fwlog "ALARM: /etc/sysctl.d/10-flintwall.conf could not be applied in full"
+	# Read back: the protected links are what the state directories' handover relies on.
+	for _off in $(protected_links_off); do
+		fwlog "ALARM: $_off is not 1, so the handover of the state directories to their daemons is not protected against links"
+	done
+	# Without this efibootmgr fails, and no trial can be armed.
+	if [ -d /sys/firmware/efi ]; then
+		modprobe -q efivarfs
+		mountpoint -q /sys/firmware/efi/efivars ||
+			mount -t efivarfs -o nosuid,nodev,noexec efivarfs /sys/firmware/efi/efivars ||
+			fwlog "ALARM: could not mount efivarfs"
+	fi
+	# The clock is never earlier than the image's build time (the state dataset is not there yet, so
+	# the last stamp is read again by fw-misc).
+	/usr/libexec/flintwall/fw-clock floor || fwlog "ALARM: the clock floor could not be applied"
+	eend 0
+	return 0
+}

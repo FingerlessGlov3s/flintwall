@@ -1,0 +1,2 @@
+/* The rule form: what an offered protocol word is, beside the word. */
+.fw-pick-opt .fw-pick-help { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 30em; }

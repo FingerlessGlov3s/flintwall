@@ -1,0 +1,41 @@
+{
+ "companion-label": {},
+ "connection-mark": {},
+ "conntrack-zone": {},
+ "container-userns": {},
+ "container-veth": {},
+ "dhcp-subnet": {
+  "01J0000000000000000000D002": 1,
+  "01J0000000000000000000D003": 2
+ },
+ "htb-class": {},
+ "ipv6-subnet-id": {},
+ "nexthop": {},
+ "packet-mark": {},
+ "return-path": {
+  "return:wan0": 1,
+  "return:wan1": 2
+ },
+ "routing-mark": {
+  "01J0000000000000000000C001": 1,
+  "01J0000000000000000000C002": 2,
+  "return:wan0": 3,
+  "return:wan1": 4
+ },
+ "routing-table": {
+  "01J0000000000000000000C001": 1000,
+  "01J0000000000000000000C002": 1001,
+  "return:wan0:4": 1002,
+  "return:wan0:6": 1003,
+  "return:wan1:4": 1004,
+  "return:wan1:6": 1005
+ },
+ "tin-mark": {},
+ "uid": {},
+ "wireguard-port": {},
+ "zone": {
+  "01J0000000000000000000Z001": 1,
+  "01J0000000000000000000Z002": 2,
+  "01J0000000000000000000Z003": 3
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "compact": {
+    "token": {
+      "lineHeight": 1.5834,
+      "controlHeight": 28,
+      "borderRadius": 4,
+      "borderRadiusLG": 6,
+      "borderRadiusSM": 3
+    },
+    "components": {
+      "Table": {
+        "cellPaddingBlockSM": 2,
+        "cellPaddingInlineSM": 4,
+        "cellFontSizeSM": 12,
+        "headerBorderRadius": 0
+      },
+      "Menu": {
+        "itemHeight": 24,
+        "subMenuItemBg": "transparent",
+        "itemMarginBlock": 0,
+        "itemMarginInline": 4,
+        "iconSize": 13,
+        "collapsedIconSize": 13,
+        "itemPaddingInline": 8,
+        "iconMarginInlineEnd": 6,
+        "itemBorderRadius": 3
+      }
+    }
+  },
+  "comfortable": {
+    "token": {
+      "lineHeight": 1.6429,
+      "borderRadius": 4,
+      "borderRadiusLG": 6
+    },
+    "components": {
+      "Table": {
+        "cellPaddingBlockSM": 4,
+        "cellPaddingInlineSM": 8,
+        "cellFontSizeSM": 14,
+        "headerBorderRadius": 0
+      },
+      "Menu": {
+        "itemHeight": 32,
+        "subMenuItemBg": "transparent",
+        "itemMarginBlock": 0,
+        "itemMarginInline": 6,
+        "iconSize": 15,
+        "collapsedIconSize": 15,
+        "iconMarginInlineEnd": 8,
+        "itemBorderRadius": 4
+      }
+    }
+  },
+  "light": {
+    "token": {
+      "colorPrimary": "#0f5fb8",
+      "colorBgContainer": "#ffffff",
+      "colorBgElevated": "#ffffff",
+      "colorBorder": "#bfc7d0",
+      "colorBorderSecondary": "#e7eaee",
+      "colorText": "#1b232b",
+      "colorTextSecondary": "#515d69"
+    }
+  },
+  "dark": {
+    "token": {
+      "colorPrimary": "#3f8fdf",
+      "colorBgContainer": "#171c22",
+      "colorBgElevated": "#1e252c",
+      "colorBgLayout": "#0c1014",
+      "colorBorder": "#38424d",
+      "colorBorderSecondary": "#252c34",
+      "colorText": "#e4e9ee",
+      "colorTextSecondary": "#a4b0bc"
+    }
+  },
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+}

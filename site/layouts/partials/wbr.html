@@ -1,0 +1,12 @@
+{{- /* The HTML of a table cell, with a wbr after each separator inside its code, except one that begins the code: a path that starts with a slash does not break right after it. */ -}}
+{{- $parts := split . "<code>" -}}
+{{- $out := index $parts 0 -}}
+{{- range $i, $seg := $parts -}}
+  {{- if gt $i 0 -}}
+    {{- $p := split $seg "</code>" -}}
+    {{- $code := replaceRE `([/_.\-])(\S)` "${1}<wbr>${2}" (index $p 0) -}}
+    {{- $code = replaceRE `^([/_.\-])<wbr>` "${1}" $code -}}
+    {{- $out = printf "%s<code>%s</code>%s" $out $code (delimit (after 1 $p) "</code>") -}}
+  {{- end -}}
+{{- end -}}
+{{- $out | safeHTML -}}

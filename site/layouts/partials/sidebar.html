@@ -1,0 +1,13 @@
+{{/* The section tree: every menu section, the current branch open. Each page appears once. */}}
+{{ $cur := . }}
+<input type="search" class="filter" id="tree-filter" hidden placeholder="Filter pages" aria-label="Filter the page tree">
+<nav aria-label="Documentation" class="tree">
+<ul>
+{{ range site.Menus.main }}
+  {{ $s := .Page }}
+  {{ if and $s (eq $s.Kind "section") (ne $s.Layout "search") }}
+    <li>{{ partial "treeitem.html" (dict "node" $s "cur" $cur "top" true) }}</li>
+  {{ end }}
+{{ end }}
+</ul>
+</nav>

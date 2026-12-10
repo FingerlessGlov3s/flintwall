@@ -1,0 +1,32 @@
+# The Rust programs, one workspace so they build with one lock and one toolchain: flintwall-connlog,
+# the connection log (A-765), and flintwall-logd, the box's logging (A-801).
+[workspace]
+members = ["connlog", "logd"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+# The toolchain they're built with, as go.mod pins Go's: test/os/run-all.sh builds only with exactly this
+# rustc, for x86_64-unknown-linux-musl, static, linked by the toolchain's own rust-lld, so the build
+# needs no C toolchain and the image builder compiles no Rust (A-765).
+rust-version = "1.100.0"
+license = "AGPL-3.0-only"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Arithmetic on numbers from the kernel, from files and from the wire wraps silently in a release build.
+# In logd a wrap becomes an abort, which the parent restarts and says, and costs nothing measurable
+# (a 600,000-datagram flood on /dev/log: 40.4k/s without, 40.2k/s with; a 500-entry submit read in
+# 462 us without, 467 us with). Not in the connection log helper, whose per-connection path it slows by
+# 10 to 15 percent (A-1267); the helper's parsers are bounds-checked.
+# A package override does not inherit the workspace's strip, so logd repeats it (R11 lab check: the
+# image's logd kept its symbol table, 2.77 MB against 2.40 MB, until it did).
+[profile.release.package.flintwall-logd]
+overflow-checks = true
+strip = true

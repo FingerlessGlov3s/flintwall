@@ -1,0 +1,193 @@
+--- 03:13:16 second disk: partition table copied on the host, because the image has no partitioning tool
+  WARNING: Sum of all thin volume sizes (184.05 GiB) exceeds the size of thin pool pve/data and the amount of free space in volume group (16.00 GiB).
+PASS: running zroot/ROOT/fw-1.0.0
+--- 03:13:42 attach: the commands /system/disk attach would run
+/sbin/mkfs.vfat
+/sbin/mkdosfs
+ESPs match
+/dev/sdb1               523260    135124    388136  26% /tmp/b
+  scan: resilvered 600M in 00:00:01 with 0 errors on Thu Nov  5 03:13:43 2026
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sda2    ONLINE       0     0     0
+	    sdb2    ONLINE       0     0     0
+
+errors: No known data errors
+resilver_seconds=1
+  scan: resilvered 600M in 00:00:01 with 0 errors on Thu Nov  5 03:13:43 2026
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sda2    ONLINE       0     0     0
+	    sdb2    ONLINE       0     0     0
+
+errors: No known data errors
+BootOrder: 0009,0007,0000,0001,0002,0003,0004,0005,0006,0008
+Boot0007* Flintwall	HD(1,GPT,5b0119be-092f-4156-9565-777380976da2,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+Boot0009* Flintwall disk 2	HD(1,GPT,a6bfce58-12c1-4e03-b5b2-1286e973a78a,0x800,0x100000)/\EFI\ZBM\ZFSBOOTMENU.EFI
+PASS: mirror online
+PASS: pool is a mirror
+--- 03:13:45 the trial path writes TRIAL.EFI to both ESPs
+trial=zroot/ROOT/fw-1.1.0 entry=000A
+-rwxr-xr-x    1 root     root      69169152 Nov  5 03:13 /tmp/x/EFI/ZBM/TRIAL.EFI
+-rwxr-xr-x    1 root     root      69169152 Nov  5 03:13 /tmp/x/EFI/ZBM/TRIAL.EFI
+
+=== both disks, plain boot
+PASS: running zroot/ROOT/fw-1.0.0
+up 20 s after power on
+ONLINE
+sda sdb BootCurrent: 0009
+BdsDxe: starting Boot0009 "Flintwall disk 2" from HD(1,GPT,A6BFCE58-12C1-4E03-B5B2-1286E973A78A,0x800,0x100
+ok   pool healthy
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sda2    ONLINE       0     0     0
+	    sdb2    ONLINE       0     0     0
+
+errors: No known data errors
+
+=== disk 1 removed. Its entry is first in BootOrder and now points nowhere
+PASS: running zroot/ROOT/fw-1.0.0
+up 20 s after power on
+DEGRADED
+sda BootCurrent: 0009
+BdsDxe: starting Boot0009 "Flintwall disk 2" from HD(1,GPT,A6BFCE58-12C1-4E03-B5B2-1286E973A78A,0x800,0x100
+ok   pool healthy
+config:
+
+	NAME                     STATE     READ WRITE CKSUM
+	zroot                    DEGRADED     0     0     0
+	  mirror-0               DEGRADED     0     0     0
+	    9834682322107945802  FAULTED      0     0     0  was /dev/sda2
+	    sda2                 ONLINE       0     0     0
+
+errors: No known data errors
+PASS: pool DEGRADED, box running
+cat: can't open '/var/log/flintwall-boot.log': No such file or directory
+zroot/data/log	yes
+
+=== disk 1 back, resilver, then disk 2 removed
+PASS: running zroot/ROOT/fw-1.0.0
+up 20 s after power on
+ONLINE
+sda sdb BootCurrent: 0009
+BdsDxe: starting Boot0009 "Flintwall disk 2" from HD(1,GPT,A6BFCE58-12C1-4E03-B5B2-1286E973A78A,0x800,0x100
+ok   pool healthy
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sda2    ONLINE       0     0     1
+	    sdb2    ONLINE       0     0     0
+
+errors: No known data errors
+  scan: resilvered 600M in 00:00:01 with 0 errors on Thu Nov  5 03:13:43 2026
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sda2    ONLINE       0     0     1
+	    sdb2    ONLINE       0     0     0
+
+errors: No known data errors
+  scan: resilvered 504K in 00:00:00 with 0 errors on Thu Nov  5 03:15:02 2026
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sda2    ONLINE       0     0     1
+	    sdb2    ONLINE       0     0     0
+
+errors: No known data errors
+PASS: running zroot/ROOT/fw-1.0.0
+up 24 s after power on
+DEGRADED
+sda BootCurrent: 0007
+BdsDxe: starting Boot0007 "Flintwall" from HD(1,GPT,5B0119BE-092F-4156-9565-777380976DA2,0x800,0x100000)/\E
+ok   pool healthy
+config:
+
+	NAME                      STATE     READ WRITE CKSUM
+	zroot                     DEGRADED     0     0     0
+	  mirror-0                DEGRADED     0     0     0
+	    sda2                  ONLINE       0     0     0
+	    13612778182763738701  UNAVAIL      0     0     0  was /dev/sdb2
+
+errors: No known data errors
+PASS: pool DEGRADED on the other side
+
+=== fallback path 1: Flintwall's entries deleted from NVRAM, disk 2 only. The firmware's own list still has network boot in it
+BootOrder: 0000,0001,0003,0004,0005,0006,0002
+PASS: running zroot/ROOT/fw-1.0.0
+up 271 s after power on
+DEGRADED
+sda BootCurrent: 0002
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x1E,0x0)/Pci(0x4,0x0)/Pci(0x1,0
+ok   pool healthy
+config:
+
+	NAME                      STATE     READ WRITE CKSUM
+	zroot                     DEGRADED     0     0     0
+	  mirror-0                DEGRADED     0     0     0
+	    sda2                  ONLINE       0     0     0
+	    13612778182763738701  UNAVAIL      0     0     0  was /dev/sdb2
+
+errors: No known data errors
+>>Start PXE over IPv4.
+BdsDxe: failed to load Boot0003 "UEFI PXEv4 (MAC:BC241178F6EC)" from PciRoot(
+>>Start PXE over IPv6.
+BdsDxe: failed to load Boot0004 "UEFI PXEv6 (MAC:BC241178F6EC)" from PciRoot(
+>>Start HTTP Boot over IPv4.
+BdsDxe: failed to load Boot0005 "UEFI HTTPv4 (MAC:BC241178F6EC)" from PciRoot
+>>Start HTTP Boot over IPv6.
+BdsDxe: failed to load Boot0006 "UEFI HTTPv6 (MAC:BC241178F6EC)" from PciRoot
+BdsDxe: loading Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x1
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x
+
+=== fallback path 2: blank NVRAM, as on a replaced board, each disk alone
+PASS: running zroot/ROOT/fw-1.0.0
+up 24 s after power on
+DEGRADED
+sda BootCurrent: 0002
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x1E,0x0)/Pci(0x4,0x0)/Pci(0x1,0
+ok   pool healthy
+config:
+
+	NAME                      STATE     READ WRITE CKSUM
+	zroot                     DEGRADED     0     0     0
+	  mirror-0                DEGRADED     0     0     0
+	    sda2                  ONLINE       0     0     0
+	    13612778182763738701  UNAVAIL      0     0     0  was /dev/sdb2
+
+errors: No known data errors
+PASS: running zroot/ROOT/fw-1.0.0
+up 20 s after power on
+DEGRADED
+sda BootCurrent: 0002
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x1E,0x0)/Pci(0x4,0x0)/Pci(0x2,0
+ok   pool healthy
+config:
+
+	NAME                     STATE     READ WRITE CKSUM
+	zroot                    DEGRADED     0     0     0
+	  mirror-0               DEGRADED     0     0     0
+	    9834682322107945802  FAULTED      0     0     0  was /dev/sda2
+	    sda2                 ONLINE       0     0     0
+
+errors: No known data errors
+
+=== put the VM back as it was: one disk
+scsi0: local-lvm:vm-902-disk-1,size=16G
+scsihw: virtio-scsi-single
+RESULT: all passed

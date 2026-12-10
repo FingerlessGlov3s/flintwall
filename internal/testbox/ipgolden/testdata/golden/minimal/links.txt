@@ -1,0 +1,50 @@
+{
+ "Globals": {},
+ "Links": [
+  {
+   "Alias": "",
+   "Attrs": [],
+   "DefaultName": "eth0",
+   "Eth": {
+    "Advertise": [],
+    "Autoneg": true,
+    "Duplex": "full",
+    "Features": {},
+    "Knobs": {
+     "rps-cpus": "0",
+     "rps-flow-count": "0"
+    },
+    "RxPause": "driver",
+    "Speed": "driver",
+    "TxPause": "driver",
+    "WriteBack": []
+   },
+   "FDB": [],
+   "GROMax": -1,
+   "GSOMax": -1,
+   "HasARP": true,
+   "HeldDown": "",
+   "ID": "01J0000000000000000000E001",
+   "Kind": "ethernet",
+   "MAC": "",
+   "MTU": 1500,
+   "MTUDyn": false,
+   "MTUOwn": 0,
+   "Name": "eth0",
+   "NoARP": false,
+   "Parent": "",
+   "ParentDyn": false,
+   "ParentMTU": 0,
+   "Path": "/interface/ethernet",
+   "Peer": null,
+   "PeerOf": "",
+   "Preset": {},
+   "Tether": null,
+   "TxQLen": -1,
+   "Up": true,
+   "Waiting": ""
+  }
+ ],
+ "Members": [],
+ "Tables": {}
+}

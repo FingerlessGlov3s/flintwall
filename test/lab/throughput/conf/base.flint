@@ -1,0 +1,10 @@
+/interface/ethernet add default-name=eth1
+/interface/ethernet add default-name=eth2
+/ip/address add interface=eth1 address=192.0.2.1/24
+/ipv6/address add interface=eth1 address=2001:db8:a::1/64 no-dad=yes
+/ip/address add interface=eth2 address=198.51.100.1/24
+/ipv6/address add interface=eth2 address=2001:db8:b::1/64 no-dad=yes
+/ip/settings set forward=yes
+/ipv6/settings set forward=yes
+/firewall/zone add name=LAN interfaces=eth1
+/firewall/zone add name=WAN interfaces=eth2 role=wan

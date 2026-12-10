@@ -1,0 +1,158 @@
+--- 04:44:03 install and trial the pruned image
+installed=zroot/ROOT/fw-1.2.0
+verify_seconds=1
+extract_seconds=1
+be_used=152256512
+be_logicalused=185103360
+trial=zroot/ROOT/fw-1.2.0 entry=0008
+PASS: running zroot/ROOT/fw-1.2.0
+PASS: pruned image passed its trial and committed
+
+=== sizes, on the running pruned box and the unpruned one beside it
+41459202	/lib/modules
+148
+-rw-------    1 root     root      42089498 Nov  5 03:27 /boot/initramfs-lts
+-rw-r--r--    1 root     root      14607360 Nov  1 07:26 /boot/vmlinuz-lts
+NAME                  USED  LREFER
+zroot/ROOT            727M   42.5K
+zroot/ROOT/fw-1.0.0   291M    326M
+zroot/ROOT/fw-1.1.0   291M    326M
+zroot/ROOT/fw-1.2.0   145M    177M
+
+=== stray devices. Each control runs the module with the setting off, to prove it would appear
+with the settings: numdummies=0 numifbs=0 max_bonds=0
+  dummy: []
+  ifb: []
+  bonding: []
+control, ignoring modprobe.d (kernel defaults):
+  dummy: [dummy0 ]
+  ifb: [ifb0 ifb1 ]
+  bonding: [bond0 ]
+fb_tunnels_only_for_init_net now: 2
+  all tunnel and interface modules loaded, sysctl 2: []
+  control, sysctl 0: [gre0 gretap0 erspan0 tunl0 sit0 ]
+
+=== sealed, with only the small module list loaded
+PASS: running zroot/ROOT/fw-1.2.0
+modules_disabled: 1, modules loaded: 29
+try to turn it back off:
+sysctl: write error: Invalid argument
+loading a new module:
+modprobe: ERROR: could not insert 'dummy': Operation not permitted
+src/mnl.c:66: Unable to initialize Netlink socket: Protocol not supported
+nft add table rc=0
+src/mnl.c:66: Unable to initialize Netlink socket: Protocol not supported
+nft expression whose module is not loaded:
+src/mnl.c:66: Unable to initialize Netlink socket: Protocol not supported
+mount the ESP: 
+1
+Mem:           3845         167        3658           0          20        3546
+ok   pool healthy
+ok   root read-only
+ok   /config mounted
+ok   /var/log mounted
+ok   state mounted
+ok   metrics mounted
+ok   config schema readable
+ok   management listening
+ok   watchdog running
+health rc=0
+all pools are healthy
+active
+BootCurrent: 0007
+Timeout: 3 seconds
+BootOrder: 0007,0000,0001,0002,0003,0004,0005,0006
+PASS: watchdog active on the pruned box
+PASS: EFI variables work on the pruned box
+PASS: ESP mounts after sealing
+PASS: sealed after boot
+PASS: module refused after sealing
+PASS: zfs was loaded before the seal
+PASS: expression needing an unloaded module refused
+
+=== sealed, with everything on the allowlist preloaded: preload-modules=all
+PASS: running zroot/ROOT/fw-1.2.0
+kernel start to SSH: 6.01 s
+modules_disabled: 1, modules loaded: 146
+kernel memory for modules, kB: 16020
+Mem:           3845         173        3652           0          20        3541
+links: lo eth0 
+ok   nft add rule inet t c ct state established accept
+ok   nft add rule inet t c limit rate 10/second accept
+ok   nft add rule inet t c log prefix x
+ok   nft add rule inet t c quota 1 mbytes accept
+ok   nft add rule inet t c reject with tcp reset
+ok   nft add rule inet t c fib daddr type local accept
+ok   nft add rule inet t c numgen inc mod 2 0 accept
+ok   nft add rule inet t c ct count 10 accept
+ok   nft add rule inet t c ip saddr 192.0.2.1 meta mark set 1
+ok   nft add rule ip n p masquerade
+ok   nft add rule ip n p snat to 192.0.2.1
+ok   nft add rule ip n r tcp dport 80 dnat to 192.0.2.1
+ok   nft add rule ip n r tcp dport 81 redirect to :80
+ok   nft add rule ip6 n6 p masquerade
+ok   nft add rule inet s c tcp dport 80 tcp flags syn notrack
+ok   nft add rule inet s c tcp dport 80 tproxy ip to 127.0.0.1:80
+ok   flowtable
+ok   ip link add t0 type dummy
+ok   ip link add t0 type wireguard
+ok   ip link add t0 type bridge
+ok   ip link add t0 type ifb
+ok   ip link add t0 type veth
+ok   ip link add t0 type bond
+ok   ip link add t0 type vrf table 10
+ok   ip link add t0 type vxlan id 1 dstport 4789
+ok   ip link add t0 type gre remote 192.0.2.1 local 192.0.2.2
+ok   ip link add t0 type ipip remote 192.0.2.1 local 192.0.2.2
+ok   ip link add t0 type sit remote 192.0.2.1 local 192.0.2.2
+ok   ip link add link eth0 name v0 type vlan id 5
+ok   ip link add link eth0 name m0 type macvlan
+ok   tc qdisc add dev eth0 root cake bandwidth 100mbit
+ok   tc qdisc add dev eth0 root handle 1: htb
+ok   tc qdisc add dev eth0 root fq_codel
+ok   sysctl -w net.ipv4.tcp_congestion_control=bbr
+ok   sh -c conntrack -L
+trial=zroot/ROOT/fw-1.1.0 entry=0008
+PASS: sealed box armed a trial: wrote TRIAL.EFI and set BootNext
+
+=== module.sig_enforce=1, then lockdown=integrity: does the box still boot with ZFS?
+PASS: running zroot/ROOT/fw-1.2.0
+module.sig_enforce=1
+[none] integrity confidentiality
+Y
+1
+[    0.576382] LSM: initializing lsm=lockdown,capability,landlock,yama
+PKCS#7
+Alpine Linux kernel key
+active
+efibootmgr ok
+PASS: running zroot/ROOT/fw-1.2.0
+lockdown=integrity
+none [integrity] confidentiality
+N
+1
+[    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.2.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490
+[    0.000000] Kernel is locked down from command line; see man kernel_lockdown.7
+[    0.032209] Kernel command line: root=ZFS=zroot/ROOT/fw-1.2.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_
+[    0.579071] LSM: initializing lsm=lockdown,capability,landlock,yama
+[    1.622153] Lockdown: swapper/0: hibernation is restricted; see man kernel_lockdown.7
+PKCS#7
+Alpine Linux kernel key
+active
+efibootmgr ok
+PASS: running zroot/ROOT/fw-1.2.0
+module.sig_enforce=1
+lockdown=integrity
+none [integrity] confidentiality
+Y
+1
+[    0.000000] Command line: root=ZFS=zroot/ROOT/fw-1.2.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_max=490
+[    0.000000] Kernel is locked down from command line; see man kernel_lockdown.7
+[    0.031994] Kernel command line: root=ZFS=zroot/ROOT/fw-1.2.0 console=tty0 console=ttyS0,115200 panic=10 zfs.zfs_arc_
+[    0.580977] LSM: initializing lsm=lockdown,capability,landlock,yama
+[    1.628069] Lockdown: swapper/0: hibernation is restricted; see man kernel_lockdown.7
+PKCS#7
+Alpine Linux kernel key
+active
+efibootmgr ok
+RESULT: all passed

@@ -1,0 +1,96 @@
+# What the image is asked to contain: the package table in docs/spec/08-os-platform.md. What these
+# pull in is in packages.manifest, and T-OS-2 compares the built image with that.
+
+# Base
+alpine-baselayout
+busybox
+musl
+openrc
+ca-certificates-bundle
+kmod
+# Fills /dev, and gives us sysctl, syslog and the like. The box doesn't come up without them.
+busybox-openrc
+busybox-mdev-openrc
+
+# Kernel
+linux-lts
+linux-firmware-none
+# The Realtek NICs that `r8169` serves need `rtl_nic/*.fw` from the OS (A-2740). No other listed NIC loads firmware.
+linux-firmware-rtl_nic
+intel-ucode
+amd-ucode
+
+# ZFS
+zfs
+zfs-libs
+zfs-lts
+
+# Firewall
+nftables
+
+# PPP
+ppp-daemon
+ppp-pppoe
+ppp-l2tp
+# The PPP clients give pppd the password on a file descriptor, never on its command line (M7)
+ppp-passwordfd
+
+# Services
+unbound
+# The DHCP server for both families (A-301), with the hook libraries it's configured with: leases
+# and statistics through its control socket, lease events, lease history, conflict detection,
+# BOOTP, live subnet changes and lease limits.
+kea-dhcp4
+kea-dhcp6
+kea-hook-lease-cmds
+kea-hook-stat-cmds
+kea-hook-run-script
+kea-hook-legal-log
+kea-hook-ping-check
+kea-hook-bootp
+kea-hook-subnet-cmds
+kea-hook-limits
+radvd
+chrony-nts
+# chronyd's leapseclist reads leap-seconds.list from here (M7)
+tzdata
+# With PAM, which runs flint-auth for passwords and for every login's account check (A-125, A-411)
+openssh-server-pam
+dhcpcd
+
+# Optional daemons, off until used
+# Dynamic routing (M11) and HA's VRRP (M12): our own builds, from image/build/build-bird.sh and
+# build-keepalived.sh (D-78, D-80), in the image since A-1699. The core runs both itself.
+bird
+keepalived
+net-snmp
+# The core reads snmpd's own counters with snmpget, over a Unix socket (A-234)
+net-snmp-tools
+conntrack-tools
+
+# Tools
+efibootmgr
+smartmontools
+tcpdump
+# /tool/ping, its arp-ping and nd-ping, and the bandwidth test and server (A-308, A-513, A-520).
+# iputils' ping, not BusyBox's, for -O, -m and -Q.
+iputils-ping
+iputils-arping
+ndisc6
+iperf3
+bash
+# Writes a partition table: the installer and /system/disk attach. BusyBox makes the FAT itself.
+sgdisk
+
+# Debugging tools, for the shell
+iproute2-minimal
+iproute2-ss
+iproute2-tc
+ethtool
+wireguard-tools-wg
+
+# iPhone tethering (A-3302): an iPhone's network function has no carrier until the box is paired with it.
+# The core runs usbmuxd only while a phone needs it, as the usbmux account, and idevicepair for the
+# pairing and the check at each connect. Not on the v3.23 test branch (packages.replace).
+usbmuxd@community
+libimobiledevice-progs@community

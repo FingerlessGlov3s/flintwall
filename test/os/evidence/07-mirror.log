@@ -1,0 +1,125 @@
+--- 07:16:29 the installer, with two disks
+  WARNING: Sum of all thin volume sizes (<200.06 GiB) exceeds the size of thin pool pve/data and the amount of free space in volume group (16.00 GiB).
+PASS: unattended install finished in 20 s from power on
+PASS: first boot answers SSH
+PASS: the pool is healthy: ONLINE
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	zroot       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    sdb2    ONLINE       0     0     0
+	    sda2    ONLINE       0     0     0
+
+errors: No known data errors
+PASS: the pool is a mirror
+PASS: two partitions in it: 2
+BootCurrent: 0004
+BootOrder: 0004,0005,0000,0001,0002,0003,0006,0007,0008,0009,000A,000B
+Boot0004* Flintwall disk 1	HD(1,GPT,d7232307-0907-498b-a3b0-33127505dd
+Boot0005* Flintwall disk 2	HD(1,GPT,dbe01159-ee0f-42da-b81c-57a68f4d15
+PASS: two boot entries: 2
+PASS: sda has an ESP, with its two copies the same
+PASS: sda's boot menu has the answer's console
+PASS: sdb has an ESP, with its two copies the same
+PASS: sdb's boot menu has the answer's console
+--- 07:17:35 disk 1 gone: the entry for it is dead, and the box boots from disk 2
+PASS: disk 1 removed: up in 26 s
+PASS: disk 1 removed: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0005 "Flintwall disk 2" from HD(1,GPT,DBE01159-EE0F-42DA
+PASS: degraded, and running: DEGRADED
+config:
+
+	NAME                     STATE     READ WRITE CKSUM
+	zroot                    DEGRADED     0     0     0
+	  mirror-0               DEGRADED     0     0     0
+	    9066985454294107648  UNAVAIL      0     0     0  was /d
+	    sda2                 ONLINE       0     0     0
+
+errors: No known data errors
+--- 07:18:10 disk 1 back: it rejoins, and catches up
+PASS: disk 1 back: up in 21 s
+PASS: disk 1 back: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0004 "Flintwall disk 1" from HD(1,GPT,D7232307-0907-498B
+PASS: healthy again: ONLINE
+PASS: with what was written meanwhile: written-while-degraded
+--- 07:18:41 disk 2 gone
+PASS: disk 2 removed: up in 24 s
+PASS: disk 2 removed: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0004 "Flintwall disk 1" from HD(1,GPT,D7232307-0907-498B
+PASS: degraded, on the other side: DEGRADED
+--- 07:19:14 blank NVRAM, as on a replaced board: the fallback path, each disk alone
+PASS: blank NVRAM, disk 1 only: up in 25 s
+PASS: blank NVRAM, disk 1 only: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x
+PASS: no entries of ours, so this was the fallback path: 0
+PASS: blank NVRAM, disk 2 only: up in 21 s
+PASS: blank NVRAM, disk 2 only: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x
+--- 07:20:27 a single-disk box, then attach a second with what's in the image
+PASS: unattended install finished in 17 s from power on
+PASS: first boot answers SSH
+PASS: it isn't a mirror yet
+PASS: it boots, with another zroot on the second disk
+PASS: and no init complained of two pools
+PASS: on the right root: zroot/ROOT/fw-1.0.0
+PASS: the pool imported is the one the command line names
+PASS: one pool imported: 1
+--- 07:21:51 this boot the pool is on /dev/sda, and the other disk is /dev/sdb
+PASS: control: the other is really there, unimported
+--- 07:21:51 attach refuses what it should
+PASS: attach refuses a disk holding something
+PASS: control: the disk is untouched, its pool still there
+PASS: attach refuses the pool's own disk
+PASS: attach refuses a source not in the pool
+PASS: attach refuses a disk that isn't there
+PASS: control: after all that, still one disk in the pool: /dev/sda
+--- 07:21:52 attach, by the tools in the image
+/usr/bin/sgdisk
+/usr/sbin/mkfs.vfat
+/usr/sbin/zpool
+/usr/sbin/efibootmgr
+  $ mkfs.vfat -F 32 -n FLINTWALL /dev/sdb1
+  $ mount -t vfat /dev/sda1 /run/flintwall/esp-from
+  $ mount -t vfat /dev/sdb1 /run/flintwall/esp-to
+  $ cp -r /run/flintwall/esp-from/EFI /run/flintwall/esp-to/
+  $ sync 
+  $ diff -r /run/flintwall/esp-from /run/flintwall/esp-to
+  $ zpool attach zroot /dev/sda2 /dev/sdb2
+  $ efibootmgr -q -c -d /dev/sdb -p 1 -L Flintwall disk 2 -l \EFI\ZBM\ZFSBOOTMENU.EFI
+  $ efibootmgr -q -o 0004,000D,0000,0001,0002,000C
+flintwall-install: attached /dev/sdb: resilvering, see zpool status
+  $ umount /run/flintwall/esp-to
+  $ umount /run/flintwall/esp-from
+PASS: attach cleared the old pool's label: nothing else to import: 
+PASS: healthy, as a mirror: ONLINE
+PASS: the pool is a mirror
+No problems found. 2014 free sectors (1007.0 KiB) available in 1
+segments, the largest of which is 2014 (1007.0 KiB) in size.
+PASS: the new disk's GPT verifies, by sgdisk: No problems found
+PASS: the new ESP is FAT, labelled: FLINTWALL
+PASS: the ESPs match: same
+BootOrder: 0004,000D,0000,0001,0002,000C
+Boot0004* Flintwall	HD(1,GPT,2dc80036-123a-4704-a220-ddbf06d7cd24,0x80
+Boot000D* Flintwall disk 2	HD(1,GPT,da5a5da0-e8b0-44db-af53-24916ca606
+PASS: a boot entry for the new disk
+--- 07:21:57 an old copy of this box's own pool: a mirror member removed, then back, behind the other's writes
+PASS: member removed: up in 25 s
+PASS: member removed: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0004 "Flintwall" from HD(1,GPT,2DC80036-123A-4704-A220-D
+PASS: degraded: DEGRADED
+PASS: old member back: up in 20 s
+PASS: old member back: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot0004 "Flintwall" from HD(1,GPT,2DC80036-123A-4704-A220-D
+PASS: no init complained
+PASS: the newer data won: after-removal
+PASS: and the old copy caught up: ONLINE
+--- 07:23:01 the new disk boots the box alone
+PASS: attached disk alone: up in 21 s
+PASS: attached disk alone: on the right root: zroot/ROOT/fw-1.0.0
+BdsDxe: starting Boot000D "Flintwall disk 2" from HD(1,GPT,DA5A5DA0-E8B0-44DB
+PASS: degraded, and running: DEGRADED
+--- 07:23:36 put the VM back as it was: one disk
+scsi0: local-lvm:vm-902-disk-1,size=16G
+scsihw: virtio-scsi-pci
+RESULT: all passed

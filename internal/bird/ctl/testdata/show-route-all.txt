@@ -1,0 +1,12 @@
+1007-0.0.0.0/0            unicast [bgp_01j00000000000000000000008 2026-11-07 11:30:02.000] * (100) [AS64500i]
+1008-	via 203.0.113.1 on ppp0
+ 	Type: BGP univ
+ 	BGP.origin: IGP
+ 	BGP.as_path: 64500
+ 	BGP.next_hop: 203.0.113.1
+ 	BGP.local_pref: 200
+ 	BGP.community: (64500,100)
+1007-                    unicast [bgp_01j00000000000000000000009 2026-11-07 11:30:03.000] (100) [AS64501i]
+1008-	via 203.0.113.5 on l2tp0
+ 	BGP.local_pref: 100
+0000 

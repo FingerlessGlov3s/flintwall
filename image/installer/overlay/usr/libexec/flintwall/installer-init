@@ -1,0 +1,66 @@
+#!/bin/sh
+# The installer's first and only process of note. The kernel unpacked everything into RAM, so nothing
+# here depends on the media it came from, and the disk it booted from can be the disk it wipes.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mkdir -p /proc /sys /dev /run /tmp /mnt
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=0755,nosuid,nodev,noexec tmpfs /run
+mount -t tmpfs -o mode=1777,nosuid,nodev,noexec tmpfs /tmp
+mkdir -p /run/flintwall /var/log /var/lib/flintwall
+echo /sbin/mdev >/proc/sys/kernel/hotplug
+sysctl -q -p /etc/sysctl.d/10-flintwall.conf
+
+# The installer's output goes to /dev/console, which the kernel line (console=tty0 console=ttyS0) makes the serial port.
+# A machine with no UART there has nothing to drain what is written to it, and the install stops when the tty's buffer
+# is full, with nothing on the display (OS test 69, a VM with its serial port taken away, R8-PLATFORM-LAB-1): the
+# output goes to the display then.
+if [ "$(cat /sys/class/tty/ttyS0/type 2>/dev/null || echo 0)" = 0 ] && [ -e /dev/tty1 ]; then
+	exec >/dev/tty1 2>&1
+fi
+say() { echo "flintwall-install: $*" | tee -a /run/flintwall/install.log /dev/kmsg >/dev/null; echo "flintwall-install: $*"; }
+say "starting, kernel $(uname -r)"
+
+# Everything this machine's hardware asks for that's on the allowlist, then what the install uses.
+find /sys/devices -name modalias -type f -print0 2>/dev/null | xargs -0 sort -u 2>/dev/null | xargs modprobe -qab 2>/dev/null
+for m in efivarfs vfat nls_cp437 nls_ascii nls_iso8859_1 nls_utf8 isofs sr_mod sd_mod zfs nf_tables nft_ct nf_conntrack; do
+	modprobe -q "$m" || say "module $m did not load"
+done
+mdev -s
+find /sys/devices -name modalias -type f -print0 2>/dev/null | xargs -0 sort -u 2>/dev/null | xargs modprobe -qab 2>/dev/null
+# Timers with no hardware ID to match. The kernel feeds one the firmware left running, so a wizard can
+# wait for hours, and a slow install can finish. The matching above found the rest.
+. /usr/libexec/flintwall/common
+for m in $WATCHDOG_PROBED; do
+	wd_load_one "$m"
+done
+if [ -e /sys/firmware/dmi/entries/38-0 ]; then
+	modprobe -q ipmi_si
+	wd_load_one ipmi_watchdog
+fi
+for w in /sys/class/watchdog/watchdog*; do
+	[ -e "$w" ] && say "watchdog: $(cat "$w/identity"), $(cat "$w/state"), fed by the kernel until the install takes it over"
+done
+mountpoint -q /sys/firmware/efi/efivars 2>/dev/null ||
+	mount -t efivarfs -o nosuid,nodev,noexec efivarfs /sys/firmware/efi/efivars
+for d in $(sed -n 's/^\([^ ]*\) .*/\1/p' /etc/flintwall/state-dirs); do
+	mkdir -p "/var/lib/flintwall/$d"
+done
+
+/usr/sbin/fw-platform auto
+rc=$?
+if [ "$rc" -ne 3 ]; then
+	say "the unattended install ended with status $rc"
+	exit 0
+fi
+
+# No answer file: a wizard on each console, and the first to press Enter owns the install.
+for dev in ttyS0 tty1; do
+	[ -e "/dev/$dev" ] || continue
+	setsid -c sh -c "while :; do /usr/sbin/fw-platform wizard; echo 'Press Enter to start again.'; read -r _; done" \
+		</dev/"$dev" >/dev/"$dev" 2>&1 &
+done
+exit 0

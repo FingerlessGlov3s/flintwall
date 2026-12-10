@@ -1,0 +1,80 @@
+Subject: Free BGP's default listen request before the proto structure
+
+What it fixes: a use after free when a BGP protocol is removed, which happens on
+every stop, and when a reconfigure removes or replaces a peer.
+
+bgp_init() allocates struct proto first, and then the default listen request,
+both from the protocol's persistent pool. That request stays until the pool is
+freed. proto_cleanup() frees the pool with birdloop_free(), and pool_free() walks
+resources in allocation order, so the proto structure goes first. Then
+bgp_listen_free() runs and reads req->p->p.loop, and bgp_listen_unregister()
+reads p->p.debug and unlinks req->pn from p->listen, which writes to it. All of
+that is freed memory. If the allocator has returned the page, it segfaults at
+bgp.c:416. If not, it carries on and may write to memory reused by then.
+
+It can't go at protocol shutdown, because the request has to outlive a disable,
+to catch incoming connections. So this adds a hook that runs in proto_cleanup()
+while the structure is still valid, and BGP frees its requests there. Other
+protocols don't set it.
+
+How it was found: BIRD segfaulted as it stopped, always at that line, in 3.3.3
+and 3.4.0. addr2line gave the line, and the code gave the rest.
+
+Against: BIRD 3.4.0, the bird-3.4.0.tar.gz tarball, applied with patch -p1.
+Licence: GPL-2.0-or-later, as BIRD's.
+Upstream-Status: not fixed as of 2026-11-05, checked at thread-next 1dcf07ff.
+
+---
+--- a/nest/proto.c
++++ b/nest/proto.c
+@@ -2170,6 +2170,10 @@
+   proto_rem_node(&global_proto_list, p);
+   PD(p, "Cleaned up");
+ 
++  /* Pool freeing below frees in allocation order, which reaches the proto
++   * structure first. Anything whose free hook uses it has to go before that. */
++  CALL(p->proto->last_cleanup, p);
++
+   /* Free last remnants of the protocol */
+   if (p->loop != &main_birdloop)
+   {
+--- a/nest/protocol.h
++++ b/nest/protocol.h
+@@ -67,6 +67,7 @@
+   int (*start)(struct proto *);			/* Start the instance */
+   int (*shutdown)(struct proto *);		/* Stop the instance */
+   void (*cleanup)(struct proto *);		/* Cleanup the instance right before tearing it all down */
++  void (*last_cleanup)(struct proto *);		/* Free what refers to the proto structure, before it is freed */
+   void (*get_status)(struct proto *, byte *buf); /* Get instance status (for `show protocols' command) */
+ //  int (*get_attr)(const struct eattr *, byte *buf, int buflen);	/* ASCIIfy dynamic attribute (returns GA_*) */
+   void (*show_proto_info)(struct proto *);	/* Show protocol info (for `show protocols all' command) */
+--- a/proto/bgp/bgp.c
++++ b/proto/bgp/bgp.c
+@@ -4311,6 +4311,19 @@
+   .reconfigure =	bgp_channel_reconfigure,
+ };
+ 
++/* The default listen request lives in the persistent pool, allocated after the
++ * proto structure, and bgp_listen_free() needs that structure. So it goes here,
++ * and not at the end of the protocol's life, when the pool is freed. */
++static void
++bgp_last_cleanup(struct proto *P)
++{
++  struct bgp_proto *p = (struct bgp_proto *) P;
++  struct bgp_listen_request *req;
++
++  WALK_LIST_FIRST2(req, pn, p->listen)
++    rfree(req);
++}
++
+ struct protocol proto_bgp = {
+   .name = 		"BGP",
+   .template = 		"bgp%d",
+@@ -4322,6 +4335,7 @@
+   .init = 		bgp_init,
+   .start = 		bgp_start,
+   .shutdown = 		bgp_shutdown,
++  .last_cleanup =	bgp_last_cleanup,
+   .reconfigure = 	bgp_reconfigure,
+   .copy_config = 	bgp_copy_config,
+   .get_status = 	bgp_get_status,

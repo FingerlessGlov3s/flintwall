@@ -1,0 +1,18 @@
+  WARNING: Sum of all thin volume sizes (<200.06 GiB) exceeds the size of thin pool pve/data and the amount of free space in volume group (16.00 GiB).
+PASS: with no answer file, it says so
+PASS: no reset in 200 s at the wizard: 0
+PASS: the wizard shows the serial
+PASS: and says when a disk has none
+PASS: and each disk's size
+PASS: a blank password is refused
+PASS: anything but ERASE stops it, and it says nothing changed
+PASS: the wizard's install finished
+PASS: it waits for Enter before rebooting
+PASS: the password never appeared on the console
+PASS: up on the address the wizard was given, with the key it was given
+PASS: a mirror, as asked
+PASS: IPv6, stored in one spelling
+PASS: the kernel has it
+PASS: the gateway in one spelling
+PASS: the wizard's password logs in on the console
+RESULT: all passed

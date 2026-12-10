@@ -1,0 +1,18 @@
+{
+ "Connected": [
+  {
+   "Iface": "eth1",
+   "Prefix": {}
+  },
+  {
+   "Iface": "eth1",
+   "Prefix": {}
+  },
+  {
+   "Iface": "eth2",
+   "Prefix": {}
+  }
+ ],
+ "Disabled": {},
+ "NHs": []
+}

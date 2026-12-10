@@ -1,0 +1,64 @@
+#!/sbin/openrc-run
+# The ZFS event daemon, for its own fault agents only (A-1499). Its diagnosis and retire agents are
+# compiled in: they fault a device that keeps returning I/O or checksum errors, and a spare takes over
+# if there is one. The zedlets are the scripts that mail, beep and log; none runs, so the daemon
+# sends nothing anywhere and the core stays the one thing that reports (it follows `zpool events -f`).
+#
+# zed runs in a control group of its own with a memory limit (A-2150). When a pool loses its only
+# disk, the kernel posts about ten thousand ZFS events a second, and zed queues every one with no
+# bound: measured at about 30 MB a second, until the whole box was out of memory. On the way there
+# the kernel drops program text from memory that the pool can no longer give back, and with failmode
+# continue the next use of such a page kills the process. When that process was init, the kernel
+# panicked and forwarding stopped. In its own group zed reaches its limit alone and is killed alone
+# (the oom-kill alarm says so), and nothing else is pushed out of memory. zed needs about 2 MB.
+description="ZFS fault agents, with no zedlets"
+
+pidfile=/run/zed.pid
+cgroup=/sys/fs/cgroup/zed
+memory_max=67108864 # 64 MiB
+
+depend() {
+	need localmount fw-mounts
+	after fw-modules fw-misc
+	before fw-net
+}
+
+# zed_cgroup makes zed's control group and sets its limit, and fails if either can't be done.
+zed_cgroup() {
+	[ -f /sys/fs/cgroup/cgroup.subtree_control ] || return 1
+	case " $(cat /sys/fs/cgroup/cgroup.subtree_control) " in
+	*" memory "*) ;;
+	*) echo +memory >/sys/fs/cgroup/cgroup.subtree_control || return 1 ;;
+	esac
+	mkdir -p "$cgroup" || return 1
+	echo 0 >"$cgroup/memory.swap.max" 2>/dev/null
+	echo "$memory_max" >"$cgroup/memory.max"
+	# The limit read back is the one asked for, or zed isn't started
+	[ "$(cat "$cgroup/memory.max" 2>/dev/null)" = "$memory_max" ]
+}
+
+start() {
+	ebegin "Starting the ZFS fault agents"
+	mkdir -p /run/zed-no-zedlets
+	# Not started without its limit: a zed that can take all the memory can panic a box that has lost
+	# its disk, which is worse than no fault agents.
+	if ! zed_cgroup; then
+		. /usr/libexec/flintwall/common
+		fwlog "ALARM: the ZFS fault agents were not started: their memory limit could not be set"
+		eend 1 "no memory limit for zed"
+		return 1
+	fi
+	# An empty zedlet directory: the agents stay, nothing is run for an event. The shell moves itself
+	# into the group and then becomes start-stop-daemon, so zed starts in the group.
+	# shellcheck disable=SC2016
+	sh -c 'echo $$ >"$1/cgroup.procs" && shift && exec start-stop-daemon "$@"' fw-zed "$cgroup" \
+		--start --quiet --pidfile "$pidfile" --exec /usr/sbin/zed -- \
+		-d /run/zed-no-zedlets -p "$pidfile" -s /run/zed.state
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping the ZFS fault agents"
+	start-stop-daemon --stop --quiet --pidfile "$pidfile" --exec /usr/sbin/zed
+	eend 0
+}

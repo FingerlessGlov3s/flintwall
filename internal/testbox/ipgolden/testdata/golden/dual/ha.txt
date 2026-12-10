@@ -1,0 +1,10 @@
+{
+ "ConntrackdHold": "",
+ "ConntrackdRunning": false,
+ "KeepalivedRunning": false,
+ "Model": {
+  "Conntrackd": "",
+  "KeepVIP": false,
+  "Keepalived": ""
+ }
+}

@@ -1,0 +1,22 @@
+#!/sbin/openrc-run
+# Spike only: deliberate failures, chosen by fw.fault= on the kernel command line. A test sets that
+# through org.zfsbootmenu:commandline on the boot environment under test.
+description="Injects a chosen failure into boot"
+
+depend() {
+	need devfs
+	before fw-watchdog
+}
+
+start() {
+	. /usr/sbin/fw-common
+	if fault hang-sysinit; then
+		echo "flintwall: fault: hanging in sysinit, before any watchdog driver loads" >/dev/console
+		while :; do sleep 3600; done
+	fi
+	if fault panic-sysinit; then
+		echo "flintwall: fault: kernel panic in sysinit" >/dev/console
+		echo c >/proc/sysrq-trigger
+	fi
+	return 0
+}

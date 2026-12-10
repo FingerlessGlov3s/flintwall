@@ -1,0 +1,778 @@
+{
+	"ociVersion": "1.2.0",
+	"process": {
+		"terminal": false,
+		"user": {
+			"uid": 1000,
+			"gid": 1000,
+			"additionalGids": [
+				27
+			]
+		},
+		"args": [
+			"/app/server",
+			"--listen",
+			":8080"
+		],
+		"env": [
+			"PATH=/usr/bin:/bin",
+			"LANG=C.UTF-8",
+			"HOSTNAME=web",
+			"MODE=prod",
+			"DB_PASSWORD_FILE=/run/secrets/DB_PASSWORD",
+			"API_TOKEN=token-value"
+		],
+		"cwd": "/app",
+		"capabilities": {
+			"bounding": [
+				"CAP_NET_BIND_SERVICE"
+			],
+			"effective": [
+				"CAP_NET_BIND_SERVICE"
+			],
+			"inheritable": [
+				"CAP_NET_BIND_SERVICE"
+			],
+			"permitted": [
+				"CAP_NET_BIND_SERVICE"
+			],
+			"ambient": [
+				"CAP_NET_BIND_SERVICE"
+			]
+		},
+		"rlimits": [
+			{
+				"type": "RLIMIT_NOFILE",
+				"hard": 4096,
+				"soft": 1024
+			}
+		],
+		"noNewPrivileges": true,
+		"oomScoreAdj": 500
+	},
+	"root": {
+		"path": "/var/lib/fw-ct/ct/root",
+		"readonly": true
+	},
+	"hostname": "web",
+	"mounts": [
+		{
+			"destination": "/proc",
+			"type": "proc",
+			"source": "proc",
+			"options": [
+				"nosuid",
+				"noexec",
+				"nodev"
+			]
+		},
+		{
+			"destination": "/dev",
+			"type": "tmpfs",
+			"source": "tmpfs",
+			"options": [
+				"nosuid",
+				"strictatime",
+				"mode=755",
+				"size=65536k"
+			]
+		},
+		{
+			"destination": "/dev/pts",
+			"type": "devpts",
+			"source": "devpts",
+			"options": [
+				"nosuid",
+				"noexec",
+				"newinstance",
+				"ptmxmode=0666",
+				"mode=0620"
+			]
+		},
+		{
+			"destination": "/dev/shm",
+			"type": "tmpfs",
+			"source": "shm",
+			"options": [
+				"nosuid",
+				"noexec",
+				"nodev",
+				"mode=1777",
+				"size=65536k"
+			]
+		},
+		{
+			"destination": "/dev/mqueue",
+			"type": "mqueue",
+			"source": "mqueue",
+			"options": [
+				"nosuid",
+				"noexec",
+				"nodev"
+			]
+		},
+		{
+			"destination": "/sys",
+			"type": "sysfs",
+			"source": "sysfs",
+			"options": [
+				"nosuid",
+				"noexec",
+				"nodev",
+				"ro"
+			]
+		},
+		{
+			"destination": "/sys/fs/cgroup",
+			"type": "cgroup",
+			"source": "cgroup",
+			"options": [
+				"nosuid",
+				"noexec",
+				"nodev",
+				"relatime",
+				"ro"
+			]
+		},
+		{
+			"destination": "/tmp",
+			"type": "tmpfs",
+			"source": "tmpfs",
+			"options": [
+				"nosuid",
+				"noexec",
+				"nodev",
+				"mode=1777",
+				"size=16777216"
+			]
+		},
+		{
+			"destination": "/etc/resolv.conf",
+			"type": "bind",
+			"source": "/run/flintwall/ctr/01J000000000000000000000CT/resolv.conf",
+			"options": [
+				"bind",
+				"ro",
+				"nosuid",
+				"nodev",
+				"noexec"
+			]
+		},
+		{
+			"destination": "/etc/hosts",
+			"type": "bind",
+			"source": "/run/flintwall/ctr/01J000000000000000000000CT/hosts",
+			"options": [
+				"bind",
+				"ro",
+				"nosuid",
+				"nodev",
+				"noexec"
+			]
+		},
+		{
+			"destination": "/etc/hostname",
+			"type": "bind",
+			"source": "/run/flintwall/ctr/01J000000000000000000000CT/hostname",
+			"options": [
+				"bind",
+				"ro",
+				"nosuid",
+				"nodev",
+				"noexec"
+			]
+		},
+		{
+			"destination": "/run/secrets",
+			"type": "bind",
+			"source": "/run/flintwall/ctr/01J000000000000000000000CT/secrets",
+			"options": [
+				"bind",
+				"ro",
+				"nosuid",
+				"nodev",
+				"noexec"
+			]
+		},
+		{
+			"destination": "/data",
+			"type": "bind",
+			"source": "/var/lib/fw-ct/ct/vol/m01",
+			"options": [
+				"rbind",
+				"nosuid",
+				"nodev",
+				"noexec"
+			]
+		},
+		{
+			"destination": "/cache",
+			"type": "tmpfs",
+			"source": "tmpfs",
+			"options": [
+				"nosuid",
+				"nodev",
+				"noexec",
+				"size=16777216",
+				"mode=0700"
+			]
+		}
+	],
+	"linux": {
+		"uidMappings": [
+			{
+				"containerID": 0,
+				"hostID": 1065536,
+				"size": 65536
+			}
+		],
+		"gidMappings": [
+			{
+				"containerID": 0,
+				"hostID": 1065536,
+				"size": 65536
+			}
+		],
+		"sysctl": {
+			"net.core.somaxconn": "1024"
+		},
+		"resources": {
+			"devices": [
+				{
+					"allow": false,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 1,
+					"minor": 3,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 1,
+					"minor": 5,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 1,
+					"minor": 7,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 1,
+					"minor": 8,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 1,
+					"minor": 9,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 5,
+					"minor": 0,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 5,
+					"minor": 2,
+					"access": "rwm"
+				},
+				{
+					"allow": true,
+					"type": "c",
+					"major": 136,
+					"access": "rwm"
+				}
+			],
+			"memory": {
+				"limit": 268435456,
+				"reservation": 67108864,
+				"swap": 268435456
+			},
+			"cpu": {
+				"quota": 150000,
+				"period": 100000,
+				"cpus": "2-3"
+			},
+			"pids": {
+				"limit": 256
+			},
+			"unified": {
+				"cpu.weight": "200",
+				"io.weight": "default 50",
+				"memory.high": "209715200",
+				"memory.oom.group": "1"
+			}
+		},
+		"cgroupsPath": "/flintwall-containers/01J000000000000000000000CT",
+		"namespaces": [
+			{
+				"type": "pid"
+			},
+			{
+				"type": "ipc"
+			},
+			{
+				"type": "uts"
+			},
+			{
+				"type": "mount"
+			},
+			{
+				"type": "cgroup"
+			},
+			{
+				"type": "network",
+				"path": "/run/flintwall/ctr/netns/01J000000000000000000000CT"
+			},
+			{
+				"type": "user",
+				"path": "/run/flintwall/userns/fw-01J000000000000000000000CT"
+			}
+		],
+		"maskedPaths": [
+			"/proc/acpi",
+			"/proc/kcore",
+			"/proc/keys",
+			"/proc/latency_stats",
+			"/proc/timer_list",
+			"/proc/timer_stats",
+			"/proc/sched_debug",
+			"/proc/scsi",
+			"/sys/firmware",
+			"/sys/devices/virtual/powercap"
+		],
+		"readonlyPaths": [
+			"/proc/bus",
+			"/proc/fs",
+			"/proc/irq",
+			"/proc/sys",
+			"/proc/sysrq-trigger"
+		],
+		"seccomp": {
+			"defaultAction": "SCMP_ACT_ERRNO",
+			"defaultErrnoRet": 38,
+			"architectures": [
+				"SCMP_ARCH_X86_64",
+				"SCMP_ARCH_X86",
+				"SCMP_ARCH_X32"
+			],
+			"syscalls": [
+				{
+					"names": [
+						"accept",
+						"accept4",
+						"access",
+						"alarm",
+						"arch_prctl",
+						"bind",
+						"brk",
+						"capget",
+						"capset",
+						"chdir",
+						"chmod",
+						"chown",
+						"clock_getres",
+						"clock_gettime",
+						"clock_nanosleep",
+						"close",
+						"close_range",
+						"connect",
+						"copy_file_range",
+						"creat",
+						"dup",
+						"dup2",
+						"dup3",
+						"epoll_create",
+						"epoll_create1",
+						"epoll_ctl",
+						"epoll_pwait",
+						"epoll_pwait2",
+						"epoll_wait",
+						"eventfd",
+						"eventfd2",
+						"execve",
+						"execveat",
+						"exit",
+						"exit_group",
+						"faccessat",
+						"faccessat2",
+						"fadvise64",
+						"fallocate",
+						"fanotify_mark",
+						"fchdir",
+						"fchmod",
+						"fchmodat",
+						"fchmodat2",
+						"fchown",
+						"fchownat",
+						"fcntl",
+						"fdatasync",
+						"fgetxattr",
+						"flistxattr",
+						"flock",
+						"fork",
+						"fremovexattr",
+						"fsetxattr",
+						"fstat",
+						"fstatfs",
+						"fsync",
+						"ftruncate",
+						"futex",
+						"futex_requeue",
+						"futex_wait",
+						"futex_waitv",
+						"futex_wake",
+						"futimesat",
+						"get_robust_list",
+						"get_thread_area",
+						"getcpu",
+						"getcwd",
+						"getdents",
+						"getdents64",
+						"getegid",
+						"geteuid",
+						"getgid",
+						"getgroups",
+						"getitimer",
+						"getpeername",
+						"getpgid",
+						"getpgrp",
+						"getpid",
+						"getppid",
+						"getpriority",
+						"getrandom",
+						"getresgid",
+						"getresuid",
+						"getrlimit",
+						"getrusage",
+						"getsid",
+						"getsockname",
+						"getsockopt",
+						"gettid",
+						"gettimeofday",
+						"getuid",
+						"getxattr",
+						"inotify_add_watch",
+						"inotify_init",
+						"inotify_init1",
+						"inotify_rm_watch",
+						"io_cancel",
+						"io_destroy",
+						"io_getevents",
+						"io_pgetevents",
+						"io_setup",
+						"io_submit",
+						"ioctl",
+						"ioprio_get",
+						"ioprio_set",
+						"kill",
+						"landlock_add_rule",
+						"landlock_create_ruleset",
+						"landlock_restrict_self",
+						"lchown",
+						"lgetxattr",
+						"link",
+						"linkat",
+						"listen",
+						"listxattr",
+						"llistxattr",
+						"lremovexattr",
+						"lseek",
+						"lsetxattr",
+						"lstat",
+						"madvise",
+						"map_shadow_stack",
+						"membarrier",
+						"memfd_create",
+						"memfd_secret",
+						"mincore",
+						"mkdir",
+						"mkdirat",
+						"mknod",
+						"mknodat",
+						"mlock",
+						"mlock2",
+						"mlockall",
+						"mmap",
+						"mprotect",
+						"mq_getsetattr",
+						"mq_notify",
+						"mq_open",
+						"mq_timedreceive",
+						"mq_timedsend",
+						"mq_unlink",
+						"mremap",
+						"msgctl",
+						"msgget",
+						"msgrcv",
+						"msgsnd",
+						"msync",
+						"munlock",
+						"munlockall",
+						"munmap",
+						"name_to_handle_at",
+						"nanosleep",
+						"newfstatat",
+						"open",
+						"openat",
+						"openat2",
+						"pause",
+						"pidfd_getfd",
+						"pidfd_open",
+						"pidfd_send_signal",
+						"pipe",
+						"pipe2",
+						"pkey_alloc",
+						"pkey_free",
+						"pkey_mprotect",
+						"poll",
+						"ppoll",
+						"prctl",
+						"pread64",
+						"preadv",
+						"preadv2",
+						"prlimit64",
+						"process_mrelease",
+						"pselect6",
+						"pwrite64",
+						"pwritev",
+						"pwritev2",
+						"read",
+						"readahead",
+						"readlink",
+						"readlinkat",
+						"readv",
+						"recvfrom",
+						"recvmmsg",
+						"recvmsg",
+						"remap_file_pages",
+						"removexattr",
+						"rename",
+						"renameat",
+						"renameat2",
+						"restart_syscall",
+						"rmdir",
+						"rseq",
+						"rt_sigaction",
+						"rt_sigpending",
+						"rt_sigprocmask",
+						"rt_sigqueueinfo",
+						"rt_sigreturn",
+						"rt_sigsuspend",
+						"rt_sigtimedwait",
+						"rt_tgsigqueueinfo",
+						"sched_get_priority_max",
+						"sched_get_priority_min",
+						"sched_getaffinity",
+						"sched_getattr",
+						"sched_getparam",
+						"sched_getscheduler",
+						"sched_rr_get_interval",
+						"sched_setaffinity",
+						"sched_setattr",
+						"sched_setparam",
+						"sched_setscheduler",
+						"sched_yield",
+						"seccomp",
+						"select",
+						"semctl",
+						"semget",
+						"semop",
+						"semtimedop",
+						"sendfile",
+						"sendmmsg",
+						"sendmsg",
+						"sendto",
+						"set_robust_list",
+						"set_thread_area",
+						"set_tid_address",
+						"setfsgid",
+						"setfsuid",
+						"setgid",
+						"setgroups",
+						"setitimer",
+						"setpgid",
+						"setpriority",
+						"setregid",
+						"setresgid",
+						"setresuid",
+						"setreuid",
+						"setrlimit",
+						"setsid",
+						"setsockopt",
+						"setuid",
+						"setxattr",
+						"shmat",
+						"shmctl",
+						"shmdt",
+						"shmget",
+						"shutdown",
+						"sigaltstack",
+						"signalfd",
+						"signalfd4",
+						"socket",
+						"socketpair",
+						"splice",
+						"stat",
+						"statfs",
+						"statx",
+						"symlink",
+						"symlinkat",
+						"sync",
+						"sync_file_range",
+						"syncfs",
+						"sysinfo",
+						"tee",
+						"tgkill",
+						"time",
+						"timer_create",
+						"timer_delete",
+						"timer_getoverrun",
+						"timer_gettime",
+						"timer_settime",
+						"timerfd_create",
+						"timerfd_gettime",
+						"timerfd_settime",
+						"times",
+						"tkill",
+						"truncate",
+						"umask",
+						"uname",
+						"unlink",
+						"unlinkat",
+						"utime",
+						"utimensat",
+						"utimes",
+						"vfork",
+						"vmsplice",
+						"wait4",
+						"waitid",
+						"write",
+						"writev"
+					],
+					"action": "SCMP_ACT_ALLOW"
+				},
+				{
+					"names": [
+						"clone"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 268435456,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_MASKED_EQ"
+						}
+					]
+				},
+				{
+					"names": [
+						"unshare"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 268435456,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_MASKED_EQ"
+						}
+					]
+				},
+				{
+					"names": [
+						"clone3"
+					],
+					"action": "SCMP_ACT_ERRNO",
+					"errnoRet": 38
+				},
+				{
+					"names": [
+						"personality"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 0,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_EQ"
+						}
+					]
+				},
+				{
+					"names": [
+						"personality"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 8,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_EQ"
+						}
+					]
+				},
+				{
+					"names": [
+						"personality"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 131072,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_EQ"
+						}
+					]
+				},
+				{
+					"names": [
+						"personality"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 131080,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_EQ"
+						}
+					]
+				},
+				{
+					"names": [
+						"personality"
+					],
+					"action": "SCMP_ACT_ALLOW",
+					"args": [
+						{
+							"index": 0,
+							"value": 4294967295,
+							"valueTwo": 0,
+							"op": "SCMP_CMP_EQ"
+						}
+					]
+				}
+			]
+		}
+	}
+}

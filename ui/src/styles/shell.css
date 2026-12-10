@@ -1,0 +1,537 @@
+/* The webtop's own styles. Every colour and size is a variable, so a density or theme change is one attribute on
+   <html> (data-theme, data-density), set live with no reload. All of it is this file: the policy allows no
+   inline style element, and React's style prop goes through CSSOM, which it does not restrict. */
+:root {
+  --fw-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fw-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --fw-mark: #1d2833;
+  --fw-bg: #d9dee4;
+  --fw-surface: #ffffff;
+  --fw-surface-2: #f4f6f8;
+  --fw-head: #eef1f4;
+  --fw-chrome: #fbfcfd;
+  --fw-border: #bfc7d0;
+  --fw-border-soft: #e7eaee;
+  --fw-text: #1b232b;
+  --fw-text-2: #515d69;
+  --fw-accent: #0f5fb8;
+  --fw-accent-soft: #e3eefa;
+  --fw-title: #eceff3;
+  --fw-title-active: #d3e4f7;
+  --fw-hover: #edf2f8;
+  --fw-ok: #116a2c;
+  --fw-warn: #8a5200;
+  --fw-warn-bg: #fdf0d3;
+  --fw-bad: #b3261e;
+  --fw-pending: #fff4d6;
+  --fw-close: #c42b1c;
+  --fw-shadow: 0 1px 3px rgba(16, 24, 32, 0.16), 0 4px 14px rgba(16, 24, 32, 0.1);
+  --fw-shadow-active: 0 2px 6px rgba(16, 24, 32, 0.22), 0 10px 28px rgba(16, 24, 32, 0.2);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --fw-mark: #e8ecef;
+  --fw-bg: #0c1014;
+  --fw-surface: #171c22;
+  --fw-surface-2: #1e252c;
+  --fw-head: #1f262d;
+  --fw-chrome: #13181d;
+  --fw-border: #38424d;
+  --fw-border-soft: #252c34;
+  --fw-text: #e4e9ee;
+  --fw-text-2: #a4b0bc;
+  --fw-accent: #62aef5;
+  --fw-accent-soft: #1b3047;
+  --fw-title: #20272f;
+  --fw-title-active: #233b56;
+  --fw-hover: #232c35;
+  --fw-ok: #6fd28d;
+  --fw-warn: #f0b458;
+  --fw-warn-bg: #3d2e12;
+  --fw-bad: #ff8d84;
+  --fw-pending: #3a3115;
+  --fw-close: #c42b1c;
+  --fw-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.4);
+  --fw-shadow-active: 0 2px 6px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+html[data-density="compact"] {
+  --fw-font-size: 12px;
+  --fw-line: 19px;
+  /* 32 and 28: the taskbar's entries and the title bar's buttons are at least 24 px each way (WCAG 2.5.8, A-4374). */
+  --fw-bar: 32px;
+  --fw-title-h: 28px;
+  --fw-row: 24px;
+  --fw-cell-x: 4px;
+  --fw-menu-w: 200px;
+  --fw-ico: 13px;
+  --fw-gap: 6px;
+}
+html[data-density="comfortable"] {
+  --fw-font-size: 14px;
+  --fw-line: 23px;
+  --fw-bar: 40px;
+  --fw-title-h: 34px;
+  --fw-row: 32px;
+  --fw-cell-x: 8px;
+  --fw-menu-w: 240px;
+  --fw-ico: 15px;
+  --fw-gap: 10px;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--fw-bg);
+  color: var(--fw-text);
+  font-family: var(--fw-font);
+  font-size: var(--fw-font-size);
+  line-height: var(--fw-line);
+  overflow: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.fw-app { height: 100%; }
+.fw-mono { font-family: var(--fw-mono); }
+.fw-center { height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.fw-note { color: var(--fw-text-2); }
+.fw-grow { flex: 1; min-width: 0; }
+.fw-ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--fw-ico); height: var(--fw-ico); font-size: var(--fw-ico); line-height: 0; }
+.fw-chip { display: inline-flex; align-items: center; padding: 0 6px; border-radius: 3px; border: 1px solid var(--fw-border); white-space: nowrap; }
+.fw-chip-warn { color: var(--fw-warn); background: var(--fw-warn-bg); border-color: var(--fw-warn); }
+.fw-text { overflow-wrap: anywhere; }
+.fw-text-removed { color: var(--fw-warn); font-weight: 600; }
+.fw-dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; }
+.fw-dl dt { color: var(--fw-text-2); }
+.fw-dl dd { margin: 0; min-width: 0; }
+.fw-dl-row { display: contents; }
+
+/* Login */
+.fw-login { height: 100%; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: clamp(16px, 12vh, 120px) 16px 24px; background: var(--fw-bg); }
+.fw-login-card { width: 100%; max-width: 25rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 24px; background: var(--fw-surface); border: 1px solid var(--fw-border); border-radius: 10px; box-shadow: var(--fw-shadow); }
+/* The compact density's 12 px is for windows; the page before login is read once, at the size a form is read. */
+.fw-login { font-size: 14px; }
+.fw-login .fw-form label, .fw-login .fw-note { font-size: 14px; }
+.fw-mark { align-self: center; flex: none; display: block; }
+.fw-mark rect { fill: var(--fw-mark); }
+.fw-login-box { font-size: 1.5rem; line-height: 1.25; margin: 0; text-align: center; font-weight: 600; overflow-wrap: anywhere; }
+.fw-login-title { font-size: 1.05rem; margin: 0; font-weight: 500; text-align: center; color: var(--fw-text-2); }
+.fw-login-banner { border: 1px solid var(--fw-border); border-radius: 6px; padding: 8px; white-space: pre-wrap; background: var(--fw-surface-2); max-height: 40vh; overflow: auto; }
+.fw-login-wait { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; color: var(--fw-text-2); }
+/* The show-password toggle is a target of its own: 24 px at least. */
+.fw-login .ant-input-password-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }
+.fw-login .ant-btn-link { align-self: center; min-height: 32px; }
+@media (max-width: 480px) { .fw-login { padding-top: 24px; } .fw-login-card { padding: 20px 16px 16px; } }
+.fw-form { display: flex; flex-direction: column; gap: 6px; }
+.fw-form label { margin-top: 6px; }
+.fw-form button[type="submit"] { margin-top: 12px; }
+.fw-codes { font-family: var(--fw-mono); columns: 2; }
+
+/* Shell */
+.fw-shell { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.fw-middle { flex: 1; display: flex; min-height: 0; position: relative; }
+.fw-top, .fw-bottom {
+  flex: none;
+  height: var(--fw-bar);
+  display: flex;
+  align-items: center;
+  gap: var(--fw-gap);
+  padding: 0 var(--fw-gap);
+  background: var(--fw-chrome);
+  border-color: var(--fw-border);
+  border-style: solid;
+  border-width: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.fw-top { border-bottom-width: 1px; }
+.fw-bottom { border-top-width: 1px; }
+/* The bottom bar holds the commit controls, the socket's state and the taskbar. Where they do not fit on one line the
+   bar takes a second (and a third): no label is ever cut (INT-PHONE-BAR). The taskbar fills what is left of a line and
+   goes on a line of its own when less than 120 px is. */
+.fw-bottom { height: auto; min-height: var(--fw-bar); flex-wrap: wrap; overflow: visible; row-gap: 2px; padding-top: 2px; padding-bottom: 2px; }
+.fw-bottom > * { flex: none; }
+.fw-bottom > .fw-taskbar { flex: 1 1 120px; }
+.fw-bottom .fw-chip { white-space: normal; max-width: 100%; }
+@media (max-width: 699px) { .fw-bottom > .fw-sep { display: none; } }
+.fw-box-name { font-weight: 600; white-space: nowrap; }
+.fw-pending { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fw-pending[data-count="0"] { color: var(--fw-text-2); }
+.fw-live { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fw-text-2); }
+.fw-live-open .fw-dot { background: var(--fw-ok); }
+.fw-live-down { color: var(--fw-bad); font-weight: 600; }
+.fw-live-down .fw-dot { background: var(--fw-bad); }
+.fw-sep { width: 1px; align-self: stretch; margin: 6px 0; background: var(--fw-border); }
+.fw-taskbar { flex: 1; display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+.fw-task {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 220px; flex: 0 1 auto;
+  height: calc(var(--fw-bar) - 8px); padding: 0 8px; border: 1px solid var(--fw-border); border-radius: 3px;
+  background: var(--fw-surface); color: var(--fw-text); font: inherit; cursor: pointer;
+}
+.fw-task-active { background: var(--fw-title-active); border-color: var(--fw-accent); }
+.fw-task-min { opacity: 0.65; }
+.fw-task-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Left menu */
+.fw-menu { flex: none; width: var(--fw-menu-w); display: flex; flex-direction: column; background: var(--fw-surface); border-right: 1px solid var(--fw-border); min-height: 0; }
+.fw-menu-search { padding: var(--fw-gap); }
+.fw-menu > .ant-menu { flex: 1; overflow: auto; border-inline-end: 0 !important; }
+.fw-menu-error { color: var(--fw-bad); padding: 0 var(--fw-gap); }
+.fw-hits { list-style: none; margin: 0; padding: 0 4px; overflow: auto; flex: 1; }
+.fw-hit { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 4px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 3px; }
+.fw-hit:hover, .fw-hit:focus-visible { background: var(--fw-hover); }
+.fw-hit-path, .fw-hit-fields { color: var(--fw-text-2); font-family: var(--fw-mono); font-size: 0.92em; overflow-wrap: anywhere; }
+
+/* Workspace and windows */
+.fw-work { flex: 1; position: relative; overflow: hidden; min-width: 0; }
+.fw-work-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--fw-text-2); pointer-events: none; }
+.fw-win { display: flex; }
+.fw-win-inner { display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--fw-surface); border: 1px solid var(--fw-border); border-radius: 4px; box-shadow: var(--fw-shadow); overflow: hidden; }
+.fw-win-active .fw-win-inner { box-shadow: var(--fw-shadow-active); border-color: var(--fw-accent); }
+.fw-win-phone { position: absolute; inset: 0; }
+.fw-win-phone .fw-win-inner { border-radius: 0; }
+.fw-win-title { flex: none; height: var(--fw-title-h); display: flex; align-items: center; gap: 6px; padding: 0 2px 0 8px; background: var(--fw-title); border-bottom: 1px solid var(--fw-border-soft); cursor: default; user-select: none; }
+.fw-win-active .fw-win-title { background: var(--fw-title-active); }
+.fw-win-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--fw-mono); }
+.fw-win-btns { display: flex; }
+.fw-win-btn { width: calc(var(--fw-title-h) - 2px); height: calc(var(--fw-title-h) - 4px); display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--fw-text); cursor: pointer; border-radius: 3px; }
+.fw-win-btn:hover, .fw-win-btn:focus-visible { background: var(--fw-hover); }
+.fw-win-close:hover { background: var(--fw-close); color: #fff; }
+.fw-win-body { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.fw-empty { padding: 12px; color: var(--fw-text-2); }
+
+/* List window and its grid */
+.fw-list { display: flex; flex-direction: column; height: 100%; }
+.fw-toolbar { flex: none; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 6px; border-bottom: 1px solid var(--fw-border-soft); }
+.fw-filter { width: 200px; }
+.fw-count { color: var(--fw-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fw-list-error { flex: none; height: 24px; padding: 2px 6px; color: var(--fw-bad); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-grid { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.fw-grid-head { flex: none; height: var(--fw-row); overflow: hidden; background: var(--fw-head); border-bottom: 1px solid var(--fw-border); }
+.fw-grid-row-inner { display: flex; height: 100%; }
+.fw-grid-body { overflow: auto; position: relative; }
+.fw-grid-row { position: absolute; top: 0; left: 0; display: flex; width: 100%; border-bottom: 1px solid var(--fw-border-soft); cursor: default; }
+.fw-grid-row:hover { background: var(--fw-hover); }
+.fw-grid-row:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: -2px; }
+.fw-grid-row.fw-selected { background: var(--fw-accent-soft); }
+.fw-grid-cell { flex: none; height: var(--fw-row); line-height: calc(var(--fw-row) - 1px); padding: 0 var(--fw-cell-x); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-grid-hcell { font-weight: 600; }
+.fw-sortable { cursor: pointer; }
+.fw-grid-cell .fw-text { overflow-wrap: normal; }
+.fw-pending-added, .fw-pending-changed { background: var(--fw-pending); }
+.fw-pending-removed { background: var(--fw-pending); text-decoration: line-through; color: var(--fw-text-2); }
+.fw-disabled { color: var(--fw-text-2); }
+.fw-flags { font-family: var(--fw-mono); font-weight: 600; }
+.fw-unset { color: var(--fw-text-2); font-style: italic; }
+.fw-was { text-decoration: underline dotted; }
+
+/* Object window */
+.fw-object { display: flex; flex-direction: column; height: 100%; }
+.fw-object-tabs { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fw-object-tabs > .ant-tabs-nav { margin: 0 8px !important; }
+.fw-object-tabs > .ant-tabs-content-holder, .fw-object-tabs > .ant-tabs-body-holder { flex: 1; min-height: 0; overflow: auto; padding: 0 10px 10px; }
+.fw-section { margin-top: 8px; }
+.fw-section-head { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--fw-border-soft); margin-bottom: 4px; }
+.fw-section-head h3 { font-size: 1em; margin: 2px 0; flex: 1; }
+.fw-adv { display: inline-flex; align-items: center; gap: 6px; color: var(--fw-text-2); }
+.fw-field { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 8px; align-items: start; padding: 2px 0; }
+.fw-field-label { font-family: var(--fw-mono); padding-top: 2px; overflow-wrap: anywhere; cursor: help; }
+.fw-field-control { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fw-field-control .ant-select { width: 100%; }
+.fw-field-control > .ant-switch { align-self: flex-start; }
+/* A switch is a target of 24 by 24 at least (WCAG 2.5.8; INT-NAT-SWITCH): its box is the track plus a clear border, drawn
+   from the padding box only, so it looks as it did, and a negative margin keeps the layout it had. Small and normal. */
+/* The track is painted from the padding box in every state. The library's rules for a checked switch and for a hovered one set
+   the background shorthand, which resets the clip to the border box, and the clear border then filled with the colour: a
+   switch grew a halo when on and when hovered, and hid the first letter of its label (A-4882). Nothing here may change the
+   box's size, so the clip is held with !important and a planted rule that fills it fails the tour. */
+.ant-switch, .ant-switch:hover, .ant-switch.ant-switch-checked, .ant-switch.ant-switch-checked:hover, .ant-switch:focus, .ant-switch:active { background-clip: padding-box !important; }
+.ant-switch.ant-switch-small { box-sizing: border-box; height: 24px; min-width: 32px; border: 6px solid transparent; margin: -6px; }
+.ant-switch:not(.ant-switch-small) { box-sizing: border-box; height: 24px; border: 1px solid transparent; margin: -1px 0; }
+/* The clear icon of every select, picker and tag box is a 24 px target (WCAG 2.5.8): the icon stays 12 px, centred in it. */
+.ant-select .ant-select-clear, .ant-select.ant-select-sm .ant-select-clear, .ant-select[class*="ant-select-status-"].ant-select-has-feedback .ant-select-clear { box-sizing: border-box; width: 24px; height: 24px; margin-top: -12px; inset-inline-end: 0; display: inline-flex; align-items: center; justify-content: center; }
+.fw-field-control > .ant-switch-small, .fw-control > .ant-switch-small { margin-top: -3px; }
+.fw-field-control > .ant-switch:not(.ant-switch-small), .fw-control > .ant-switch:not(.ant-switch-small) { margin-top: 2px; }
+.fw-field-edited .fw-field-label { color: var(--fw-accent); font-weight: 600; }
+.fw-field-problem { color: var(--fw-bad); }
+.fw-default { color: var(--fw-text-2); font-style: italic; }
+.fw-req { color: var(--fw-bad); }
+.fw-help { white-space: pre-line; }
+.fw-object-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--fw-border-soft); }
+.fw-object-foot .ant-alert { flex-basis: 100%; white-space: pre-line; }
+.fw-status { padding-top: 8px; }
+.fw-field-marks { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.fw-field-pending .fw-field-label { background: var(--fw-pending); }
+.fw-was { color: var(--fw-text-2); }
+.fw-control { min-width: 0; }
+.fw-control .ant-select { width: 100%; }
+
+.fw-unit { color: var(--fw-text-2); font-size: 0.92em; }
+.fw-opt { display: flex; flex-direction: column; white-space: normal; }
+.fw-opt-help { color: var(--fw-text-2); font-size: 0.92em; }
+.fw-secret { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fw-secret .ant-input-password { flex: 1 1 12rem; }
+.fw-secret-word { width: 7rem !important; }
+.fw-actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.fw-action .fw-field { margin-top: 4px; }
+.fw-confirm { display: flex; align-items: center; gap: 8px; margin: 8px 0; color: var(--fw-warn); }
+.fw-job { margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }
+.fw-job-bar { height: 6px; background: var(--fw-border-soft); border-radius: 3px; overflow: hidden; }
+.fw-job-fill { height: 100%; background: var(--fw-accent); }
+.fw-lines { font-family: var(--fw-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--fw-surface-2); border: 1px solid var(--fw-border-soft); padding: 6px; margin: 4px 0; max-height: 50vh; overflow: auto; }
+.fw-answer-table { overflow: auto; max-height: 50vh; }
+.fw-answer-table table { border-collapse: collapse; font-size: inherit; }
+.fw-answer-table th, .fw-answer-table td { border-bottom: 1px solid var(--fw-border-soft); padding: 2px var(--fw-cell-x); text-align: left; white-space: nowrap; }
+.fw-tone { display: inline-flex; align-items: center; gap: 4px; }
+.fw-tone-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fw-text-2); flex: none; }
+.fw-tone-ok .fw-tone-dot { background: var(--fw-ok); }
+.fw-tone-warning .fw-tone-dot, .fw-tone-info .fw-tone-dot { background: var(--fw-warn); }
+.fw-tone-error { color: var(--fw-bad); }
+.fw-tone-error .fw-tone-dot { background: var(--fw-bad); }
+.fw-tone-off { color: var(--fw-text-2); }
+.fw-tone-off .fw-tone-dot { background: transparent; border: 1px solid var(--fw-text-2); }
+.fw-traffic-row { display: grid; grid-template-columns: minmax(8rem, max-content) 220px 1fr; gap: 8px; align-items: center; }
+.fw-spark { color: var(--fw-accent); display: block; }
+.fw-log-line { font-size: 0.95em; border-bottom: 1px solid var(--fw-border-soft); padding: 1px 0; overflow-wrap: anywhere; }
+.fw-cli { user-select: text; }
+.fw-win-loading { margin: 12px; }
+
+/* List window: columns, flags, long addresses */
+.fw-grid-hcell { position: relative; }
+.fw-col-resize { position: absolute; top: 0; right: 0; width: 6px; height: 100%; cursor: col-resize; touch-action: none; }
+.fw-col-resize:hover { background: var(--fw-accent-soft); }
+.fw-col-status { font-style: italic; }
+.fw-grid-cell.fw-flags { font-family: var(--fw-mono); font-weight: 600; letter-spacing: 1px; }
+.fw-held { font-size: 0.92em; }
+.fw-gone { opacity: 0.5; text-decoration: line-through; }
+.fw-dynamic { color: var(--fw-text-2); }
+.fw-managed { text-decoration: underline dashed; }
+.fw-chooser .ant-dropdown-menu { max-height: 60vh; overflow: auto; }
+/* In a narrow address column the start gives way, not the end: the interface id and port are what differ
+   between rows (06-webui.md, Long addresses). The cell runs right to left so its ellipsis is at the start; the
+   address inside stays left to right, whole, so a copy gives it unbroken. */
+.fw-grid-cell.fw-addr { direction: rtl; text-align: left; font-family: var(--fw-mono); }
+.fw-grid-cell.fw-addr .fw-cell-in { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+.fw-phone-only { display: none !important; }
+@media (max-width: 699px) {
+  .fw-phone-only { display: inline-flex !important; }
+  .fw-menu { display: none; }
+  .fw-menu-shown .fw-menu { display: flex; position: absolute; inset: 0 auto 0 0; width: min(320px, 86vw); z-index: 2000; box-shadow: var(--fw-shadow-active); }
+  .fw-top .ant-segmented, .fw-top [data-testid="reset-positions"] { display: none; }
+  .fw-field { grid-template-columns: 1fr; }
+}
+
+/* Zone colours (06-webui.md, Zone colours): a fixed palette, a background, a border and a text colour for each,
+   drawn for each theme so a chip reads in both. The name is always written; colour only adds speed. */
+html[data-theme="light"] {
+  --fw-z-red: #fde4e2; --fw-z-red-b: #c62828; --fw-z-red-t: #8e1b14;
+  --fw-z-orange: #fdebd6; --fw-z-orange-b: #d46b08; --fw-z-orange-t: #7a3d00;
+  --fw-z-yellow: #fbf3c8; --fw-z-yellow-b: #a68a00; --fw-z-yellow-t: #5c4b00;
+  --fw-z-green: #dff3e3; --fw-z-green-b: #2e7d32; --fw-z-green-t: #17501b;
+  --fw-z-teal: #d8f1ef; --fw-z-teal-b: #00796b; --fw-z-teal-t: #004d44;
+  --fw-z-blue: #dde9fb; --fw-z-blue-b: #1565c0; --fw-z-blue-t: #0d3f7a;
+  --fw-z-purple: #ece2f8; --fw-z-purple-b: #6a1b9a; --fw-z-purple-t: #461266;
+  --fw-z-pink: #fbe0ee; --fw-z-pink-b: #ad1457; --fw-z-pink-t: #730d3a;
+  --fw-z-grey: #e8eaed; --fw-z-grey-b: #5f6b76; --fw-z-grey-t: #333d47;
+  --fw-act-accept: #116a2c; --fw-act-drop: #b3261e; --fw-act-reject: #9a4a00;
+}
+html[data-theme="dark"] {
+  --fw-z-red: #4a1c1a; --fw-z-red-b: #ef6b62; --fw-z-red-t: #ffc9c4;
+  --fw-z-orange: #47290b; --fw-z-orange-b: #f0a050; --fw-z-orange-t: #ffd8b0;
+  --fw-z-yellow: #3f370c; --fw-z-yellow-b: #e0c440; --fw-z-yellow-t: #fff0a8;
+  --fw-z-green: #173a20; --fw-z-green-b: #6fd28d; --fw-z-green-t: #c4f2d0;
+  --fw-z-teal: #0f3633; --fw-z-teal-b: #4dd0c0; --fw-z-teal-t: #bff2ec;
+  --fw-z-blue: #142d4d; --fw-z-blue-b: #62aef5; --fw-z-blue-t: #c8e2fd;
+  --fw-z-purple: #301c47; --fw-z-purple-b: #b98ae6; --fw-z-purple-t: #e7d6fa;
+  --fw-z-pink: #451a31; --fw-z-pink-b: #ee7ab0; --fw-z-pink-t: #fdd3e7;
+  --fw-z-grey: #2a3138; --fw-z-grey-b: #9aa6b2; --fw-z-grey-t: #dde3e9;
+  --fw-act-accept: #6fd28d; --fw-act-drop: #ff8d84; --fw-act-reject: #f0b458;
+}
+.fw-zone { display: inline-block; padding: 0 5px; border-radius: 3px; border: 1px solid var(--fw-border); background: var(--fw-surface-2); color: var(--fw-text); line-height: 1.35; font-size: 0.95em; white-space: nowrap; }
+.fw-zone-red { background: var(--fw-z-red); border-color: var(--fw-z-red-b); color: var(--fw-z-red-t); }
+.fw-zone-orange { background: var(--fw-z-orange); border-color: var(--fw-z-orange-b); color: var(--fw-z-orange-t); }
+.fw-zone-yellow { background: var(--fw-z-yellow); border-color: var(--fw-z-yellow-b); color: var(--fw-z-yellow-t); }
+.fw-zone-green { background: var(--fw-z-green); border-color: var(--fw-z-green-b); color: var(--fw-z-green-t); }
+.fw-zone-teal { background: var(--fw-z-teal); border-color: var(--fw-z-teal-b); color: var(--fw-z-teal-t); }
+.fw-zone-blue { background: var(--fw-z-blue); border-color: var(--fw-z-blue-b); color: var(--fw-z-blue-t); }
+.fw-zone-purple { background: var(--fw-z-purple); border-color: var(--fw-z-purple-b); color: var(--fw-z-purple-t); }
+.fw-zone-pink { background: var(--fw-z-pink); border-color: var(--fw-z-pink-b); color: var(--fw-z-pink-t); }
+.fw-zone-grey { background: var(--fw-z-grey); border-color: var(--fw-z-grey-b); color: var(--fw-z-grey-t); }
+.fw-pair { display: inline-flex; align-items: center; gap: 2px; }
+.fw-pair-arrow { color: var(--fw-text-2); }
+
+/* Actions: colour, icon and word together (06-webui.md, Firewall log: colour and icons). */
+.fw-act { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.fw-act-accept { color: var(--fw-act-accept); }
+.fw-act-drop { color: var(--fw-act-drop); }
+.fw-act-reject { color: var(--fw-act-reject); }
+.fw-act-other { color: var(--fw-text-2); }
+.fw-ev-drop, .fw-ev-reject { box-shadow: inset 3px 0 0 var(--fw-act-drop); }
+.fw-ev-accept { box-shadow: inset 3px 0 0 var(--fw-act-accept); }
+
+/* Addresses with their flags */
+.fw-flag { display: inline-block; width: 16px; height: 12px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--fw-border-soft); object-fit: cover; }
+.fw-flag-code { font-family: var(--fw-mono); color: var(--fw-text-2); margin-right: 4px; }
+.fw-addr-text { white-space: nowrap; }
+.fw-nat-arrow { color: var(--fw-text-2); }
+.fw-link { cursor: pointer; }
+.fw-link:focus-visible { outline: 2px solid var(--fw-accent); }
+
+/* A menu at the pointer */
+.fw-ctx { position: absolute; z-index: 1000; min-width: 220px; max-width: 420px; padding: 4px 0; background: var(--fw-surface); border: 1px solid var(--fw-border); border-radius: 4px; box-shadow: var(--fw-shadow-active); }
+.fw-ctx-item { display: block; width: 100%; text-align: left; padding: 3px 12px; border: 0; background: none; color: var(--fw-text); font: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-ctx-item:hover, .fw-ctx-item:focus-visible { background: var(--fw-hover); outline: none; }
+.fw-ctx-danger { color: var(--fw-bad); }
+
+/* The Firewall and Log windows */
+.fw-fwwin, .fw-logwin { display: flex; flex-direction: column; height: 100%; position: relative; }
+.fw-fw-tabs { gap: 4px; }
+.fw-fw-tablist { display: flex; gap: 4px; }
+.fw-tab { height: 26px; padding: 0 10px; border: 1px solid var(--fw-border); border-radius: 3px; background: var(--fw-surface); color: var(--fw-text); font: inherit; cursor: pointer; }
+.fw-tab-on { background: var(--fw-title-active); border-color: var(--fw-accent); font-weight: 600; }
+.fw-grow { flex: 1; }
+.fw-live { display: inline-flex; align-items: center; gap: 5px; color: var(--fw-text-2); white-space: nowrap; }
+.fw-live-on { color: var(--fw-ok); }
+.fw-live-on .fw-dot { background: var(--fw-ok); }
+.fw-range { min-width: 110px; }
+.fw-search { flex: 1; min-width: 200px; }
+.fw-group { min-width: 120px; }
+.fw-switch { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fw-health { flex: none; height: 24px; display: flex; gap: 12px; align-items: center; padding: 0 6px; border-bottom: 1px solid var(--fw-border-soft); overflow: hidden; white-space: nowrap; }
+.fw-health-warn { color: var(--fw-bad); font-weight: 600; }
+.fw-timeline { flex: none; height: 40px; display: flex; align-items: flex-end; gap: 1px; padding: 2px 6px; position: relative; cursor: crosshair; border-bottom: 1px solid var(--fw-border-soft); user-select: none; touch-action: none; }
+.fw-tl-bin { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.fw-tl-bar { width: 100%; background: var(--fw-accent); opacity: 0.75; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+.fw-tl-drop { width: 100%; background: var(--fw-act-drop); }
+.fw-tl-sel { position: absolute; top: 0; bottom: 0; background: var(--fw-accent-soft); opacity: 0.6; border: 1px solid var(--fw-accent); pointer-events: none; }
+.fw-groups { flex: none; overflow: auto; border-bottom: 1px solid var(--fw-border-soft); }
+.fw-groups table { border-collapse: collapse; width: 100%; }
+.fw-groups th, .fw-groups td { padding: 1px var(--fw-cell-x); text-align: left; border-bottom: 1px solid var(--fw-border-soft); white-space: nowrap; }
+.fw-group-row { cursor: pointer; }
+.fw-group-row:hover { background: var(--fw-hover); }
+.fw-group-none { color: var(--fw-text-2); }
+.fw-num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.fw-repeats { font-weight: 600; color: var(--fw-accent); }
+.fw-changed { color: var(--fw-warn); font-size: 0.9em; font-style: italic; }
+.fw-conn-flags { letter-spacing: 1px; font-weight: 600; }
+.fw-log-topics { min-width: 160px; max-width: 320px; }
+.fw-logwin .fw-toolbar .ant-input { width: 150px; }
+.fw-menu-special { display: flex; flex-direction: column; padding: 0 var(--fw-gap) var(--fw-gap); border-bottom: 1px solid var(--fw-border-soft); }
+
+/* Event details and address details */
+.fw-event, .fw-address { display: flex; flex-direction: column; height: 100%; }
+.fw-address > .fw-dl { flex: 1; overflow: auto; padding: 0 10px; }
+/* The header, the sections and the tabs' panes are layout.css's (A-4480). */
+.fw-ev-head { flex: none; border-bottom: 1px solid var(--fw-border-soft); }
+.fw-ev-headline { font-size: 1.1em; font-weight: 600; }
+.fw-why-rows { font-size: 0.95em; margin: 6px 0; padding-left: 1.6em; }
+.fw-why-rows li:last-child { font-weight: 600; }
+.fw-related tr { cursor: default; }
+.fw-same-conn td { font-weight: 600; }
+.fw-session-now td { background: var(--fw-accent-soft); }
+.fw-attribution { flex: none; margin: 0; padding: 1px 8px; font-size: 0.85em; color: var(--fw-text-2); border-top: 1px solid var(--fw-border-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* M8 step 5 (A-4360 to A-4375): views, pop out, menus, search, places, alerts, docs links, pause. */
+.fw-desk-only { display: inline-flex; }
+@media (max-width: 699px) {
+  .fw-desk-only { display: none !important; }
+  .fw-top .fw-alarm-count, .fw-top [data-testid="live-pause"], .fw-top [data-testid="views-button"] { display: none; }
+}
+@media (min-width: 700px) {
+  .fw-menu.fw-menu-hidden { display: none; }
+}
+@media (max-width: 1199px) {
+  .fw-hide-narrow { display: none; }
+}
+.fw-win-title:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: -2px; }
+.fw-win-btn { min-width: 24px; min-height: 24px; }
+.fw-win-pinned { color: var(--fw-accent); }
+a.fw-win-btn, a.fw-win-docs { color: var(--fw-text-2); text-decoration: none; }
+.fw-task-out { border-style: dashed; }
+.fw-task-out-mark { color: var(--fw-text-2); }
+.fw-pop-wanted { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 8px; background: var(--fw-warn-bg); color: var(--fw-text); border-bottom: 1px solid var(--fw-warn); }
+.fw-popout { display: flex; flex-direction: column; height: 100%; }
+.fw-popout-head { flex: none; height: var(--fw-bar); display: flex; align-items: center; gap: var(--fw-gap); padding: 0 var(--fw-gap); background: var(--fw-chrome); border-bottom: 1px solid var(--fw-border); }
+.fw-popout-note { flex: none; padding: 4px 8px; background: var(--fw-warn-bg); color: var(--fw-text); border-bottom: 1px solid var(--fw-warn); }
+.fw-popout-body { flex: 1; min-height: 0; display: flex; }
+.fw-popout-body > .fw-win-inner { border-radius: 0; border: 0; box-shadow: none; }
+.fw-popout-msg { flex-direction: column; padding: 16px; text-align: center; }
+
+.fw-ctx-global { position: fixed; z-index: 3000; max-height: 70vh; overflow: auto; }
+.fw-ctx-item { min-height: 24px; }
+.fw-ctx-item:disabled { color: var(--fw-text-2); cursor: default; }
+
+.fw-palette .ant-modal-body { display: flex; flex-direction: column; gap: 4px; }
+.fw-palette-hint { margin: 2px 0; font-size: 0.92em; }
+.fw-palette-list { list-style: none; margin: 0; padding: 0; max-height: 55vh; overflow: auto; border: 1px solid var(--fw-border-soft); border-radius: 3px; }
+.fw-palette-item { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: center; min-height: 26px; padding: 2px 8px; cursor: pointer; }
+.fw-palette-sel { background: var(--fw-accent-soft); outline: 1px solid var(--fw-accent); outline-offset: -1px; }
+.fw-palette-kind { color: var(--fw-text-2); font-size: 0.9em; }
+.fw-palette-title { font-family: var(--fw-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-palette-detail { color: var(--fw-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-found { outline: 2px solid var(--fw-accent) !important; outline-offset: -2px; background: var(--fw-accent-soft); }
+
+.fw-places { padding: 0 var(--fw-gap); border-bottom: 1px solid var(--fw-border-soft); max-height: 40%; overflow: auto; flex: none; }
+.fw-menu-h { font-size: 0.85em; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fw-text-2); margin: 6px 0 2px; }
+.fw-place-list { list-style: none; margin: 0 0 4px; padding: 0; }
+.fw-place { min-height: 24px; }
+.fw-place-row { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+.fw-place-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--fw-mono); font-size: 0.95em; }
+.fw-place-pin { color: var(--fw-accent); }
+
+.fw-alarm-count { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; min-width: 24px; padding: 0 8px; border: 1px solid var(--fw-border); border-radius: 3px; background: var(--fw-surface); color: var(--fw-text); font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+.fw-alarm-count:focus-visible { outline: 2px solid var(--fw-accent); }
+.fw-alarm-warning, .fw-alarm-info { color: var(--fw-warn); border-color: var(--fw-warn); background: var(--fw-warn-bg); }
+.fw-alarm-error, .fw-alarm-critical { color: var(--fw-bad); border-color: var(--fw-bad); font-weight: 600; }
+.fw-alarm-stale { color: var(--fw-text-2); }
+
+/* Toasts sit above the taskbar at the right, narrow, and go by themselves: they never cover controls for long. */
+.fw-toasts { position: fixed; right: 12px; bottom: calc(var(--fw-bar) + 12px); z-index: 2500; display: flex; flex-direction: column; gap: 6px; width: min(380px, calc(100vw - 24px)); pointer-events: none; }
+.fw-toast { pointer-events: auto; display: flex; align-items: flex-start; gap: 4px; background: var(--fw-surface); color: var(--fw-text); border: 1px solid var(--fw-border); border-left: 4px solid var(--fw-bad); border-radius: 4px; box-shadow: var(--fw-shadow-active); }
+.fw-toast-revert, .fw-toast-warning { border-left-color: var(--fw-warn); }
+.fw-toast-open { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; text-align: left; padding: 8px 10px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 24px; }
+.fw-toast-open:focus-visible, .fw-toast-close:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: -2px; }
+.fw-toast-word { font-weight: 600; }
+.fw-toast-text { overflow-wrap: anywhere; }
+.fw-toast-close { flex: none; width: 28px; height: 28px; border: 0; background: none; color: var(--fw-text-2); cursor: pointer; }
+
+.fw-field-head { display: flex; align-items: flex-start; gap: 2px; min-width: 0; }
+.fw-field-docs { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; color: var(--fw-text-2); opacity: 0.55; }
+.fw-field:hover .fw-field-docs, .fw-field-docs:focus-visible { opacity: 1; }
+.fw-col-resize:focus-visible { background: var(--fw-accent); outline: none; }
+.fw-grid-hcell:focus-visible { outline: 2px solid var(--fw-accent); outline-offset: -2px; }
+.fw-paused { color: var(--fw-warn) !important; border-color: var(--fw-warn) !important; font-weight: 600; }
+.fw-wide { width: 100%; }
+.fw-view-name { display: inline-flex; gap: 4px; }
+.fw-switch { cursor: pointer; min-height: 24px; }
+/* A text box's clear button: a 24 px target inside the box (WCAG 2.5.8). */
+.ant-input-affix-wrapper-sm .ant-input-clear-icon, .ant-input-affix-wrapper .ant-input-clear-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; margin: -4px -6px -4px 0; }
+/* 24 px targets for the small controls antd's compact density draws smaller (WCAG 2.5.8, A-4376). */
+html[data-density="compact"] .ant-input-sm, html[data-density="compact"] .ant-input-affix-wrapper-sm, html[data-density="compact"] .ant-input-number-sm, html[data-density="compact"] .ant-input-number-sm input { min-height: 24px; }
+html[data-density="compact"] .ant-input-affix-wrapper-sm > input.ant-input-sm { min-height: 0; }
+.ant-tabs-small .ant-tabs-tab { min-height: 24px; }
+.fw-dash-table .fw-link, .fw-dash-list .fw-link { display: inline-flex; align-items: center; min-height: 24px; }
+.ant-tabs-tab-btn { display: inline-flex; align-items: center; min-height: 24px; }
+.ant-checkbox-wrapper { min-height: 24px; min-width: 24px; align-items: center; }
+
+/* Columns a person can drag in a plain table (A-5080): the grip is a visible line on the header's edge, wide enough to
+   catch; a table with widths of its own is laid out at them and a cell too long for its column is cut with an ellipsis. */
+.fw-th-rs { position: relative; }
+.fw-data-table th.fw-th-rs, .fw-tool-table th.fw-th-rs { position: sticky; }
+.fw-data-table table.fw-resized { min-width: 0; }
+.fw-tool-table.fw-resized { min-width: 0; }
+.fw-col-resize { width: 8px; background: linear-gradient(to right, transparent 3px, var(--fw-border) 3px, var(--fw-border) 4px, transparent 4px); }
+.fw-col-resize:hover, .fw-col-resize:focus-visible { background: var(--fw-accent-soft); }
+.fw-col-resize:focus-visible { background: var(--fw-accent); }
+table.fw-resized th, table.fw-resized td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A field's label sits on the line of its box, with or without the (?) beside it (A-5082). The label's first line is centred
+   on a box one row high (--fw-row, the height of a one-line box), the icon is a 24 px target at the top of the same row,
+   and the head keeps the least height it always had, so a row is as tall as it was. The label took a 6 px margin from the
+   form's own label rule, and with the icon beside it the head grew a line, which lifted the text off the box. */
+.fw-field .fw-field-head { padding-top: 0; min-height: 29px; align-items: flex-start; }
+.fw-form .fw-field .fw-field-label, .fw-field .fw-field-label { margin: 0; line-height: 20px; padding-top: calc((var(--fw-row) - 20px) / 2); padding-bottom: 0; }
+.fw-field .fw-field-docs { margin-top: calc((var(--fw-row) - 24px) / 2); }
+.fw-field .fw-help-btn { margin-top: calc((var(--fw-row) - 20px) / 2); }

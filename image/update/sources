@@ -1,0 +1,4 @@
+# Release sources: one base URL a line, tried in order, the newest valid index from any winning.
+# The index is <source>/index.json with <source>/index.json.minisig. /system/update source
+# replaces this list. Empty until public releases: with no source, no check runs and the
+# alarm update-no-source says so.

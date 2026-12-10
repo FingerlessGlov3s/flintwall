@@ -1,0 +1,12 @@
+vm_lock: the lock on VM 9140 was left by pid 2776, which isn't running: taking it
+bios: ovmf
+boot: order=ide2;ide3
+machine: q35
+net0: virtio=00:00:5e:00:53:08,bridge=vmbr0,tag=<vlan>
+net1: virtio=00:00:5e:00:53:09,bridge=vmbr0,tag=<vlan>
+scsi0: local-zfs:vm-9140-disk-1,size=64G
+scsihw: virtio-scsi-pci
+serial0: socket
+vga: std
+watchdog: model=i6300esb,action=reset
+-rw-r--r-- 1 root root 331257856 Nov 23 20:25 /root/flintwall-m1/iso/flintwall-m1-s2.iso

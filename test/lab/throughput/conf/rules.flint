@@ -1,0 +1,49 @@
+/firewall/zone add name=GUEST interfaces=vlan30
+/firewall/zone add name=IOT interfaces=vlan40
+/firewall/zone add name=DMZ interfaces=vlan50
+/firewall/alias-list add name=admins type=network entries=192.0.2.16/28,2001:db8:a:0:10::/80
+/firewall/alias-list add name=nas type=host entries=192.0.2.34,2001:db8:a::34
+/firewall/alias-list add name=blocked type=host entries=198.51.100.66,198.51.100.67,2001:db8:b::66
+/firewall/alias-list add name=bogons type=network entries=0.0.0.0/8,10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.168.0.0/16,198.18.0.0/15,224.0.0.0/4,240.0.0.0/4,::/128,::1/128,::ffff:0:0/96,100::/64,2001:10::/28,fc00::/7,fe80::/10,ff00::/8
+/firewall/service-list add name=iperf protocol=tcp dst-port=5201
+/firewall/service-list add name=discard protocol=udp dst-port=9
+/firewall/service-list add name=ttfb-probe protocol=tcp dst-port=5401
+/firewall/service-list add name=printing protocol=tcp dst-port=9100,631
+/firewall/service-list add name=nas-files protocol=tcp dst-port=445,2049
+/firewall/rule add name=lan-bogons from=LAN to=WAN dst-alias=bogons action=drop
+/firewall/rule add name=lan-blocked from=LAN to=WAN dst-alias=blocked action=reject
+/firewall/rule add name=lan-no-smtp from=LAN to=WAN dst-service=smtp action=reject reject-with=tcp-reset protocol=tcp
+/firewall/rule add name=lan-web from=LAN to=WAN dst-service=web
+/firewall/rule add name=lan-dns from=LAN to=WAN dst-service=dns,dot
+/firewall/rule add name=lan-ntp from=LAN to=WAN dst-service=ntp
+/firewall/rule add name=lan-mail from=LAN to=WAN dst-service=submission,smtps,imaps
+/firewall/rule add name=lan-ssh from=LAN to=WAN dst-service=ssh src-alias=admins
+/firewall/rule add name=lan-vpn from=LAN to=WAN dst-service=wireguard,openvpn,ipsec-ike
+/firewall/rule add name=lan-ping from=LAN to=WAN dst-service=ping
+/firewall/rule add name=lan-rdp from=LAN to=WAN dst-service=rdp src-alias=admins
+/firewall/rule add name=lan-alt from=LAN to=WAN dst-service=http-alt,https-alt
+/firewall/rule add name=lan-iperf from=LAN to=WAN dst-service=iperf
+/firewall/rule add name=lan-discard from=LAN to=WAN dst-service=discard
+/firewall/rule add name=lan-ttfb-probe from=LAN to=WAN dst-service=ttfb-probe
+/firewall/rule add name=wan-bogons from=WAN to=LAN src-alias=bogons action=drop
+/firewall/rule add name=wan-ping from=WAN to=LAN dst-service=ping limit=10/second
+/firewall/rule add name=lan-iot from=LAN to=IOT
+/firewall/rule add name=lan-dmz from=LAN to=DMZ dst-service=web,ssh
+/firewall/rule add name=lan-guest-none from=LAN to=GUEST action=reject
+/firewall/rule add name=guest-web from=GUEST to=WAN dst-service=web,dns
+/firewall/rule add name=guest-no-lan from=GUEST to=LAN action=drop
+/firewall/rule add name=iot-cloud from=IOT to=WAN dst-service=https,ntp,mqtts
+/firewall/rule add name=iot-dns from=IOT to=self dst-service=dns
+/firewall/rule add name=dmz-out from=DMZ to=WAN dst-service=web,dns,ntp
+/firewall/rule add name=dmz-nas from=DMZ to=LAN dst-service=nas-files dst-alias=nas
+/firewall/rule add name=wan-dmz-web from=WAN to=DMZ dst-service=web
+/firewall/rule add name=wan-dmz-mail from=WAN to=DMZ dst-service=smtp,imaps
+/firewall/rule add name=lan-print from=LAN to=LAN dst-service=printing
+/firewall/rule add name=lan-self-dns from=LAN to=self dst-service=dns,ntp
+/firewall/rule add name=lan-self-ping from=LAN to=self dst-service=ping
+/firewall/rule add name=lan-self-ssh from=LAN to=self dst-service=ssh src-alias=admins
+/firewall/rule add name=guest-self from=GUEST to=self dst-service=dns,dhcp
+/firewall/rule add name=wan-self-ping from=WAN to=self dst-service=ping limit=5/second
+/firewall/policy add from=WAN to=LAN default-action=drop log-default=yes
+/firewall/policy add from=GUEST to=WAN default-action=drop
+/firewall/policy add from=IOT to=WAN default-action=reject
