@@ -129,7 +129,7 @@ prepare_as_root() {
 	chroot "$R" /bin/sh /tmp/fwsrc/test/ci/vm-prepare.sh /tmp/fwsrc "$MIRROR" "$BRANCH"
 	for m in $(fw_mounts_under "$R"); do umount "$m"; done
 	[ -z "$(fw_mounts_under "$R")" ] || die "something is still mounted under $R"
-	rm -rf "$R/tmp/fwsrc" "$R/etc/resolv.conf"
+	rm -rf "$R/tmp/fwsrc"
 	mkdir -p "$VMDIR"
 	rm -f "$VMDIR/key"
 	cp "$R/boot/vmlinuz-lts" "$R/boot/initramfs-lts" "$VMDIR/"

@@ -103,8 +103,15 @@ auto lo
 iface lo inet loopback
 
 auto eth0
-iface eth0 inet dhcp
+iface eth0 inet static
+	address 10.0.2.15/24
+	gateway 10.0.2.2
 EOF
+# That is QEMU's user network, fixed (vm-test.sh writes its resolver, 10.0.2.3, into resolv.conf). No
+# DHCP client runs: the tests start and stop dhcpcd themselves, and a system one would hold its
+# control socket. IPv6 comes from the kernel's SLAAC on QEMU's adverts.
+# As the image has it (build-rootfs.sh): sshd is the PAM build, which the tests run by that name.
+[ -e /usr/sbin/sshd ] || ln -s sshd.pam /usr/sbin/sshd
 # No getty: init runs the tests once the default runlevel is up, on the console, then powers off.
 cat >/etc/inittab <<'EOF'
 ::sysinit:/sbin/openrc sysinit
@@ -141,4 +148,6 @@ add() { [ -e "/etc/init.d/$1" ] || die "no service $1"; mkdir -p "/etc/runlevels
 for s in devfs mdev sysfs hwdrivers; do add "$s" sysinit; done
 for s in modules sysctl hostname bootmisc root localmount networking seedrng; do add "$s" boot; done
 for s in killprocs mount-ro; do add "$s" shutdown; done
+# Last, as the chroot used the host's until now: QEMU's user network's resolver.
+echo "nameserver 10.0.2.3" >/etc/resolv.conf
 say "ready: $(cat /etc/alpine-release), $KVER, $(apk info 2>/dev/null | wc -l) packages"
