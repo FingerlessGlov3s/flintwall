@@ -213,6 +213,7 @@ func Run(ctx context.Context, cfg RunConfig) (*Runner, error) {
 	}
 	var servers []*http.Server
 	var wg sync.WaitGroup
+	tables := map[string]*connTable{} // by service ("" for the sockets both share)
 	for _, spec := range cfg.Listeners {
 		l, err := cfg.Open(spec)
 		if err != nil {
@@ -253,7 +254,10 @@ func Run(ctx context.Context, cfg RunConfig) (*Runner, error) {
 			svc = "web"
 		}
 		limitSvc := svc
-		limited := serviceLimitListener(deadlineListener{l}, func() ConnLimits { return r.Server.ConnLimitsFor(limitSvc) }, r.Server.Counters, svc)
+		if tables[svc] == nil {
+			tables[svc] = newConnTable() // one count for the service's sockets, whatever their family
+		}
+		limited := sharedLimitListener(deadlineListener{l}, func() ConnLimits { return r.Server.ConnLimitsFor(limitSvc) }, r.Server.Counters, svc, tables[svc])
 		switch spec.Kind {
 		case "https":
 			srv.Handler = guard(r.Server.httpsHandlerFor(spec.APIOnly, spec.WebOnly))

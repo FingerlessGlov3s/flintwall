@@ -50,10 +50,17 @@ func (s *Subsystem) Contribute(b *wan.Build) {
 	}()
 	ups := map[string]up{}
 	running := map[string]bool{}
+	// runningName is the interfaces a running client has, by name: a row that replaces a removed row's client
+	// in one commit (A-5749) has no client of its own until the commit starts it, and its settings row is
+	// wanted from that commit on, or the commit's own verify would want the interface's defaults.
+	runningName := map[string]bool{}
 	resolved := map[string]string{}
 	for id, c := range s.clients {
 		rec := s.rec.Clients[id]
 		running[id] = c.pid != 0 || (rec != nil && rec.Current != nil)
+		if running[id] {
+			runningName[c.spec.Name] = true
+		}
 		if c.notes != nil {
 			resolved[id] = c.notes["resolved-connect-to"]
 		}
@@ -90,7 +97,7 @@ func (s *Subsystem) Contribute(b *wan.Build) {
 			}
 			name := r.Get("name").Str()
 			owner := RouteOwner(path, name)
-			if running[r.ID] {
+			if running[r.ID] || runningName[name] {
 				settingsRow(b, r.ID, name, owner, get)
 			}
 			if dst := resolved[r.ID]; dst != "" && path == pschema.L2TPPath {

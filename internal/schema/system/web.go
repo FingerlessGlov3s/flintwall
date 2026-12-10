@@ -276,6 +276,25 @@ func validateWeb(c *schema.RowCheck, api bool) {
 					c.Get("port").String(), n, shownValue(mine), web, shownValue(theirs), other))
 			}
 		}
+		// W-WEB-8 (A-5744): the limits differ on a shared listener, where the socket takes the larger of the two at
+		// accept and each request is held to its own service's. Said once, on the web row, naming each difference;
+		// nothing is refused.
+		if !api {
+			var diffs []string
+			first := ""
+			for _, n := range []string{"max-connections", "per-source-max-connections", "login-rate", "request-log"} {
+				if mine, theirs := c.Get(n), oget(n); mine.String() != theirs.String() {
+					if first == "" {
+						first = n
+					}
+					diffs = append(diffs, fmt.Sprintf("%s is %s on web and %s on api", n, strings.Trim(mine.String(), `"`), strings.Trim(theirs.String(), `"`)))
+				}
+			}
+			if len(diffs) > 0 {
+				c.Warn("W-WEB-8", first, "shared-limits", fmt.Sprintf("web and api share port %s, where a connection is taken at the larger of their limits and each request is then held to its own service's, but %s",
+					c.Get("port").String(), strings.Join(diffs, "; ")))
+			}
+		}
 	}
 	// E-WEB-9: the firewall opens a shared port to the zones of both services, so a zone that names one
 	// and not the other would reach the other too: the two name the same zones, or use two ports (A-2061).

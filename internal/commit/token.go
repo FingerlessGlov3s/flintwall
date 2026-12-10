@@ -384,6 +384,33 @@ func (l *tokenLedger) pruneAudit(now time.Time) {
 	}
 }
 
+// clearTokenLockouts lifts every source lockout on the API token path, and forgets the refusals counting
+// toward one, for the clear-lockouts action: the login state it clears holds the users' lockouts only. out
+// is the action's own answer (users cleared in "cleared"); it is returned with the sources cleared too, and
+// "cleared" the total.
+func (e *Engine) clearTokenLockouts(out map[string]any) map[string]any {
+	l := e.tokens()
+	now := e.now()
+	l.mu.Lock()
+	sources := 0
+	for _, until := range l.locked {
+		if now.Before(until) {
+			sources++
+		}
+	}
+	l.locked = map[string]time.Time{}
+	l.failures = map[string][]time.Time{}
+	l.mu.Unlock()
+	if out == nil {
+		out = map[string]any{}
+	}
+	users, _ := out["cleared"].(int)
+	out["cleared"] = users + sources
+	out["cleared-users"] = users
+	out["cleared-token-sources"] = sources
+	return out
+}
+
 // tokenStatus is a token row's status: whether it works, and use. Never the secret.
 func (e *Engine) tokenStatus(cfg *schema.Config, id string) map[string]any {
 	row, _ := cfg.Row(system.TokenPath, id)

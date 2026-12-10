@@ -226,6 +226,13 @@ func TestTokenRestoreWithOtherRowIDsKeepsThePort(t *testing.T) {
 		if code, _ := tokCall(t, r.mgmt, f, tok.value, "POST", "/rest/commit/confirm", "", obj{}); code != "200" {
 			t.Errorf("%s: confirming the restore: %s", n, code)
 		}
+		// The import kept the box's own id for the port's row (A-5748): the restore changed the row, it did not
+		// remove and add it.
+		for _, row := range b.Rows("/rest/interface/ethernet") {
+			if row["default-name"] == port && row["id"] != newID {
+				t.Errorf("%s: after the restore the port's row is %v, want the box's own id %s", n, row["id"], newID)
+			}
+		}
 		// What the restore brought, from the kernel.
 		if !portUp() {
 			t.Errorf("%s: after the restore the port is down", n)

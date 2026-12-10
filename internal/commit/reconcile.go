@@ -904,6 +904,9 @@ func (e *Engine) RunAction(ctx context.Context, a Actor, path, selector, name st
 	}
 	var out map[string]any
 	out, err = exec(ctx)
+	if err == nil && path == system.UserSettingsPath && name == "clear-lockouts" {
+		out = e.clearTokenLockouts(out)
+	}
 	// A private key leaves the box here, encrypted under a passphrase the caller chose. The action is on the
 	// read-only list, which is not audited, so this one is, on its own, with the row and the outcome and never
 	// the passphrase.

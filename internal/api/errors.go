@@ -35,6 +35,10 @@ func writeProblem(w http.ResponseWriter, status int, ps ...schema.Problem) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
+	if status == http.StatusUnauthorized && w.Header().Get("WWW-Authenticate") == "" {
+		// A 401 names how to authenticate, as /mcp's does: a client sends a bearer token.
+		w.Header().Set("WWW-Authenticate", "Bearer")
+	}
 	if status == http.StatusTooManyRequests && w.Header().Get("Retry-After") == "" {
 		// Every refusal for being over a limit says when to ask again, so a page does not guess.
 		w.Header().Set("Retry-After", retryAfterSeconds)

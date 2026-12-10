@@ -1010,6 +1010,91 @@ func routesOnUp(l LinkSpec) []recon.Ref {
 	return []recon.Ref{{Subsystem: "nexthops", Object: newScope + l.Name}, {Subsystem: "routes", Object: newScope + l.Name}}
 }
 
+// downScope names an interface that a change takes down and brings up again, for the addresses on it:
+// the kernel keeps them unless keep_addr_on_down is off, when its IPv6 addresses go.
+const downScope = "down:"
+
+// flapsLink says a change to a link that is up and stays up takes it down for a moment: a setting the
+// kernel takes only while it is down, or only while it is down and empty, as a bond's mode.
+func flapsLink(info LinkInfo, l LinkSpec, cs []change) bool {
+	if !info.Up || !l.Up {
+		return false
+	}
+	return slices.ContainsFunc(cs, func(c change) bool { return c.Class == attrDown || c.Class == attrEmpty })
+}
+
+// flapped lists what a link's brief down takes with it: itself, and each VLAN stacked on it that is up and
+// tied to it, as the kernel takes those down with it and raises them with it.
+func flapped(info LinkInfo, name string, links map[string]LinkInfo) []string {
+	out := []string{name}
+	for n, c := range links {
+		if c.Kind == "vlan" && c.Parent == info.Name && c.Up && !kernelLooseBinding(c) {
+			out = append(out, n)
+		}
+	}
+	slices.Sort(out[1:])
+	return out
+}
+
+// kernelLooseBinding says the kernel's VLAN has the flag that leaves it up over a down parent.
+func kernelLooseBinding(c LinkInfo) bool {
+	v := c.Data[iflaVlanFlags]
+	return len(v) >= 4 && binary.NativeEndian.Uint32(v)&vlanFlagLooseBinding != 0
+}
+
+// flapDestroys and flapMakes are what a brief down and up does on each interface it reaches, measured on
+// 6.18.60 with a bond's mode change: the routes, nexthops and static neighbours on it are deleted and the
+// interface is up again for them after; addresses stay, IPv6 ones only with keep_addr_on_down; the IPv6 MTU
+// file is reset. The plan puts each back in the same commit, after the link step (A-5754). names[0] is the
+// link by the name the row gives it, which a rename in the same change gives it; was is its kernel name now,
+// which the routes, nexthops and neighbours are read under.
+func flapDestroys(was string, names []string) []recon.Ref {
+	var out []recon.Ref
+	for i, n := range names {
+		k := n
+		if i == 0 {
+			k = was
+		}
+		out = append(out,
+			recon.Ref{Subsystem: "addresses", Object: downScope + n},
+			recon.Ref{Subsystem: "neighbors", Object: scope(k)},
+			recon.Ref{Subsystem: "nexthops", Object: scope(k)},
+			recon.Ref{Subsystem: "routes", Object: scope(k)})
+	}
+	return out
+}
+
+// flapMakes says, beside flapDestroys's "iface:" refs, that the link only goes down and up: routes and
+// nexthops plan on it as up, with its addresses' prefixes, and not as gone.
+func flapMakes(was string, names []string) []recon.Ref {
+	var out []recon.Ref
+	for i, n := range names {
+		k := n
+		if i == 0 {
+			k = was
+		}
+		out = append(out,
+			recon.Ref{Subsystem: "nexthops", Object: flapScope + k},
+			recon.Ref{Subsystem: "routes", Object: flapScope + k})
+		out = append(out, resetsIPv6MTU(n)...)
+	}
+	return out
+}
+
+// flapScope names an interface, by its kernel name, that a change takes down and brings up again.
+const flapScope = "flap:"
+
+// flapScopes are the interfaces in gone that only go down and up.
+func flapScopes(gone []string) map[string]bool {
+	out := map[string]bool{}
+	for _, g := range gone {
+		if n, ok := strings.CutPrefix(g, flapScope); ok {
+			out[n] = true
+		}
+	}
+	return out
+}
+
 // attrEqual compares what's wanted with what the kernel reports, byte for byte. A value
 // the kernel leaves out of its report is taken as zero, as it does for an empty list.
 func attrEqual(w Attr, got map[uint16][]byte, indexName func(int) string) bool {
@@ -1628,7 +1713,16 @@ func planLinksWithout(d *LinksDesired, links []LinkSpec, a *LinksActual, drop fu
 					makes = append(makes, renamedOn(c.From, l.Name)...)
 				}
 			}
-			forward = append(forward, recon.Op{Kind: "update", Object: opObject(l), Scope: scope(l.Name), Detail: describeChanges(rest), Impact: changesImpact(l.Path, rest), Makes: makes, Data: linkAction{Do: "update", Spec: l, Old: f.info, Changes: rest}})
+			var destroys []recon.Ref
+			detail := describeChanges(rest)
+			if flapsLink(f.info, l, rest) {
+				// The link goes down and up for it, which deletes what is on it and its VLANs: put back here.
+				on := flapped(f.info, l.Name, a.Links)
+				destroys = flapDestroys(f.info.Name, on)
+				makes = append(makes, flapMakes(f.info.Name, on)...)
+				detail += "; it goes down and up, and the routes, nexthops and static neighbours on " + strings.Join(on, ", ") + " are put back"
+			}
+			forward = append(forward, recon.Op{Kind: "update", Object: opObject(l), Scope: scope(l.Name), Detail: detail, Impact: changesImpact(l.Path, rest), Destroys: destroys, Makes: makes, Data: linkAction{Do: "update", Spec: l, Old: f.info, Changes: rest}})
 		}
 		if f.info.Up != l.Up {
 			ups = append(ups, recon.Op{Kind: "update", Object: opObject(l), Scope: scope(l.Name), Detail: fmt.Sprintf("up %v to %v", f.info.Up, l.Up), Impact: impactOf(l.Path, "disabled"), Destroys: routesOnDown(l), Makes: append(routesOnUp(l), resetsIPv6MTU(l.Name)...), Data: linkAction{Do: "update", Spec: l, Old: f.info, Changes: []change{{What: "up", Field: "disabled"}}}})

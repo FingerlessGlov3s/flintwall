@@ -235,7 +235,7 @@ var UserSettings = schema.Object{
 	Status: []schema.StatusField{
 		{Name: "locked-users", Type: schema.List(schema.String(256), 0), Help: "User, source and until when."},
 	},
-	Actions: []schema.Action{{Name: "clear-lockouts", Impact: schema.ImpactDestroys, Scope: schema.ScopeObject, Help: "Clears every lockout."}},
+	Actions: []schema.Action{{Name: "clear-lockouts", Impact: schema.ImpactDestroys, Scope: schema.ScopeObject, Help: "Clears every lockout: user logins and the sources locked out of the API by refused tokens."}},
 	Validate: func(c *schema.RowCheck) {
 		if c.Get("lockout-threshold").Int() == 0 {
 			c.Warn("W-USER-3", "lockout-threshold", "off", "with no lockout, passwords can be guessed for as long as anyone likes")

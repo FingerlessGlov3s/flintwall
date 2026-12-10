@@ -200,6 +200,7 @@ var systemNotRead = map[string]string{
 	"/system/user/api-token scope":                      "the core's token checks, read through the bearer handler: TestTokenRefusalsEachHaveTheirReason in internal/commit and TestBearerOnRealSockets in internal/api",
 	"/system/user/api-token permissions":                "the core's token checks, read through the bearer handler: TestTokenRefusalsEachHaveTheirReason in internal/commit and TestBearerOnRealSockets in internal/api",
 	"/system/user/api-token expires":                    "the core's token checks, read through the bearer handler: TestTokenRefusalsEachHaveTheirReason in internal/commit and TestBearerOnRealSockets in internal/api",
+	"/system/user/api-token rate-limit":                 "the core's per-token request rate, read through the token bucket: TestTokenOwnRateLimitOverridesTheService in internal/commit",
 	"/system/user/api-token allowed-from":               "the core's token checks, read through the bearer handler: TestTokenRefusalsEachHaveTheirReason in internal/commit and TestBearerOnRealSockets in internal/api",
 	"/system/user/api-token token-id":                   "the core's token checks, read through the bearer handler: TestTokenRefusalsEachHaveTheirReason in internal/commit and TestBearerOnRealSockets in internal/api",
 	"/system/user/api-token created":                    "the core's token checks, read through the bearer handler: TestTokenRefusalsEachHaveTheirReason in internal/commit and TestBearerOnRealSockets in internal/api",

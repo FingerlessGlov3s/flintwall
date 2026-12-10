@@ -84,14 +84,20 @@ func TestWebSocketMCPMount(t *testing.T) {
 		}
 	}
 
-	// A bad token on /rest/ still has no WWW-Authenticate: that behaviour is unchanged.
+	// A bad token on /rest/ answers 401 with WWW-Authenticate: Bearer too, as /mcp does.
 	r := httptest.NewRequest("GET", "http://core/rest/system/user", nil)
 	r.Header.Set(api.HeaderWebBearer, "bad")
 	r.Header.Set(api.HeaderWebSource, "192.0.2.5")
 	rec := httptest.NewRecorder()
 	with.ServeHTTP(rec, r)
-	if rec.Code != 401 || rec.Header().Get("WWW-Authenticate") != "" {
-		t.Errorf("rest bad token: %d, WWW-Authenticate %q", rec.Code, rec.Header().Get("WWW-Authenticate"))
+	r.Header.Set(api.HeaderWebBearer, "goodtoken") // the control: the good token is served with no challenge
+	ok := httptest.NewRecorder()
+	with.ServeHTTP(ok, r)
+	if ok.Code != 200 || ok.Header().Get("WWW-Authenticate") != "" {
+		t.Errorf("rest good token: %d, WWW-Authenticate %q, want 200 and none", ok.Code, ok.Header().Get("WWW-Authenticate"))
+	}
+	if rec.Code != 401 || rec.Header().Get("WWW-Authenticate") != "Bearer" {
+		t.Errorf("rest bad token: %d, WWW-Authenticate %q, want 401 and Bearer", rec.Code, rec.Header().Get("WWW-Authenticate"))
 	}
 
 	// No hook: 404 even with a good token, where /rest/ answers with it (the control).

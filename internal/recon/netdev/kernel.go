@@ -53,6 +53,9 @@ type record struct {
 	StableSecrets map[string]SecretApplied `json:"stable-secrets,omitempty"`
 	// Nexthops are the nexthop objects Flintwall made, by kernel id, with the row each is (A-203).
 	Nexthops map[uint32]string `json:"nexthops,omitempty"`
+	// NexthopNames are those nexthops' row names, by kernel id, so a row of the same name that replaces the
+	// row in one commit takes the kernel's object over (A-5750). One written before names were kept has none.
+	NexthopNames map[uint32]string `json:"nexthop-names,omitempty"`
 	// RSSTables are the ports whose receive indirection table Flintwall wrote, by interface index,
 	// with the boot it was written in. The kernel keeps such a table as the user's until it is
 	// handed back, and doesn't say so to anyone, so this is how status tells it from the driver's
@@ -130,6 +133,9 @@ type Kernel struct {
 	notes      []string // what the last refresh found
 	moved      bool
 	lastSysctl atomic.Pointer[SysctlDesired]
+	// pppGaveUp is the PPP clients' interfaces that did not appear while the last verify waited for them (A-5752).
+	pppMu     sync.Mutex
+	pppGaveUp map[string]bool
 	lastRoutes atomic.Pointer[RoutesDesired]
 	// routeReads keeps the routes the status readers and the route view read, until an event says they changed.
 	routeReads routeReadCache
@@ -312,6 +318,9 @@ func (k *Kernel) init() {
 	}
 	if k.st.Nexthops == nil {
 		k.st.Nexthops = map[uint32]string{}
+	}
+	if k.st.NexthopNames == nil {
+		k.st.NexthopNames = map[uint32]string{}
 	}
 }
 

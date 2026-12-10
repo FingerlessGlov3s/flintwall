@@ -65,7 +65,9 @@ type blocklists struct {
 	prev   map[string]*feedMeta
 	env    *recon.ActionEnv
 	alerts map[string]string
-	loaded bool
+	// alertBy is the feed, by row id, that raised each alarm.
+	alertBy map[string]string
+	loaded  bool
 }
 
 // FeedData is what Render needs of a feed: whether there's a list, and which.
@@ -106,7 +108,7 @@ func (s *Subsystem) loadFeeds() {
 	s.bl.loaded = true // running-state: what was saved on disk is read once, whatever the config
 	if s.bl.feeds == nil {
 		// running-state: what was saved on disk is read once, whatever the config
-		s.bl.feeds, s.bl.alerts = map[string]*feedMeta{}, map[string]string{}
+		s.bl.feeds, s.bl.alerts, s.bl.alertBy = map[string]*feedMeta{}, map[string]string{}, map[string]string{}
 	}
 	names, _ := filepath.Glob(s.o.blocklistDir() + "/*.json")
 	for _, n := range names {
@@ -644,8 +646,8 @@ func (s *Subsystem) refresh(ctx context.Context, env *recon.ActionEnv) {
 	// may still lapse or be rolled back, and the row comes back to its list (A-3954). Its alarm is
 	// not kept: nothing fetches it.
 	for id, m := range s.bl.feeds {
-		if _, ok := rows[id]; !ok && m.Name != "" {
-			delete(s.bl.alerts, "dns-blocklist-failed:"+m.Name)
+		if _, ok := rows[id]; !ok {
+			s.dropAlert(id, m.Name)
 		}
 	}
 	for id, r := range rows {
@@ -654,9 +656,7 @@ func (s *Subsystem) refresh(ctx context.Context, env *recon.ActionEnv) {
 			s.adoptByName(id, name)
 		}
 		if m := s.bl.feeds[id]; m != nil && m.Name != name {
-			if m.Name != "" {
-				delete(s.bl.alerts, "dns-blocklist-failed:"+m.Name)
-			}
+			s.dropAlert(id, m.Name)
 			m.Name = name
 		}
 		if r.Get("disabled").Bool() {
@@ -674,6 +674,21 @@ func (s *Subsystem) refresh(ctx context.Context, env *recon.ActionEnv) {
 			go s.fetchFeed(ctx, env, r, m)
 		}
 	}
+}
+
+// dropAlert takes away a feed's failure alarm, which is by its name, if that feed raised it (A-5751). Another
+// row of the same name, as one commit that removes a blocklist and adds one of its name makes, has its own
+// feed, and the alarm that feed raised stays until that feed fetches again. Called with s.bl.mu held.
+func (s *Subsystem) dropAlert(id, name string) {
+	if name == "" {
+		return
+	}
+	key := "dns-blocklist-failed:" + name
+	if by, ok := s.bl.alertBy[key]; ok && by != id {
+		return
+	}
+	delete(s.bl.alerts, key)
+	delete(s.bl.alertBy, key)
 }
 
 // adoptByName moves the files a feed had when they were named by the row's name to the row's id, once.
@@ -758,9 +773,7 @@ func (s *Subsystem) Settle(ctx context.Context) error {
 			continue // its fetch ends first; the next Settle takes it
 		}
 		delete(s.bl.feeds, id)
-		if m.Name != "" {
-			delete(s.bl.alerts, "dns-blocklist-failed:"+m.Name)
-		}
+		s.dropAlert(id, m.Name)
 		for _, ext := range []string{"json", "list", "rpz", "stamp"} {
 			os.Remove(s.o.feedFile(id, ext))
 		}
@@ -848,9 +861,14 @@ func (s *Subsystem) fetchFeed(ctx context.Context, env *recon.ActionEnv, r schem
 		m.LastError = err.Error()
 		m.NextFetch = m.LastFetch.Add(time.Minute)
 		s.bl.alerts[key] = fmt.Sprintf("DNS blocklist %s's feed failed, and the last good list stays in use: %v", name, err)
+		if s.bl.alertBy == nil {
+			s.bl.alertBy = map[string]string{}
+		}
+		s.bl.alertBy[key] = id
 	} else {
 		m.LastError, m.LastSuccess = "", m.LastFetch
 		delete(s.bl.alerts, key)
+		delete(s.bl.alertBy, key)
 	}
 	if b, e := json.Marshal(m); e == nil {
 		os.MkdirAll(s.o.blocklistDir(), 0o755)

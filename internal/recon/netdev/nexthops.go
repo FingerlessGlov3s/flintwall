@@ -124,6 +124,9 @@ type KernelNexthop struct {
 type NexthopsActual struct {
 	Kernel map[uint32]KernelNexthop
 	Owned  map[uint32]string // id: row id
+	// Names are the owning rows' names, by id, as the record has them: none for a nexthop written before they
+	// were kept.
+	Names map[uint32]string
 	Up     map[string]bool
 	// Carrier is whether each interface has carrier. The kernel deletes a nexthop whose port loses
 	// it, admin state up or not, and refuses to make one there until it's back. An
@@ -447,14 +450,21 @@ func (s *Nexthops) Plan(desired, actual recon.State) []recon.Op {
 		can[n.ID] = true
 		k, there := a.Kernel[n.ID]
 		owner, ours := a.Owned[n.ID]
+		takeover := there && ours && owner != n.RowID && takesOver(d, a, n, owner)
+		if takeover {
+			owner = n.RowID
+		}
 		switch {
 		case there && (!ours || owner != n.RowID):
-			out = append(out, recon.Op{Kind: "conflict", Object: nhObject(n), Detail: "the kernel has a nexthop with this id that isn't this row's", Impact: schema.Flap, Data: nexthopAction{Do: "conflict", NH: *n}})
+			out = append(out, recon.Op{Kind: "conflict", Object: nhObject(n), Detail: "the kernel has a nexthop with this id that isn't this row's: give this row another nexthop-id, or remove the row that has this one", Impact: schema.Flap, Data: nexthopAction{Do: "conflict", NH: *n}})
 		case !there:
 			out = append(out, recon.Op{Kind: "create", Object: nhObject(n), Impact: schema.Live, Makes: routesCanUse(n.ID), Data: nexthopAction{Do: "write", NH: *n, Members: members}})
 		default:
 			fields, remake := nexthopDiffers(n, members, k)
 			if len(fields) == 0 {
+				if takeover {
+					out = append(out, recon.Op{Kind: "handover", Object: nhObject(n), Detail: "takes over the kernel's nexthop from the removed row of its name; routes through it stay", Impact: schema.Live, Data: nexthopAction{Do: "handover", NH: *n}})
+				}
 				continue
 			}
 			if remake {
@@ -500,6 +510,31 @@ func (s *Nexthops) Plan(desired, actual recon.State) []recon.Op {
 	return append(out, removals...)
 }
 
+// takesOver says whether a row takes over the kernel's nexthop of its number that the record gives to another
+// row (A-5750): the other row is gone from the config, and had the same name. That is one commit that removes a
+// nexthop with a number set by hand and adds one of the same name and number, as a restore of another box's
+// export or a person who deletes a row and makes it again does. The kernel's object, and every route through
+// it, is kept and the record moves; without it the plan was a conflict and the commit was refused. A row of
+// another name taking the number stays a conflict, as does a number whose row is still in the config.
+//
+// Whether the kernel's object is the same nexthop is never taken from the record: the plan compares the new
+// row with what the kernel holds (gateway, interface, group members and weights, blackhole, flags), and any
+// difference is written to the kernel (replaced in place where it can be, deleted and made again where it
+// can't, which takes the routes through it down until they are made again), so no traffic goes by the old
+// settings once the commit is through. A nexthop written before names were kept has none on record; it is
+// taken over the same way, as the kernel's object is made what the row says whatever it was.
+func takesOver(d *NexthopsDesired, a *NexthopsActual, n *NexthopSpec, owner string) bool {
+	if n.Name == "" || a.Names[n.ID] != "" && a.Names[n.ID] != n.Name || d.Disabled[owner] {
+		return false
+	}
+	for i := range d.NHs {
+		if d.NHs[i].RowID == owner {
+			return false
+		}
+	}
+	return true
+}
+
 // Without implements recon.Cascader. The kernel deletes a nexthop on an interface that goes down or
 // away, and takes it out of every group, so those count as gone.
 func (s *Nexthops) Without(actual recon.State, gone []string) recon.State {
@@ -511,11 +546,14 @@ func (s *Nexthops) Without(actual recon.State, gone []string) recon.State {
 	if carrier == nil {
 		carrier = map[string]bool{}
 	}
-	dead := map[string]bool{}
+	dead, flaps := map[string]bool{}, flapScopes(gone)
 	for _, g := range gone {
 		if name, ok := strings.CutPrefix(g, "iface:"); ok {
 			dead[name] = true
-			up[name] = false
+			if !flaps[name] {
+				// A link that only goes down and up for a change is up again after it, with its addresses.
+				up[name] = false
+			}
 		}
 		if name, ok := strings.CutPrefix(g, newScope); ok {
 			up[name], carrier[name] = true, true
@@ -523,7 +561,7 @@ func (s *Nexthops) Without(actual recon.State, gone []string) recon.State {
 	}
 	out := a.drop(func(dev string) bool { return dead[dev] })
 	out.Up, out.Carrier = up, carrier
-	out.Connected = slices.DeleteFunc(slices.Clone(a.Connected), func(c Connected) bool { return dead[c.Iface] })
+	out.Connected = slices.DeleteFunc(slices.Clone(a.Connected), func(c Connected) bool { return dead[c.Iface] && !flaps[c.Iface] })
 	out.Link = a.Link
 	return out
 }
@@ -531,7 +569,7 @@ func (s *Nexthops) Without(actual recon.State, gone []string) recon.State {
 // withoutMember is the kernel's nexthops as they are once id is deleted: out of every group, and
 // a group with no member left gone too, which it returns.
 func (a *NexthopsActual) withoutMember(id uint32) (*NexthopsActual, []uint32) {
-	out := &NexthopsActual{Kernel: map[uint32]KernelNexthop{}, Owned: a.Owned, Up: a.Up, Carrier: a.Carrier, Connected: a.Connected, Link: a.Link}
+	out := &NexthopsActual{Kernel: map[uint32]KernelNexthop{}, Owned: a.Owned, Names: a.Names, Up: a.Up, Carrier: a.Carrier, Connected: a.Connected, Link: a.Link}
 	var emptied []uint32
 	for gid, k := range a.Kernel {
 		if len(k.Group) > 0 {
@@ -550,7 +588,7 @@ func (a *NexthopsActual) withoutMember(id uint32) (*NexthopsActual, []uint32) {
 // drop is the kernel's nexthops less those on an interface gone says has gone, and less each of
 // those in every group, with a group left with none gone too, as the kernel has it.
 func (a *NexthopsActual) drop(gone func(dev string) bool) *NexthopsActual {
-	out := &NexthopsActual{Kernel: map[uint32]KernelNexthop{}, Owned: a.Owned, Up: a.Up, Carrier: a.Carrier, Connected: a.Connected, Link: a.Link}
+	out := &NexthopsActual{Kernel: map[uint32]KernelNexthop{}, Owned: a.Owned, Names: a.Names, Up: a.Up, Carrier: a.Carrier, Connected: a.Connected, Link: a.Link}
 	removed := map[uint32]bool{}
 	for id, k := range a.Kernel {
 		if k.Dev != "" && gone(k.Dev) {
@@ -619,7 +657,14 @@ func verifyNexthops(d *NexthopsDesired, a *NexthopsActual) []recon.Drift {
 		}
 		fields, _ := nexthopDiffers(n, members, k)
 		for _, f := range fields {
-			out = append(out, recon.Drift{Object: nhObject(n), Field: f, Want: "as configured", Got: "differs", MustHold: true})
+			want, got := "as configured", "differs"
+			switch f {
+			case "gateway":
+				want, got = n.Gateway.String(), k.Gateway.String()
+			case "interface":
+				want, got = n.Dev, k.Dev
+			}
+			out = append(out, recon.Drift{Object: nhObject(n), Field: f, Want: want, Got: got, MustHold: true})
 		}
 	}
 	return out

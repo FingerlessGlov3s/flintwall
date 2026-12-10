@@ -132,3 +132,65 @@ func TestConnectionLimits(t *testing.T) {
 		})
 	}
 }
+
+// A service listening on both families holds max-connections in all, not that for each socket: with a limit
+// of 2, one connection on each family fills it and the next on either family is refused. The control is two
+// sockets with a table each (the old counting), which keep all four, so the test can fail.
+func TestConnectionLimitSharedAcrossFamilies(t *testing.T) {
+	l4, err := net.Listen("tcp4", "127.0.0.1:0")
+	if err != nil {
+		t.Skip(err)
+	}
+	defer l4.Close()
+	l6, err := net.Listen("tcp6", "[::1]:0")
+	if err != nil {
+		t.Skip(err)
+	}
+	defer l6.Close()
+	kept := func(share bool) int {
+		var c Counters
+		lim := func() ConnLimits { return ConnLimits{Max: 2, IPv6Bits: 64} }
+		t4, t6 := newConnTable(), newConnTable()
+		if share {
+			t6 = t4
+		}
+		for _, x := range []struct {
+			l net.Listener
+			t *connTable
+		}{{l4, t4}, {l6, t6}} {
+			ll := sharedLimitListener(x.l, lim, &c, "web", x.t)
+			go func() {
+				for {
+					cn, err := ll.Accept()
+					if err != nil {
+						return
+					}
+					t.Cleanup(func() { cn.Close() }) // held open until the test ends
+				}
+			}()
+		}
+		n := 0
+		for _, network := range []string{"tcp4", "tcp6", "tcp4", "tcp6"} {
+			l := map[string]net.Listener{"tcp4": l4, "tcp6": l6}[network]
+			cn, err := net.Dial(network, l.Addr().String())
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer cn.Close()
+			time.Sleep(100 * time.Millisecond)
+			cn.SetReadDeadline(time.Now().Add(300 * time.Millisecond))
+			if _, err := cn.Read(make([]byte, 1)); err != nil {
+				if ne, ok := err.(net.Error); ok && ne.Timeout() {
+					n++ // still open
+				}
+			}
+		}
+		return n
+	}
+	if n := kept(false); n != 4 {
+		t.Fatalf("control: a table for each socket kept %d of 4, want 4", n)
+	}
+	if n := kept(true); n != 2 {
+		t.Errorf("one table for both families kept %d of 4 connections, want 2 (the service's max-connections)", n)
+	}
+}

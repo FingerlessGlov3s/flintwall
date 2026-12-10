@@ -38,7 +38,7 @@ my $h = "internal/recon/dhcpd";
    from => "\t\tif _, ok := rows[id]; ok {\n\t\t\tcontinue\n\t\t}\n\t\tif m.busy {", to => "\t\tif _, ok := rows[id]; ok && false {\n\t\t\tcontinue\n\t\t}\n\t\tif m.busy {",
    test => 'TestFeedListSurvivesRemovalRenameAndChangeUntilSettled' },
  { name => "a removed row's feed is dropped at once", file => "$d/blocklist.go", unit => "./$d",
-   from => "\t\tif _, ok := rows[id]; !ok && m.Name != \"\" {\n\t\t\tdelete(s.bl.alerts, \"dns-blocklist-failed:\"+m.Name)\n", to => "\t\tif _, ok := rows[id]; !ok && m.Name != \"\" {\n\t\t\tdelete(s.bl.alerts, \"dns-blocklist-failed:\"+m.Name)\n\t\t\tdelete(s.bl.feeds, id)\n",
+   from => "\t\tif _, ok := rows[id]; !ok {\n\t\t\ts.dropAlert(id, m.Name)\n", to => "\t\tif _, ok := rows[id]; !ok {\n\t\t\ts.dropAlert(id, m.Name)\n\t\t\tdelete(s.bl.feeds, id)\n",
    test => 'TestFeedListSurvivesRemovalRenameAndChangeUntilSettled' },
  # RPZ passthru (A-4145)
  { name => "a feed's own passthru line is blocked", file => "$d/blocklist.go", unit => "./$d",

@@ -120,6 +120,9 @@ type IfState struct {
 	Master      string
 	Link        LinkInfo
 	HasV4Static bool
+	// KeepV6 is keep_addr_on_down as the kernel works it out for the interface: with it, a permanent IPv6
+	// address that isn't link-local stays through a down and up, and without it every IPv6 address goes.
+	KeepV6 bool
 }
 
 // OwnedAddr is an address on record as Flintwall's.
@@ -337,8 +340,13 @@ func (s *Addresses) Without(actual recon.State, gone []string) recon.State {
 		out.Ifaces[k] = v
 	}
 	dead := map[string]bool{}
+	flaps := map[string]bool{}
 	for _, g := range gone {
 		if _, _, ok := renameOf(g); ok {
+			continue
+		}
+		if name, ok := strings.CutPrefix(g, downScope); ok {
+			flaps[name] = true
 			continue
 		}
 		if name, ok := strings.CutPrefix(g, newScope); ok {
@@ -350,11 +358,21 @@ func (s *Addresses) Without(actual recon.State, gone []string) recon.State {
 		dead[strings.TrimPrefix(g, "iface:")] = true
 	}
 	for k, v := range a.Addrs {
-		if !dead[v.Iface] {
+		if !dead[v.Iface] && !(flaps[v.Iface] && losesOnDown(v, a.Ifaces[v.Iface])) {
 			out.Addrs[k] = v
 		}
 	}
 	return &out
+}
+
+// losesOnDown says the kernel deletes an address when its interface goes down and up: an IPv4 address
+// stays, and an IPv6 one stays only if it is permanent, not link-local, and keep_addr_on_down is on.
+func losesOnDown(v AddrInfo, st IfState) bool {
+	p, err := netip.ParsePrefix(v.Addr)
+	if err != nil || !p.Addr().Is6() {
+		return false
+	}
+	return !st.KeepV6 || v.Flags&ifaPermanent == 0 || p.Addr().IsLinkLocalUnicast()
 }
 
 // renamedAddrs is actual as it will be after the renames in gone: an interface keeps its index,

@@ -489,6 +489,10 @@ func (e *Engine) Import(a Actor, candID string, data []byte, opts ImportOptions)
 	}
 	rev, latest := e.Running()
 	objects, _ := top["objects"].(map[string]any)
+	// The box's own ids, not the file's, for every row that stands for one of the box's (A-5748): rows are
+	// matched as the text import matches them, so a re-import is an empty diff and a restore removes
+	// nothing a row of the same name still wants.
+	cfg = schema.MatchIDs(e.reg, cfg, latest)
 	cfg = e.keepUnseen(a, cfg, latest, func(path string) bool { _, ok := objects[path]; return ok })
 	if opts.KeepNodeSpecific {
 		cfg = e.keepNodeSpecific(cfg, latest)

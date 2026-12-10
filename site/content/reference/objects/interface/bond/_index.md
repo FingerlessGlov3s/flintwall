@@ -19,7 +19,7 @@ Any number of rows. A row is named by `name`.
 |---|---|---|---|---|
 | `disabled` | yes or no | `false` | flap | Keep the configuration, but don't apply it. |
 | `name` | text, up to 15 characters |  | live | **required** The kernel's name for this interface. |
-| `mode` | one of balance-rr, active-backup, balance-xor, broadcast, 802.3ad, balance-tlb, balance-alb |  | recreate | **required** The kernel needs the bond down and with no members to change it, so all members are released and re-added. |
+| `mode` | one of balance-rr, active-backup, balance-xor, broadcast, 802.3ad, balance-tlb, balance-alb |  | recreate | **required** The kernel needs the bond down and with no members to change it, so all members are released and re-added. The routes, nexthops and static neighbours the kernel deletes with the bond going down, on it and on its VLANs, are put back in the same commit. |
 | `slaves` | list of text, up to 15 characters, no repeats, at least 1, at most 64 |  | flap | **required** Members. Each added port flaps, as it must be down to join. Other members keep running. |
 | `mac-address` | MAC address |  | flap | Without one, the first member's address. |
 | `min-links` | int, 0 to 64 | `0` | live | Carrier stays off below this many working links. |

@@ -117,6 +117,7 @@ func (f *fakeCore) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		f.seen = append(f.seen, r)
 		f.seenHdr = append(f.seenHdr, r.Header.Clone())
 		if r.Header.Get(HeaderBearer) != "" && r.Header.Get(HeaderBearer) != "goodtoken" {
+			w.Header().Set("WWW-Authenticate", "Bearer") // as the core's REST 401 does
 			w.WriteHeader(401)
 			return
 		}

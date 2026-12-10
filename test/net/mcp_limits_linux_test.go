@@ -122,7 +122,7 @@ func TestMCPLimitsOnTheRealStack(t *testing.T) {
 	x.Set("/system/service/api", "", obj{"token-request-rate": 6, "token-request-burst": 2})
 	x.Commit()
 	limited := 0
-	var firstTrip, lastReq time.Time
+	var firstTrip, v6Trip, lastReq time.Time
 	trip := func(f family, n string) {
 		t.Helper()
 		for i := 0; i < 2; i++ {
@@ -141,6 +141,9 @@ func TestMCPLimitsOnTheRealStack(t *testing.T) {
 		limited += 2
 		if firstTrip.IsZero() {
 			firstTrip = time.Now()
+		}
+		if f == ipv6 && v6Trip.IsZero() {
+			v6Trip = time.Now()
 		}
 	}
 	for k, f := range fams {
@@ -192,18 +195,18 @@ func TestMCPLimitsOnTheRealStack(t *testing.T) {
 		return out
 	}
 	if since := time.Since(firstTrip); since < time.Minute {
-		if es := auditEntries(); len(es) != 1 {
-			t.Errorf("%s after the first trip, both families tripped: %d token.rate-limited entries, want 1: %q", since.Round(time.Second), len(es), es)
+		if es := auditEntries(); len(es) != 2 {
+			t.Errorf("%s after the first trip, both families tripped: %d token.rate-limited entries, want 2, one for each source: %q", since.Round(time.Second), len(es), es)
 		}
 	} else {
 		t.Logf("the families' trips were %s apart: the once-a-minute check before the minute is skipped", since.Round(time.Second))
 	}
-	// A minute after the first entry, a trip is audited again, naming the ones left out.
+	// A minute after the IPv6 source's first entry, a trip from it is audited again, naming the ones left out.
 	// The bucket full again too (two at 10 s each since the last request).
-	time.Sleep(max(time.Until(firstTrip.Add(62*time.Second)), time.Until(lastReq.Add(21*time.Second))))
+	time.Sleep(max(time.Until(v6Trip.Add(62*time.Second)), time.Until(lastReq.Add(21*time.Second))))
 	trip(ipv6, "IPv6, a minute later")
-	if es := auditEntries(); len(es) != 2 || !strings.Contains(strings.Join(es, " "), "more refused") {
-		t.Errorf("token.rate-limited entries a minute later: %q, want 2, the second counting the ones left out", es)
+	if es := auditEntries(); len(es) != 3 || !strings.Contains(strings.Join(es, " "), "more refused") {
+		t.Errorf("token.rate-limited entries a minute later: %q, want 3, the third counting the ones left out", es)
 	}
 	st := b.Get("/rest/system/user/api-token/" + tokA.id + "/status")
 	sa = b.Status("/system/service/api", "")
@@ -251,5 +254,38 @@ func TestMCPLimitsOnTheRealStack(t *testing.T) {
 	sw, sa = b.Status("/system/service/web", ""), b.Status("/system/service/api", "")
 	if _, ok := sa["shared-with"]; ok || sa["effective-tls-version"] != "1.3" || sw["effective-tls-version"] != "1.2" {
 		t.Errorf("status on separate ports: api shared-with %v tls %v, web tls %v", sa["shared-with"], sa["effective-tls-version"], sw["effective-tls-version"])
+	}
+
+	// (d) the REST 401 asks for a bearer token, as /mcp's does, and clear-lockouts lifts the token lockout of a
+	// source, on both families. The control is the good token served before and after. The API is on its own port
+	// now, with a login-rate high enough that the core's lockout (5 refused uses) is what holds the source.
+	x = b.Begin()
+	x.Set("/system/service/api", "", obj{"login-rate": 100})
+	x.Commit()
+	time.Sleep(8 * time.Second)
+	for _, f := range fams {
+		n := f.pick("IPv4", "IPv6")
+		url := webURL(hB.gw(f), apiPort, "/rest/status")
+		if c, h, _ := curlFull(hB, url, "-H", "Authorization: Bearer "+tokB.value); c != "200" || h["www-authenticate"] != "" {
+			t.Errorf("%s: control, the good token on the API's port: %s, WWW-Authenticate %q, want 200 and none", n, c, h["www-authenticate"])
+		}
+		c, h, _ := curlFull(hB, url, "-H", "Authorization: Bearer fwt_AAAAAAAAAAAAAAAA_"+strings.Repeat("A", 43))
+		if c != "401" || h["www-authenticate"] != "Bearer" {
+			t.Errorf("%s: a bad token on /rest: %s, WWW-Authenticate %q, want 401 and Bearer", n, c, h["www-authenticate"])
+		}
+		for i := 0; i < 6; i++ {
+			curlFull(hB, url, "-H", "Authorization: Bearer fwt_AAAAAAAAAAAAAAAA_"+strings.Repeat("A", 43))
+		}
+		if c, _, _ := curlFull(hB, url, "-H", "Authorization: Bearer "+tokB.value); c != "401" {
+			t.Errorf("%s: the good token from a source with 7 refused uses: %s, want 401 (locked out)", n, c)
+		}
+		out := b.Action("/rest/system/user/settings/action/clear-lockouts", obj{})
+		t.Logf("%s: clear-lockouts: %v", n, out)
+		if v, _ := out["cleared-token-sources"].(float64); v < 1 {
+			t.Errorf("%s: clear-lockouts cleared %v token sources, want at least 1: %v", n, out["cleared-token-sources"], out)
+		}
+		if c, _, _ := curlFull(hB, url, "-H", "Authorization: Bearer "+tokB.value); c != "200" {
+			t.Errorf("%s: the good token after clear-lockouts: %s, want 200", n, c)
+		}
 	}
 }

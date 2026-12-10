@@ -382,7 +382,7 @@ var Bond = schema.Object{
 	Help: "A bond of Ethernet-type ports, in any of the kernel's modes.",
 	Fields: []schema.Field{
 		nameField(live),
-		req("mode", schema.Enum("balance-rr", "active-backup", "balance-xor", "broadcast", "802.3ad", "balance-tlb", "balance-alb"), restart, general, "The kernel needs the bond down and with no members to change it, so all members are released and re-added."),
+		req("mode", schema.Enum("balance-rr", "active-backup", "balance-xor", "broadcast", "802.3ad", "balance-tlb", "balance-alb"), restart, general, "The kernel needs the bond down and with no members to change it, so all members are released and re-added. The routes, nexthops and static neighbours the kernel deletes with the bond going down, on it and on its VLANs, are put back in the same commit."),
 		{Name: "slaves", Type: schema.ListType{Elem: schema.IfName, MinLen: 1, MaxLen: 64, Unique: true}, Required: true, Impact: flap, Group: general, Help: "Members. Each added port flaps, as it must be down to join. Other members keep running."},
 		f("mtu", mtuRange, 1500, flap, mtuGroup, "Written to every member in turn, and each resets on igb and e1000e."),
 		f("mac-address", schema.MAC, nil, flap, general, "Without one, the first member's address."),

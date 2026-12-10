@@ -114,3 +114,20 @@ func TestMCPHostAndOrigin(t *testing.T) {
 		}
 	}
 }
+
+// A bad token on /rest/ is a 401 that asks for a bearer token, as /mcp's does; a good one is served with no
+// such header (the control). The header is the core's, passed through the web process. IPv4 and IPv6.
+func TestRESTTokenRefusalAsksForBearer(t *testing.T) {
+	for _, src := range []string{v4src, v6src} {
+		s, _ := testServer(t, func(set *Settings) { set.APIEnabled = true; set.LoginRate = 100 })
+		h := s.httpsHandler(false)
+		rec := do(h, "GET", "/rest/system/user", "fw.example.net", src, map[string]string{"Authorization": "Bearer goodtoken"}, ``)
+		if rec.Code == 401 || rec.Header().Get("WWW-Authenticate") != "" {
+			t.Errorf("%s: control, the good token: %d, WWW-Authenticate %q", src, rec.Code, rec.Header().Get("WWW-Authenticate"))
+		}
+		rec = do(h, "GET", "/rest/system/user", "fw.example.net", src, map[string]string{"Authorization": "Bearer bad"}, ``)
+		if rec.Code != 401 || rec.Header().Get("WWW-Authenticate") != "Bearer" {
+			t.Errorf("%s: bad token: %d, WWW-Authenticate %q, want 401 and Bearer", src, rec.Code, rec.Header().Get("WWW-Authenticate"))
+		}
+	}
+}

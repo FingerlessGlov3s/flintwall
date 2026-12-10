@@ -56,7 +56,7 @@
 	b := t.b[a.TokenID]',
    test => 'TestTokenRequestRate' },
  { name => "a rate refusal is audited every time", file => "internal/commit/tokenrate.go", unit => "./internal/commit",
-   from => 'audit := b.auditedAt.IsZero() || now.Sub(b.auditedAt) >= time.Minute', to => 'audit := true',
+   from => 'audit := m.at.IsZero() || now.Sub(m.at) >= time.Minute', to => 'audit := true',
    test => 'TestTokenRequestRate' },
  { name => "REST is not held to the token rate", file => "internal/api/websock.go", unit => "./internal/api",
    from => '		if !h.tokenRate(w, act) {', to => '		if false && !h.tokenRate(w, act) {',

@@ -39,7 +39,7 @@ var commandKeywords = map[string][]Keyword{
 		{Word: "terse", Help: "write only what is set (the default)"},
 		{Word: "compact", Help: "the same as terse", Alias: "terse"},
 		{Word: "json", Help: "the canonical JSON form of the whole configuration"},
-		{Word: "show-secrets", Help: "write the secrets' values and users' password hashes in the clear (not API tokens' secrets): needs the backup-secrets permission, and asks first at a terminal"},
+		{Word: "show-secrets", Help: "write the secrets' values in the clear and the stored hashes of users' passwords and API tokens' secrets, so a restore keeps each one working: needs the backup-secrets permission, and asks first at a terminal"},
 		{Word: "passphrase=", Help: "with json: seal every secret, API tokens' included, under this passphrase; left empty it is asked for with no echo"},
 		{Word: "candidate", Help: "export your staged candidate instead of what is running"},
 		{Word: "/<menu>", Help: "export only that menu and those under it, such as /firewall", Path: true},

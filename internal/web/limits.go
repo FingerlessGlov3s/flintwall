@@ -95,18 +95,29 @@ type ConnLimits struct {
 // flood of half-open handshakes cannot use the process up. A refused connection is closed and counted.
 type limitListener struct {
 	net.Listener
-	mu       sync.Mutex
+	*connTable
 	limits   func() ConnLimits
-	total    int
-	per      map[string]int
 	counters *Counters
 	// svc is the service a socket only one service uses is counted for at accept; empty for a socket both
 	// share, whose connections are counted for a service by Claim, when they first carry a request for it.
 	svc string
+}
+
+// connTable is the count of open connections, in all and per source. The sockets of one service share one, so
+// a service listening on both families holds at most its max-connections in all, not that for each socket
+// (A-5742).
+type connTable struct {
+	mu    sync.Mutex
+	total int
+	per   map[string]int
 	// svcTotal and svcPer count, on a shared socket, the connections that have carried a request for each
 	// service, in all (by service) and per source (by service and source key) (A-1565).
 	svcTotal map[string]int
 	svcPer   map[string]int
+}
+
+func newConnTable() *connTable {
+	return &connTable{per: map[string]int{}, svcTotal: map[string]int{}, svcPer: map[string]int{}}
 }
 
 // LimitListener wraps l with the limits, read afresh at each accept so a changed setting applies.
@@ -116,7 +127,12 @@ func LimitListener(l net.Listener, limits func() ConnLimits, c *Counters) net.Li
 
 // serviceLimitListener is LimitListener for a socket of one service ("web" or "api"), or of both ("").
 func serviceLimitListener(l net.Listener, limits func() ConnLimits, c *Counters, svc string) net.Listener {
-	return &limitListener{Listener: l, limits: limits, per: map[string]int{}, counters: c, svc: svc, svcTotal: map[string]int{}, svcPer: map[string]int{}}
+	return sharedLimitListener(l, limits, c, svc, newConnTable())
+}
+
+// sharedLimitListener is serviceLimitListener counting in t, which the other sockets of the service share.
+func sharedLimitListener(l net.Listener, limits func() ConnLimits, c *Counters, svc string, t *connTable) net.Listener {
+	return &limitListener{Listener: l, connTable: t, limits: limits, counters: c, svc: svc}
 }
 
 func (l *limitListener) Accept() (net.Conn, error) {

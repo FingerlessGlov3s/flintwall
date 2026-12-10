@@ -663,7 +663,7 @@ A bond of Ethernet-type ports, in any of the kernel's modes: 802.3ad (LACP), act
 | name | string, 1-15 chars | required | name | `IFLA_IFNAME` | MVP | yes | |
 | comment | string | empty | comment | Control plane, mirrored to `ip link set alias` | MVP | yes | |
 | disabled | yes, no | no | disabled | `IFF_UP` | MVP | flap | Closes the bond and takes down everything stacked on it. Members stay in it |
-| mode | balance-rr, active-backup, balance-xor, broadcast, 802.3ad, balance-tlb, balance-alb | required | mode | `IFLA_BOND_MODE` | MVP | recreate | Kernel needs the bond down and with no members. All members are released and re-added. Kernel default is balance-rr, which Flintwall does not assume. |
+| mode | balance-rr, active-backup, balance-xor, broadcast, 802.3ad, balance-tlb, balance-alb | required | mode | `IFLA_BOND_MODE` | MVP | recreate | Kernel needs the bond down and with no members. All members are released and re-added, and what the down deletes is put back by the same commit (see the preview text below). Kernel default is balance-rr, which Flintwall does not assume. |
 | slaves | list of Ethernet-type interfaces, 1 or more | required | slaves | `IFLA_MASTER` on each member | MVP | flap | Each added port must be down first (`-EPERM`), so it flaps. The kernel sets its MTU and MAC to the bond's, then opens it. Removal restores them. Other members keep running. |
 | mtu | int, 68 to the smallest member maximum | 1500 | mtu | `IFLA_MTU` | MVP | flap | `bond_change_mtu` calls `dev_set_mtu` on every member in turn, and each resets on igb and e1000e. Rolls back on failure. |
 | mac-address | MAC, unicast | first member's MAC | forced-mac-address | `IFLA_ADDRESS` | MVP | flap | Applied to every member with no down check. No-op with `fail-over-mac` in active-backup. Whether a partner renegotiates LACP is (unverified), so treated as `flap`. Kills PPPoE sessions on the bond. |
@@ -757,6 +757,7 @@ A bond of Ethernet-type ports, in any of the kernel's modes: 802.3ad (LACP), act
 - Warning: `mode=802.3ad` with members of differing speed or duplex, since they will not aggregate (unverified).
 - Warning: `mode=802.3ad` with a single member. It works, but gives no redundancy.
 - Preview text: a change to `lacp-rate`, `lacp-mode`, `ad-select`, `lacp-user-key`, `tlb-dynamic-lb` or `coupled-control` takes the whole bond down. A change to `mode` or `fail-over-mac` also releases every member.
+- Put back by the same commit: the brief down of any of these changes deletes the routes, nexthops and static neighbours on the bond and on the VLANs stacked on it (6.18.60), and, with `keep-addr-on-down` off, its IPv6 addresses; the kernel also raises those VLANs again, disabled ones too. The commit's plan lists each as made again because of the change, writes them once the bond is up and leaves each VLAN as it was (A-5754).
 
 ### Omitted
 | Setting | Where it comes from | Why it is left out |

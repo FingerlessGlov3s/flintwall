@@ -32,6 +32,7 @@ Any number of rows. A row is named by `name`.
 |---|---|---|---|---|
 | `scope` | list of text, up to 256 characters, no repeats, at most 64 |  | live | **required** \<path-prefix>:\<verbs>, as in a group. No default, so an unscoped token cannot exist. It can't go beyond the user's group (never narrowed silently). |
 | `permissions` | list of one of commit, rollback, safe-mode, shell, tools, capture, reboot, user-admin, backup-secrets, addon, update, dns-raw, no repeats, at most 12 |  | live | Permissions the token holds beyond read and write, a subset of its group's. Empty by default. user-admin lets the token change users, groups, SSH keys and other users' tokens through the API (its own changes are audited as the token, and it can still give no more than its group holds). shell and dns-raw are never allowed on a token. |
+| `rate-limit` | int, 1 to 100000 count/min, or one of none |  | live | Requests this token may make a minute, REST and MCP together. Unset follows the api service's token-request-rate; none puts no limit on this token. The burst is the service's token-request-burst. |
 | `allowed-from` | list of text, up to 80 characters, no repeats, at most 64 |  | live | **required** The source prefixes the token may be used from, within the user's allowed-address. A link-local prefix needs its interface: fe80::/64%lan0. |
 
 ## Status

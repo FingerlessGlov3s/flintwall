@@ -7,6 +7,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"maps"
 	"net"
 	"net/netip"
 	"strconv"
@@ -204,6 +205,7 @@ func (s *Nexthops) actualFrom(links map[string]LinkInfo, k map[uint32]KernelNext
 		for id, row := range st.Nexthops {
 			a.Owned[id] = row
 		}
+		a.Names = maps.Clone(st.NexthopNames)
 	})
 	return a
 }
@@ -241,7 +243,7 @@ func (s *Nexthops) applyOne(ctx context.Context, a nexthopAction) error {
 		}
 		return errors.Join(errs...)
 	case "conflict":
-		return fmt.Errorf("the kernel has a nexthop with id %d that isn't this row's", a.NH.ID)
+		return fmt.Errorf("the kernel has a nexthop with id %d that isn't this row's: give this row another nexthop-id, or remove the row that has this one", a.NH.ID)
 	case "write":
 		return s.write(a, unix.NLM_F_CREATE|unix.NLM_F_REPLACE)
 	case "remake":
@@ -253,9 +255,12 @@ func (s *Nexthops) applyOne(ctx context.Context, a nexthopAction) error {
 		if err := deleteNexthop(a.ID); err != nil {
 			return err
 		}
-		return s.k.update(func(st *record) { delete(st.Nexthops, a.ID) })
+		return s.k.update(func(st *record) { delete(st.Nexthops, a.ID); delete(st.NexthopNames, a.ID) })
 	case "forget":
-		return s.k.update(func(st *record) { delete(st.Nexthops, a.ID) })
+		return s.k.update(func(st *record) { delete(st.Nexthops, a.ID); delete(st.NexthopNames, a.ID) })
+	case "handover":
+		// The kernel's object is already as the new row wants it: only the record moves (A-5750).
+		return s.k.update(func(st *record) { st.Nexthops[a.NH.ID], st.NexthopNames[a.NH.ID] = a.NH.RowID, a.NH.Name })
 	}
 	return fmt.Errorf("unknown action %s", a.Do)
 }
@@ -264,7 +269,7 @@ func (s *Nexthops) applyOne(ctx context.Context, a nexthopAction) error {
 // something not there, which the next plan puts right, rather than one nobody owns.
 func (s *Nexthops) write(a nexthopAction, flags int) error {
 	n := a.NH
-	if err := s.k.update(func(st *record) { st.Nexthops[n.ID] = n.RowID }); err != nil {
+	if err := s.k.update(func(st *record) { st.Nexthops[n.ID], st.NexthopNames[n.ID] = n.RowID, n.Name }); err != nil {
 		return err
 	}
 	links, err := readLinks()

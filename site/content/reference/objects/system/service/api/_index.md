@@ -112,6 +112,7 @@ Codes that refuse a commit (`E-`) or warn about it (`W-`).
 | `W-WEB-5` | `tls-curves` is set and leaves out every post-quantum hybrid. |
 | `W-WEB-6` | `allowed-from` contains `0.0.0.0/0` or `::/0`. |
 | `W-WEB-7` | `listen-address` holds an address on no interface in the allowed zones. |
+| `W-WEB-8` | Web and api share a port and their `max-connections`, `per-source-max-connections`, `login-rate` or `request-log` differ (the shared socket takes the larger connection limits at accept, then each request is held to its own service's). The warning names each difference and is acknowledged by the commit that makes it; nothing is refused. |
 
 ## REST API
 

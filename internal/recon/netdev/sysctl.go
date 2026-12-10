@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"flintwall.org/flintwall/internal/recon"
 	"flintwall.org/flintwall/internal/schema"
@@ -345,6 +346,9 @@ type SysctlDesired struct {
 	// Secrets are the stable secrets rows set, by interface, as references. The value is only
 	// read inside Apply (A-201).
 	Secrets map[string]string
+	// PPP is the interfaces enabled PPPoE and L2TP clients make, by name: pppd makes them, after a commit's
+	// apply when the commit starts or restarts the client, so verify waits for them (A-5752).
+	PPP map[string]bool
 }
 
 // IfaceValues reads one interface's settings.
@@ -474,7 +478,15 @@ func ifRows(e *schema.Effective) (names []string, rows map[string][2]*schema.Eff
 func sysctlDesired(e *schema.Effective) SysctlDesired {
 	g, g6 := settingsRows(e)
 	d := SysctlDesired{Global: globalValues(g, g6), Default: ifValues(g, g6, nil, nil), Rows: map[string]Values{},
-		Auto: map[string]bool{}, Fixed: map[string]string{}, HasV4: map[string]bool{}, Extra: map[string]Values{}, Secrets: map[string]string{}}
+		Auto: map[string]bool{}, Fixed: map[string]string{}, HasV4: map[string]bool{}, Extra: map[string]Values{}, Secrets: map[string]string{},
+		PPP: map[string]bool{}}
+	for _, path := range []string{"/interface/pppoe-client", "/interface/l2tp-client"} {
+		for _, c := range e.Rows(path) {
+			if c.Enabled() {
+				d.PPP[c.Get("name").Str()] = true
+			}
+		}
+	}
 	// The box's own services' ports inside the client range are reserved with the operator's list, so
 	// a program that asks for any free port is never given one a service is about to bind.
 	lo, hi := 32768, 60999
@@ -1008,7 +1020,7 @@ func (s *SysctlIf) Verify(ctx context.Context, desired recon.State) []recon.Drif
 		return []recon.Drift{{Object: "per-interface settings", Field: "read", Want: "readable", Got: err.Error()}}
 	}
 	d := desired.(*SysctlDesired)
-	a := got.(*SysctlActual)
+	a := s.settlePPP(ctx, d, got.(*SysctlActual))
 	var out []recon.Drift
 	names := make([]string, 0, len(a.Ifaces))
 	for n := range a.Ifaces {
@@ -1024,10 +1036,95 @@ func (s *SysctlIf) Verify(ctx context.Context, desired recon.State) []recon.Drif
 	}
 	for n := range d.Rows {
 		if _, ok := a.Ifaces[n]; !ok {
-			out = append(out, recon.Drift{Object: "settings of " + n, Field: "exists", Want: "present", Got: "interface-missing"})
+			missing := "interface-missing"
+			if d.PPP[n] {
+				missing = fmt.Sprintf("interface-missing: the PPP client's interface did not appear within %s, so its settings are written when it does", pppSettle)
+			}
+			out = append(out, recon.Drift{Object: "settings of " + n, Field: "exists", Want: "present", Got: missing})
 		}
 	}
 	return out
+}
+
+// pppSettle is how long verify waits for a PPP client's interface to appear and take its settings.
+var pppSettle = 15 * time.Second
+
+// unsettled is the PPP clients' interfaces with a row of settings that the kernel does not have yet, or does not
+// hold as wanted, by name. Pure.
+func (d *SysctlDesired) unsettled(a *SysctlActual) []string {
+	var out []string
+	for n := range d.PPP {
+		st, there := a.Ifaces[n]
+		switch {
+		case !there:
+			if _, wanted := d.Rows[n]; wanted {
+				out = append(out, n)
+			}
+		case len(diffValues(d.wantOn(n, st), st.Values)) > 0:
+			out = append(out, n)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// settlePPP waits, at most pppSettle, for the interfaces of PPP clients that a commit has just started or
+// restarted to appear, and writes their settings as they do, as the commit's apply would have had the interface
+// been there (A-5752). pppd makes the interface after apply, and the pass its session's coming up asks for
+// waits behind the commit, so verify read the interface missing, or with the kernel's defaults, though nothing
+// was wrong: a restart did not verify clean. What is still not there at the end is returned as it is, and
+// verify says so. A client whose interface did not appear in one verify is not waited for again until it has
+// appeared, so a client that can't connect costs one wait, not one per commit.
+func (s *SysctlIf) settlePPP(ctx context.Context, d *SysctlDesired, a *SysctlActual) *SysctlActual {
+	pending := d.unsettled(a)
+	if len(pending) == 0 {
+		return a
+	}
+	s.k.pppMu.Lock()
+	defer s.k.pppMu.Unlock()
+	wait := false
+	for _, n := range pending {
+		if _, there := a.Ifaces[n]; there || !s.k.pppGaveUp[n] {
+			wait = true
+		}
+	}
+	deadline := time.Now().Add(pppSettle)
+	for wait {
+		names := map[string]bool{}
+		for _, n := range pending {
+			if _, there := a.Ifaces[n]; there {
+				names[n] = true
+			}
+		}
+		var ops []recon.Op
+		for _, op := range s.Plan(d, a) {
+			if x, ok := op.Data.(sysctlAction); ok && names[x.Iface] {
+				ops = append(ops, op)
+			}
+		}
+		if len(ops) > 0 {
+			s.Apply(ctx, ops) // what failed shows in the read that follows
+		}
+		if got, err := s.Actual(ctx); err == nil {
+			a = got.(*SysctlActual)
+		}
+		if pending = d.unsettled(a); len(pending) == 0 || !time.Now().Before(deadline) {
+			break
+		}
+		select {
+		case <-ctx.Done():
+			wait = false
+		case <-time.After(250 * time.Millisecond):
+		}
+	}
+	if s.k.pppGaveUp == nil {
+		s.k.pppGaveUp = map[string]bool{}
+	}
+	for n := range d.PPP {
+		_, there := a.Ifaces[n]
+		s.k.pppGaveUp[n] = !there
+	}
+	return a
 }
 
 // ForwardDesired says what forwarding should be, and carries the rest, as a change to it

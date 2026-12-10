@@ -159,9 +159,45 @@ func (s *Subsystem) Actual(context.Context) (recon.State, error) {
 }
 
 type opData struct {
-	Do   string // start, restart, stop, update
+	Do   string // start, restart, stop, update, replace
 	Spec Spec
 	ID   string
+	// From and Old are, for a replace, the removed row's id and the client it ran.
+	From string
+	Old  Spec
+}
+
+// replacedClients pairs each wanted client that has no client of its own with the client of a row the config
+// no longer has that runs the same interface: by the new row's id, the old row's. Each old client goes to at
+// most one new row, the first in id order, so the result does not depend on map order.
+func replacedClients(d Desired, a Actual) map[string]string {
+	out := map[string]string{}
+	var gone []string
+	for id := range a.Specs {
+		if _, ok := d.Specs[id]; !ok {
+			gone = append(gone, id)
+		}
+	}
+	if len(gone) == 0 {
+		return out
+	}
+	sort.Strings(gone)
+	var fresh []string
+	for id := range d.Specs {
+		if _, ok := a.Specs[id]; !ok {
+			fresh = append(fresh, id)
+		}
+	}
+	sort.Strings(fresh)
+	for _, old := range gone {
+		for _, id := range fresh {
+			if out[id] == "" && d.Specs[id].Name == a.Specs[old].Name {
+				out[id] = old
+				break
+			}
+		}
+	}
+	return out
 }
 
 // Plan implements recon.Subsystem.
@@ -177,10 +213,18 @@ func (s *Subsystem) Plan(desired, actual recon.State) []recon.Op {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
+	replaces := replacedClients(d, a)
 	for _, id := range ids {
 		w := d.Specs[id]
 		got, ok := a.Specs[id]
 		switch {
+		case !ok && replaces[id] != "":
+			// A new row for a client whose row this commit removes (A-5749): a new object, so the old pppd is
+			// stopped first and the new one dials with the new row's settings and a record of its own. Started
+			// beside the old one, it would fight it for the interface's name and the session.
+			old := replaces[id]
+			ops = append(ops, recon.Op{Kind: "restart", Object: w.Kind + " client " + w.Name, Detail: "a new row: the old session ends and the client dials again with the new row's settings",
+				Impact: schema.Restart, Data: opData{Do: "replace", Spec: w, ID: id, From: old, Old: a.Specs[old]}})
 		case !ok:
 			ops = append(ops, recon.Op{Kind: "start", Object: w.Kind + " client " + w.Name, Impact: schema.Live, Data: opData{Do: "start", Spec: w, ID: id}})
 		case got.Restart != w.Restart:
@@ -190,8 +234,12 @@ func (s *Subsystem) Plan(desired, actual recon.State) []recon.Op {
 		}
 	}
 	gone := []string{}
+	stopped := map[string]bool{}
+	for _, old := range replaces {
+		stopped[old] = true
+	}
 	for id := range a.Specs {
-		if _, ok := d.Specs[id]; !ok {
+		if _, ok := d.Specs[id]; !ok && !stopped[id] {
 			gone = append(gone, id)
 		}
 	}
@@ -215,6 +263,12 @@ func (s *Subsystem) Apply(_ context.Context, ops []recon.Op) error {
 			s.start(d.Spec)
 		case "restart":
 			s.stop(d.ID, "configuration changed")
+			s.start(d.Spec)
+		case "replace":
+			s.stop(d.From, "configuration changed")
+			if d.Old.Parent != "" && d.Old.VLANPriority >= 0 {
+				s.os.VLANPriority(d.Old.Parent, -1)
+			}
 			s.start(d.Spec)
 		case "stop":
 			s.stop(d.ID, "operator")

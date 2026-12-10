@@ -42,7 +42,7 @@ Read-only values the system reports. They are never stored.
 
 ### `clear-lockouts` {#action-clear-lockouts}
 
-Clears every lockout.
+Clears every lockout: user logins and the sources locked out of the API by refused tokens.
 
 ## Errors and warnings
 

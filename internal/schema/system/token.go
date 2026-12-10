@@ -242,6 +242,8 @@ var Token = schema.Object{
 			Help: "Permissions the token holds beyond read and write, a subset of its group's. Empty by default. user-admin lets the token change users, groups, SSH keys and other users' tokens through the API (its own changes are audited as the token, and it can still give no more than its group holds). shell and dns-raw are never allowed on a token."},
 		{Name: "expires", Type: tokenExpiry, Default: "90d", Impact: live, Group: general,
 			Help: "A date, a duration from when the token was made (kept as a date), or unlimited, which draws a warning."},
+		{Name: "rate-limit", Type: schema.Or(schema.Int(1, 100000).In("count/min"), "none"), Impact: live, Group: "Rights",
+			Help: "Requests this token may make a minute, REST and MCP together. Unset follows the api service's token-request-rate; none puts no limit on this token. The burst is the service's token-request-burst."},
 		{Name: "allowed-from", Type: schema.Set(allowedFrom, 64), Required: true, Impact: live, Group: "Rights",
 			Help: "The source prefixes the token may be used from, within the user's allowed-address. A link-local prefix needs its interface: fe80::/64%lan0."},
 		{Name: "token-id", Type: schema.Matching(16, `^[A-Z2-7]{16}$`, "set by the box").WithSample("ABCDEFGHIJKLMNOP"), Immutable: true, Computed: true, Impact: live, Group: general,

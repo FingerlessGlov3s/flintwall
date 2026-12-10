@@ -991,6 +991,7 @@ func (s *Links) changeAttrs(l LinkSpec, cur LinkInfo, attrs []Attr, class attrCl
 		}
 		return remtu()
 	case attrDown:
+		after := keepStacked(cur, links)
 		if err := setFlags(cur.Index, false); err != nil {
 			return err
 		}
@@ -998,8 +999,9 @@ func (s *Links) changeAttrs(l LinkSpec, cur LinkInfo, attrs []Attr, class attrCl
 		if err2 := setFlags(cur.Index, l.Up); err == nil {
 			err = err2
 		}
-		return err
+		return errors.Join(err, after(l.Up))
 	}
+	after := keepStacked(cur, links)
 	// The bond has to be empty: take it down, release everyone, change it, and take them back
 	// (changeEmptied keeps that whole even when a step fails).
 	var members []LinkInfo
@@ -1026,8 +1028,52 @@ func (s *Links) changeAttrs(l LinkSpec, cur LinkInfo, attrs []Attr, class attrCl
 	if err2 := setFlags(cur.Index, l.Up); err == nil {
 		err = err2
 	}
-	return err
+	return errors.Join(err, after(l.Up))
 }
+
+// keepStacked notes the VLANs stacked on a link that is about to go down for a change, and gives what to
+// run once it is up again. The kernel takes those VLANs down with their parent and, when it comes up,
+// raises every one without loose-binding, the ones that were down as well: each is put back as it was.
+// A link that had carrier is given a moment to have it again, as a nexthop on it is refused without
+// (measured on 6.18.60), and what is put back on it comes next.
+func keepStacked(cur LinkInfo, links map[string]LinkInfo) func(up bool) error {
+	was := map[int]bool{}
+	for _, c := range links {
+		if c.Parent == cur.Name && c.Kind == "vlan" {
+			was[c.Index] = c.Up
+		}
+	}
+	return func(up bool) error {
+		if !cur.Up || !up {
+			return nil
+		}
+		var errs []error
+		for deadline := time.Now().Add(stackedWait); ; time.Sleep(20 * time.Millisecond) {
+			now, err := readLinks()
+			if err != nil {
+				return err
+			}
+			byIndex := map[int]LinkInfo{}
+			for _, n := range now {
+				byIndex[n.Index] = n
+			}
+			if self, ok := byIndex[cur.Index]; ok && cur.Carrier && !self.Carrier && time.Now().Before(deadline) {
+				continue
+			}
+			for idx, w := range was {
+				if n, ok := byIndex[idx]; ok && n.Up != w {
+					if err := setFlags(idx, w); err != nil {
+						errs = append(errs, fmt.Errorf("putting %s back %s: %w", n.Name, map[bool]string{true: "up", false: "down"}[w], err))
+					}
+				}
+			}
+			return errors.Join(errs...)
+		}
+	}
+}
+
+// stackedWait is how long a link that had carrier is given to have it again after a change took it down.
+const stackedWait = 3 * time.Second
 
 func (s *Links) rejoin(bond LinkInfo, members []LinkInfo) error {
 	// Every member is tried: one that will not come back must not leave the others out.
@@ -1433,11 +1479,23 @@ func lifetimeOf(v int) int64 {
 
 func ifaceStates(links map[string]LinkInfo) map[string]IfState {
 	out := make(map[string]IfState, len(links))
+	readInt := func(path string) int {
+		v, _ := os.ReadFile(path)
+		n, _ := strconv.Atoi(strings.TrimSpace(string(v)))
+		return n
+	}
+	keepAll := readInt("/proc/sys/net/ipv6/conf/all/keep_addr_on_down")
 	for n, l := range links {
 		st := IfState{MTU: l.MTU, Up: l.Up, Index: l.Index, Master: l.Master, Link: l}
 		if v, err := os.ReadFile("/proc/sys/net/ipv6/conf/" + n + "/disable_ipv6"); err == nil {
 			st.V6Disabled = strings.TrimSpace(string(v)) == "1"
 		}
+		// The kernel's rule: all's value when it's set, the interface's own when it isn't.
+		keep := keepAll
+		if keep == 0 {
+			keep = readInt("/proc/sys/net/ipv6/conf/" + n + "/keep_addr_on_down")
+		}
+		st.KeepV6 = keep > 0
 		out[n] = st
 	}
 	return out

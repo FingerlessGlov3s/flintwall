@@ -15,7 +15,7 @@ import (
 // with token-request-burst at once, to the REST API and the MCP endpoint together. It is a token bucket per
 // token id, in memory, checked after the token has been authenticated, so it holds only tokens that exist
 // and a bad token never reaches it (that is login-rate's and the lockout's). A request over it is refused
-// with 429 and Retry-After, counted on the token and in all, and audited at most once a minute per token.
+// with 429 and Retry-After, counted on the token and in all, and audited at most once a minute for each source of a token.
 // It is not a failed login: it touches neither the lockout nor the web process's login-rate.
 
 // tokenRates is the buckets, by token id.
@@ -30,8 +30,27 @@ type tokenBucket struct {
 	at          time.Time // when tokens was last brought up to date
 	limited     int64     // requests refused for the rate, since the core started
 	lastLimited time.Time
-	auditedAt   time.Time // the last token.rate-limited entry
-	suppressed  int       // refusals not audited one by one since
+	audits      map[string]*rateAudit // the last token.rate-limited entry, by source
+}
+
+// rateAudit is one source's mark: when its last entry was written, and the refusals left out since.
+type rateAudit struct {
+	at         time.Time
+	suppressed int
+}
+
+// maxRateAuditSources bounds the sources one token keeps a mark for; the rest share one mark.
+const maxRateAuditSources = 8
+
+// lastAudited is when the token's latest entry, for any source, was written.
+func (b *tokenBucket) lastAudited() time.Time {
+	var t time.Time
+	for _, m := range b.audits {
+		if m.at.After(t) {
+			t = m.at
+		}
+	}
+	return t
 }
 
 // maxTokenBuckets bounds the table. Only an authenticated token gets a bucket, so it holds at most the
@@ -59,6 +78,17 @@ func (e *Engine) TokenRequest(a Actor) (retryAfter time.Duration, err error) {
 		return 0, nil
 	}
 	rate, burst := e.TokenRate()
+	// The token's own rate-limit, when it has one, is ahead of the service's: none is no limit for this token.
+	_, cfg := e.Running()
+	if row, ok := tokenRow(cfg, a.TokenID); ok {
+		if v := row.Get("rate-limit"); !v.IsZero() {
+			if v.Str() == "none" {
+				rate = 0
+			} else {
+				rate = int(v.Int())
+			}
+		}
+	}
 	if rate <= 0 {
 		return 0, nil
 	}
@@ -95,12 +125,26 @@ func (e *Engine) TokenRequest(a Actor) (retryAfter time.Duration, err error) {
 	b.limited++
 	b.lastLimited = now
 	t.total++
-	audit := b.auditedAt.IsZero() || now.Sub(b.auditedAt) >= time.Minute
-	more := b.suppressed
+	// One entry a minute for each source of the token (an IPv6 source counted by its lockout prefix), so a
+	// burst from one family does not hide another family's: both are told of.
+	if b.audits == nil {
+		b.audits = map[string]*rateAudit{}
+	}
+	key := auditSourceKey(a.Source, e.tokenLockout(cfgOf(e)).IPv6Prefix)
+	if _, have := b.audits[key]; !have && len(b.audits) >= maxRateAuditSources {
+		key = manySourcesKey
+	}
+	m := b.audits[key]
+	if m == nil {
+		m = &rateAudit{}
+		b.audits[key] = m
+	}
+	audit := m.at.IsZero() || now.Sub(m.at) >= time.Minute
+	more := m.suppressed
 	if audit {
-		b.auditedAt, b.suppressed = now, 0
+		m.at, m.suppressed = now, 0
 	} else {
-		b.suppressed++
+		m.suppressed++
 	}
 	t.mu.Unlock()
 	if audit {
@@ -119,7 +163,7 @@ func (e *Engine) TokenRequest(a Actor) (retryAfter time.Duration, err error) {
 func (t *tokenRates) sweep(now time.Time, perSec float64, burst int) {
 	for id, b := range t.b {
 		full := b.tokens+now.Sub(b.at).Seconds()*perSec >= float64(burst)
-		if full && now.Sub(b.auditedAt) >= time.Minute && b.limited == 0 {
+		if full && now.Sub(b.lastAudited()) >= time.Minute && b.limited == 0 {
 			delete(t.b, id)
 		}
 	}
@@ -127,7 +171,7 @@ func (t *tokenRates) sweep(now time.Time, perSec float64, burst int) {
 		return
 	}
 	for id, b := range t.b {
-		if b.tokens+now.Sub(b.at).Seconds()*perSec >= float64(burst) && now.Sub(b.auditedAt) >= time.Minute {
+		if b.tokens+now.Sub(b.at).Seconds()*perSec >= float64(burst) && now.Sub(b.lastAudited()) >= time.Minute {
 			delete(t.b, id)
 		}
 	}

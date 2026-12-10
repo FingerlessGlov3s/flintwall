@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"syscall"
 	"testing"
@@ -95,8 +96,20 @@ func TestWebSandbox(t *testing.T) {
 		files = append(files, f6)
 		in6addr = l6.Addr().String()
 	}
+	// A wildcard IPv6 listener the child accepts a link-local client from, to see how it names the client's zone.
+	llAddr, llZone, llFD := "", "", ""
+	if ifname, ip := upLinkLocal(); ifname != "" {
+		if lll, err := net.Listen("tcp6", "[::]:0"); err == nil {
+			defer lll.Close()
+			f, _ := lll.(*net.TCPListener).File()
+			files = append(files, f)
+			llFD = strconv.Itoa(2 + len(files))
+			llAddr = net.JoinHostPort(ip+"%"+ifname, strconv.Itoa(lll.Addr().(*net.TCPAddr).Port))
+			llZone = ifname
+		}
+	}
 	cmd := exec.Command(exe, "-test.run=^TestWebSandbox$")
-	cmd.Env = []string{"FW_SANDBOX_CHILD=1", "FW_ALLOWED=" + allowed, "FW_OUTSIDE=" + outside, "FW_TCP4=" + tcp4.Addr().String(), "FW_UNIX=" + usock}
+	cmd.Env = []string{"FW_SANDBOX_CHILD=1", "FW_ALLOWED=" + allowed, "FW_OUTSIDE=" + outside, "FW_TCP4=" + tcp4.Addr().String(), "FW_UNIX=" + usock, "FW_LL_FD=" + llFD}
 	if tcp6 != nil {
 		cmd.Env = append(cmd.Env, "FW_TCP6="+tcp6.Addr().String())
 	}
@@ -114,7 +127,7 @@ func TestWebSandbox(t *testing.T) {
 		k, v, _ := strings.Cut(sc.Text(), "=")
 		res[k] = v
 		if k == "hardened" {
-			for name, addr := range map[string]string{"accept4": in4.Addr().String(), "accept6": in6addr} {
+			for name, addr := range map[string]string{"accept4": in4.Addr().String(), "accept6": in6addr, "acceptll": llAddr} {
 				if addr == "" {
 					continue
 				}
@@ -140,6 +153,28 @@ func TestWebSandbox(t *testing.T) {
 		if v := res["after-"+k]; v == "ok" || v == "" {
 			t.Errorf("after the hardening %s was %q, want a refusal", k, v)
 		}
+	}
+	// A-5747: the one netlink socket the process may make, a raw NETLINK_ROUTE one, works before and after, so
+	// the net package can name an interface; another netlink protocol is made before and refused after.
+	for _, k := range []string{"nl-route", "interfaces", "nl-netfilter"} {
+		if v := res["before-"+k]; v != "ok" {
+			t.Errorf("control: before the hardening %s was %q, so the probe shows nothing", k, v)
+		}
+	}
+	for _, k := range []string{"nl-route", "interfaces"} {
+		if v := res["after-"+k]; v != "ok" {
+			t.Errorf("after the hardening %s was %q, want it to work", k, v)
+		}
+	}
+	if v := res["after-nl-netfilter"]; v == "ok" || v == "" {
+		t.Errorf("after the hardening a NETLINK_NETFILTER socket was %q, want a refusal", v)
+	}
+	if llZone != "" {
+		if v := res["after-llzone"]; v != llZone {
+			t.Errorf("a link-local client on %s was named with the zone %q after the hardening, want %q (a number is the netlink lookup refused)", llZone, v, llZone)
+		}
+	} else {
+		t.Log("no link-local address on an up interface here: the zone-name probe is not run")
 	}
 	for _, k := range []string{"read-allowed", "unix", "accept4", "accept6"} {
 		if k == "accept6" && in6addr == "" {
@@ -278,6 +313,15 @@ func sandboxChild() {
 			syscall.Close(fd)
 		}
 		say(phase+"-inet-socket", err)
+		for name, proto := range map[string]int{"nl-route": syscall.NETLINK_ROUTE, "nl-netfilter": syscall.NETLINK_NETFILTER} {
+			fd, err := syscall.Socket(syscall.AF_NETLINK, syscall.SOCK_RAW|syscall.SOCK_CLOEXEC, proto)
+			if err == nil {
+				syscall.Close(fd)
+			}
+			say(phase+"-"+name, err)
+		}
+		_, err = net.Interfaces()
+		say(phase+"-interfaces", err)
 	}
 	probe("before")
 	// Every Unix socket on the box the account can see, found before the hardening and connected to before and
@@ -321,4 +365,38 @@ func sandboxChild() {
 		}
 		say("after-"+name, err)
 	}
+	if n, err := strconv.Atoi(os.Getenv("FW_LL_FD")); err == nil {
+		l, err := net.FileListener(os.NewFile(uintptr(n), "ll"))
+		if err != nil {
+			say("after-llzone", err)
+			return
+		}
+		l.(*net.TCPListener).SetDeadline(time.Now().Add(5 * time.Second))
+		c, err := l.Accept()
+		if err != nil {
+			say("after-llzone", err)
+			return
+		}
+		defer c.Close()
+		if a, ok := c.RemoteAddr().(*net.TCPAddr); ok {
+			fmt.Printf("after-llzone=%s\n", a.Zone)
+		}
+	}
+}
+
+// upLinkLocal is an up interface's name and its IPv6 link-local address, "" when there is none.
+func upLinkLocal() (string, string) {
+	ifs, _ := net.Interfaces()
+	for _, ifc := range ifs {
+		if ifc.Flags&net.FlagUp == 0 || ifc.Flags&net.FlagLoopback != 0 {
+			continue
+		}
+		addrs, _ := ifc.Addrs()
+		for _, a := range addrs {
+			if ipn, ok := a.(*net.IPNet); ok && ipn.IP.To4() == nil && ipn.IP.IsLinkLocalUnicast() {
+				return ifc.Name, ipn.IP.String()
+			}
+		}
+	}
+	return "", ""
 }

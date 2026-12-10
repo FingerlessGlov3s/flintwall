@@ -37,22 +37,25 @@ var webDropped = []uint32{
 }
 
 // WebProfile is the web process's seccomp profile: the addon's allowlist with no exec, fork or kill, threads
-// only from clone, and tgkill held to its own thread group. Netlink is not asked for, so a netlink socket is
-// refused; the stacked filter in WebHarden refuses every socket that is not a Unix one.
+// only from clone, and tgkill held to its own thread group. It makes one netlink socket, a raw NETLINK_ROUTE
+// one, which is how Go's net package names an interface for a link-local source (fe80::1%eth0 and not
+// fe80::1%2); with it refused, every such request tried and was denied, and the zone read as an index
+// (A-5747). The stacked filter in WebHarden lets only that one non-Unix family through to this one.
 func WebProfile(tgid uint32) Profile {
-	return Profile{Drop: append([]uint32(nil), webDropped...), ThreadsOnly: true, OwnTgid: tgid}
+	return Profile{Drop: append([]uint32(nil), webDropped...), ThreadsOnly: true, OwnTgid: tgid, Netlink: true, NetlinkRawOnly: true}
 }
 
-// noInetFilter refuses socket() for every family but AF_UNIX, with EPERM. It is a second filter under
-// WebProfile's: the kernel takes the most restrictive answer of those stacked, and the allowlist's own
-// socket rule stays as it is for the addons that share it.
+// noInetFilter refuses socket() for every family but AF_UNIX and AF_NETLINK, with EPERM. It is a second filter
+// under WebProfile's: the kernel takes the most restrictive answer of those stacked, so a netlink socket is
+// let through here and held to a raw NETLINK_ROUTE one by the profile's own socket rule.
 func noInetFilter() ([]bpf.Instruction, error) {
 	p := []bpf.Instruction{
 		bpf.LoadAbsolute{Off: offNr, Size: 4},
 		bpf.JumpIf{Cond: bpf.JumpEqual, Val: 41, SkipTrue: 1}, // socket
 		bpf.RetConstant{Val: RetAllow},
 		bpf.LoadAbsolute{Off: offArg0, Size: 4},
-		bpf.JumpIf{Cond: bpf.JumpEqual, Val: afUnix, SkipTrue: 1},
+		bpf.JumpIf{Cond: bpf.JumpEqual, Val: afUnix, SkipTrue: 2},
+		bpf.JumpIf{Cond: bpf.JumpEqual, Val: afNetlink, SkipTrue: 1},
 		bpf.RetConstant{Val: RetEPERM},
 		bpf.RetConstant{Val: RetAllow},
 	}

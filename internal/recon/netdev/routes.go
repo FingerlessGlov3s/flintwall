@@ -1215,11 +1215,15 @@ func (s *Routes) Without(actual recon.State, gone []string) recon.State {
 	a := actual.(*RoutesActual)
 	out := *a
 	out.World = a.World.clone()
-	dead := map[string]bool{}
+	dead, flaps := map[string]bool{}, flapScopes(gone)
 	for _, g := range gone {
 		if name, ok := strings.CutPrefix(g, "iface:"); ok {
 			dead[name] = true
-			delete(out.World.Links, name)
+			if !flaps[name] {
+				// A link that only goes down and up for a change is up again after it, with its addresses and
+				// their prefixes: only the routes through it go.
+				delete(out.World.Links, name)
+			}
 		}
 	}
 	deadNH := map[uint32]bool{}
@@ -1242,7 +1246,7 @@ func (s *Routes) Without(actual recon.State, gone []string) recon.State {
 		}
 		out.World.Links[name] = true
 	}
-	out.World.Connected = slices.DeleteFunc(out.World.Connected, func(c Connected) bool { return dead[c.Iface] })
+	out.World.Connected = slices.DeleteFunc(out.World.Connected, func(c Connected) bool { return dead[c.Iface] && !flaps[c.Iface] })
 	out.Routes = make(map[string]KernelRoute, len(a.Routes))
 	for k, r := range a.Routes {
 		keep := !deadNH[r.NHID] || r.NHID == 0

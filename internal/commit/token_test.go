@@ -611,3 +611,37 @@ func TestTokenExpiryAlarms(t *testing.T) {
 }
 
 func mustTok(x *tokenBox, name string, over F) string { tok, _ := x.token(name, over); return tok }
+
+// clear-lockouts lifts the source lockouts of the token path too, not only the users': the refused
+// source is refused before (even with the right token) and served after, and it says how many sources it
+// cleared. IPv4, IPv6 and a link-local source with and without its zone. Controls: an unlocked source is
+// served throughout, and an unrelated source stays unlocked.
+func TestClearLockoutsLiftsTokenSources(t *testing.T) {
+	x := newTokenBox(t)
+	tok, _ := x.token("mon", F{"allowed-from": strs("192.0.2.0/24", "2001:db8::/32", "fe80::/10%eth0")})
+	srcs := []string{"192.0.2.50", "2001:db8:1::10", "fe80::10%eth0", "fe80:0:0:1::20%2"}
+	const bare = "fe80:0:0:2::30" // a link-local source with no zone: never served, but locked out like the rest
+	for i := 0; i < 5; i++ {
+		x.mustRefuseKeep(wrongOf(tok), bare, "wrong secret")
+	}
+	x.mustRefuseKeep(tok, bare, "source locked out")
+	for _, s := range srcs {
+		for i := 0; i < 5; i++ {
+			x.mustRefuseKeep(wrongOf(tok), s, "wrong secret")
+		}
+		x.mustRefuseKeep(tok, s, "source locked out")
+	}
+	x.mustWork(tok, "192.0.2.51") // control: a source that was never locked
+	out, err := x.Engine.RunAction(context.Background(), x.root, system.UserSettingsPath, "", "clear-lockouts", nil)
+	if err != nil {
+		t.Fatalf("clear-lockouts: %v", err)
+	}
+	if out["cleared-token-sources"] != 5 {
+		t.Errorf("cleared token sources: %v, want 5 (%v)", out["cleared-token-sources"], out)
+	}
+	x.mustRefuseKeep(tok, bare, "source outside allowed-from") // no longer locked out: the refusal is the real reason
+	for _, s := range srcs {
+		x.mustWork(tok, s)
+	}
+	x.mustWork(tok, "192.0.2.51")
+}

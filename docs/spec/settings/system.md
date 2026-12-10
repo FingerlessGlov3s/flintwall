@@ -292,7 +292,7 @@ Password policy and failed login lockout.
 ### Actions
 | Action | What it does | Tier |
 |---|---|---|
-| clear-lockouts | Clears all lockouts | MVP |
+| clear-lockouts | Clears all lockouts: users' logins and the API sources locked out by refused tokens; the answer counts each | MVP |
 
 ### Validation
 - **W-USER-3:** `lockout-threshold=0`. `with no lockout, passwords can be guessed for as long as anyone likes` (its own code: it was W-USER-2, which a rollback raises for something else, so one acknowledgement answered both; A-3993).
@@ -518,7 +518,7 @@ Tokens for REST API access, scoped by path, with expiry.
 
 **Use.** Checked in order, each refusal with its own reason in the audit log: retired, disabled, expired, user disabled, the user's group lacks `api`, source outside `allowed-from` (an IPv4-mapped source counts as its IPv4 address; a link-local source matches an entry with its zone), source locked out. No second factor: a token is a key. A refused use waits a second, counts toward `lockout-threshold` per source (IPv6 by `lockout-ipv6-prefix`), and a locked source is refused unchecked. Audited as `token.refused`, at most one entry per source per minute with a count of the rest.
 
-**Request rate (A-5711).** A token that passed every check is then held to the api service's `token-request-rate` and `token-request-burst`, one bucket per token id, REST and MCP counted together. A request over it is answered 429 with `Retry-After` (E-TOKEN-10), counted in the token's `rate-limited-requests` and the api service's `refused-token-rate`, and audited as `token.rate-limited` at most once a minute per token with a count of the rest. It is not a refused use: it waits no second, counts toward no lockout and no `login-rate`, and one token's rate never holds another's requests.
+**Request rate (A-5711).** A token that passed every check is then held to the api service's `token-request-rate` and `token-request-burst`, one bucket per token id, REST and MCP counted together. A request over it is answered 429 with `Retry-After` (E-TOKEN-10), counted in the token's `rate-limited-requests` and the api service's `refused-token-rate`, and audited as `token.rate-limited` at most once a minute for each source of a token (an IPv6 source counted by its prefix) with a count of the rest. It is not a refused use: it waits no second, counts toward no lockout and no `login-rate`, and one token's rate never holds another's requests.
 
 **Self-service (A-1542).** A user may add, change, rotate and revoke tokens of their own account without `user-admin`, if their group's path rules allow write on this path and the `api` channel. Anyone else's need `user-admin`.
 
@@ -531,7 +531,7 @@ Tokens for REST API access, scoped by path, with expiry.
 | permissions | list of the group permissions | empty | - | control plane | MVP | yes | A subset of the user's group's (A-1543); `shell` and `dns-raw` are never allowed. `user-admin` is the one that lets a token change users, groups, SSH keys and other users' tokens through the API, with the group's own limits (E-GROUP-5) and the token's name in the audit record; without it a token writes nothing under `/system/user` (A-2753, A-2810) |
 | expires | date, duration or unlimited | 90d | - | control plane | MVP | yes | A duration counts from creation and is kept as a date, so editing another field does not move it. `never` is allowed but draws a warning |
 | allowed-from | list of IP prefixes | required | - | control plane | MVP | yes | Must be within the user's `allowed-address`. A link-local prefix needs its interface: `fe80::/64%lan0`, matched by the interface on this box, however the source's zone is spelled. A name that is no interface here never matches. The services' own `allowed-from` takes no zone |
-| rate-limit | requests per minute, 0 is off | 0 | - | control plane | Later | yes | A token's own rate, under the api service's `token-request-rate`, which holds every token alike (A-5711) |
+| rate-limit | requests per minute, 1 to 100000, or none | unset | - | control plane | MVP | yes | A token's own rate, REST and MCP together, ahead of the api service's `token-request-rate` (A-5746). Unset follows the service; `none` puts no limit on this token. The burst stays the service's `token-request-burst` |
 | token-id | string, 16 base32 characters | set by the box | - | control plane | MVP | yes | The public part of the token. Immutable and computed: the box makes it when the token is made, a client that gives it is refused (E-COMPUTED), and the web form draws it read-only |
 | created | date | set by the box | - | control plane | MVP | yes | When the token was made. Immutable and computed: the box sets it, and a client that gives it is refused (E-COMPUTED) |
 | secret | secret, write-only | made when the row is added | - | control plane | MVP | yes | Stored as a SHA-256 hash; reads say only that it is set. Shown once, as part of the token, when made |
@@ -790,6 +790,7 @@ Fixed sshd values, not settable: `PermitRootLogin no`, except `prohibit-password
 - **W-WEB-5:** `tls-curves` is set and leaves out every post-quantum hybrid.
 - **W-WEB-6:** `allowed-from` contains `0.0.0.0/0` or `::/0`.
 - **W-WEB-7:** `listen-address` holds an address on no interface in the allowed zones.
+- **W-WEB-8:** web and api share a port and their `max-connections`, `per-source-max-connections`, `login-rate` or `request-log` differ (the shared socket takes the larger connection limits at accept, then each request is held to its own service's). The warning names each difference and is acknowledged by the commit that makes it; nothing is refused.
 
 A commit changing `disabled`, `port`, `listen-address`, `address-family`, `allowed-from`, `tls-version` or (web) `allowed-hosts` needs a confirm (A-128).
 
@@ -884,6 +885,7 @@ The REST API over HTTPS for bearer tokens, with the web service's settings apart
 - **W-WEB-5:** `tls-curves` is set and leaves out every post-quantum hybrid.
 - **W-WEB-6:** `allowed-from` contains `0.0.0.0/0` or `::/0`.
 - **W-WEB-7:** `listen-address` holds an address on no interface in the allowed zones.
+- **W-WEB-8:** web and api share a port and their `max-connections`, `per-source-max-connections`, `login-rate` or `request-log` differ (the shared socket takes the larger connection limits at accept, then each request is held to its own service's). The warning names each difference and is acknowledged by the commit that makes it; nothing is refused.
 
 A commit changing `disabled`, `port`, `listen-address`, `address-family`, `allowed-from`, `tls-version` or (web) `allowed-hosts` needs a confirm (A-128).
 

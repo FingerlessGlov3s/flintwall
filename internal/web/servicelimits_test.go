@@ -427,3 +427,63 @@ func TestCoreTokenRateIsNotABadToken(t *testing.T) {
 		}
 	}
 }
+
+// The web service's sockets on both families share one connection count in the running process: with
+// max-connections of 2, one connection on each family fills it and the next on either is closed at accept (the
+// control is the first two, which are kept). It reads the wiring in Run, which the listener test does not.
+func TestRunCountsAServiceAcrossItsSockets(t *testing.T) {
+	dir := t.TempDir()
+	testCert(t, dir, "fw.example.net", "127.0.0.1", "::1")
+	fc := newFakeCore()
+	socks := map[int]net.Listener{}
+	var specs []ListenerSpec
+	var addrs []string
+	for i, a := range []string{"127.0.0.1:0", "[::1]:0"} {
+		l, err := net.Listen("tcp", a)
+		if err != nil {
+			t.Skipf("no listener on %s: %v", a, err)
+		}
+		socks[20+i] = l
+		addrs = append(addrs, l.Addr().String())
+		specs = append(specs, ListenerSpec{FD: 20 + i, Addr: "127.0.0.1", Port: 1, Kind: "https", WebOnly: true})
+	}
+	set := Settings{WebEnabled: true, Hosts: []string{"fw.example.net", "127.0.0.1", "::1"}, TLSVersion: "1.2", MaxConnections: 2, PerSourceMax: 100, IPv6Prefix: 64}
+	b, _ := json.Marshal(set)
+	os.WriteFile(filepath.Join(dir, SettingsFile), b, 0o600)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if _, err := Run(ctx, RunConfig{Listeners: specs, Open: func(s ListenerSpec) (net.Listener, error) { return socks[s.FD], nil },
+		Dir: dir, Core: fc.core(), ReportEv: time.Hour}); err != nil {
+		t.Fatal(err)
+	}
+	kept := 0
+	var open []net.Conn
+	defer func() {
+		for _, c := range open {
+			c.Close()
+		}
+	}()
+	for i, a := range []string{addrs[0], addrs[1], addrs[0], addrs[1]} {
+		c, err := net.Dial("tcp", a)
+		if err != nil {
+			t.Fatal(err)
+		}
+		open = append(open, c)
+		time.Sleep(100 * time.Millisecond)
+		c.SetReadDeadline(time.Now().Add(300 * time.Millisecond))
+		_, err = c.Read(make([]byte, 1))
+		still := false
+		if ne, ok := err.(net.Error); ok && ne.Timeout() {
+			still = true
+		}
+		if still {
+			kept++
+		}
+		if want := i < 2; still != want {
+			t.Errorf("connection %d to %s: kept %v, want %v", i+1, a, still, want)
+		}
+	}
+	if kept != 2 {
+		t.Errorf("kept %d connections over both families, want the service's 2", kept)
+	}
+}

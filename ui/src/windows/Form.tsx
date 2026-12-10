@@ -104,6 +104,7 @@ function SecretControl({ c, value, stored, onChange, disabled, id }: { c: Extrac
 /** A one-line box: text, a number, or a word of an "or" offered from a list beside whatever the other type takes. */
 function TextInput({ f, c, value, onChange, readOnly, id }: { f: FieldMeta; c: Control; value: unknown; onChange: (v: unknown) => void; readOnly: boolean; id: string }) {
   const listId = c.kind === 'or' && c.words.length ? `${id}-words` : undefined;
+  const unit = c.kind === 'number' ? c.unit : c.kind === 'or' && c.inner.kind === 'number' ? c.inner.unit : undefined;
   return (
     <>
       <Input
@@ -116,7 +117,7 @@ function TextInput({ f, c, value, onChange, readOnly, id }: { f: FieldMeta; c: C
         list={listId}
         value={formatInput(c, value)}
         onChange={(e) => onChange(e.target.value === '' ? null : parseInput(c, e.target.value))}
-        suffix={c.kind === 'number' && c.unit ? <span className="fw-unit">{c.unit}</span> : undefined}
+        suffix={unit ? <span className="fw-unit">{unit}</span> : undefined}
       />
       {listId && c.kind === 'or' && (
         <datalist id={listId}>

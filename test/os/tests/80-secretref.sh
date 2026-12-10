@@ -354,19 +354,26 @@ note "box C: installed again. R2, the show-secrets export"
 fresh_box "C"
 check "C: the tunnel is not there" no "$(wg_present)"
 check "C: A's token reaches nothing" 000 "$(tokcode 4 "$TOK_A" alt)"
-out=$( (printf '/import\n'; cat "$D/shown.txt"; printf '\n.\n/commit message="show-secrets restore"%s\n' "${ACK:+ acknowledge=$ACK}") | session)
+out=$( (printf '/import\n'; cat "$D/shown.txt"; printf '\n.\n/commit confirm=5m message="show-secrets restore"%s\n/confirm\n' "${ACK:+ acknowledge=$ACK}") | session)
 echo "$out" | grep -a 'notice' | cut -c1-200
 check_hasnt "R2: no notice about a missing secret value (the clear values came with it)" "E-SECRET" "$out"
 echo "$out" | tail -6 | cut -c1-220
-# found: the show-secrets export leaves out what is kept only as a hash (a password, a token's secret), saying so in a comment
-check_has "R2: the export said so, at each such row" "is kept only as a hash and is left out" "$(cat "$D/shown.txt")"
-check_has "R2: and the commit with the API token's row is refused, for the token's missing secret" "E-TOKEN-8" "$out"
-check_hasnt "R2: the WireGuard key is not what refused it" "wg1" "$(echo "$out" | grep -a 'error')"
-check "R2: nothing was applied: the tunnel is not in the kernel" no "$(wg_present)"
+# show-secrets carries what is kept as a hash too (a user's password, an API token's secret), so a restore keeps each working
+check_has "R2: the export says what it holds: stored hashes" "stored hashes" "$(cat "$D/shown.txt")"
+check_has "R2: the API token's row carries its secret as a hash" "secret=hash:" "$(cat "$D/shown.txt")"
+check_hasnt "R2: the commit is not refused for the token's missing secret" "E-TOKEN-8" "$out"
+check_has "R2: the commit went through (confirmed: the import changes management reach)" "rc=0" "$out"
+_t=$(date +%s)
+until [ "$(tokcode 4 "$TOK_A" main)" = 200 ] || [ $(($(date +%s) - _t)) -gt 90 ]; do sleep 3; done
+check "R2: the WireGuard key in the kernel is the one given at A" "$WGKEY" "$(wg_key)"
+for f in 4 6; do
+	check "$(fam_name $f), R2: A's ORIGINAL token secret is served again (restored from its hash)" 200 "$(tokcode $f "$TOK_A" main)"
+	check "$(fam_name $f), R2, control: a wrong token is refused on the same API" 401 "$(tokcode $f "${TOK_A}x" alt)"
+done
 # the same file with the token's row left out of the candidate: the clear secrets land
 out=$( (printf '/import\n'; cat "$D/shown.txt"; printf '\n.\n/system/user/api-token remove where name=tk\n/system/service/api set disabled=yes\n/commit confirm=5m message="show-secrets restore, no token"%s\n/confirm\n' "${ACK:+ acknowledge=$ACK}") | session)
 echo "$out" | tail -5 | cut -c1-220
-check_has "R2, without the token's row: the commit went through" "rc=0" "$out"
+check_has "R2, negative control, token removed and API off: the commit went through" "rc=0" "$out"
 _t=$(date +%s)
 sleep 5
 check "R2: the WireGuard key in the kernel is the one given at A" "$WGKEY" "$(wg_key)"

@@ -90,6 +90,15 @@ func TestWebCodes(t *testing.T) {
 		{"W-WEB-4 interface unknown", "W-WEB-4", []row{web(map[string]any{"listen-address": []any{"lan9"}})}, []row{web(map[string]any{"listen-address": []any{"192.0.2.1"}})}},
 		{"W-WEB-5 no post-quantum curve", "W-WEB-5", []row{web(map[string]any{"tls-curves": []any{"X25519"}})}, []row{web(map[string]any{"tls-curves": []any{"X25519", "X25519MLKEM768"}})}},
 		{"W-WEB-6 everywhere", "W-WEB-6", []row{web(map[string]any{"allowed-from": []any{"::/0"}})}, []row{web(map[string]any{"allowed-from": []any{"::/1"}})}},
+		{"W-WEB-8 limits differ on a shared port", "W-WEB-8",
+			[]row{web(map[string]any{"max-connections": 100}), api(map[string]any{"disabled": false, "force": true})},
+			[]row{web(map[string]any{"max-connections": 100}), api(map[string]any{"disabled": false, "force": true, "max-connections": 100})}},
+		{"W-WEB-8 login-rate differs on a shared IPv6 port", "W-WEB-8",
+			[]row{web(map[string]any{"login-rate": 5, "listen-address": []any{"2001:db8::1"}}), api(map[string]any{"disabled": false, "force": true, "listen-address": []any{"2001:db8::1"}})},
+			[]row{web(map[string]any{"login-rate": 5, "listen-address": []any{"2001:db8::1"}}), api(map[string]any{"disabled": false, "force": true, "listen-address": []any{"2001:db8::1"}, "login-rate": 5})}},
+		{"W-WEB-8 request-log differs but the ports are separate", "W-WEB-8",
+			[]row{web(map[string]any{"request-log": "all"}), api(map[string]any{"disabled": false, "force": true})},
+			[]row{web(map[string]any{"request-log": "all"}), api(map[string]any{"disabled": false, "force": true, "port": 8444})}},
 		{"W-WEB-7 address on no allowed interface", "W-WEB-7", []row{web(map[string]any{"listen-address": []any{"198.51.100.9"}}), zone("web")}, []row{web(map[string]any{"listen-address": []any{"127.0.0.1"}}), zone("web")}},
 	}
 	for _, c := range cases {

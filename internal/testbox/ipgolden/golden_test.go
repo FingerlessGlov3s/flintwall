@@ -157,6 +157,8 @@ func excusedAt(t reflect.Type, f reflect.StructField, v reflect.Value) bool {
 		return v.IsZero() // a field added since, at the value a config of before it comes to (A-5495)
 	case t == reflect.TypeOf(fw.Desired{}) && f.Name == "World":
 		return v.String() == emptyWorld // A-5570
+	case t == reflect.TypeOf(netdev.SysctlDesired{}) && f.Name == "PPP":
+		return v.Len() == 0 // the PPP interfaces' settings came after the goldens; a config of before has none (A-5753)
 	}
 	return false
 }
@@ -532,6 +534,18 @@ func TestNewRouteFieldIsExcusedOnlyAtZero(t *testing.T) {
 	}
 	if strings.Contains(dump(netdev.RoutesDesired{Routes: []netdev.RouteSpec{{}}}, t.TempDir()), "AnyCheck") {
 		t.Error("the zero value is dumped: it would differ from every golden")
+	}
+}
+
+// The control for the PPP excuse: a build that wants a PPP interface's sysctls is dumped and still differs from its
+// golden, and only the empty map is left out.
+func TestSysctlPPPIsExcusedOnlyWhenEmpty(t *testing.T) {
+	want := netdev.SysctlDesired{PPP: map[string]bool{"wan0": true}}
+	if !strings.Contains(dump(want, t.TempDir()), `"PPP"`) {
+		t.Fatal("a build with a PPP entry is not dumped: the field is hidden at every value")
+	}
+	if strings.Contains(dump(netdev.SysctlDesired{PPP: map[string]bool{}}, t.TempDir()), "PPP") {
+		t.Error("an empty PPP map is dumped: it would differ from every golden")
 	}
 }
 

@@ -16,7 +16,9 @@ import (
 // `remove vlan v7` and `remove wireguard wg1` after the new rows had found the interfaces by name. The
 // expected result is the policy that a restore of a box's own configuration lands (status applied), and what it
 // holds is read from the kernel afterwards, never from the reply: v7 and wg1 up, the IPv4 and IPv6 addresses on
-// each, and the key the sealed bundle carried in wg1 (the box holds another key before the restore). Controls:
+// each, and the key the sealed bundle carried in wg1 (the box holds another key before the restore). Since
+// A-5748 the import keeps the box's own ids, so the restore removes nothing; the rows are then removed and
+// added again by hand in one commit, the handover's own case (A-5713), read the same way. Controls:
 // before the restore the rows' ids differ from the file's, the kernel has none of the addresses and another key;
 // after it, removing the restored rows removes both interfaces, which only a record that went with the
 // handover can do (a lost record would leave them as not the box's).
@@ -140,11 +142,39 @@ func TestRestoreWithOtherRowIDsKeepsVLANAndWireGuard(t *testing.T) {
 	if b.NS.Index("v7") != v7Index || b.NS.Index("wg1") != wgIndex {
 		t.Errorf("the restore made the interfaces again (index v7 %d to %d, wg1 %d to %d): nothing should have been removed", v7Index, b.NS.Index("v7"), wgIndex, b.NS.Index("wg1"))
 	}
-	if ids := []string{b.Rows("/rest/interface/vlan")[0]["id"].(string), b.Rows("/rest/interface/wireguard")[0]["id"].(string)}; ids[0] != oldVLAN || ids[1] != oldWG {
-		t.Errorf("after the restore the rows' ids are %v, want the file's", ids)
+	// The import keeps the box's own ids (A-5748): the rows of the same names are the box's, changed, not
+	// removed and added.
+	if ids := []string{b.Rows("/rest/interface/vlan")[0]["id"].(string), b.Rows("/rest/interface/wireguard")[0]["id"].(string)}; ids[0] != newVLAN || ids[1] != newWG {
+		t.Errorf("after the restore the rows' ids are %v, want the box's own %v", ids, []string{newVLAN, newWG})
 	}
 
-	// The restored rows took the records over: removing them removes the interfaces.
+	// The same remove-and-add by hand, in one commit: the rows deleted and made again with new ids and the
+	// other key, which hands the records over (A-5713). The interfaces stay (the same index), the key is
+	// the new row's.
+	x = b.Begin()
+	for _, p := range []string{"/interface/vlan", "/interface/wireguard", "/ip/address", "/ipv6/address"} {
+		for _, row := range b.Rows("/rest" + p) {
+			if strings.HasPrefix(p, "/interface/") || row["interface"] == "v7" || row["interface"] == "wg1" {
+				x.Del(p, row["id"].(string))
+			}
+		}
+	}
+	againVLAN, againWG := addRows(x, otherKey)
+	if r := x.commitAcked(); r.Status != "applied" {
+		t.Fatalf("removing and adding the rows in one commit was %s: %s", r.Status, r.raw)
+	}
+	eventually(t, 20*time.Second, "after the remove-and-add v7 and wg1 are up with their IPv4 and IPv6 addresses", holds)
+	if got := wgRead(); got != otherKey {
+		t.Errorf("after the remove-and-add wg1's key is not the new row's (read %d bytes)", len(got))
+	}
+	if b.NS.Index("v7") != v7Index || b.NS.Index("wg1") != wgIndex {
+		t.Errorf("the remove-and-add made the interfaces again (index v7 %d to %d, wg1 %d to %d)", v7Index, b.NS.Index("v7"), wgIndex, b.NS.Index("wg1"))
+	}
+	if ids := []string{b.Rows("/rest/interface/vlan")[0]["id"].(string), b.Rows("/rest/interface/wireguard")[0]["id"].(string)}; ids[0] != againVLAN || ids[1] != againWG {
+		t.Errorf("after the remove-and-add the rows' ids are %v, want the new rows'", ids)
+	}
+
+	// The rows took the records over: removing them removes the interfaces.
 	x = b.Begin()
 	for _, p := range []string{"/interface/vlan", "/interface/wireguard", "/ip/address", "/ipv6/address"} {
 		for _, row := range b.Rows("/rest" + p) {

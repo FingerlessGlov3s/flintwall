@@ -384,3 +384,52 @@ func TestTokenAccountRefusalSaysWhatToUse(t *testing.T) {
 		}
 	}
 }
+
+// A-5746: a token's own rate-limit goes through a show-secrets export and a restore, as a number and as none (the
+// rate's effect on requests is TestTokenOwnRateLimitOverridesTheService). Controls: the plain export carries it too, a token with none set
+// carries no line for it, and the box's own export goes back as no change.
+func TestTokenRateLimitSurvivesExportAndRestore(t *testing.T) {
+	x := newTokenBox(t)
+	slow, _ := x.token("slow", F{"rate-limit": 7})
+	x.token("free", F{"rate-limit": "none"})
+	x.token("plain", nil)
+	clear := exportText(t, x.Box, x.root, commit.TextExportOptions{ShowSecrets: true})
+	plain := exportText(t, x.Box, x.root, commit.TextExportOptions{})
+	for _, text := range []string{clear, plain} {
+		for _, l := range strings.Split(text, "\n") {
+			has := strings.Contains(l, "rate-limit=")
+			switch {
+			case strings.HasPrefix(l, system.TokenPath+" add name=slow") && !strings.Contains(l, "rate-limit=7"):
+				t.Errorf("slow's line has no rate-limit=7: %s", l)
+			case strings.HasPrefix(l, system.TokenPath+" add name=free") && !strings.Contains(l, "rate-limit=none"):
+				t.Errorf("free's line has no rate-limit=none: %s", l)
+			case strings.HasPrefix(l, system.TokenPath+" add name=plain") && has:
+				t.Errorf("a token with none set carries a rate-limit: %s", l)
+			}
+		}
+	}
+	if _, d := importText(t, x.Box, x.root, clear, false); len(d.Rows) != 0 {
+		t.Errorf("control: the box's own export is a change: %+v", d.Rows)
+	}
+	dst := newAPIBox(t)
+	c := dst.Candidate(dst.root)
+	if _, err := dst.Engine.ImportText(dst.root, c, clear, commit.TextImportOptions{}); err != nil {
+		t.Fatalf("import: %v", err)
+	}
+	dst.MustApply(dst.root, c, func(r *commit.Request) { r.Acknowledge = []string{"W-TOKEN-1", "W-TOKEN-2"} })
+	_, cfg := dst.Engine.Running()
+	got := map[string]string{}
+	for _, r := range cfg.Rows(system.TokenPath) {
+		if v := r.Get("rate-limit"); !v.IsZero() {
+			got[r.Get("name").Str()] = strings.Trim(v.String(), `"`)
+		}
+	}
+	if len(got) != 2 || got["slow"] != "7" || got["free"] != "none" {
+		t.Errorf("rate-limits after the restore: %v, want slow 7 and free none only", got)
+	}
+	// The restored token is still the original one, on both families.
+	for _, src := range []string{"192.0.2.10", "2001:db8::10"} {
+		dst.mustWork(slow, src)
+	}
+}
+

@@ -242,6 +242,8 @@ type Profile struct {
 	// Netlink also lets socket() make a NETLINK_ROUTE socket (raw or datagram), which is how Go lists
 	// the box's own interface addresses.
 	Netlink bool
+	// NetlinkRawOnly narrows Netlink to a SOCK_RAW socket, which is all Go's interface listing makes.
+	NetlinkRawOnly bool
 	// NoUnix refuses Unix sockets and socketpair.
 	NoUnix bool
 	// Drop are calls taken off the allowlist, by x86_64 number: they answer EPERM.
@@ -363,8 +365,12 @@ func socketBlock(pr Profile) []bpf.Instruction {
 		a.label("netlink")
 		a.ld(offArg0 + 8)
 		a.and(^uint32(sockFlags))
-		a.jeq(sockRaw, "proto0", "")
-		a.jeq(sockDgram, "proto0", "deny")
+		if pr.NetlinkRawOnly {
+			a.jeq(sockRaw, "proto0", "deny")
+		} else {
+			a.jeq(sockRaw, "proto0", "")
+			a.jeq(sockDgram, "proto0", "deny")
+		}
 	}
 	a.label("proto0")
 	a.ld(offArg0 + 16)

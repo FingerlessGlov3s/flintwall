@@ -11,6 +11,7 @@ import (
 	"net/netip"
 	"reflect"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -263,6 +264,41 @@ type op struct {
 	id   string
 	m    Model
 	stop bool
+	// from is, for a new row that replaces a removed row's relay, the removed row's id: that relay is stopped
+	// first.
+	from string
+}
+
+// replacedRelays pairs each wanted relay that is not running with the running relay of a row the config no
+// longer has, of the same family and name: by the new row's id, the old row's (A-5749). Each old relay goes
+// to at most one new row, the first in id order.
+func replacedRelays(d, a State) map[string]string {
+	out := map[string]string{}
+	var gone, fresh []string
+	for id := range a {
+		if _, ok := d[id]; !ok {
+			gone = append(gone, id)
+		}
+	}
+	if len(gone) == 0 {
+		return out
+	}
+	for id := range d {
+		if _, ok := a[id]; !ok {
+			fresh = append(fresh, id)
+		}
+	}
+	sort.Strings(gone)
+	sort.Strings(fresh)
+	for _, old := range gone {
+		for _, id := range fresh {
+			if out[id] == "" && d[id].Family == a[old].Family && d[id].Name == a[old].Name {
+				out[id] = old
+				break
+			}
+		}
+	}
+	return out
 }
 
 // Plan implements recon.Subsystem.
@@ -275,6 +311,11 @@ func (s *Subsystem) Plan(desired, actual recon.State) []recon.Op {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
+	replaces := replacedRelays(d, a)
+	stopped := map[string]bool{}
+	for _, old := range replaces {
+		stopped[old] = true
+	}
 	for _, id := range ids {
 		m := d[id]
 		old, ok := a[id]
@@ -290,10 +331,19 @@ func (s *Subsystem) Plan(desired, actual recon.State) []recon.Op {
 		if m.Waiting != "" {
 			detail = m.Waiting
 		}
+		if from := replaces[id]; from != "" {
+			// A new row for a relay whose row this commit removes: a new object, so the old relay stops first and
+			// takes its delegation routes with it, and the new one starts with the new row's settings only. Stopped
+			// after, it would take the routes of the new one, which has its name.
+			kind = "restart"
+			detail = strings.TrimSuffix("a new row: the old relay stops and the new one starts; "+detail, "; ")
+			ops = append(ops, recon.Op{Kind: kind, Object: obj, Detail: detail, Impact: schema.Live, Data: op{id: id, m: m, from: from}})
+			continue
+		}
 		ops = append(ops, recon.Op{Kind: kind, Object: obj, Detail: detail, Impact: schema.Live, Data: op{id: id, m: m}})
 	}
 	for id, m := range a {
-		if _, ok := d[id]; !ok {
+		if _, ok := d[id]; !ok && !stopped[id] {
 			ops = append(ops, recon.Op{Kind: "stop", Object: fmt.Sprintf("relay%d %s on %s", m.Family, m.Name, m.Iface), Impact: schema.Live, Remove: true, Data: op{id: id, stop: true}})
 		}
 	}
@@ -311,6 +361,10 @@ func (s *Subsystem) Apply(ctx context.Context, ops []recon.Op) error {
 		s.mu.Lock()
 		old := s.running[x.id]
 		delete(s.running, x.id)
+		if x.from != "" {
+			old = s.running[x.from]
+			delete(s.running, x.from)
+		}
 		s.mu.Unlock()
 		if old != nil {
 			old.cancel()

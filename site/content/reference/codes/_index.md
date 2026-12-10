@@ -6,7 +6,7 @@ generated: true
 
 A code starting `E-` refuses a change, one starting `W-` is a warning that a commit holds until it is acknowledged (see the [REST API](../rest/)), and one starting `N-` is a notice: information a commit report carries that needs no acknowledgement. Each object's page in the [settings reference](../objects/) lists the codes its own rules raise. The list is also served as JSON, with the same words, at `GET /rest/codes`.
 
-There are 1375 codes.
+There are 1376 codes.
 
 | Code | Kind | What it says |
 |---|---|---|
@@ -1378,6 +1378,7 @@ There are 1375 codes.
 | `W-WEB-5` | warning | The setting tls-curves is set and leaves out every post-quantum hybrid, such as X25519MLKEM768. |
 | `W-WEB-6` | warning | The setting allowed-from for the web service lists a catch-all address, which does nothing beyond what the zone already allows. |
 | `W-WEB-7` | warning | The setting listen-address holds an address on no interface in the allowed zones, so nothing can reach it. |
+| `W-WEB-8` | warning | Web and api share a port, and one of their connection limits, login-rate or request-log differs, so the shared socket takes the larger limits at accept and holds each request to its own service's. |
 | `W-WG-EMPTY` | warning | The peer has no allowed-address, which is valid, but it cannot carry any traffic. |
 | `W-WG-MARK` | warning | The tunnel fwmark is set but no routing rule refers to it, so it does nothing. |
 | `W-WG-NOPEER` | warning | A route out a WireGuard interface is not allowed by any enabled peer, so the kernel would drop it, reporting Required key not available. |
