@@ -13,7 +13,7 @@ publish.workspace = true
 # JSON and time writers, shared. Every crate is pinned by rust/Cargo.lock's checksums (A-801).
 [dependencies]
 flintwall-connlog = { path = "../connlog" }
-sha2 = { version = "=0.10.9", default-features = false }
+sha2 = { version = "=0.11.2", default-features = false }
 rustls = { version = "=0.23.48", default-features = false, features = ["std", "tls12"] }
 rustls-rustcrypto = { version = "=0.1.0-pre.0", default-features = false, features = ["std", "tls12", "zeroize"] }
 
