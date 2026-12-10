@@ -13,7 +13,7 @@ on:
       mode:
         description: image builds the image twice and compares; pagefind-test builds the docs site several times under thread settings; docs-fs-test builds it on file systems with different directory orders
         type: choice
-        options: [image, pagefind-test, docs-fs-test]
+        options: [image, pagefind-test, docs-fs-test, fetch-test]
         default: image
       copy_outputs:
         description: Keep the built files (rootfs tar, boot menu, installer, ISO, USB image, .fwi) as artefacts, not only their hashes
@@ -207,3 +207,28 @@ jobs:
             ${{ runner.temp }}/docsfs.log
             ${{ runner.temp }}/docsfs-before.log
           retention-days: 3
+
+  # Which of the build's upstream fetches a hosted runner is refused (run 48674721031: gitlab.nic.cz answered 403 to
+  # BusyBox's wget). Each URL of image/build/build-bird.sh's list, five times, with three clients.
+  fetch-test:
+    if: inputs.mode == 'fetch-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch each upstream patch
+        run: |
+          set +e
+          for c in 40e011d04 c5f368437 c341848eb ca89e524d; do
+            u=https://gitlab.nic.cz/labs/bird/-/commit/$c.patch
+            for i in 1 2 3 4 5; do
+              printf '%s #%s: curl %s, as BusyBox wget %s, GNU wget %s\n' "$c" "$i" \
+                "$(curl -s -o /dev/null -w '%{http_code}' "$u")" \
+                "$(curl -s -o /dev/null -w '%{http_code}' -A 'Wget' "$u")" \
+                "$(wget -q -O /dev/null "$u" 2>&1 && echo 200 || echo fail)"
+              sleep 2
+            done
+          done | tee "$RUNNER_TEMP/fetch.log"
+          { echo '### Fetches from gitlab.nic.cz'; echo '```'; cat "$RUNNER_TEMP/fetch.log"; echo '```'; } >>"$GITHUB_STEP_SUMMARY"

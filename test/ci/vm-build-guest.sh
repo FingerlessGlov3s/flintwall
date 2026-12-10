@@ -75,8 +75,10 @@ main() {
 		n=$((n + 1))
 		say "stage $n: $name"
 		t0=$(date +%s)
+		# Each stage's function returns at its first failure itself: set -e does not hold here, as this
+		# subshell is a command of a list (stage ... || return), and a failed build-ours.sh once read as a
+		# pass (run 48674721031: its BIRD fetch failed, the stage said exit 0, and the next stage found no packages).
 		(
-			set -e
 			"$@"
 		)
 		rc=$?
@@ -89,7 +91,7 @@ main() {
 	sync_tree() {
 		# What run-all.sh's sync stage copies: the image, the docs site, and the core's sources, which
 		# check-helpers.sh reads (A-1700); and the programs, as the workflow built them.
-		cp -a "$SRC/image" "$SRC/site" "$B/"
+		cp -a "$SRC/image" "$SRC/site" "$B/" || return 1
 		rm -rf "$B/site/public"
 		mkdir -p "$B/cmd"
 		cp -a "$SRC/cmd/flintwalld" "$B/cmd/"
@@ -112,16 +114,16 @@ main() {
 	}
 	ours() {
 		buildenv
-		sh image/build/build-ours.sh "$B/ours" >"$B/ours.list"
+		sh image/build/build-ours.sh "$B/ours" >"$B/ours.list" || return 1
 		cat "$B/ours.list"
 	}
 	docs() {
 		buildenv
-		sh image/build/build-docs.sh
+		sh image/build/build-docs.sh || return 1
 	}
 	rootfs() {
 		buildenv
-		sh image/build/build-rootfs.sh
+		sh image/build/build-rootfs.sh || return 1
 		# With UPDATE_MANIFEST=1 the build resolved its own lockfile (the repo's had drifted from Alpine's
 		# mirror): it is the image's from here on, as run-all.sh does, so the release names its hash.
 		if [ "$UPDATE_MANIFEST" = 1 ]; then
@@ -131,18 +133,18 @@ main() {
 	}
 	zbm() {
 		buildenv
-		sh image/build/make-zbm.sh
+		sh image/build/make-zbm.sh || return 1
 	}
 	installer() {
 		buildenv
-		sh image/build/make-installer.sh
+		sh image/build/make-installer.sh || return 1
 	}
 	release() {
 		buildenv
 		key=$B/release.key
 		cp "$SRC/relbuild-key/release.key" "$key"
 		chmod 600 "$key"
-		ALLOW_EMPTY_TRUST=1 RELEASE_KEY=$key FW_RELEASE="$B/bin/fw-release" sh image/build/make-release.sh
+		ALLOW_EMPTY_TRUST=1 RELEASE_KEY=$key FW_RELEASE="$B/bin/fw-release" sh image/build/make-release.sh || return 1
 		rm -f "$key"
 	}
 
