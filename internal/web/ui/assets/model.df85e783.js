@@ -1,0 +1,1 @@
+import{Wr as e}from"./index.4194e833.js";var t=t=>e(`pw.rules`,{len:t.len,cats:t.cats>0?e(`pw.rules.cats`,{n:t.cats}):``,name:t.name?e(`pw.rules.name`):``}),n=[`compact`,`normal`,`roomy`],r=t=>e(`prefs.size.${t}`),i=t=>e(`prefs.rows.${t}`);export{r as i,i as n,t as r,n as t};

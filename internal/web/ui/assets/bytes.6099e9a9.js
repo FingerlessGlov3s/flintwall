@@ -1,1 +1,0 @@
-var e=new TextEncoder,t=t=>e.encode(t).length;export{t};

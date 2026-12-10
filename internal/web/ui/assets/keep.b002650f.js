@@ -1,0 +1,1 @@
+import{Vr as e}from"./index.4194e833.js";var t=new Map,n=!1;function r(){n||(n=!0,e.subscribe(()=>{let n=new Set(e.get().map(e=>e.id));for(let[e,r]of[...t])n.has(e)||(t.delete(e),r.dispose())}))}function i(e,n){r();let i=t.get(e);return i||(i=n(),t.set(e,i)),i}export{i as t};
