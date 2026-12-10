@@ -61,13 +61,13 @@ runs:
         if: inputs.lock-from != ''
         with:
           name: ${{ inputs.lock-from }}
-          path: relbuild-lock-dl
+          path: ${{ runner.temp }}/relbuild-lock-dl
       - name: Take build A's lockfile
         if: inputs.lock-from != ''
         shell: bash
         run: |
           mkdir relbuild-lock
-          cp relbuild-lock-dl/lock/packages.lock relbuild-lock-dl/lock/packages.manifest relbuild-lock/
+          cp "$RUNNER_TEMP"/relbuild-lock-dl/lock/packages.lock "$RUNNER_TEMP"/relbuild-lock-dl/lock/packages.manifest relbuild-lock/
           wc -l relbuild-lock/*
       - name: Programs (Go and Rust, on the runner)
         shell: bash

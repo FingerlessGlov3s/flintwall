@@ -165,10 +165,17 @@ hashes() {
 			out/flintwall-$VERSION-x86_64.fwi bin/*; do
 			[ -f "$f" ] && sha256sum "$f"
 		done
-		# What our own builds made, and the docs site, for the record: the file lists in a fixed order.
-		find ours -name '*.apk' 2>/dev/null | LC_ALL=C sort | while read -r f; do sha256sum "$f"; done
-		[ ! -d "out/docs-$VERSION" ] || (cd "out/docs-$VERSION" && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | sed "s|-\$|out/docs-$VERSION (every file's hash, listed in order)|")
 	) >"$OUT/hashes.txt" 2>&1
+	# Beside them, not in them: our own packages are signed with a key abuild makes afresh on each builder,
+	# so their files differ between builds while what they install is the same, and the docs site's files,
+	# one by one, say which of them differ when the root file system's tar does.
+	(
+		cd "$B" || exit 0
+		find ours -name '*.apk' 2>/dev/null | LC_ALL=C sort | while read -r f; do sha256sum "$f"; done
+	) >"$OUT/ours-apks.txt" 2>&1
+	(
+		cd "$B/out/docs-$VERSION" 2>/dev/null && find . -type f | LC_ALL=C sort | xargs sha256sum
+	) >"$OUT/docs-files.txt" 2>&1
 }
 
 rm -f /root/main.ok /root/df.log
