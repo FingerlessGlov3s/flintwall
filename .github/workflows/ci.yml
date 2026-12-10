@@ -18,8 +18,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  # A newer push to a pull request replaces its older run; every master commit gets a complete result.
+  # A newer push to a pull request replaces its older run. Each push to master has a group of its own (the
+  # commit's id), because a group holds one running and one waiting run, and a newer waiting run replaces the
+  # older even without cancel-in-progress: commits pushed close together would lose their results.
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

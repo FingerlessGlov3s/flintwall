@@ -232,6 +232,23 @@ func newEnv(t *testing.T, k sign.SecretKey, sourcesFile string) *env {
 	e.act = testbox.Admin("root")
 	e.box.Engine.SetUpdateHold(e.sub.Hold)
 	e.box.Engine.SetTrialGuards(e.sub.TrialNote, e.sub.RebootGuard)
+	// A job still running when the test ends (a revert's activation, say) is stopped and waited for before
+	// the flow directory goes: it wrote there after t.TempDir's removal had begun, and that failed the test.
+	// Cleanups run last first, so this runs before the removal registered above.
+	t.Cleanup(func() {
+		e.sub.mu.Lock()
+		j := e.sub.job
+		e.sub.mu.Unlock()
+		if j == nil {
+			return
+		}
+		j.cancel()
+		select {
+		case <-j.done:
+		case <-time.After(10 * time.Second):
+			t.Error("the update's background work did not end within 10 s of being cancelled")
+		}
+	})
 	return e
 }
 
