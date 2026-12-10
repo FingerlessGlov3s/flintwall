@@ -1,0 +1,177 @@
+# A spike, not a release: does the image's build run on a GitHub-hosted runner, and do two independent
+# builds there come out byte for byte the same (docs/maintainers/release.md, step 2)? Route 1, an
+# Alpine builder VM under KVM, reusing the machinery of ci-vm (test/ci/vm-test.sh with VM_ROLE=build).
+#
+# Run by hand only. It has no secrets and a read-only token. The release file it makes is signed by a
+# throwaway key made in the first job, which isn't in the image's trust list, and nothing here is a
+# release. Its artefacts are the run's own, kept for a few days.
+name: build-image
+
+on:
+  workflow_dispatch:
+    inputs:
+      copy_outputs:
+        description: Keep the built files (rootfs tar, boot menu, installer, ISO, USB image, .fwi) as artefacts, not only their hashes
+        type: boolean
+        default: true
+      free_disk:
+        description: Remove the runner's preinstalled toolchains first, to see how much disk the build needs
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # One throwaway key for both builds: a signature depends on its key, so two builds can only be
+      # compared, the .fwi included, if they sign with the same one. Nothing trusts it.
+      - name: Throwaway release key
+        run: |
+          set -eu
+          GOTOOLCHAIN=$(sed -n 's/^toolchain //p' go.mod)
+          export GOTOOLCHAIN
+          mkdir -p "$RUNNER_TEMP/key"
+          go build -trimpath -o "$RUNNER_TEMP/fw-release" ./cmd/fw-release
+          "$RUNNER_TEMP/fw-release" keygen "$RUNNER_TEMP/key/release.key" "$RUNNER_TEMP/key/release.pub"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: throwaway-key
+          path: ${{ runner.temp }}/key
+          retention-days: 1
+
+  build:
+    needs: key
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        # Two jobs, on two runners, with nothing shared but the throwaway key.
+        build: [a, b]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The runner, before
+        run: |
+          date -u +%FT%TZ | sed 's/^/start: /'
+          df -h / /mnt /home/runner/work | sed 's/^/df: /'
+          free -m | sed 's/^/mem: /'
+          nproc | sed 's/^/cpus: /'
+          cat /etc/os-release | sed -n 's/^PRETTY_NAME=/image: /p'
+          echo "image version: ${ImageVersion:-?}"
+      - name: Free disk
+        if: inputs.free_disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | sed 's/^/df after: /'
+      # As ci-vm: /dev/kvm is there, but only root may open it.
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+          [ -r /dev/kvm ] && [ -w /dev/kvm ] || { echo "::error::/dev/kvm isn't usable"; exit 1; }
+      - name: Install QEMU
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 zstd e2fsprogs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: throwaway-key
+          path: relbuild-key
+      - name: Programs (Go and Rust, on the runner)
+        run: |
+          start=$(date +%s)
+          RUST_TARGET_DIR=$RUNNER_TEMP/relbuild-rust-target sh test/ci/relbuild-binaries.sh relbuild-bin
+          echo "binaries: $(($(date +%s) - start)) s"
+          (cd relbuild-bin && sha256sum -- * | sed 's/^/binary: /')
+      - name: Build the image in the VM
+        env:
+          WORK: ${{ runner.temp }}/relbuild
+          OUT: ${{ runner.temp }}/relbuild-out
+          VM_ROLE: build
+          GUEST: test/ci/vm-build-guest.sh
+          VM_DISK_GB: '60'
+          VM_TIMEOUT: '150'
+          COPY_OUTPUTS: ${{ inputs.copy_outputs && '1' || '0' }}
+        run: |
+          GUEST_ENV="VERSION='0.1.0'
+          SOURCE_DATE_EPOCH='$(git log -1 --format=%ct)'
+          GIT_COMMIT='$GITHUB_SHA'
+          COPY_OUTPUTS='$COPY_OUTPUTS'"
+          export GUEST_ENV
+          start=$(date +%s)
+          sh test/ci/vm-test.sh prepare
+          echo "prepare: $(($(date +%s) - start)) s"
+          df -h / | sed 's/^/df: /'
+          start=$(date +%s)
+          sh test/ci/vm-test.sh run
+          echo "build run: $(($(date +%s) - start)) s"
+      - name: The runner, after
+        if: always()
+        run: |
+          df -h / | sed 's/^/df: /'
+          ls -la "$RUNNER_TEMP/relbuild-out" 2>/dev/null || true
+          du -sh "$RUNNER_TEMP/relbuild/vm" 2>/dev/null | sed 's/^/prepared VM: /' || true
+      - name: Hashes
+        if: always()
+        run: cat "$RUNNER_TEMP/relbuild-out/hashes.txt" "$RUNNER_TEMP/relbuild-out/summary.txt" 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: build-${{ matrix.build }}
+          path: ${{ runner.temp }}/relbuild-out
+          if-no-files-found: warn
+          retention-days: 3
+
+  compare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+          path: builds
+      # The comparison must be able to fail: it is shown to, on a copy of A with one hash changed,
+      # and shown to pass A against itself, before it judges the real pair.
+      - name: The comparison's own controls
+        run: |
+          set -eu
+          a=builds/build-a/hashes.txt
+          sh test/ci/relbuild-compare.sh "$a" "$a" >/dev/null
+          echo "control: A against itself is the same"
+          sed '1{s/^0/1/;t;s/^./0/}' "$a" >"$RUNNER_TEMP/perturbed.txt"
+          cmp -s "$a" "$RUNNER_TEMP/perturbed.txt" && { echo "the perturbation changed nothing"; exit 1; }
+          if sh test/ci/relbuild-compare.sh "$a" "$RUNNER_TEMP/perturbed.txt" >/dev/null; then
+            echo "::error::the comparison passed a pair that differs"
+            exit 1
+          fi
+          echo "control: A against a copy with one hash changed is caught"
+      - name: Build A against build B
+        run: |
+          {
+            echo '### Build A against build B'
+            echo '```'
+            sh test/ci/relbuild-compare.sh builds/build-a/hashes.txt builds/build-b/hashes.txt || echo "(they differ)"
+            echo '```'
+            for x in a b; do
+              echo "#### Build $x: stages and disk"
+              echo '```'
+              cat "builds/build-$x/summary.txt"
+              echo '```'
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          sh test/ci/relbuild-compare.sh builds/build-a/hashes.txt builds/build-b/hashes.txt >/dev/null

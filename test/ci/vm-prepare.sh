@@ -23,17 +23,84 @@ die() {
 say() { echo "== $(date -u +%H:%M:%S) $*"; }
 list() { grep -v '^#' "$1" | sed 's/#.*//' | tr -s ' \t' '\n\n' | grep -v '^$'; }
 
-# main, and community only for a package asked for as name@community, as the image's build has it.
-printf '%s/%s/main\n@community %s/%s/community\n' "$MIRROR" "$BRANCH" "$MIRROR" "$BRANCH" >/etc/apk/repositories
-apk update --no-progress
-say "our own builds (image/build/build-ours.sh)"
-apk add --no-progress alpine-sdk
-# Alpine's GitLab answers GitHub's hosted runners with HTTP 418, so the recipes come from its GitHub
-# mirror of aports, at the same pinned commit. Where they come from doesn't matter to what is built:
-# the build scripts check every file against image/build/supply.pins and stop on any difference. The
-# shim is first on PATH only while they run.
-realwget=$(command -v wget) || die "no wget"
-cat >/usr/local/bin/wget <<EOF
+# The role the VM is for: "test" (the default) runs the Go tests; "build" is a builder for the image,
+# with the packages image/build/setup-builder.sh installs in place of the image's own and the test
+# tools (test/ci/vm-build-guest.sh runs the build in it, and image/build/build-ours.sh builds BIRD,
+# keepalived and libnetfilter_conntrack there, at run time, so the build's own time includes them).
+ROLE=${4:-test}
+
+install_test_packages() {
+	# main, and community only for a package asked for as name@community, as the image's build has it.
+	printf '%s/%s/main\n@community %s/%s/community\n' "$MIRROR" "$BRANCH" "$MIRROR" "$BRANCH" >/etc/apk/repositories
+	apk update --no-progress
+	say "our own builds (image/build/build-ours.sh)"
+	apk add --no-progress alpine-sdk
+	# Alpine's GitLab answers GitHub's hosted runners with HTTP 418, so the recipes come from its GitHub
+	# mirror of aports, at the same pinned commit. Where they come from doesn't matter to what is built:
+	# the build scripts check every file against image/build/supply.pins and stop on any difference. The
+	# shim is first on PATH only while they run.
+	realwget=$(command -v wget) || die "no wget"
+	cat >/usr/local/bin/wget <<-EOF
+	#!/bin/sh
+	for a; do
+		shift
+		case \$a in
+		https://gitlab.alpinelinux.org/alpine/aports/-/raw/*) a=https://raw.githubusercontent.com/alpinelinux/aports/\${a#https://gitlab.alpinelinux.org/alpine/aports/-/raw/} ;;
+		esac
+		set -- "\$@" "\$a"
+	done
+	exec $realwget "\$@"
+	EOF
+	chmod 755 /usr/local/bin/wget
+	OURS=$(sh "$SRC/image/build/build-ours.sh" /var/tmp/flintwall-ours)
+	rm -f /usr/local/bin/wget
+	[ -n "$(echo "$OURS" | tr -d ' ')" ] || die "build-ours.sh built nothing: image/packages.lock should name our builds"
+	REPO_OPTS=""
+	for o in $OURS; do
+		cp "$o"/*.rsa.pub /etc/apk/keys/
+		REPO_OPTS="$REPO_OPTS --repository $o"
+	done
+
+	say "the image's packages (image/packages.txt) and the test tools (test/ci/vm-packages.txt)"
+	# shellcheck disable=SC2046,SC2086
+	apk add --no-progress $REPO_OPTS $(list "$SRC/image/packages.txt") $(list "$SRC/test/ci/vm-packages.txt")
+	apk del --no-progress alpine-sdk >/dev/null
+	rm -rf /var/tmp/flintwall-ours /var/cache/apk/*
+
+	apk info -v 2>/dev/null | sort >/var/tmp/installed
+	installed() { grep -E "^$1-[0-9][^-]*-r[0-9]+\$" /var/tmp/installed || echo none; }
+	# Each of ours must be what got installed, never Alpine's.
+	for p in $(sed -n 's/^\([a-z_-]*\)-[0-9].*-r1[0-9][0-9]$/\1/p' "$SRC/image/packages.lock"); do
+		v=$(installed "$p")
+		case $v in *-r1[0-9][0-9]) echo "ours: $v" ;; *) die "$p is $v, not our build" ;; esac
+	done
+	# Said, not failed: Alpine moves packages on (the kernel about weekly), and the VM takes the newest of
+	# the branch, where the image's lockfile is moved on purpose.
+	awk 'NR == FNR { have[$0] = 1; next } !($0 in have) { print }' /var/tmp/installed "$SRC/image/packages.lock" >/var/tmp/lockdiff || true
+	if [ -s /var/tmp/lockdiff ]; then
+		echo "Not as image/packages.lock has it (the VM has the branch's newest):"
+		while read -r l; do
+			n=$(echo "$l" | sed -E 's/-[0-9][^-]*-r[0-9]+$//')
+			echo "  lock $l, VM $(installed "$n")"
+		done </var/tmp/lockdiff
+	fi
+	rm -f /var/tmp/installed /var/tmp/lockdiff
+}
+
+install_builder_packages() {
+	# main and community both, as an Alpine VM has them and setup-builder.sh expects.
+	printf '%s/%s/main\n%s/%s/community\n' "$MIRROR" "$BRANCH" "$MIRROR" "$BRANCH" >/etc/apk/repositories
+	apk update --no-progress
+	say "what the VM itself needs, and the kernel (the image's own: linux-lts)"
+	apk add --no-progress alpine-baselayout busybox musl openrc ca-certificates-bundle kmod busybox-openrc \
+		busybox-mdev-openrc linux-lts ifupdown-ng e2fsprogs tar zstd
+	say "the builder's packages (image/build/setup-builder.sh)"
+	NAMESERVER=$(awk '/^nameserver/ { print $2; exit }' /etc/resolv.conf) sh "$SRC/image/build/setup-builder.sh"
+	# Alpine's GitLab answers GitHub's hosted runners with HTTP 418, so the aports recipes build-ours.sh
+	# fetches come from Alpine's GitHub mirror, at the same pinned commit. Where they come from doesn't
+	# matter to what is built: the build scripts check every file against image/build/supply.pins.
+	realwget=$(command -v wget) || die "no wget"
+	cat >/usr/local/bin/wget <<-EOF
 #!/bin/sh
 for a; do
 	shift
@@ -44,40 +111,11 @@ for a; do
 done
 exec $realwget "\$@"
 EOF
-chmod 755 /usr/local/bin/wget
-OURS=$(sh "$SRC/image/build/build-ours.sh" /var/tmp/flintwall-ours)
-rm -f /usr/local/bin/wget
-[ -n "$(echo "$OURS" | tr -d ' ')" ] || die "build-ours.sh built nothing: image/packages.lock should name our builds"
-REPO_OPTS=""
-for o in $OURS; do
-	cp "$o"/*.rsa.pub /etc/apk/keys/
-	REPO_OPTS="$REPO_OPTS --repository $o"
-done
+	chmod 755 /usr/local/bin/wget
+	rm -rf /var/cache/apk/*
+}
 
-say "the image's packages (image/packages.txt) and the test tools (test/ci/vm-packages.txt)"
-# shellcheck disable=SC2046,SC2086
-apk add --no-progress $REPO_OPTS $(list "$SRC/image/packages.txt") $(list "$SRC/test/ci/vm-packages.txt")
-apk del --no-progress alpine-sdk >/dev/null
-rm -rf /var/tmp/flintwall-ours /var/cache/apk/*
-
-apk info -v 2>/dev/null | sort >/var/tmp/installed
-installed() { grep -E "^$1-[0-9][^-]*-r[0-9]+\$" /var/tmp/installed || echo none; }
-# Each of ours must be what got installed, never Alpine's.
-for p in $(sed -n 's/^\([a-z_-]*\)-[0-9].*-r1[0-9][0-9]$/\1/p' "$SRC/image/packages.lock"); do
-	v=$(installed "$p")
-	case $v in *-r1[0-9][0-9]) echo "ours: $v" ;; *) die "$p is $v, not our build" ;; esac
-done
-# Said, not failed: Alpine moves packages on (the kernel about weekly), and the VM takes the newest of
-# the branch, where the image's lockfile is moved on purpose.
-awk 'NR == FNR { have[$0] = 1; next } !($0 in have) { print }' /var/tmp/installed "$SRC/image/packages.lock" >/var/tmp/lockdiff || true
-if [ -s /var/tmp/lockdiff ]; then
-	echo "Not as image/packages.lock has it (the VM has the branch's newest):"
-	while read -r l; do
-		n=$(echo "$l" | sed -E 's/-[0-9][^-]*-r[0-9]+$//')
-		echo "  lock $l, VM $(installed "$n")"
-	done </var/tmp/lockdiff
-fi
-rm -f /var/tmp/installed /var/tmp/lockdiff
+if [ "$ROLE" = build ]; then install_builder_packages; else install_test_packages; fi
 
 say "system"
 KVER=$(ls /lib/modules)
@@ -136,7 +174,10 @@ if ! mount -t 9p -o trans=virtio,version=9p2000.L,msize=1048576 ci /mnt/ci; then
 elif ! tar -C /root/src --no-same-owner -xf /mnt/ci/src.tar; then
 	echo "flintwall-ci: the checkout didn't unpack"
 else
-	sh /root/src/test/ci/vm-guest-run.sh
+	GUEST=test/ci/vm-guest-run.sh
+	# shellcheck disable=SC1091
+	[ -f /mnt/ci/env ] && . /mnt/ci/env
+	sh "/root/src/$GUEST"
 fi
 sync
 umount /mnt/ci 2>/dev/null
