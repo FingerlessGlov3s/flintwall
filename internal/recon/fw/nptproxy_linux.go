@@ -37,18 +37,21 @@ import (
 type nptProxy struct {
 	log func(msg string, args ...any)
 
-	mu     sync.Mutex
-	rules  []nft.NPTProxy
-	conns  map[uint32]proxyKey
-	refs   map[proxyKey]int
-	idle   map[proxyKey]time.Time
-	have   map[proxyKey]bool
+	mu    sync.Mutex
+	rules []nft.NPTProxy
+	conns map[uint32]proxyKey
+	refs  map[proxyKey]int
+	idle  map[proxyKey]time.Time
+	have  map[proxyKey]bool
 	// mine is the record: every entry this proxy has made and not yet removed, kept in dir.
 	mine   map[proxyKey]bool
 	dir    *store.Dir
 	synced bool // a pass has run, so the first Set always runs one, rows or none
 	cancel context.CancelFunc
-	err    string
+	// done is closed when the event loop the last cancel belongs to has returned: a cancel only asks it to
+	// stop, and a resync under way still finishes.
+	done chan struct{}
+	err  string
 	// kick asks the event loop for a resync, so the walk never runs beside the events.
 	kick chan struct{}
 	// pending is the outside addresses new connections need an entry for, made in a batch with one write
@@ -64,8 +67,8 @@ type nptProxy struct {
 	readErr string
 	// saves counts the record's writes, for the tests.
 	saves int
-	gate       bounded.Gate
-	drops      bounded.Drops
+	gate  bounded.Gate
+	drops bounded.Drops
 }
 
 // nptRecordFile is the record of the entries the proxy made, in the firewall's state directory.
@@ -175,10 +178,14 @@ func (n *nptProxy) Set(rules []nft.NPTProxy) {
 	}
 	if !running {
 		ctx, cancel := context.WithCancel(context.Background())
+		done := make(chan struct{})
 		n.mu.Lock()
-		n.cancel = cancel
+		n.cancel, n.done = cancel, done
 		n.mu.Unlock()
-		go n.run(ctx)
+		go func() {
+			defer close(done)
+			n.run(ctx)
+		}()
 		return // run dumps first
 	}
 	// The event loop does it: a walk beside the events loses the count of a connection made during it

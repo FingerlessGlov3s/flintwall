@@ -3,9 +3,12 @@
 package fw
 
 import (
+	"fmt"
 	"net/netip"
 	"slices"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/ti-mo/conntrack"
 
@@ -92,10 +95,17 @@ func TestNPTProxyTakesTheKernelsEntriesAsTheTruth(t *testing.T) {
 // a row that still wants an entry: it stays, and the record keeps it across a restart. IPv6 only: the
 // proxy is a neighbour discovery feature and has no IPv4 form.
 func TestNPTProxyRemovesRecordedOrphansAtStartWithNoRows(t *testing.T) {
+	// The kernel's table: the event loop's resync writes it from its own goroutine, so it is locked.
+	var kmu sync.Mutex
 	kernel := map[proxyKey]bool{}
+	has := func(k proxyKey) bool { kmu.Lock(); defer kmu.Unlock(); return kernel[k] }
+	put := func(k proxyKey) { kmu.Lock(); defer kmu.Unlock(); kernel[k] = true }
+	dump := func() string { kmu.Lock(); defer kmu.Unlock(); return fmt.Sprint(kernel) }
 	savedSet, savedList := proxySet, proxyList
 	t.Cleanup(func() { proxySet, proxyList = savedSet, savedList })
 	proxySet = func(k proxyKey, add bool) error {
+		kmu.Lock()
+		defer kmu.Unlock()
 		if add {
 			kernel[k] = true
 		} else {
@@ -104,6 +114,8 @@ func TestNPTProxyRemovesRecordedOrphansAtStartWithNoRows(t *testing.T) {
 		return nil
 	}
 	proxyList = func(ifaces []string) (map[proxyKey]bool, error) {
+		kmu.Lock()
+		defer kmu.Unlock()
 		out := map[proxyKey]bool{}
 		for k := range kernel {
 			if slices.Contains(ifaces, k.iface) {
@@ -122,30 +134,38 @@ func TestNPTProxyRemovesRecordedOrphansAtStartWithNoRows(t *testing.T) {
 	first := newNPTProxy(nil, dir)
 	first.rules = []nft.NPTProxy{row}
 	first.sync()
-	kernel[key("wan0", "2001:db8:1002::777")] = true
-	kernel[key("lan0", "2001:db8:1002::778")] = true
-	if !kernel[key("wan0", "2001:db8:1002::100")] {
-		t.Fatalf("the row's entry was not made: %v", kernel)
+	put(key("wan0", "2001:db8:1002::777"))
+	put(key("lan0", "2001:db8:1002::778"))
+	if !has(key("wan0", "2001:db8:1002::100")) {
+		t.Fatalf("the row's entry was not made: %v", dump())
 	}
 	// A restart with the row still there keeps the entry (the control).
 	again := newNPTProxy(nil, dir)
 	again.Set([]nft.NPTProxy{row})
-	if !kernel[key("wan0", "2001:db8:1002::100")] {
-		t.Errorf("a wanted entry was removed at start: %v", kernel)
+	if !has(key("wan0", "2001:db8:1002::100")) {
+		t.Errorf("a wanted entry was removed at start: %v", dump())
 	}
+	// That process stops before the next starts, as a restart does: its event loop (which reaches
+	// conntrack as root) may be in a resync that puts the row's entry back.
 	again.mu.Lock()
-	if cancel := again.cancel; cancel != nil {
-		cancel()
-	}
+	cancel, done := again.cancel, again.done
 	again.mu.Unlock()
+	if cancel != nil {
+		cancel()
+		select {
+		case <-done:
+		case <-time.After(10 * time.Second):
+			t.Fatal("the event loop did not end within 10 s of its cancel")
+		}
+	}
 	// A restart with no rows at all removes it, and the operator's two stay.
 	none := newNPTProxy(nil, dir)
 	none.Set(nil)
-	if kernel[key("wan0", "2001:db8:1002::100")] {
-		t.Errorf("an orphan stayed with no rows: %v", kernel)
+	if has(key("wan0", "2001:db8:1002::100")) {
+		t.Errorf("an orphan stayed with no rows: %v", dump())
 	}
-	if !kernel[key("wan0", "2001:db8:1002::777")] || !kernel[key("lan0", "2001:db8:1002::778")] {
-		t.Errorf("an entry the proxy did not make was removed: %v", kernel)
+	if !has(key("wan0", "2001:db8:1002::777")) || !has(key("lan0", "2001:db8:1002::778")) {
+		t.Errorf("an entry the proxy did not make was removed: %v", dump())
 	}
 	// A name in the record with no entry in the kernel (its device went) is cleared at start too, and
 	// nothing is asked of the kernel for it beyond the delete.
