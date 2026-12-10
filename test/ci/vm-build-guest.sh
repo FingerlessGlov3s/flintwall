@@ -26,6 +26,7 @@ VERSION=0.1.0
 SOURCE_DATE_EPOCH=
 GIT_COMMIT=
 COPY_OUTPUTS=0
+UPDATE_MANIFEST=0
 # shellcheck disable=SC1091
 [ -f "$CI/env" ] && . "$CI/env"
 mkdir -p "$OUT"
@@ -41,10 +42,13 @@ main() {
 		return 91
 	}
 	# Disk use, sampled while everything runs.
+	# Its output goes nowhere: it is started inside main, whose output is a pipe to tee, and a background
+	# process holding that pipe open kept tee, and so the VM, from ending after a failed stage (the first
+	# run of build-image sat for two hours after build-rootfs.sh failed).
 	(while :; do
 		echo "$(date +%s) $(used_kb)" >>/root/df.log
 		sleep 5
-	done) &
+	done) >/dev/null 2>&1 &
 	echo $! >/root/sampler.pid
 
 	{
@@ -92,9 +96,16 @@ main() {
 		cp -a "$SRC/internal" "$B/"
 		cp -a "$SRC/relbuild-bin/." "$B/bin/"
 		echo "$GIT_COMMIT" >"$B/commit"
+		# A build that resolves from a lockfile another build made (relbuild-lock, from build A) takes
+		# that lockfile and manifest as the image's own, as a release build takes the repo's.
+		if [ -f "$SRC/relbuild-lock/packages.lock" ]; then
+			cp "$SRC/relbuild-lock/packages.lock" "$B/image/packages.lock"
+			cp "$SRC/relbuild-lock/packages.manifest" "$B/image/packages.manifest"
+			echo "the lockfile and manifest are build A's, not the repo's"
+		fi
 	}
 	buildenv() {
-		export VERSION SOURCE_DATE_EPOCH GIT_COMMIT BIN="$B/bin" OUT="$B/out"
+		export VERSION SOURCE_DATE_EPOCH GIT_COMMIT UPDATE_MANIFEST BIN="$B/bin" OUT="$B/out"
 		export OURS="$(cat "$B/ours.list" 2>/dev/null)"
 		[ ! -d "$B/out/docs-$VERSION" ] || export DOCS="$B/out/docs-$VERSION"
 		cd "$B"
@@ -111,6 +122,12 @@ main() {
 	rootfs() {
 		buildenv
 		sh image/build/build-rootfs.sh
+		# With UPDATE_MANIFEST=1 the build resolved its own lockfile (the repo's had drifted from Alpine's
+		# mirror): it is the image's from here on, as run-all.sh does, so the release names its hash.
+		if [ "$UPDATE_MANIFEST" = 1 ]; then
+			cp "$B/out/rootfs-$VERSION.lock" "$B/image/packages.lock"
+			cp "$B/out/rootfs-$VERSION.packages" "$B/image/packages.manifest"
+		fi
 	}
 	zbm() {
 		buildenv
@@ -129,6 +146,7 @@ main() {
 		rm -f "$key"
 	}
 
+	trap 'echo "vm-build-guest: stopped by a signal" >&2' TERM
 	stage sync sync_tree || return $?
 	stage ours ours || return $?
 	stage docs docs || return $?
@@ -177,5 +195,8 @@ if [ "$COPY_OUTPUTS" = 1 ]; then
 		[ -f "$B/out/$f" ] && cp "$B/out/$f" "$OUT/artifacts/"
 	done
 fi
+mkdir -p "$OUT/lock"
+cp "$B/out/rootfs-$VERSION.lock" "$OUT/lock/packages.lock" 2>/dev/null
+cp "$B/out/rootfs-$VERSION.packages" "$OUT/lock/packages.manifest" 2>/dev/null
 dmesg >"$OUT/dmesg.txt" 2>&1
 echo "$rc" >"$OUT/rc"
