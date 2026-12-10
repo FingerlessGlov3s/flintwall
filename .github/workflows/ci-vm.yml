@@ -10,7 +10,7 @@ name: ci-vm
 on:
   pull_request:
   push:
-    branches: [master, ci-vm]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
