@@ -55,6 +55,8 @@ For the docs site, install the pinned Hugo and Pagefind, then run `sh site/build
 
 The last three tiers are normally run by the maintainers. If you have a Linux VM, you can run the network tests yourself, and their README says what the VM needs. Say in your change which tiers you ran and which you did not. A reviewer will run the rest before a change is merged.
 
+CI runs `go test ./...` twice: unprivileged on the runner, where tests that need root, network namespaces or nftables skip, and as root in an Alpine VM booted with KVM, on the image's own `linux-lts` kernel and packages (the `ci-vm` workflow). There `FLINTWALL_TEST_PRIVILEGED=1` is set, so a test whose requirement is missing fails rather than skips; only needs of real hardware still skip. On Linux with QEMU, KVM and sudo you can run the same VM with `sh test/ci/vm-test.sh`: the first run builds and caches its disk, and the results go to `~/.cache/flintwall-ci-vm/out`. The script's header lists its settings.
+
 ## Sending a change
 
 1. Fork the repository and make a branch from `master`.

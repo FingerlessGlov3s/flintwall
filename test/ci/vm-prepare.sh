@@ -28,7 +28,25 @@ printf '%s/%s/main\n@community %s/%s/community\n' "$MIRROR" "$BRANCH" "$MIRROR" 
 apk update --no-progress
 say "our own builds (image/build/build-ours.sh)"
 apk add --no-progress alpine-sdk
+# Alpine's GitLab answers GitHub's hosted runners with HTTP 418, so the recipes come from its GitHub
+# mirror of aports, at the same pinned commit. Where they come from doesn't matter to what is built:
+# the build scripts check every file against image/build/supply.pins and stop on any difference. The
+# shim is first on PATH only while they run.
+realwget=$(command -v wget) || die "no wget"
+cat >/usr/local/bin/wget <<EOF
+#!/bin/sh
+for a; do
+	shift
+	case \$a in
+	https://gitlab.alpinelinux.org/alpine/aports/-/raw/*) a=https://raw.githubusercontent.com/alpinelinux/aports/\${a#https://gitlab.alpinelinux.org/alpine/aports/-/raw/} ;;
+	esac
+	set -- "\$@" "\$a"
+done
+exec $realwget "\$@"
+EOF
+chmod 755 /usr/local/bin/wget
 OURS=$(sh "$SRC/image/build/build-ours.sh" /var/tmp/flintwall-ours)
+rm -f /usr/local/bin/wget
 [ -n "$(echo "$OURS" | tr -d ' ')" ] || die "build-ours.sh built nothing: image/packages.lock should name our builds"
 REPO_OPTS=""
 for o in $OURS; do
