@@ -67,7 +67,8 @@ get_tool pagefind "$PAGEFIND_VERSION" --version "$PAGEFIND_VERSION" "$PF_URL" "$
 
 EPOCH=${SOURCE_DATE_EPOCH:?set SOURCE_DATE_EPOCH: a file's time is the build's}
 W=$(mktemp -d)
-trap 'umount "$W/idx" 2>/dev/null; rm -rf "$W"' EXIT
+# (|| true: set -e is on inside the trap too, and the tmpfs is normally unmounted by then.)
+trap 'umount "$W/idx" 2>/dev/null || true; rm -rf "$W"' EXIT
 # A copy, so the build writes nothing into the tree it was given (Hugo makes resources/ and a lock file).
 mkdir -p "$W/site"
 (cd "$SITE" && tar -cf - --exclude=public --exclude=resources --exclude=.hugo_build.lock .) | tar -xf - -C "$W/site"
