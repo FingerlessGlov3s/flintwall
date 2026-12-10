@@ -323,3 +323,25 @@ Run with `go test -tags mcpconform -run TestConformanceOracle ./internal/mcp/ -c
 | `-32602` | Sent with HTTP 200, and the SDK accepts that |
 
 Source address: the front handler uses `192.0.2.10`, IPv4 only; the IPv6 sources are covered by the unit tests (T-MCP-1 to T-MCP-3), not by the oracle. T-MCP-11 drives the same client against the real daemon on a net VM, on both families.
+
+## MCP-2: MCP on the bare-metal box (2026-12-09)
+
+A fresh install of master (`4333dbcaf`, 1.1.0, kernel 6.18.67-0-lts) on the bare-metal box, configured to the old system's shape, then driven from a PC on the management LAN over IPv4 and over IPv6 link-local (a zone-encoded URL, `%25` in the URL). The box's uplinks give no routed IPv6, so there was no global-address path. Its final masked export equals the one taken before the reinstall.
+
+| Check | Result |
+|---|---|
+| `mcp=yes` with the API service disabled | Refused, E-WEB-12 |
+| `mcp` off: POST and GET `/mcp`, with and without a token | 404 each; `/rest/status` with the token 200 (control) |
+| SDK client (module `test/mcpconform`) | 26 tools for a token with `commit` only; `fw_status` ok |
+| Staged change: declined, confirmed, removed | Asked once each. Declined: nothing applied, no revision. Confirmed and removed: applied by the token's user via `api` |
+| Bad token; wrong-source token | 401 with `WWW-Authenticate: Bearer` on `/mcp`; the good token from the same source then 200 (control) |
+| `expect-digest` and `expect-revision` | The dry run's digest applies. A stale digest is 409 E-COMMIT-2 and a stale revision 409 E-COMMIT-3, applying nothing; the fresh value applies (control) |
+| Per-token rate (`token-request-rate=6`, burst 2) | Requests 1 and 2 are 200, 3 to 6 are 429 with `Retry-After` and E-TOKEN-10; the burst refills after the wait; defaults restored |
+| Token restore | A `show-secrets` export carries `secret=hash:<64 hex>`. After removing the token, importing it gave a diff of exactly the token row; the original secret then worked, with no new one, on `/rest/status` and `/mcp`. A plain export carries no token secret |
+| CLI JSON with a passphrase | `/export json passphrase=` then `/import passphrase=` on the same box: no clear token secret in the file, empty diff |
+| Audit | `token.refused`, `commit.start` and `commit.applied` write a link-local source as `fe80::<pc>%2`; `/rest/audit/verify` ok; no token secret in any of 118 files under `/var/log`, `/run/flintwall` and `/config` (the daemon log, 39 KB, is the control) |
+| Claude Code 2.1.341 (IPv4) | Connected, 26 tools, read status; its commit was cancelled by the unattended run and nothing changed |
+
+Not covered: Claude Code over IPv6 (it refuses a zoned URL), a routed IPv6 path, a restore onto a wiped box (the import ran on the same box), OS test 79's read-only-token and Host/Origin checks, and a person accepting a confirmation in a real client.
+
+Seen and not yet fixed: after about eight refusals per source in two minutes, `clear-lockouts` printed `cleared: 0` and the source stayed locked out for about 15 minutes; REST 401s carry no `WWW-Authenticate` header (only `/mcp` does); `token.rate-limited` was written for the IPv4 source only, though the IPv6 source got 429s too; the kernel log has `flintwall-web` seccomp audit lines on the `socket` call that fail with an errno and break nothing visible.
