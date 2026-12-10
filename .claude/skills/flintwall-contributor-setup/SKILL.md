@@ -49,7 +49,7 @@ Screenshots go to a temporary directory, or to `FLINTWALL_UI_TOUR_OUT` if set (k
 The workspace holds `flintwall-logd` and `flintwall-connlog`. The Rust version is `rust-version` in `rust/Cargo.toml`.
 
 ```sh
-cargo --manifest-path rust/Cargo.toml test --locked
+cargo --manifest-path rust/Cargo.toml test --locked --target x86_64-unknown-linux-musl   # on Linux: as the image builds it, so the seccomp filters see musl's system calls
 cargo --manifest-path rust/Cargo.toml clippy --locked
 cargo --manifest-path rust/Cargo.toml fmt --check
 ```
