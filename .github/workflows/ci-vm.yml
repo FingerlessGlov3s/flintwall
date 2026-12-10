@@ -26,13 +26,15 @@ jobs:
     # A cold root file system (BIRD, keepalived and libnetfilter_conntrack built) is about 15 minutes,
     # the tests up to 40, and vm-test.sh stops the VM itself after 55: this is the backstop.
     timeout-minutes: 90
-    env:
-      WORK: ${{ runner.temp }}/ci-vm
-      OUT: ${{ runner.temp }}/ci-vm-out
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The runner context isn't there for a job's env: the paths vm-test.sh uses are set here.
+      - name: Paths
+        run: |
+          echo "WORK=$RUNNER_TEMP/ci-vm" >>"$GITHUB_ENV"
+          echo "OUT=$RUNNER_TEMP/ci-vm-out" >>"$GITHUB_ENV"
       # As GitHub documents for hosted runners: /dev/kvm is there, but only root may open it.
       - name: Allow KVM
         run: |
