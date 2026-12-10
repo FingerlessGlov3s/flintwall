@@ -137,17 +137,19 @@ func TestConnectionLimits(t *testing.T) {
 // of 2, one connection on each family fills it and the next on either family is refused. The control is two
 // sockets with a table each (the old counting), which keep all four, so the test can fail.
 func TestConnectionLimitSharedAcrossFamilies(t *testing.T) {
-	l4, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Skip(err)
-	}
-	defer l4.Close()
-	l6, err := net.Listen("tcp6", "[::1]:0")
-	if err != nil {
-		t.Skip(err)
-	}
-	defer l6.Close()
+	// Each half has its own pair of sockets: the control's accept loops keep running until the test ends,
+	// and on a shared socket they would take the second half's connections (and refuse them, being full).
 	kept := func(share bool) int {
+		l4, err := net.Listen("tcp4", "127.0.0.1:0")
+		if err != nil {
+			t.Skip(err)
+		}
+		t.Cleanup(func() { l4.Close() })
+		l6, err := net.Listen("tcp6", "[::1]:0")
+		if err != nil {
+			t.Skip(err)
+		}
+		t.Cleanup(func() { l6.Close() })
 		var c Counters
 		lim := func() ConnLimits { return ConnLimits{Max: 2, IPv6Bits: 64} }
 		t4, t6 := newConnTable(), newConnTable()

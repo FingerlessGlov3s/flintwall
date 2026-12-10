@@ -371,6 +371,16 @@ func TestEnginePortViewWhileNeighboursChange(t *testing.T) {
 			}
 		}
 	}()
+	// The view loop starts once frames are flowing, or a fast machine finishes it before the receive loop
+	// has taken one, and the test proves nothing.
+	for deadline := time.Now().Add(5 * time.Second); e.Table.Counters("lan0").Received == 0; {
+		if time.Now().After(deadline) {
+			close(stop)
+			wg.Wait()
+			t.Fatalf("control: no frame was received in 5 s, %+v", e.Table.Counters("lan0"))
+		}
+		time.Sleep(time.Millisecond)
+	}
 	finished := make(chan struct{})
 	go func() {
 		for i := 0; i < 3000; i++ {
