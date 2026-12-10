@@ -25,3 +25,5 @@ git
 python3
 openssh-keygen
 oath-toolkit-oathtool@community
+# The kernel's UAPI headers, which netdev's tests check its ethtool layouts against
+linux-headers

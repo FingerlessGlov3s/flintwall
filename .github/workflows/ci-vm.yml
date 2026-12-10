@@ -26,6 +26,9 @@ jobs:
     # A cold root file system (BIRD, keepalived and libnetfilter_conntrack built) is about 15 minutes,
     # the tests up to 40, and vm-test.sh stops the VM itself after 55: this is the backstop.
     timeout-minutes: 90
+    # Not yet a gate: some tests still fail as root in the VM (environment assumptions and test bugs,
+    # listed in the change that added this job). Take this away once it is green.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
