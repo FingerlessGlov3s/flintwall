@@ -40,7 +40,7 @@ A firewall test that can't fail is worse than no test, because it tells you you'
 | Break checks, `test/lab/mutate.pl` | varies | For the code a milestone changed, at its end, and the whole set before M14 signs off |
 | Image tests, `test/os/run-all.sh` | about 2 hours | When the image, installer, kernel, modules or boot path change |
 | Quick image check: install, boot, first config, login | about 15 minutes, not yet measured | At the end of every milestone, as the core runs on the image |
-| Real box | varies | When the boot path changes, and before cutover. It has a serial console and a KVM, so console and boot tests need no one there |
+| Real box | varies | When the boot path changes, and before a release. It has a serial console and a KVM, so console and boot tests need no one there |
 | Everything together | a day | Before M14 signs off, and before M15 |
 
 A suite that's skipped for a change says why in the milestone's results.

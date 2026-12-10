@@ -80,7 +80,7 @@ Flintwall is in development and has no release yet. The full detail, including w
 | M12 High availability | Built, confirmation owed | Failover on real NICs, with a second box |
 | M13 Containers | Built, confirmation owed | T-CT-9 on a pair, and a restore failure held to the containers |
 | M14 1.0 hardening | Not started | Everything in its roadmap section |
-| M15 Cutover | Waiting | Waits for the owner |
+| M15 1.0 in user testing | Waiting | 1.0 released for real-world testing; called stable once it has run in real use |
 
 ## Quick start
 

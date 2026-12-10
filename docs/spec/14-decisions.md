@@ -12,7 +12,7 @@ Each row records one decision: what was chosen, why, and what was rejected. Rows
 | D-06 | **Stateless pairs default to drop, like every other pair.** `default-action` is set per pair | A new pair is never open by accident | Default accept for stateless |
 | D-07 | **Zones contain interfaces only.** | Decided by the real ingress and egress, so address tricks can't change the zone | Interface + subnet |
 | D-08 | **x86_64 only for 1.0, with code kept portable.** | That's the hardware available for testing | Both architectures from the start |
-| D-09 | **1.0 includes HA, OSPF and containers, built before any real cutover.** VRF is nice to have (D-51) | The owner's choice. Their seams shape the core design | Cutover first, extras after |
+| D-09 | **1.0 includes HA, OSPF and containers, built before 1.0 is released for real use.** VRF is nice to have (D-51) | The owner's choice. Their seams shape the core design | Releasing first, extras after |
 | D-10 | **30 days of metrics on the box, plus a Prometheus endpoint.** | Useful alone, without a monitoring system | Live only, or a year on the box |
 | D-11 | **On a phone, windows become single full-screen views.** | Cheap, and good enough for emergency use | Desktop only, dedicated mobile UI |
 | D-12 | **Bootable ISO with a text wizard and an answer file.** | Simple to build and secure, and it's testable | Web installer, disk image only |
@@ -3148,3 +3148,4 @@ Each row records one decision: what was chosen, why, and what was rejected. Rows
 | A-5738 | **The History window's refused-for-a-change path has no browser test yet;** it is covered by code and the shared helper. | The tour covers the commit paths | Leaving it unsaid |
 | A-5739 | **The review reason `changed` is a user-visible string, and the E- codes stay out of it.** | Policy: no ids in user text | Showing the code |
 | A-5740 | **The image takes packages from Alpine main only. The phone-tethering stack (`usbmuxd`, `libimobiledevice-progs` and what they pull in), asked for as `name@community`, is the one exception, and the community repository ending its support only warns.** | Small packages, used only while a phone tethers; everything else stays on the supported main repository | Moving branch at once for eight packages |
+| A-5741 | **1.0 is first released for user testing, not as stable.** People run it on real networks; the maintainers label it stable once real use finds nothing blocking. Their own deployments are among the testers, on a separate disk so swapping disks brings the old system back. | A lab can't show all that real traffic and lines do; stable should mean it has run in real use. | Stable on release. A private cutover as the last milestone. |

@@ -1,6 +1,6 @@
 # Roadmap
 
-Everything in this document is part of 1.0, and no production cutover happens before 1.0 (D-09). Milestones are ordered by risk: each one proves something the later ones rely on.
+Everything in this document is part of 1.0, and nothing is recommended for production use before 1.0 (D-09). 1.0 is called stable only after people have run it on real networks (M15, A-5741). Milestones are ordered by risk: each one proves something the later ones rely on.
 
 No dates are given. There's no basis for estimating yet, and the M1 and M2 spikes will provide one.
 
@@ -25,7 +25,7 @@ Kept up to date as work happens. A milestone counts as done when its status begi
 | M12 | Built, confirmation owed | Failover on real NICs, with a second box |
 | M13 | Built, confirmation owed | T-CT-9 on a pair, and a restore failure held to the containers |
 | M14 | Not started | Everything in its roadmap section |
-| M15 | Waiting | Waits for the owner |
+| M15 | Waiting | Follows M14 |
 
 
 ### What still needs real hardware
@@ -86,7 +86,7 @@ flowchart LR
   M11 --> M12[M12 HA]
   M12 --> M13[M13 Containers]
   M13 --> M14[M14 1.0 hardening]
-  M14 --> M15[M15 Cutover]
+  M14 --> M15[M15 1.0 in user testing]
 ```
 
 ## Milestones
@@ -208,17 +208,19 @@ The user docs are a static Hugo site from Markdown, with a search that needs no 
 
 ### Nice to have
 
-VRF, and TLS SNI matching. Neither blocks 1.0 or the cutover. VRF's seams go in from M2 and M4 (see [02-architecture.md](02-architecture.md)), so adding it doesn't reshape anything, and T-VRF-1 and T-SNI-1 apply when they're built.
+VRF, and TLS SNI matching. Neither blocks 1.0. VRF's seams go in from M2 and M4 (see [02-architecture.md](02-architecture.md)), so adding it doesn't reshape anything, and T-VRF-1 and T-SNI-1 apply when they're built.
 
-### M15: Cutover
+### M15: 1.0 in user testing
 
-Moving the reference deployment. The migration plan lives outside this repo. Install on a separate disk, so the old system can be restored by swapping disks.
+1.0 is released for people to install and run on real networks: user acceptance testing. It is labelled a testing release, not stable, until it has run in real use and what that finds is fixed; the maintainers call it stable from the reports (A-5741). The maintainers' own deployments are among the first, each installed on a separate disk so the old system comes back by swapping disks.
+
+Done when: the release has run on real networks, including the real-line cases a lab can't simulate (ISP PPPoE and L2TP, BGP, IPv6), no open issue blocks a stable label, and the stable release is published.
 
 ## Risk register
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| **Scope.** Everything is in 1.0, with cutover at the end. Bugs that only real traffic reveals could reach back into M2's design. | High | Soak on the test box with real but unimportant traffic from M7 onward, such as a guest VLAN behind the current firewall (D-26). |
+| **Scope.** Everything is in 1.0, and real use comes only at the end (M15). Bugs that only real traffic reveals could reach back into M2's design. | High | Soak on the test box with real but unimportant traffic from M7 onward, such as a guest VLAN behind the current firewall (D-26). |
 | Real-line behaviours that a lab can't simulate: ISP PPPoE, L2TP, BGP policy, IPv6 | High | Real-line test in M7, on a spare port if possible |
 | HA retrofit | High | Seams from M2. A PPPoE-WAN pair has real limits: NAT flows and tunnel sessions don't survive failover |
 | ZFS and kernel version coupling | Medium | Image pins both, and the build fails when they mismatch |
