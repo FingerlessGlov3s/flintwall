@@ -10,6 +10,11 @@ name: build-image
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: image builds the image twice and compares; pagefind-test only builds the docs site several times, to see which settings make its search index the same every time
+        type: choice
+        options: [image, pagefind-test]
+        default: image
       copy_outputs:
         description: Keep the built files (rootfs tar, boot menu, installer, ISO, USB image, .fwi) as artefacts, not only their hashes
         type: boolean
@@ -24,6 +29,7 @@ permissions:
 
 jobs:
   key:
+    if: inputs.mode == 'image'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -50,6 +56,7 @@ jobs:
   # writes the lockfile it got. Build B, on another runner, builds from that lockfile, as a build from a
   # lockfile does: so both have one resolution, whatever the mirror did in between.
   build-a:
+    if: inputs.mode == 'image'
     needs: key
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -65,6 +72,7 @@ jobs:
           free-disk: ${{ inputs.free_disk }}
 
   build-b:
+    if: inputs.mode == 'image'
     needs: [key, build-a]
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -81,6 +89,7 @@ jobs:
           free-disk: ${{ inputs.free_disk }}
 
   compare:
+    if: inputs.mode == 'image'
     needs: [build-a, build-b]
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -122,3 +131,35 @@ jobs:
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
           sh test/ci/relbuild-compare.sh builds/build-a/hashes.txt builds/build-b/hashes.txt >/dev/null
+
+  # Pagefind's search index was not the same on two builders (REL-BUILD-1). This builds the docs site three
+  # times with its default settings, with one thread and with two, on each of two runners, and prints which
+  # settings gave one hash everywhere. Nothing is kept but the hashes.
+  pagefind-test:
+    if: inputs.mode == 'pagefind-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get install -y -q --no-install-recommends brotli
+      - name: Build the docs site several times
+        run: |
+          nproc
+          sh test/ci/docs-repro.sh "$RUNNER_TEMP/docs-repro" 3 single=RAYON_NUM_THREADS=1 two=RAYON_NUM_THREADS=2
+          cat "$RUNNER_TEMP/docs-repro/pagefind-help.txt"
+          { echo '### Docs builds, runner ${{ matrix.runner }}'; echo '```'; for f in "$RUNNER_TEMP"/docs-repro/*.hash; do echo "$(basename "$f" .hash) $(cut -c1-16 "$f")"; done; echo '```'; } >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: docs-repro-${{ matrix.runner }}
+          path: |
+            ${{ runner.temp }}/docs-repro/*.hash
+            ${{ runner.temp }}/docs-repro/*.files
+            ${{ runner.temp }}/docs-repro/pagefind-help.txt
+          retention-days: 3
