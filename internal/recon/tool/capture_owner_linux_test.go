@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A saved capture is listed, downloaded and deleted after the core restarts, before any capture has
@@ -16,9 +18,7 @@ import (
 // with a capture user that can't be resolved nothing is accepted, root's files included. Needs root
 // to give the file to another user, so it runs in the lab.
 func TestSavedCapturesSurviveARestart(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root to hand a file to the capture user")
-	}
+	testenv.NeedRoot(t, "to hand a file to the capture user")
 	dir := t.TempDir()
 	opts := Options{Tcpdump: "tcpdump", CaptureDir: dir, CaptureUser: "64999:64999", Log: slog.New(slog.NewTextHandler(io.Discard, nil)),
 		Free: func(string) (int64, error) { return 500 << 20, nil }}

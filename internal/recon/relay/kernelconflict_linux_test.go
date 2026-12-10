@@ -8,6 +8,8 @@ import (
 	"os"
 	"os/exec"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // inOwnNetns runs the test again in a network namespace of its own (as root), so it never touches the host's routes.
@@ -16,9 +18,7 @@ func inOwnNetns(t *testing.T) bool {
 	if os.Getenv("FLINTWALL_NETNS") == "1" {
 		return false
 	}
-	if os.Geteuid() != 0 {
-		t.Skip("needs a network namespace of its own: run as root")
-	}
+	testenv.NeedRoot(t, "needs a network namespace of its own: run as root")
 	name := fmt.Sprintf("fwrl%d", os.Getpid())
 	if out, err := exec.Command("ip", "netns", "add", name).CombinedOutput(); err != nil {
 		t.Skipf("can't make a network namespace: %v %s", err, out)

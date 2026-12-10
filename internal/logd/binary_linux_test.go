@@ -24,6 +24,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // These run flintwall-logd, the Rust binary (rust/logd, A-801), and talk to it with this package's
@@ -36,16 +38,14 @@ func logdBinary(t *testing.T) string {
 	t.Helper()
 	b := os.Getenv("LOGD_BINARY")
 	if b == "" {
-		t.Skip("set LOGD_BINARY to the built flintwall-logd (rust/logd)")
+		t.Skip("lab tier: needs LOGD_BINARY, the built flintwall-logd from rust/logd (test/lab/run-logd-tests.sh builds it)")
 	}
 	return b
 }
 
 func needRoot(t *testing.T) {
 	t.Helper()
-	if os.Getuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 }
 
 // proc is a running logd, in one process (-user=), with its sockets and directories in a temporary

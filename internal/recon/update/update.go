@@ -109,6 +109,9 @@ type Options struct {
 // configure, and its work happens on its own timer and when asked.
 type Subsystem struct {
 	o Options
+	// ownerFor lets a test that runs without the right to chown choose the owner of the download directory;
+	// nil keeps the one the updater needs. Set only by tests.
+	ownerFor func(uid int) int
 
 	checkMu sync.Mutex // one check at a time
 

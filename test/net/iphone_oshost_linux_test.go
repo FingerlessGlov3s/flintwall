@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"flintwall.org/flintwall/internal/iphone"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // The core's own code starts, asks and stops the real pairing daemon. No
@@ -32,6 +33,9 @@ func TestIPhoneOSHostRunsTheRealDaemon(t *testing.T) {
 	}
 	if err := exec.Command("id", iphone.Account).Run(); err != nil {
 		t.Skip("no " + iphone.Account + " account on this VM")
+	}
+	if _, err := os.Stat("/sys/bus/usb"); err != nil {
+		testenv.Hardware(t, "a USB controller, which usbmuxd needs to start; this machine has none")
 	}
 	// A device node the phone would have, made as a plain file, as the code only changes its owner and mode.
 	const bus, dev = 99, 99

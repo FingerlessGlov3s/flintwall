@@ -12,6 +12,7 @@ import (
 	"flintwall.org/flintwall/internal/addon/pkg"
 	"flintwall.org/flintwall/internal/recon/addon"
 	"flintwall.org/flintwall/internal/schema"
+	"flintwall.org/flintwall/internal/testenv"
 	"flintwall.org/flintwall/internal/update/sign"
 )
 
@@ -43,6 +44,7 @@ func TestAddonRowStatus(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	h.SetChown(testenv.Lchown)
 	pv, _ := h.Install(p, "", "")
 	if _, err := h.Install(p, pv.Hash, ""); err != nil {
 		t.Fatal(err)

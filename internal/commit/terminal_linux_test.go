@@ -15,6 +15,7 @@ import (
 	"flintwall.org/flintwall/internal/commit"
 	"flintwall.org/flintwall/internal/schema"
 	"flintwall.org/flintwall/internal/schema/system"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // termBox is a web box whose terminal runs a stand-in for the CLI. It needs root, as the terminal sets the
@@ -25,9 +26,7 @@ type termBox struct {
 
 func newTermBox(t *testing.T) *termBox {
 	t.Helper()
-	if os.Geteuid() != 0 {
-		t.Skip("a terminal runs as the user's own uid, which needs root")
-	}
+	testenv.NeedRoot(t, "a terminal runs as the user's own uid, which needs root")
 	dir, err := os.MkdirTemp("", "fwterm")
 	if err != nil {
 		t.Fatal(err)

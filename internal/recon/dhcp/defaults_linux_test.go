@@ -7,6 +7,8 @@ import (
 	"os/exec"
 	"strings"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A-1658: the DHCP client's read of which interfaces have an IPv6 default route parses only the
@@ -14,9 +16,7 @@ import (
 // every hop. The controls: a route that isn't a default, a blackhole default and an IPv4 default
 // count for nothing. It runs as root, in a network namespace of its own that it makes.
 func TestDefaultsReadsOnlyIPv6UnicastDefaults(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("a kernel test: needs root, and makes a network namespace of its own")
-	}
+	testenv.NeedRoot(t, "and makes a network namespace of its own")
 	if os.Getenv("FLINTWALL_OWN_NETNS") != "1" {
 		cmd := exec.Command("unshare", "-n", os.Args[0], "-test.run=^"+t.Name()+"$", "-test.v", "-test.count=1")
 		cmd.Env = append(os.Environ(), "FLINTWALL_OWN_NETNS=1")

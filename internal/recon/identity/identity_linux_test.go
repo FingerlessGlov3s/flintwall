@@ -9,15 +9,15 @@ import (
 	"path/filepath"
 	"syscall"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // TestRealHostnameInANamespace exercises the real sethostname in a private UTS
 // namespace, so the machine running it keeps its own name. It re-runs this test binary
 // inside the namespace. It needs root, and skips without.
 func TestRealHostnameInANamespace(t *testing.T) {
-	if os.Getuid() != 0 {
-		t.Skip("needs root for a UTS namespace")
-	}
+	testenv.NeedRoot(t, "for a UTS namespace")
 	outer, err := os.Hostname()
 	if err != nil {
 		t.Fatal(err)

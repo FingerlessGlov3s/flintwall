@@ -96,6 +96,15 @@ type Host struct {
 	chown func(path string, uid, gid int) error
 }
 
+// SetChown replaces how a data directory is given to its addon's user (os.Lchown by default). It is for
+// tests of something else that installs an addon, which run without the right to chown; the daemon never
+// calls it.
+func (h *Host) SetChown(f func(path string, uid, gid int) error) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.chown = f
+}
+
 // Open reads the store. A record that doesn't parse, or whose manifest doesn't, is set aside and not
 // installed: the core starts without it, with an alarm, and its config rows are carried unread until it
 // is repaired. A store that can't be read at all is still a failure.

@@ -56,6 +56,7 @@ func birdAborts() []string {
 
 // fatalSignalsOn turns kernel.print-fatal-signals on, so an abort is in the kernel log, and reads it back.
 func fatalSignalsOn(t *testing.T) {
+	needRoot(t, "it writes kernel.print-fatal-signals")
 	t.Helper()
 	exec.Command("sysctl", "-w", "kernel.print-fatal-signals=1").Run()
 	if raw, _ := os.ReadFile("/proc/sys/kernel/print-fatal-signals"); strings.TrimSpace(string(raw)) != "1" {

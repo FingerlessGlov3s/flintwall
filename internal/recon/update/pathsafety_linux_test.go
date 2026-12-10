@@ -13,14 +13,14 @@ import (
 	"time"
 
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // (3): what the updater prints is bounded, so a compromised fetch can't fill the core's
 // memory, and a short output still comes back whole.
 func TestExecAsUpdaterBoundsItsOutput(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: runs as the updater's uid")
-	}
+	testenv.NeedRoot(t, "runs as the updater's uid")
 	testCgroupRoot(t)
 	ctx := context.Background()
 	out, _, err := ExecAsUpdater(ctx, "/bin/sh", "-c", "echo hello")
@@ -39,9 +39,7 @@ func TestExecAsUpdaterBoundsItsOutput(t *testing.T) {
 // A process the updater leaves behind is ended with its run, so nothing of the updater's
 // uid outlives it to wait for the next run's files.
 func TestExecAsUpdaterLeavesNothingRunning(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: runs as the updater's uid")
-	}
+	testenv.NeedRoot(t, "runs as the updater's uid")
 	testCgroupRoot(t)
 	out, _, err := ExecAsUpdater(context.Background(), "/bin/sh", "-c", "sleep 30 >/dev/null 2>&1 </dev/null & echo $!")
 	if err != nil {
@@ -70,9 +68,7 @@ func TestExecAsUpdaterLeavesNothingRunning(t *testing.T) {
 // A-2068: a process the updater leaves behind that has left the run's process group (setsid) is
 // ended with its run all the same: it cannot leave the run's control group.
 func TestExecAsUpdaterKillsAProcessThatLeftItsGroup(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: runs as the updater's uid")
-	}
+	testenv.NeedRoot(t, "runs as the updater's uid")
 	testCgroupRoot(t)
 	// The child makes a session of its own; the script waits until it has, then prints the child's
 	// session id, the child's pid and its own (the run's process group).
@@ -118,9 +114,7 @@ func waitGone(pid int, d time.Duration) bool {
 // (2): the download's progress file is in the updater's directory. A FIFO or a link there
 // doesn't hold or fill the core when status is read.
 func TestProgressIsReadSafely(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	dir := t.TempDir()
 	s := New(Options{FWUpdate: "x", Dir: dir, Staging: filepath.Join(dir, "staging")})
 	dl := s.downloadDir()
@@ -158,9 +152,7 @@ func TestProgressIsReadSafely(t *testing.T) {
 // race against the chown could give any file away; a test of that race never won in 3000 tries, so
 // this checks where the files are and whose they are.
 func TestUpdaterInputFilesAreRoots(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	dir := t.TempDir()
 	os.Chmod(dir, 0o755)
 	s := New(Options{FWUpdate: "x", Dir: dir, Staging: filepath.Join(dir, "staging"),

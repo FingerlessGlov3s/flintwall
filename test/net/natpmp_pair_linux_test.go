@@ -63,6 +63,7 @@ func forge(t *testing.T, src, dst netip.AddrPort, payload []byte) {
 // response is dropped, never answered. The control is an ordinary request from a third
 // address, which each answers. IPv4 alone: NAT-PMP has no IPv6.
 func TestNATPMPRespondersDoNotAnswerEachOther(t *testing.T) {
+	needRoot(t, "it sends a forged datagram on a raw socket")
 	a, b, client := netip.MustParseAddr("127.0.0.2"), netip.MustParseAddr("127.0.0.3"), netip.MustParseAddr("127.0.0.9")
 	var seen atomic.Int64
 	serve := func(addr netip.Addr, port int) *net.UDPConn {

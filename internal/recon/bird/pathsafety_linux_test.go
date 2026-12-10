@@ -13,6 +13,7 @@ import (
 	"flintwall.org/flintwall/internal/bird/ctl"
 	"flintwall.org/flintwall/internal/recon"
 	"flintwall.org/flintwall/internal/schema"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // victim is a root-owned file, mode 0600, that nothing in a test may touch: the file a daemon's user
@@ -52,9 +53,7 @@ func ownerOf(t *testing.T, p string) uint32 {
 // The filter test's files are root's, in a directory BIRD's user can't change, and a link
 // BIRD's user plants at the log's name is not followed.
 func TestFilterTestFilesAreRoots(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the run directory is given to another user")
-	}
+	testenv.NeedRoot(t, "the run directory is given to another user")
 	r := newRig(t)
 	r.s.o.User = "nobody"
 	r.s.o.Bird = "/bin/false" // the real start, which fails at once: what it opens is what is tested
@@ -91,9 +90,7 @@ func TestFilterTestFilesAreRoots(t *testing.T) {
 
 // The same, with the directory's owner read while it exists: root's, never BIRD's user's.
 func TestFilterTestDirectoryIsRoots(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	r := newRig(t)
 	r.s.o.User = "nobody"
 	e := effective(t, peerRows()...)
@@ -123,9 +120,7 @@ func TestFilterTestDirectoryIsRoots(t *testing.T) {
 // The run directory BIRD is given is its own, and the directory above it, where the core's
 // own sockets are, stays root's. A run directory whose parent another user can change is refused.
 func TestBIRDRunDirectoryIsItsOwn(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	base := t.TempDir()
 	shared := filepath.Join(base, "flintwall")
 	if err := os.Mkdir(shared, 0o755); err != nil {

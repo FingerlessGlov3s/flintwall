@@ -24,6 +24,7 @@ import (
 
 	"flintwall.org/flintwall/internal/recon"
 	"flintwall.org/flintwall/internal/testbox"
+	"flintwall.org/flintwall/internal/testenv"
 	"flintwall.org/flintwall/internal/update/fetch"
 	"flintwall.org/flintwall/internal/update/index"
 	"flintwall.org/flintwall/internal/update/sign"
@@ -355,6 +356,7 @@ func newDLEnv(t *testing.T) *dlEnv {
 	e, s := installEnv(t)
 	d := &dlEnv{env: e, s: s, up: &fakeUpdater{}, kern: newFakeNet()}
 	e.sub.o.ExecUpdater = d.up.exec
+	e.sub.ownerFor = testenv.OwnerOr
 	e.sub.o.Net = d.kern.exec
 	e.sub.o.NetStdin = d.kern.execStdin
 	e.sub.o.Sleep = func(ctx context.Context, dur time.Duration) error {

@@ -21,6 +21,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"flintwall.org/flintwall/internal/container/component"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 type anyKey struct{}
@@ -207,9 +208,7 @@ func TestZombieManagerIsntRunning(t *testing.T) {
 // private copy, so the dataset stayed busy after the core unmounted it. Shared, the copy is a slave
 // and goes with the unmount. The control: the same without makeShared keeps the copy. Root only.
 func TestUnmountReachesLaterNamespaces(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root, to mount")
-	}
+	testenv.NeedRoot(t, "to mount")
 	unshare, err := exec.LookPath("unshare")
 	if err != nil {
 		t.Skip("no unshare")

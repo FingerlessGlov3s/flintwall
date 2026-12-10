@@ -5,7 +5,6 @@ package netdev
 import (
 	"encoding/json"
 	"fmt"
-	"os"
 	"os/exec"
 	"runtime"
 	"slices"
@@ -16,15 +15,14 @@ import (
 	"golang.org/x/sys/unix"
 
 	"flintwall.org/flintwall/internal/recon"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // inNetns moves the test's thread into a network namespace of its own, so the kernel it writes to
 // is a scratch one. It needs root, and skips without it.
 func inNetns(t *testing.T) {
 	t.Helper()
-	if os.Geteuid() != 0 {
-		t.Skip("needs root for a network namespace")
-	}
+	testenv.NeedRoot(t, "for a network namespace")
 	runtime.LockOSThread() // never unlocked: the thread ends with the test, and the namespace with it
 	if err := unix.Unshare(unix.CLONE_NEWNET); err != nil {
 		t.Skip("cannot make a network namespace:", err)

@@ -12,6 +12,7 @@ import (
 	"github.com/ti-mo/netfilter"
 
 	"flintwall.org/flintwall/internal/recon"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // fakeDump stands in for the kernel's dumps: each call hands over flows (IPv4 and IPv6, offloaded) and
@@ -65,6 +66,7 @@ func TestAnInterruptedConnectionWalkIsNotTakenAsWhole(t *testing.T) {
 	if x, err := dumpExpectations(); err != nil || len(x) != 1 || *calls != 2 {
 		t.Errorf("expectations: %d, %v after %d walks; want the second walk's one", len(x), err, *calls)
 	}
+	testenv.NeedRoot(t, "a purge sends its deletes to the kernel's connection table")
 	calls = fakeDump(t, walkTries)
 	matched, _, err := killWalk(func(c *Conn) bool { return true })
 	if !errors.Is(err, recon.ErrViewChanging) || !strings.Contains(err.Error(), "may be left") || *calls != walkTries || matched != 2*walkTries {

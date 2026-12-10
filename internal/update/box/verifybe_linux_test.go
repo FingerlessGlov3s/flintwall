@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // verify deep compares a boot environment with the file list of its release, kept when it was
@@ -15,6 +17,7 @@ import (
 // shallow check cannot see), an extra file and a missing one are found, and a version installed with
 // no list says so and still shows what changed since its image.
 func TestVerifyBEAgainstTheKeptFileList(t *testing.T) {
+	testenv.NeedChown(t, "the check compares each file's owner with the list's, which is root's")
 	r := newRig(t)
 	ctx := context.Background()
 	if _, err := r.u.Install(ctx, r.release(t, "1.1.0", 2), Options{By: "alice", NoReboot: true, Prepare: true}); err != nil {

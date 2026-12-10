@@ -47,13 +47,15 @@ For the docs site, install the pinned Hugo and Pagefind, then run `sh site/build
 
 | Tier | Where | What it needs |
 |---|---|---|
-| Unit and repository checks | `go test ./...`, including `test/repo` | Nothing special. They run on any machine, and they are what CI runs |
+| Unit and repository checks | `go test ./...`, including `test/repo` | Nothing special. They run on any machine, and they are what CI runs. A test that needs root, a network namespace, a writable sysctl, a program or a recorded fixture the machine lacks skips itself and says what is missing (`internal/testenv`). Set `FLINTWALL_TEST_PRIVILEGED=1` on a machine that has all of that (a Linux VM with root, the image's packages and nftables) and the same tests fail instead of skipping, so nothing is skipped quietly. A test of real hardware skips either way |
 | Network tests | [test/net](test/net/README.md) | Linux with root, network namespaces, nftables and iproute2, in a throwaway VM. They run the real daemon and read everything back from the kernel |
 | End-to-end tests | `test/e2e` | Linux, to run the real daemon and its API |
 | Image and OS tests | [test/os](test/os/README.md) | Virtual machines that build the image, install it and boot it, on a hypervisor you control |
 | Break checks | `test/lab/mutate.pl` | Perl. They break the code one way at a time in a copy of the tree, and check that the test that should notice does |
 
 The last three tiers are normally run by the maintainers. If you have a Linux VM, you can run the network tests yourself, and their README says what the VM needs. Say in your change which tiers you ran and which you did not. A reviewer will run the rest before a change is merged.
+
+CI runs `go test ./...` twice: unprivileged on the runner, where tests that need root, network namespaces or nftables skip, and as root in an Alpine VM booted with KVM, on the image's own `linux-lts` kernel and packages (the `ci-vm` workflow). There `FLINTWALL_TEST_PRIVILEGED=1` is set, so a test whose requirement is missing fails rather than skips; only needs of real hardware still skip. On Linux with QEMU, KVM and sudo you can run the same VM with `sh test/ci/vm-test.sh`: the first run builds and caches its disk, and the results go to `~/.cache/flintwall-ci-vm/out`. The script's header lists its settings.
 
 ## Sending a change
 

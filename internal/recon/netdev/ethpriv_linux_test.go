@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // T-PRIV-1: the ethtool ioctls for private flags, against the kernel's own listing. For every port
@@ -17,9 +19,7 @@ import (
 // has is taken by the driver, which shows the ioctl's layout is the kernel's: a wrong layout would be
 // refused or would write a different word. Needs root, and skips where no port has flags.
 func TestPrivFlagsIoctlAgainstEthtool(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	if _, err := exec.LookPath("ethtool"); err != nil {
 		t.Skip("needs ethtool as the oracle")
 	}

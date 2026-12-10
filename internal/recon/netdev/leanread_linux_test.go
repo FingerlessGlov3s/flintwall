@@ -15,6 +15,7 @@ import (
 
 	"flintwall.org/flintwall/internal/recon"
 	"flintwall.org/flintwall/internal/schema"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // passCtx is a reconcile pass's context, as commit.Reconcile marks it, carrying these routes.
@@ -117,9 +118,7 @@ func inOwnNetns(t *testing.T) bool {
 	if os.Getenv("FLINTWALL_OWN_NETNS") == "1" {
 		return false
 	}
-	if os.Geteuid() != 0 {
-		t.Skip("a kernel test: needs root, and makes a network namespace of its own")
-	}
+	testenv.NeedRoot(t, "and makes a network namespace of its own")
 	cmd := exec.Command("unshare", "-n", os.Args[0], "-test.run=^"+t.Name()+"$", "-test.v", "-test.count=1")
 	cmd.Env = append(os.Environ(), "FLINTWALL_ROUTECHURN_LAB=1", "FLINTWALL_OWN_NETNS=1")
 	out, err := cmd.CombinedOutput()

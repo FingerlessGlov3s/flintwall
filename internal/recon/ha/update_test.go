@@ -70,6 +70,11 @@ func TestUpdatePairFreeze(t *testing.T) {
 	if f := w.s.LocalView().Freeze; !strings.Contains(f, "alice") {
 		t.Errorf("the heartbeat doesn't carry the freeze: %q", f)
 	}
+	// The run is started on its own goroutine: abort once it has reached the precheck it is blocked in, or the
+	// abort names no step.
+	for i := 0; i < 500 && w.s.upd.Status().Step != "precheck"; i++ {
+		time.Sleep(10 * time.Millisecond)
+	}
 	if _, err := w.s.Action(ctx, schemaha.Path, "abort-update", nil, "", map[string]any{"by": "bob"}); err != nil {
 		t.Fatal(err)
 	}

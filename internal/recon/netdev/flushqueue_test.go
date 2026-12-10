@@ -32,9 +32,10 @@ func (f *fakeKill) kill(ctx context.Context, targets []netip.Addr, progress func
 	f.mu.Lock()
 	f.calls = append(f.calls, slices.Clone(targets))
 	n := len(f.calls)
+	// Announced while the lock is held, so two runs starting together are announced in the order they were numbered.
+	f.started <- n
 	f.mu.Unlock()
 	progress(flushProgress{Read: 256, Total: 1000, Ended: 7})
-	f.started <- n
 	select {
 	case err := <-f.release[n]:
 		return len(targets), err

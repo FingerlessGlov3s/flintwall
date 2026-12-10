@@ -10,15 +10,15 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // The same cause as the other state-directory tests, in dhcpcd's directory, which its user owns: the DUID the core writes
 // there, and the lease files it reads to send to an HA peer, are never written or read through a
 // link that user plants, and a FIFO doesn't hold the read.
 func TestDhcpcdDirectoryLinksAreNotFollowed(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the directory belongs to another user")
-	}
+	testenv.NeedRoot(t, "the directory belongs to another user")
 	base := t.TempDir()
 	db := filepath.Join(base, "dhcpcd")
 	os.Mkdir(db, 0o755)

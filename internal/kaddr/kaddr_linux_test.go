@@ -4,11 +4,12 @@ package kaddr
 
 import (
 	"net/netip"
-	"os"
 	"os/exec"
 	"strings"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func ip(t *testing.T, args ...string) string {
@@ -42,9 +43,7 @@ func addrs(t *testing.T, iface string) []string {
 // addresses once held (detection off, or the second end's address that did not collide) are read, in
 // both families, by Read and by ReadAll.
 func TestTentativeAndDuplicateAddressesAreNotRead(t *testing.T) {
-	if os.Getuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	if _, err := exec.LookPath("ip"); err != nil {
 		t.Skip("needs ip")
 	}

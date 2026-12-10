@@ -79,10 +79,18 @@ func TestStreamNamedRunInterruptedByItsCaller(t *testing.T) {
 		t.Errorf("an interrupt is a stop: %v", cause)
 	}
 	// Ended, its name is forgotten: an interrupt now finds nothing, and the name can be used again.
-	late := s.post(t, "/rest/stream/"+name+"/interrupt", map[string]any{}, map[string]string{"X-Test-Session": a.Session})
-	late.Body.Close()
-	if late.StatusCode != 404 {
-		t.Errorf("an interrupt after the end: %d", late.StatusCode)
+	// The name is let go a moment after the result is sent, so it is asked for until it answers, within a bound.
+	lateCode := 0
+	for i := 0; i < 100; i++ {
+		late := s.post(t, "/rest/stream/"+name+"/interrupt", map[string]any{}, map[string]string{"X-Test-Session": a.Session})
+		late.Body.Close()
+		if lateCode = late.StatusCode; lateCode == 404 {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if lateCode != 404 {
+		t.Errorf("an interrupt after the end: %d", lateCode)
 	}
 	again := s.post(t, pingRun+"?stream=1", map[string]any{"address": "192.0.2.1", "count": 2}, map[string]string{"X-Test-Session": a.Session, api.HeaderRun: name})
 	defer again.Body.Close()

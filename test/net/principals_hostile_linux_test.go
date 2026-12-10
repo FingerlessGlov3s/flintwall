@@ -16,6 +16,7 @@ import (
 	"flintwall.org/flintwall/internal/login"
 	"flintwall.org/flintwall/internal/schema"
 	"flintwall.org/flintwall/internal/schema/all"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // HOSTILE-TYPES-READ-1: a /system/user principal is written, after the options, into the authorized
@@ -25,10 +26,10 @@ import (
 // only a part of it, or another name, does not. The principals the type refuses (a quote, a comma,
 // a space, a control character or a line break, each of which could end a field or a line) never reach the file.
 func TestPrincipalsReachTheDaemonAsGiven(t *testing.T) {
-	sshd, err := exec.LookPath("sshd") // sshd re-executes itself, and wants its absolute path
-	if err != nil {
-		t.Fatalf("this needs sshd: %v", err)
-	}
+	needRoot(t, "sshd is started with its privilege separation")
+	sshd := testenv.NeedBinary(t, "sshd") // sshd re-executes itself, and wants its absolute path
+	testenv.NeedBinary(t, "ssh")
+	testenv.NeedBinary(t, "ssh-keygen")
 	reg, err := all.Registry()
 	if err != nil {
 		t.Fatal(err)
@@ -114,6 +115,7 @@ func TestPrincipalsReachTheDaemonAsGiven(t *testing.T) {
 	})
 	// login signs a certificate naming certPrincipals, and tries it from one address.
 	n := 0
+	lastOut := ""
 	login1 := func(addr string, certPrincipals string) bool {
 		n++
 		cert := filepath.Join(dir, fmt.Sprintf("user-%d-cert.pub", n))
@@ -121,12 +123,13 @@ func TestPrincipalsReachTheDaemonAsGiven(t *testing.T) {
 		os.Rename(user+"-cert.pub", cert)
 		out, err := exec.Command("ssh", "-p", fmt.Sprint(port), "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
 			"-o", "IdentitiesOnly=yes", "-o", "IdentityFile="+user, "-o", "CertificateFile="+cert, "-o", "ConnectTimeout=5", "root@"+addr, "echo ok").CombinedOutput()
+		lastOut = string(out)
 		return err == nil && strings.Contains(string(out), "ok")
 	}
 	for _, addr := range []string{"127.0.0.1", "::1"} {
 		for _, p := range principals {
 			if !login1(addr, p) {
-				t.Errorf("%s: a certificate naming %q was refused", addr, p)
+				t.Errorf("%s: a certificate naming %q was refused: ssh said %q", addr, p, lastOut)
 			}
 		}
 		// Denies, each with the controls above: a part of a principal, a longer name, a name that is

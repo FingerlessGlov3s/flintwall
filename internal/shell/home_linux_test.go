@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A root shell's home is made only where nobody else could have made it first (S-1 of the login
@@ -173,6 +175,7 @@ func TestStartOwnHome(t *testing.T) {
 	if _, err := Start(Options{Program: "/bin/sh", Home: filepath.Join(base, "alice"), OwnHome: true}); err == nil {
 		t.Error("an own home without credentials was used")
 	}
+	testenv.NeedRoot(t, "a program started with the user's credentials drops its groups, which only root may do")
 	p, err := Start(Options{Program: "/bin/sh", Home: filepath.Join(base, "alice"), OwnHome: true, Creds: true, UID: me, GID: os.Getegid()})
 	if err != nil {
 		t.Fatalf("control: the user's own home: %v", err)

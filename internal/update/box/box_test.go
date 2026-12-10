@@ -16,6 +16,7 @@ import (
 	"testing"
 	"time"
 
+	"flintwall.org/flintwall/internal/testenv"
 	"flintwall.org/flintwall/internal/update/bootenv"
 	"flintwall.org/flintwall/internal/update/efi"
 	"flintwall.org/flintwall/internal/update/fetch"
@@ -107,7 +108,7 @@ func (s *fakeSys) Extract(r io.Reader, beDir, releaseDir string, limit int64) er
 	if err := os.MkdirAll(beDir, 0o755); err != nil {
 		return err
 	}
-	_, err := payload.Extract(r, &payload.DirTarget{Root: beDir, ReleaseTo: releaseDir}, limit)
+	_, err := payload.Extract(r, &payload.DirTarget{Root: beDir, ReleaseTo: releaseDir, Chown: testenv.Lchown}, limit)
 	return err
 }
 func (s *fakeSys) Migrate(be, ds string) ([]preflight.DaemonCheck, error) {

@@ -23,6 +23,7 @@ import (
 	"flintwall.org/flintwall/internal/commit"
 	"flintwall.org/flintwall/internal/schema/system"
 	"flintwall.org/flintwall/internal/testbox"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A fake CLI for the terminal to run: it says who it is, and answers what is typed.
@@ -40,9 +41,7 @@ done
 // terminal sets the program's uid.
 func newTermSock(t *testing.T, bearer ...func(string, netip.Addr, string) (commit.Actor, bool)) *webSock {
 	t.Helper()
-	if os.Geteuid() != 0 {
-		t.Skip("a terminal runs as the user's own uid, which needs root")
-	}
+	testenv.NeedRoot(t, "a terminal runs as the user's own uid, which needs root")
 	dir, err := os.MkdirTemp("", "fwterm")
 	if err != nil {
 		t.Fatal(err)

@@ -10,6 +10,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"flintwall.org/flintwall/internal/safefs"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func owner(t *testing.T, p string) (uint32, uint32) {
@@ -26,9 +27,7 @@ func owner(t *testing.T, p string) (uint32, uint32) {
 // container's base, worked out here, not from the walk. Run as root (the lab VMs); the control is a file
 // outside the container's range, which stays, and a link, which is changed as itself and not followed.
 func TestReownHardlinksAndRestart(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("chown needs root")
-	}
+	testenv.NeedRoot(t, "chown is root's")
 	const base = 1_000_000
 	root := t.TempDir()
 	outside := filepath.Join(t.TempDir(), "outside")

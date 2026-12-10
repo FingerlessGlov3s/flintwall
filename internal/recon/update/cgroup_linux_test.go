@@ -14,6 +14,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // testCgroupRoot points the updater's runs at a parent group of this test's own, removed after it,
@@ -47,9 +49,7 @@ func openDir(t *testing.T) string {
 // not run at all. The positive control is the same run under a real cgroup2 parent, which writes
 // its file.
 func TestExecAsUpdaterRefusesWithoutItsGroup(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: runs as the updater's uid")
-	}
+	testenv.NeedRoot(t, "runs as the updater's uid")
 	dir := openDir(t)
 	mark := filepath.Join(dir, "ran")
 	testCgroupRoot(t)
@@ -82,9 +82,7 @@ func TestExecAsUpdaterRefusesWithoutItsGroup(t *testing.T) {
 // A-2068: a cancelled run ends whole and at once, a process in a session of its own included, and
 // a run whose leftover holds its output open does not hold the core until that process ends.
 func TestExecAsUpdaterCancelAndHeldOutput(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: runs as the updater's uid")
-	}
+	testenv.NeedRoot(t, "runs as the updater's uid")
 	root := testCgroupRoot(t)
 	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
 	defer cancel()
@@ -119,9 +117,7 @@ func TestUpdaterRunsLeftByACoreAreSwept(t *testing.T) {
 		ExecAsUpdater(context.Background(), "/bin/sh", "-c", "setsid sleep 60 </dev/null >/dev/null 2>&1 & echo $! >"+os.Getenv("FW_UPDATER_HELPER")+"/pid; sleep 60")
 		os.Exit(0)
 	}
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: runs as the updater's uid")
-	}
+	testenv.NeedRoot(t, "runs as the updater's uid")
 	root := testCgroupRoot(t)
 	dir := openDir(t)
 	core := exec.Command(os.Args[0], "-test.run=^TestUpdaterRunsLeftByACoreAreSwept$")

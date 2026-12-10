@@ -19,7 +19,22 @@ func TestCommandOutputIsCapped(t *testing.T) {
 	if string(out) != "2001:db8::1 route\n192.0.2.1 route\n" {
 		t.Errorf("a small output: %q", out)
 	}
-	out, err = run(context.Background(), "sh", "-c", "yes 192.0.2.0/24")
+	// Bounded here, so a runner that never returns fails this test in seconds, not at the package timeout.
+	type result struct {
+		out []byte
+		err error
+	}
+	done := make(chan result, 1)
+	go func() {
+		o, e := run(context.Background(), "sh", "-c", "yes 192.0.2.0/24")
+		done <- result{o, e}
+	}()
+	select {
+	case r := <-done:
+		out, err = r.out, r.err
+	case <-time.After(60 * time.Second):
+		t.Fatal("the runner did not return after the output passed its cap")
+	}
 	if err != nil {
 		t.Fatalf("a cut output is not an error: %v", err)
 	}

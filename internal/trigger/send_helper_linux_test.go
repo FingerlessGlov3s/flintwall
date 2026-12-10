@@ -8,15 +8,15 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A request with no timeout gets Do's default of 10 s whether it is sent in this process or
 // through fw-notify, so a receiver that takes 6 s is delivered by both. The helper used to be killed
 // at 5 s, and the delivery reported as failed though the receiver was healthy.
 func TestHelperSendsWithTheSameDefaultTimeoutAsDo(t *testing.T) {
-	if os.Getuid() != 0 {
-		t.Skip("the helper runs as another uid, which needs root")
-	}
+	testenv.NeedRoot(t, "the helper runs as another uid, which needs root")
 	if testing.Short() {
 		t.Skip("takes 6 s")
 	}

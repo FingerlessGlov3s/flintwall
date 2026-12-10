@@ -605,7 +605,7 @@ func TestKillAtEachStepOfApply(t *testing.T) {
 			// Before the record there's nothing to recover, and the commit never
 			// happened. After it, boot finishes what was started.
 			switch point {
-			case "commit:record:before":
+			case "commit:expect:before", "commit:record:before":
 				if running != 1 {
 					t.Errorf("nothing was recorded, so running should stay at 1: %d", running)
 				}

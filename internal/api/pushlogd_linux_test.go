@@ -60,7 +60,7 @@ func (v logView) FollowLog(ctx context.Context, f logd.Filter, each func(logd.En
 func TestPushLogTailFromLogd(t *testing.T) {
 	bin := os.Getenv("LOGD_BINARY")
 	if bin == "" {
-		t.Skip("set LOGD_BINARY to the built flintwall-logd (rust/logd)")
+		t.Skip("lab tier: needs LOGD_BINARY, the built flintwall-logd from rust/logd (test/lab/run-logd-tests.sh builds it)")
 	}
 	dir, err := os.MkdirTemp("", "push-logd-")
 	if err != nil {

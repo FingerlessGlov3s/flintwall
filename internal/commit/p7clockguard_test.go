@@ -171,6 +171,7 @@ func TestCandidateFromDiskIsNotExpiredByAStepAndARestart(t *testing.T) {
 			var b *testbox.Box
 			mk := func() *clockguard.Guard {
 				g := clockguard.New(b.Clock.Now, b.Clock.Elapsed)
+				g.SetBootClock(func() (string, float64, bool) { return "", 0, false })
 				g.SetTrust(func() bool { return trusted })
 				g.SetStore(store)
 				return g

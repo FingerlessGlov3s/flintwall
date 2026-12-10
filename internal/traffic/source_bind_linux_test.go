@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func shRun(t *testing.T, args ...string) {
@@ -26,9 +28,7 @@ func shRun(t *testing.T, args ...string) {
 // none of it may be in the ring. The control is the same ping on the chosen interface after the
 // bind, which must be there. Needs root, ip and ping: runs in a scratch network namespace.
 func TestRingHoldsOnlyTheChosenInterface(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root for a network namespace")
-	}
+	testenv.NeedRoot(t, "for a network namespace")
 	for _, p := range []string{"ip", "ping"} {
 		if _, err := exec.LookPath(p); err != nil {
 			t.Skip("no " + p)

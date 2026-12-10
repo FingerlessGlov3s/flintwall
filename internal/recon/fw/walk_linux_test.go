@@ -2,12 +2,13 @@ package fw
 
 import (
 	"net/netip"
-	"os"
 	"runtime"
 	"testing"
 
 	"github.com/ti-mo/conntrack"
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A-816 to A-818 against the kernel: in a network namespace of its own, 3,000 entries a family made
@@ -16,9 +17,7 @@ import (
 // dump finds none, as none is offloaded (A-816), while the same kind of filter on the assured bit,
 // the control, finds every one. Root only, on Linux.
 func TestWalkTheKernelsTable(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root, for a network namespace and conntrack")
-	}
+	testenv.NeedRoot(t, "for a network namespace and conntrack")
 	done := make(chan struct{})
 	go func() {
 		defer close(done)

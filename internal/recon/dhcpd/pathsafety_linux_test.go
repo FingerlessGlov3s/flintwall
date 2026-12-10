@@ -12,15 +12,14 @@ import (
 
 	"flintwall.org/flintwall/internal/compile/kea"
 	"flintwall.org/flintwall/internal/recon"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // Kea's run directory is its user's. Links that user plants at the names the core writes
 // there (the check copy, the config's temporary, the hook script's temporary and the output Kea is
 // given) are not followed, and the config read back is not read through a link.
 func TestKeaDirectoryLinksAreNotFollowed(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the directory belongs to another user")
-	}
+	testenv.NeedRoot(t, "the directory belongs to another user")
 	base := t.TempDir()
 	run := filepath.Join(base, "kea")
 	os.Mkdir(run, 0o750)

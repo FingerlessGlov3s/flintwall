@@ -23,6 +23,7 @@ import (
 
 	"flintwall.org/flintwall/internal/logd"
 	"flintwall.org/flintwall/internal/recon/logging"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 type outBuf struct {
@@ -57,11 +58,9 @@ func confinedLogd(t *testing.T, extra ...string) (int, string, string, *outBuf) 
 	t.Helper()
 	bin := os.Getenv("LOGD_BINARY")
 	if bin == "" {
-		t.Skip("set LOGD_BINARY to the built flintwall-logd (rust/logd)")
+		t.Skip("lab tier: needs LOGD_BINARY, the built flintwall-logd from rust/logd (test/lab/run-logd-tests.sh builds it)")
 	}
-	if os.Getuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	dir, err := os.MkdirTemp("/tmp", "logd-confine-")
 	if err != nil {
 		t.Fatal(err)

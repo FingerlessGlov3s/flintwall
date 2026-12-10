@@ -629,6 +629,7 @@ func TestChecksNotify(t *testing.T) {
 
 func TestReturnPathIsOnlyForMoreThanOne(t *testing.T) {
 	k := &Kernel{}
+	k.IgnoreLiveDefaults() // this kernel has no record to keep, and the machine's own default routes are not the test's
 	s := &Routes{k: k}
 	rules := &Rules{k: k}
 	k.init()
@@ -675,6 +676,7 @@ func TestReturnPathIsOnlyForMoreThanOne(t *testing.T) {
 // found the L2TP backup's inbound connections answered by WAN1 without this (T-MWAN-3).
 func TestReturnPathCountsAPPPClientsDefault(t *testing.T) {
 	k := &Kernel{}
+	k.IgnoreLiveDefaults()
 	k.init()
 	s := &Routes{k: k}
 	build := func(path string, client map[string]any) *schema.Effective {

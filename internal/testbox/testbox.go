@@ -26,6 +26,7 @@ import (
 	"flintwall.org/flintwall/internal/schema"
 	"flintwall.org/flintwall/internal/schema/system"
 	"flintwall.org/flintwall/internal/store"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // Clock is a clock a test moves by hand, so timers are tested without sleeping.
@@ -216,7 +217,7 @@ func (b *Box) TryStart() (*commit.BootResult, error) {
 	subs := fake.New(b.Kernel, secrets)
 	subs = append(subs, identity.New(b.Hostname, filepath.Join(b.Dir, "hostname")))
 	b.Accounts = accounts.New(accounts.Options{CacheDir: filepath.Join(b.Dir, "login"), AccountsDir: filepath.Join(b.Dir, "accounts"),
-		BaseDir: filepath.Join(b.Dir, "accounts-base"), HomeDir: filepath.Join(b.Dir, "home"), HelperGID: -1, Secrets: secrets, Now: b.Clock.Now})
+		BaseDir: filepath.Join(b.Dir, "accounts-base"), HomeDir: filepath.Join(b.Dir, "home"), HelperGID: -1, Secrets: secrets, Now: b.Clock.Now, Chown: testenv.Chown})
 	subs = append(subs, b.Accounts)
 	subs = append(subs, b.With.Subsystems...)
 	// The platform subsystem as a test daemon has it: no console file and no fw-platform, so it

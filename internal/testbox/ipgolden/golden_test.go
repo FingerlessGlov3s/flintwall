@@ -55,6 +55,7 @@ func subsystems(t *testing.T, dir string) []recon.Subsystem {
 		t.Fatal(err)
 	}
 	k := set.Kernel
+	k.IgnoreLiveDefaults()
 	f, err := fw.New(fw.Options{Root: filepath.Join(dir, "fw"), Nft: "nft-not-run", DBDir: filepath.Join(dir, "ipdb"),
 		Return: func(e *schema.Effective) []nft.ReturnPin {
 			var out []nft.ReturnPin
@@ -75,7 +76,9 @@ func subsystems(t *testing.T, dir string) []recon.Subsystem {
 	if err != nil {
 		t.Fatal(err)
 	}
-	radvd, err := ra.New(nil, ra.Options{Root: filepath.Join(dir, "ra"), RunDir: filepath.Join(dir, "rarun"), Radvd: "radvd", User: "radvd"})
+	radvd, err := ra.New(nil, ra.Options{Root: filepath.Join(dir, "ra"), RunDir: filepath.Join(dir, "rarun"), Radvd: "radvd", User: "radvd",
+		// No IPv6 default route, whatever the machine running this has: the goldens were recorded without one.
+		Default6: func(uint32) (bool, string) { return false, "none" }})
 	if err != nil {
 		t.Fatal(err)
 	}

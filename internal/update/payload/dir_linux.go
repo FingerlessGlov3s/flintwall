@@ -31,8 +31,11 @@ func mknod(full string, e Entry) error {
 
 // finish sets the owner first, as a change of owner clears setuid bits and capabilities, then the
 // mode, then capabilities, then the time.
-func finish(full string, e Entry) error {
-	if err := os.Lchown(full, e.UID, e.GID); err != nil {
+func finish(full string, e Entry, chown func(string, int, int) error) error {
+	if chown == nil {
+		chown = os.Lchown
+	}
+	if err := chown(full, e.UID, e.GID); err != nil {
 		return err
 	}
 	if e.Type != TypeSymlink {

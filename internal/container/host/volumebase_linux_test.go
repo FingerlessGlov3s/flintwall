@@ -20,6 +20,7 @@ import (
 	"flintwall.org/flintwall/internal/backup/dataset"
 	"flintwall.org/flintwall/internal/container/spec"
 	"flintwall.org/flintwall/internal/schema"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func TestVolumeBasePlan(t *testing.T) {
@@ -67,9 +68,7 @@ func zfsOut(t *testing.T, args ...string) string {
 // Run as root on a VM with ZFS.
 // T-CT-14: restoring a container volume onto another id base.
 func TestVolumeRestoredOntoAnotherIDBase(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root, for zfs and chown")
-	}
+	testenv.NeedRoot(t, "for zfs and chown")
 	if _, err := exec.LookPath("zfs"); err != nil {
 		t.Skip("no zfs")
 	}

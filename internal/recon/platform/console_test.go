@@ -328,12 +328,12 @@ func TestConsoleEmptyPortIsTheFirstFound(t *testing.T) {
 	add("ttyS1", "4", false)  // no driver
 	add("ttyS2", "4", true)   // the first one that is there
 	add("ttyUSB0", "0", true) // later
-	s := New(Options{Sys: sys})
+	s := New(Options{Sys: sys, Cmdline: noCmdline(t)})
 	d, _ := s.Desired(consoleSettings(t, nil))
 	if d.(State).Boot.OS.Serial != "ttyS2" {
 		t.Errorf("the first port found is %s", d.(State).Boot.OS.Serial)
 	}
-	d, _ = New(Options{Sys: sysTTY(t)}).Desired(consoleSettings(t, nil))
+	d, _ = New(Options{Sys: sysTTY(t), Cmdline: noCmdline(t)}).Desired(consoleSettings(t, nil))
 	if d.(State).Boot.OS.Serial != "ttyS0" {
 		t.Errorf("with none found: %s", d.(State).Boot.OS.Serial)
 	}
@@ -549,7 +549,7 @@ func TestConsoleDefaultPortIgnoresAUSBDeviceWhileABuiltInPortIsThere(t *testing.
 	sys := t.TempDir()
 	add(sys, "ttyS0", "4")
 	port := func(sys string) string {
-		d, _ := New(Options{Sys: sys}).Desired(consoleSettings(t, nil))
+		d, _ := New(Options{Sys: sys, Cmdline: noCmdline(t)}).Desired(consoleSettings(t, nil))
 		return d.(State).Boot.OS.Serial
 	}
 	if got := port(sys); got != "ttyS0" {
@@ -615,7 +615,7 @@ func ttyAt(t *testing.T, sys, name, typ string) string {
 func TestAPortTheBoxDoesNotHaveIsWarnedAndKeptOffTheMenu(t *testing.T) {
 	sys := sysTTY(t)
 	ttyAt(t, sys, "ttyS1", "0")
-	s := New(Options{Sys: sys})
+	s := New(Options{Sys: sys, Cmdline: noCmdline(t)})
 	cases := []struct {
 		name   string
 		fields map[string]string
@@ -694,3 +694,7 @@ func TestConsoleDefaultPortKeepsWhatTheCommandLineHas(t *testing.T) {
 		t.Errorf("control: an install on the USB port keeps it: %s", got)
 	}
 }
+
+// noCmdline names a kernel command line that does not exist, so a test of the port the box would choose
+// is not decided by the console= of the machine running the test: a hosted CI runner's names ttyS0.
+func noCmdline(t *testing.T) string { return filepath.Join(t.TempDir(), "cmdline") }

@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A container's own root passes through the runtime directory and its bundle: search for others,
@@ -64,9 +66,7 @@ func TestStartReapedLeavesNoZombie(t *testing.T) {
 // unmount here takes away (found on the lab: a root clone held busy by ip netns exec's copy). A
 // mount made before stays in sight. The control: without SharedMount the copy stays. Root only.
 func TestSharedMountUnmountsReachLaterNamespaces(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root, to mount")
-	}
+	testenv.NeedRoot(t, "to mount")
 	unshare, err := exec.LookPath("unshare")
 	if err != nil {
 		t.Skip("no unshare")

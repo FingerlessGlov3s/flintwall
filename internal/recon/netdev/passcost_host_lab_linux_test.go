@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"github.com/vishvananda/netlink"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // On real hardware: what reading every driver setting of each real port costs, in the
@@ -22,9 +24,7 @@ func TestPassReadCostHost(t *testing.T) {
 	if os.Getenv("FLINTWALL_MEASURE_HOST") != "1" {
 		t.Skip("FLINTWALL_MEASURE_HOST is not set")
 	}
-	if os.Geteuid() != 0 {
-		t.Skip("needs root to read every driver setting")
-	}
+	testenv.NeedRoot(t, "to read every driver setting")
 	links, err := netlink.LinkList()
 	if err != nil {
 		t.Fatal(err)

@@ -14,6 +14,9 @@ import (
 type DirTarget struct {
 	Root      string
 	ReleaseTo string
+	// Chown gives a path to its owner from the list, as a link itself. Nil is os.Lchown. A test that unpacks
+	// a release as an unprivileged user stands in for it; the updater leaves it nil.
+	Chown func(path string, uid, gid int) error
 }
 
 func (d *DirTarget) full(p string) string { return filepath.Join(d.Root, filepath.FromSlash(p)) }
@@ -51,7 +54,7 @@ func (d *DirTarget) Hardlink(p string, e Entry) error { return os.Link(d.full(e.
 func (d *DirTarget) Mknod(p string, e Entry) error { return mknod(d.full(p), e) }
 
 // Finish implements Target.
-func (d *DirTarget) Finish(p string, e Entry) error { return finish(d.full(p), e) }
+func (d *DirTarget) Finish(p string, e Entry) error { return finish(d.full(p), e, d.Chown) }
 
 // Release implements Target.
 func (d *DirTarget) Release(name string, e Entry) (io.WriteCloser, error) {

@@ -268,6 +268,9 @@ func (s *Routes) actualFromList(links map[string]LinkInfo, list []KernelRoute, l
 // here, and on a full table each read is a dump of every route. One read runs at a time, and callers
 // that waited for it take what it read: while BIRD loads a table an IPv6 dump can take seconds.
 func (k *Kernel) refreshDefaults(named func(string) bool) dynamicDefaults {
+	if k.noLiveDefaults {
+		return nil
+	}
 	fresh := func() (dynamicDefaults, uint64, bool) {
 		seq := k.routeEv.seq.Load()
 		k.routeMu.Lock()

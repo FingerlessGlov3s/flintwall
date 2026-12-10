@@ -36,6 +36,9 @@ type Options struct {
 	BaseDir string
 	// HomeDir holds each user's home, for their CLI history. Empty makes none.
 	HomeDir string
+	// Chown gives a home to its user. Nil is os.Chown. It is a field so a test of something else that makes
+	// a user can stand in for it where the test runs without the right to chown; the daemon leaves it nil.
+	Chown func(path string, uid, gid int) error
 	// Shell is the CLI, each account's login shell (A-132).
 	Shell string
 	// UsersGID is the group every user is in, which the API socket belongs to.
@@ -515,7 +518,7 @@ func (s *Subsystem) writeAccounts(d State) error {
 	}
 	if s.o.HomeDir != "" {
 		for _, u := range d.Users.Users {
-			if err := makeHome(filepath.Join(s.o.HomeDir, u.Name), int(u.UID), s.o.UsersGID); err != nil {
+			if err := makeHome(filepath.Join(s.o.HomeDir, u.Name), int(u.UID), s.o.UsersGID, s.o.Chown); err != nil {
 				return err
 			}
 		}

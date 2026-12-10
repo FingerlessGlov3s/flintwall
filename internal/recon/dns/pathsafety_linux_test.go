@@ -8,15 +8,15 @@ import (
 	"path/filepath"
 	"syscall"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // The trust anchor's directory is unbound's. A link unbound's user plants at the anchor's
 // name, dangling so it looks missing, is not followed when root writes the anchor, for the main
 // resolver and for a view.
 func TestTrustAnchorLinkIsNotFollowed(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the trust directory belongs to another user")
-	}
+	testenv.NeedRoot(t, "the trust directory belongs to another user")
 	base := t.TempDir()
 	rootKey := filepath.Join(base, "root.key.packaged")
 	os.WriteFile(rootKey, []byte(". IN DS 20326 8 2 E06D44B80B8F1D39A95C0B0D7C65D08458E880409BBC683457104237C7F8EC8D\n"), 0o644)

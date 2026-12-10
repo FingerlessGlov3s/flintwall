@@ -83,6 +83,9 @@ func (s *Subsystem) prepareDownloadDir() error {
 	if s.o.ExecUpdater != nil {
 		uid = UpdaterUID
 	}
+	if s.ownerFor != nil {
+		uid = s.ownerFor(uid)
+	}
 	return safefs.MkdirOwned(s.downloadDir(), 0o700, uid, uid)
 }
 

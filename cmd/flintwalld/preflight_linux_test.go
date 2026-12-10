@@ -13,6 +13,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // dnsSnapshot is a config with the resolver on and a line of custom text, which unbound's own check
@@ -42,9 +44,7 @@ func treeSum(t *testing.T, dir string) string {
 
 func needPrograms(t *testing.T, names ...string) {
 	t.Helper()
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the daemons' checks run as their own users")
-	}
+	testenv.NeedRoot(t, "the daemons' checks run as their own users")
 	for _, n := range names {
 		if _, err := exec.LookPath(pfProgram[n]); err != nil {
 			t.Skipf("no %s here: %v", n, err)

@@ -14,6 +14,8 @@ import (
 	"time"
 
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func owner(t *testing.T, p string) (uint32, os.FileMode) {
@@ -70,9 +72,7 @@ func TestReadFile(t *testing.T) {
 }
 
 func TestWriteFileReplacesALinkAndSetsTheOwner(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: gives the file to another user")
-	}
+	testenv.NeedRoot(t, "gives the file to another user")
 	dir := t.TempDir()
 	victim := filepath.Join(dir, "victim")
 	os.WriteFile(victim, []byte("root's own"), 0o600)
@@ -117,9 +117,7 @@ func TestWriteFileReplacesALinkAndSetsTheOwner(t *testing.T) {
 }
 
 func TestMkdirOwned(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	base := t.TempDir()
 	os.Chmod(base, 0o755)
 	d := filepath.Join(base, "daemon")
@@ -203,9 +201,7 @@ func TestWriteFileAtSetsTheTime(t *testing.T) {
 // ChownTree changes a link as itself and never what it points to, and leaves alone what remap leaves
 // alone (the control). Run as root.
 func TestChownTreeDoesNotFollowLinks(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("chown needs root")
-	}
+	testenv.NeedRoot(t, "chown is root's")
 	root := t.TempDir()
 	outside := filepath.Join(t.TempDir(), "outside")
 	os.WriteFile(outside, []byte("x"), 0o600)

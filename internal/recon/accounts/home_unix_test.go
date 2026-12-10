@@ -14,7 +14,7 @@ func TestHomesCanBeReached(t *testing.T) {
 	root := t.TempDir()
 	homes := filepath.Join(root, "home")
 	uid, gid := os.Getuid(), os.Getgid()
-	if err := makeHome(filepath.Join(homes, "alice"), uid, gid); err != nil {
+	if err := makeHome(filepath.Join(homes, "alice"), uid, gid, nil); err != nil {
 		t.Fatal(err)
 	}
 	mode := func(p string) os.FileMode {
@@ -37,7 +37,7 @@ func TestHomesCanBeReached(t *testing.T) {
 	if mode(homes)&0o011 != 0 {
 		t.Fatal("control: the directory isn't closed")
 	}
-	if err := makeHome(filepath.Join(homes, "bob"), uid, gid); err != nil {
+	if err := makeHome(filepath.Join(homes, "bob"), uid, gid, nil); err != nil {
 		t.Fatal(err)
 	}
 	if m := mode(homes); m&0o011 != 0o011 {

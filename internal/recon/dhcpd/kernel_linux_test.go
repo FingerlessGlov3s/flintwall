@@ -12,6 +12,8 @@ import (
 
 	"github.com/vishvananda/netlink"
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // inOwnNetns makes sure the test runs in a network namespace of its own, so it never touches the
@@ -23,9 +25,7 @@ func inOwnNetns(t *testing.T) bool {
 	if os.Getenv("FLINTWALL_NETNS") == "1" {
 		return false
 	}
-	if os.Geteuid() != 0 {
-		t.Skip("needs a network namespace of its own: run as root (a named namespace is made), or the test binary under unshare -rn with FLINTWALL_NETNS=1")
-	}
+	testenv.NeedRoot(t, "needs a network namespace of its own: run as root (a named namespace is made), or the test binary under unshare -rn with FLINTWALL_NETNS=1")
 	if _, err := exec.LookPath("ip"); err != nil {
 		t.Skip("needs a network namespace of its own, and there is no ip command to make one")
 	}

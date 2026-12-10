@@ -135,9 +135,14 @@ func TestDiskReadsTheRealDisks(t *testing.T) {
 // fakeSmartctl serves one NVMe disk's reading from a file the test writes, and logs its arguments.
 func fakeSmartctl(t *testing.T) (bin string, reading func(func(m map[string]any)), calls func() string) {
 	t.Helper()
+	requireLab(t)
 	dir := t.TempDir()
 	os.Chmod(dir, 0o755)
-	data, err := os.ReadFile(filepath.Join(os.Getenv("FLINTWALL_BIN"), "qemu-nvme.json"))
+	// The recording lives with the disk package's own tests; the lab scripts copy it beside the built programs.
+	data, err := os.ReadFile(filepath.Join("..", "..", "internal", "recon", "disk", "testdata", "qemu-nvme.json"))
+	if err != nil {
+		data, err = os.ReadFile(filepath.Join(os.Getenv("FLINTWALL_BIN"), "qemu-nvme.json"))
+	}
 	if err != nil {
 		t.Fatalf("the recorded reading isn't there: %v", err)
 	}

@@ -36,6 +36,7 @@ func captureLab(t *testing.T) (*toolLab, string) {
 // directory is a tmpfs of that size, so the free space the core reads is a real, small quota.
 func captureArgs(t *testing.T, size string) ([]string, string) {
 	t.Helper()
+	needRoot(t, "the capture directory is given to the capture user, and the quota is a mount")
 	dir := filepath.Join(t.TempDir(), "capture")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)

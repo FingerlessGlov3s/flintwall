@@ -29,6 +29,7 @@ func TestServerStateWithItsReasonFitsItsType(t *testing.T) {
 			t.Fatalf("%s: no rows", c.path)
 		}
 		s := &Subsystem{}
+		s.procs = [2]*proc{newProc(4, &s.o, nil), newProc(6, &s.o, nil)}
 		s.leases, _ = scaleTable(t, 0)
 		s.routes = newPDRoutes(nil)
 		s.snoop = newSnooper(nil)

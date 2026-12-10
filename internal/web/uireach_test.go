@@ -21,6 +21,7 @@ import (
 	"flintwall.org/flintwall/internal/schema/all"
 	"flintwall.org/flintwall/internal/schema/system"
 	"flintwall.org/flintwall/internal/store"
+	"flintwall.org/flintwall/internal/testenv"
 	"flintwall.org/flintwall/internal/web"
 )
 
@@ -60,7 +61,7 @@ func TestUIReach(t *testing.T) {
 		t.Fatal(err)
 	}
 	acc := accounts.New(accounts.Options{CacheDir: filepath.Join(root, "login"), AccountsDir: filepath.Join(root, "accounts"),
-		BaseDir: filepath.Join(root, "accounts-base"), HomeDir: filepath.Join(root, "home"), HelperGID: -1, Secrets: secrets, Now: time.Now})
+		BaseDir: filepath.Join(root, "accounts-base"), HomeDir: filepath.Join(root, "home"), HelperGID: -1, Secrets: secrets, Now: time.Now, Chown: testenv.Chown})
 	g, err := recon.NewGraph(acc)
 	if err != nil {
 		t.Fatal(err)

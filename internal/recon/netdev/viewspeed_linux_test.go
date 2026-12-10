@@ -3,9 +3,10 @@
 package netdev
 
 import (
-	"os"
 	"strings"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // A-4640: the interface view reads each port's speed alone, not every driver setting, and shows the same thing.
@@ -14,9 +15,7 @@ import (
 // It only reads. The control: a VM's e1000 says 1000 Mb/s, so at least one port must have a speed and show a
 // utilisation, or the test is not checking anything; a port that doesn't exist has no speed.
 func TestInterfaceViewSpeedIsTheDrivers(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root to ask the drivers")
-	}
+	testenv.NeedRoot(t, "to ask the drivers")
 	links, err := readLinks()
 	if err != nil {
 		t.Fatal(err)
@@ -51,6 +50,9 @@ func TestInterfaceViewSpeedIsTheDrivers(t *testing.T) {
 			t.Errorf("%s: no speed, but the view's utilisation is %q", n, u)
 		}
 		t.Logf("%s: %d Mb/s, utilisation %q", n, e.SpeedMbps, u)
+	}
+	if ports > 0 && withSpeed == 0 {
+		testenv.Hardware(t, "a network card whose driver reports a link speed (a virtio port does not; a lab net VM has an e1000)")
 	}
 	if ports == 0 || withSpeed == 0 {
 		t.Fatalf("%d Ethernet ports, %d with a speed: nothing here checks the speed (a lab net VM has an e1000)", ports, withSpeed)

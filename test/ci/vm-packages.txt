@@ -1,0 +1,31 @@
+# What the CI VM has beyond the image's own packages (image/packages.txt, which it installs too):
+# what the tests run or read the kernel with, and what the VM itself needs. One per line; a package
+# from Alpine's community repository is written name@community. See test/ci/vm-prepare.sh.
+
+# The VM: its network (ifup, DHCP), the root file system's check, and moving Go's caches in and out
+ifupdown-ng
+e2fsprogs
+tar
+zstd
+# The test run's output filter
+jq
+
+# Go, only to start the toolchain go.mod pins: GOTOOLCHAIN fetches and checks that, and the run stops
+# if what runs isn't exactly it. This one never compiles anything.
+go@community
+
+# What tests read the kernel with or run: the full iproute2 beside the image's minimal one, iputils,
+# unshare, stdbuf, perl and git (test/repo), python3, ssh-keygen, the ssh client (certificate logins
+# against the image's own sshd, openssh-server-pam), oathtool
+iproute2
+iputils
+util-linux-misc
+coreutils
+perl
+git
+python3
+openssh-keygen
+openssh-client-default
+oath-toolkit-oathtool@community
+# The kernel's UAPI headers, which netdev's tests check its ethtool layouts against
+linux-headers

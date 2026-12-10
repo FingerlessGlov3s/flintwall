@@ -281,6 +281,9 @@ func TestEveryBGP6Timers(t *testing.T) {
 			t.Run("default", func(t *testing.T) { dflt = failing(t, o, window) })
 			o[field] = value
 			t.Run("set", func(t *testing.T) { got = failing(t, o, window) })
+			if dflt == nil || got == nil {
+				t.Skip("the lab for this reading was not made, so there is nothing to compare")
+			}
 			for _, f := range both {
 				if dflt[f.name] != def {
 					t.Errorf("%s %s %s: the default reads %q, want %q (the control)", path, field, f.name, dflt[f.name], def)
@@ -312,6 +315,9 @@ func TestEveryBGP6Timers(t *testing.T) {
 			var def, got map[string]int
 			t.Run("default", func(t *testing.T) { def = attempts(t, obj{}) })
 			t.Run("set", func(t *testing.T) { got = attempts(t, obj{"connect-retry": 5}) })
+			if def == nil || got == nil {
+				t.Skip("the lab for this reading was not made, so there is nothing to compare")
+			}
 			for _, f := range both {
 				// The first attempt is one; a retry every 5 seconds makes four or more in 25.
 				if def[f.name] != 1 {

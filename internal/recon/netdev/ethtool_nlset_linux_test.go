@@ -4,7 +4,6 @@ package netdev
 
 import (
 	"errors"
-	"os"
 	"os/exec"
 	"slices"
 	"strings"
@@ -14,6 +13,8 @@ import (
 	vnl "github.com/vishvananda/netlink"
 	"github.com/vishvananda/netlink/nl"
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // attrsOf decodes a request's top-level attributes, with each one's payload.
@@ -112,9 +113,7 @@ func TestKernelRefusalKeepsTheReason(t *testing.T) {
 // path is given, and a value the kernel takes is written. A veth is the port: its channels are the
 // core's to check (A-2723).
 func TestNetlinkSetCarriesTheKernelsReason(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	la := vnl.NewLinkAttrs()
 	la.Name = "fwnlt0"
 	if err := vnl.LinkAdd(&vnl.Veth{LinkAttrs: la, PeerName: "fwnlt1"}); err != nil {

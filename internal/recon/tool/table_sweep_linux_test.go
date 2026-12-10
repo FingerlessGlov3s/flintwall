@@ -6,7 +6,6 @@ import (
 	"io"
 	"log/slog"
 	"net/netip"
-	"os"
 	"os/exec"
 	"runtime"
 	"strings"
@@ -15,6 +14,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"flintwall.org/flintwall/internal/recon/netdev"
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func ipRules(t *testing.T, fam string) string {
@@ -31,9 +31,7 @@ func ipRules(t *testing.T, fam string) string {
 // band, are not. The reading is `ip rule`, not the code's own list. Needs root: runs in a scratch
 // network namespace.
 func TestStaleToolRulesAreSwept(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root for a network namespace")
-	}
+	testenv.NeedRoot(t, "for a network namespace")
 	runtime.LockOSThread() // never unlocked: the thread ends with the test, and the namespace with it
 	if err := unix.Unshare(unix.CLONE_NEWNET); err != nil {
 		t.Skip("cannot make a network namespace:", err)

@@ -32,7 +32,11 @@ func TestMain(m *testing.M) {
 	os.WriteFile(base+".sock", nil, 0o600)
 	if os.Getenv("FAKE_DHCPCD_STUBBORN") != "" {
 		signal.Ignore(syscall.SIGTERM)
-		select {}
+		// Not select {}: in a build without cgo the runtime sees no goroutine that could ever wake and ends
+		// the process, so the stand-in would not be there to ignore anything.
+		for {
+			time.Sleep(time.Hour)
+		}
 	}
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, syscall.SIGTERM)

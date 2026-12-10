@@ -50,6 +50,9 @@ func ExecRunner(limit time.Duration) Runner {
 		cmd.Env = append(os.Environ(), "TZ=UTC", "LC_ALL=C")
 		w := &capWriter{max: MaxCommandBytes, cancel: cancel}
 		cmd.Stdout, cmd.Stderr = w, w
+		// A program that starts another (a shell running a pipeline) is killed alone: the child keeps
+		// the output pipe open, and without a wait delay Run would wait for it for ever.
+		cmd.WaitDelay = 2 * time.Second
 		err := cmd.Run()
 		if w.cut {
 			w.buf.WriteString(fmt.Sprintf("%s[output cut at %d bytes: the rest is not in this bundle]%s", "\n", MaxCommandBytes, "\n"))

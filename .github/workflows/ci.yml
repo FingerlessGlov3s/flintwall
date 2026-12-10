@@ -1,9 +1,12 @@
 # Continuous integration. Runs on pull requests and on pushes to master. Never pull_request_target: a pull
 # request's code runs here with a read-only token and no secrets.
 #
-# What a hosted runner can't run: the tests that need root, network namespaces, nftables or a VM
-# (test/net, test/e2e, test/os) run in the project's lab, see CONTRIBUTING.md. Tests that need those say so
-# and skip themselves.
+# What a hosted runner can't give: root, network namespaces, nftables, ZFS, the image's packages and a real
+# kernel to configure. The go job runs the whole suite as an ordinary user, and a test that needs one of those
+# skips itself with the reason in plain words (internal/testenv), so the job shows what it did not run. The
+# same tests run for real, strictly, where FLINTWALL_TEST_PRIVILEGED=1 says the machine has all of it: the
+# project's lab, and the VM job (ci-vm.yml), where a missing requirement fails the test and nothing skips
+# quietly. See CONTRIBUTING.md.
 name: ci
 
 on:
@@ -23,6 +26,10 @@ jobs:
   go:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # As the product is built (static, no cgo): a test of what the core does to its own threads, such as
+      # no_new_privs on every one, only holds in a build without cgo.
+      CGO_ENABLED: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

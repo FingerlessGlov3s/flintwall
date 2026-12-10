@@ -35,6 +35,7 @@ func TestStrictUnderlayHasItsOwnTable(t *testing.T) {
 	k := &Kernel{UnderlayServers: func() map[string]netip.Addr {
 		return map[string]netip.Addr{idName: a("2001:db8:c3::9"), idFall: a("198.51.100.101"), idOff: a("198.51.100.102")}
 	}}
+	k.IgnoreLiveDefaults()
 	k.init()
 	// Only the strict ones need a table.
 	need := (&Routes{k: k}).IDsNeeded(e.Config)[schema.PoolTable]

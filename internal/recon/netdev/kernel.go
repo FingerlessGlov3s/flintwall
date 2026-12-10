@@ -159,21 +159,22 @@ type Kernel struct {
 	lastTargets []iphone.Target
 	iprouteDir  string
 
-	routeMu       sync.Mutex
-	defaults      dynamicDefaults      // what other writers put in main. Desired only reads it
-	defaultsAt    time.Time            // when defaults was read, zero for never (A-1658)
-	defaultsSeq   uint64               // routeEv.seq when it was
-	defaultsRead  sync.Mutex           // one read of the defaults at a time
-	defaultsDumps atomic.Uint64        // reads of the defaults that dumped the table, for the tests
-	terminalLost  map[string]time.Time // terminals that went and were put back
-	terminalSeen  map[string]bool      // terminals seen in the kernel since this daemon started
-	routeSeen     map[string]bool      // routes seen in the kernel, or written, since this daemon started (A-5492)
-	linkFlushed   map[string]bool      // routes whose flush for a lost link has run, until their link is back (A-5584)
-	namesWritten  string
-	lastAlerts    []recon.Alert // for when the kernel can't be read, as an alert isn't over because of that
-	peerSeen      handshakeClock
-	flushQ        flushQueue // flush-on-withdraw's runs, after the commit, by route key (A-1215)
-	ra            raHeard    // routers heard advertising a default, for ra-default-check (A-1750)
+	routeMu        sync.Mutex
+	defaults       dynamicDefaults      // what other writers put in main. Desired only reads it
+	defaultsAt     time.Time            // when defaults was read, zero for never (A-1658)
+	defaultsSeq    uint64               // routeEv.seq when it was
+	defaultsRead   sync.Mutex           // one read of the defaults at a time
+	noLiveDefaults bool                 // set by IgnoreLiveDefaults, for tests only
+	defaultsDumps  atomic.Uint64        // reads of the defaults that dumped the table, for the tests
+	terminalLost   map[string]time.Time // terminals that went and were put back
+	terminalSeen   map[string]bool      // terminals seen in the kernel since this daemon started
+	routeSeen      map[string]bool      // routes seen in the kernel, or written, since this daemon started (A-5492)
+	linkFlushed    map[string]bool      // routes whose flush for a lost link has run, until their link is back (A-5584)
+	namesWritten   string
+	lastAlerts     []recon.Alert // for when the kernel can't be read, as an alert isn't over because of that
+	peerSeen       handshakeClock
+	flushQ         flushQueue // flush-on-withdraw's runs, after the commit, by route key (A-1215)
+	ra             raHeard    // routers heard advertising a default, for ra-default-check (A-1750)
 
 	// OwnedElsewhere says an interface belongs to another subsystem, such as a PPP client's,
 	// which made it and the address pppd put on it, so neither is listed as foreign. Nil is none.

@@ -21,6 +21,7 @@ import (
 	"flintwall.org/flintwall/internal/schema"
 	"flintwall.org/flintwall/internal/schema/system"
 	"flintwall.org/flintwall/internal/testbox"
+	"flintwall.org/flintwall/internal/testenv"
 	"flintwall.org/flintwall/internal/update/sign"
 )
 
@@ -146,6 +147,7 @@ func setup(t *testing.T) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
+	h.SetChown(testenv.Lchown)
 	e := &env{r: &runner{run: map[string]addon.Want{}}, uploadDir: up}
 	var box *testbox.Box
 	sub := addon.New(addon.Options{Host: h, Runner: e.r, ProjectKeys: []pkg.TrustedKey{{Key: k.Public(), Project: true}}, UploadDir: up,

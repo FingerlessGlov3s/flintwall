@@ -10,6 +10,8 @@ import (
 	"slices"
 	"syscall"
 	"testing"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 func uidOf(t *testing.T, p string) uint32 {
@@ -26,9 +28,7 @@ func uidOf(t *testing.T, p string) uint32 {
 // writes and root's chronyd reads (the config, the sources, the log it opens) is in a directory only
 // root can change; chronyd's user has a directory of its own for what it writes.
 func TestChronyDirectoryLinksAreNotFollowed(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the directory belongs to another user")
-	}
+	testenv.NeedRoot(t, "the directory belongs to another user")
 	base := t.TempDir()
 	dir := filepath.Join(base, "ntp")
 	// As the core before this left it: the whole directory chronyd's user's, sources too.

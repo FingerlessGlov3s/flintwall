@@ -2,12 +2,13 @@ package netdev
 
 import (
 	"encoding/binary"
-	"os"
 	"os/exec"
 	"strings"
 	"testing"
 
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // rtmsg makes the head of a route message: family, destination length, type and flags.
@@ -45,9 +46,7 @@ func TestHeldKeepKeepsOnlyWhatCouldOverlap(t *testing.T) {
 // another table and an unreachable route, and a default one that is not reported. It needs root and
 // the ip program, and changes the box's routes for the length of the run (all removed).
 func TestHeldPrefixes6ReadsTheKernel(t *testing.T) {
-	if os.Getuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	if _, err := exec.LookPath("ip"); err != nil {
 		t.Skip("needs the ip program")
 	}

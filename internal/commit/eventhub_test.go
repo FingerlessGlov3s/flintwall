@@ -148,6 +148,12 @@ func TestHubCandidateReachesItsUserOnly(t *testing.T) {
 	alice, bob := testbox.Admin("alice"), testbox.Admin("bob")
 	b.Base(alice)
 	h = b.Engine.EventHub()
+	// What the base commit published reaches a socket the hub is handed it for, whenever it gets to it: wait
+	// until it has, before the sockets under test are opened.
+	if s0, _ := h.Open(alice); s0 != nil {
+		settle(t, b, s0)
+		s0.Close()
+	}
 	sa, _ := h.Open(alice)
 	sb, _ := h.Open(bob)
 	defer sa.Close()

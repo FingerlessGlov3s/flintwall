@@ -66,6 +66,7 @@ func TestConntrackSettingRemovedGoesBackToDefault(t *testing.T) {
 // buckets' range, max-entries as its rule and expect-max as the kernel's boot value. A buckets left
 // at 32,768 from before, by anything, is put back the same way.
 func TestConntrackBucketsGoBackToTheirDefault(t *testing.T) {
+	needRoot(t, "it writes the kernel's connection-tracking sysctls")
 	const proc = "/proc/sys/net/netfilter/"
 	read := func(k string) string {
 		t.Helper()

@@ -229,6 +229,7 @@ func TestSameZoneStateful(t *testing.T) {
 // and from the kernel's counters, with routed traffic in the same zone denied as the control. It holds
 // only without br_netfilter, so that's read first.
 func TestBridgePortsAreNotFiltered(t *testing.T) {
+	requireLab(t)
 	if _, err := os.Stat("/sys/module/br_netfilter"); err == nil {
 		t.Fatal("br_netfilter is loaded on this kernel, so bridged packets reach the forward hook, and this test's claim isn't true here")
 	}

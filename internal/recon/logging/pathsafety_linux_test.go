@@ -10,15 +10,15 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // With logd not answering, the core keeps logd's config in logd's directory, which logd's
 // user owns. Links that user plants at the names the core writes and reads are not followed, and a
 // FIFO at the kept config's name doesn't hold the reconciler.
 func TestKeptConfigIgnoresLinksInLogdsDirectory(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root: the directory belongs to another user")
-	}
+	testenv.NeedRoot(t, "the directory belongs to another user")
 	base := t.TempDir()
 	dir := filepath.Join(base, "logd")
 	if err := os.Mkdir(dir, 0o700); err != nil {

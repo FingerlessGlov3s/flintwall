@@ -49,6 +49,9 @@ func peakOf(stdin string, name string, args ...string) (kb int, out []byte, err 
 // next to nothing, while this process holds far more than either. The direct read of the same trivial
 // child is shown to be inflated, which is what peakOf is there to avoid.
 func TestPeakOfMeasuresTheChildAlone(t *testing.T) {
+	if _, err := os.Stat("/usr/bin/time"); err != nil {
+		prereq(t, "needs GNU time at /usr/bin/time: %v", err)
+	}
 	hold := make([]byte, 200<<20)
 	for i := 0; i < len(hold); i += 4096 {
 		hold[i] = 1

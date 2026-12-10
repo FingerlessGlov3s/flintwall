@@ -27,6 +27,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 var nsCounter atomic.Int64
@@ -44,7 +46,12 @@ func requireLab(t *testing.T) string {
 		if os.Getenv("FLINTWALL_NETTEST") == "1" {
 			t.Fatal("FLINTWALL_NETTEST=1, but this isn't root with FLINTWALL_BIN set")
 		}
-		t.Skip("needs root and FLINTWALL_BIN: see README.md")
+		// FLINTWALL_TEST_PRIVILEGED=1 does not make this fail: the built daemon in FLINTWALL_BIN is the lab's
+		// tier, which a VM job that runs the unit tests does not have.
+		if os.Getuid() != 0 && testenv.Strict() {
+			t.Fatal("FLINTWALL_TEST_PRIVILEGED=1, but this isn't root")
+		}
+		t.Skip("lab tier: needs root and FLINTWALL_BIN, a directory of the built programs: see README.md")
 	}
 	return bin
 }
@@ -85,6 +92,12 @@ type NS struct {
 
 func newNS(t testing.TB, role string) *NS {
 	t.Helper()
+	if err := testenv.NetnsError(); err != nil {
+		if testenv.Strict() {
+			t.Fatalf("FLINTWALL_TEST_PRIVILEGED=1, but ip netns add fails here: %v", err)
+		}
+		prereq(t, "needs a network namespace, and ip netns add fails here: %v", err)
+	}
 	name := fmt.Sprintf("ft%s%d-%s", runTag, nsCounter.Add(1), role)
 	gone := func() {
 		// Whatever is left in it goes with it.
@@ -896,5 +909,17 @@ func clearDeadDhcpcdFiles() {
 		base := strings.TrimSuffix(strings.TrimSuffix(name, ".pid"), ".sock")
 		os.Remove(filepath.Join("/run/dhcpcd", base+".pid"))
 		os.Remove(filepath.Join("/run/dhcpcd", base+".sock"))
+	}
+}
+
+// needRoot stops a test that does something only root may, such as a raw socket, a mount or a write to
+// /proc/sys, before it does it. Like prereq it fails where the lab says it is one.
+func needRoot(t testing.TB, why string) {
+	t.Helper()
+	if os.Geteuid() != 0 {
+		if testenv.Strict() {
+			t.Fatalf("FLINTWALL_TEST_PRIVILEGED=1, but this needs root: %s", why)
+		}
+		prereq(t, "needs root: %s", why)
 	}
 }

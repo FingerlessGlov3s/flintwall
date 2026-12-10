@@ -3,13 +3,14 @@
 package qos
 
 import (
-	"os"
 	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/vishvananda/netlink"
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // ownNetns moves this test's thread into a network namespace of its own, so devices made here are
@@ -17,9 +18,7 @@ import (
 // runs in that namespace. It skips without the privilege.
 func ownNetns(t *testing.T) {
 	t.Helper()
-	if os.Geteuid() != 0 {
-		t.Skip("needs root for a network namespace")
-	}
+	testenv.NeedRoot(t, "for a network namespace")
 	runtime.LockOSThread()
 	if err := unix.Unshare(unix.CLONE_NEWNET); err != nil {
 		t.Skip("cannot make a network namespace:", err)

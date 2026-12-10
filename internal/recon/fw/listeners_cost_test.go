@@ -31,38 +31,54 @@ func vlanWorld(n int) (World, []string) {
 
 // The listener view at 200 interfaces. The sockets are ones no rule opens, which never leave
 // the loops early. Before the fix this took 21.9 s on the development PC.
+//
+// The bound is on the shape of the cost, not on a clock that a loaded machine moves: the same view at 25
+// interfaces is timed on the same machine in the same run, and 200 interfaces (eight times as many) must not
+// cost more than forty-five times as much. The cost today is about thirty times (it is not linear: each socket
+// is judged against every address); the old cost grew with the square or worse, past sixty-four. A wide absolute limit stays as well, at about half the old cost on a faster machine.
 func TestListenerViewAtTwoHundredInterfaces(t *testing.T) {
-	w, names := vlanWorld(200)
-	c := mustConfig(t, map[string][]map[string]any{
-		fwschema.ZonePath: {{"name": "LAN", "interfaces": names}},
-		fwschema.RulePath: {{"name": "lan-8080", "from": "LAN", "to": "self", "protocol": []string{"tcp"}, "dst-port": []string{"8080"}}},
-	})
 	lk := Lookup{Alias: func(string, netip.Addr) AliasAnswer { return AliasAnswer{} }}
-	tbl, err := CompileConfig(c, lk)
-	if err != nil {
-		t.Fatal(err)
-	}
 	var socks []listeners.Socket
 	for i := 0; i < 10; i++ {
 		socks = append(socks, listeners.Socket{Proto: "tcp", Addr: netip.MustParseAddr("::"), Port: uint16(9000 + i), Dual: true})
 	}
 	// The control: a socket on a port the rule opens is exposed, so the view does answer.
 	socks = append(socks, listeners.Socket{Proto: "tcp", Addr: netip.MustParseAddr("::"), Port: 8080, Dual: true})
-	start := time.Now()
-	rows := ListenerRows(c, tbl, socks, w, lk, [2]uint16{32768, 60999})
-	took := time.Since(start)
-	t.Logf("200 interfaces, %d wildcard sockets: %v", len(socks), took)
-	for i, r := range rows {
-		want := "none"
-		if i == len(rows)-1 {
-			want = "exposed"
+	// view times the fastest of three runs at n interfaces, and checks what each socket's row says.
+	view := func(n int) time.Duration {
+		w, names := vlanWorld(n)
+		c := mustConfig(t, map[string][]map[string]any{
+			fwschema.ZonePath: {{"name": "LAN", "interfaces": names}},
+			fwschema.RulePath: {{"name": "lan-8080", "from": "LAN", "to": "self", "protocol": []string{"tcp"}, "dst-port": []string{"8080"}}},
+		})
+		tbl, err := CompileConfig(c, lk)
+		if err != nil {
+			t.Fatal(err)
 		}
-		if r["exposure"] != want {
-			t.Errorf("socket %d: %v, want %s", i, r["exposure"], want)
+		took := time.Duration(1<<62 - 1)
+		for i := 0; i < 3; i++ {
+			start := time.Now()
+			rows := ListenerRows(c, tbl, socks, w, lk, [2]uint16{32768, 60999})
+			took = min(took, time.Since(start))
+			for j, r := range rows {
+				want := "none"
+				if j == len(rows)-1 {
+					want = "exposed"
+				}
+				if r["exposure"] != want {
+					t.Errorf("%d interfaces, socket %d: %v, want %s", n, j, r["exposure"], want)
+				}
+			}
 		}
+		return took
 	}
-	if took > time.Second {
-		t.Errorf("the listener view took %v", took)
+	small, big := view(25), view(200)
+	t.Logf("%d wildcard sockets: %v at 25 interfaces, %v at 200", len(socks), small, big)
+	if big > 45*max(small, time.Millisecond) {
+		t.Errorf("200 interfaces took %v, more than forty-five times the %v of 25: the cost grows faster than the interfaces", big, small)
+	}
+	if big > 10*time.Second {
+		t.Errorf("the listener view took %v", big)
 	}
 }
 

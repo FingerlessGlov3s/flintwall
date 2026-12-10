@@ -261,6 +261,7 @@ func init() {
 // containers' datasets are made there and not on the first, which is the control; a move with data in
 // the first is refused and changes nothing, and so is one to a pool that isn't there.
 func TestContainerPoolDataset(t *testing.T) {
+	requireLab(t)
 	const img, pool, ds = "/var/lib/fwctp2.img", "fwctp2", "fwctp2/ct"
 	exec.Command("zpool", "destroy", "-f", pool).Run()
 	os.Remove(img)
@@ -396,6 +397,7 @@ func init() {
 // of the containers and stays as it is.
 // T-CT-13 names this test.
 func TestContainerPurgeDataAfterARestartTakesTheSetPool(t *testing.T) {
+	requireLab(t)
 	const img, pool, ds = "/var/lib/fwctp3.img", "fwctp3", "fwctp3/ct"
 	exec.Command("zpool", "destroy", "-f", pool).Run()
 	os.Remove(img)
@@ -456,6 +458,7 @@ func init() {
 // dataset is accepted. The containers have IPv4 and IPv6 addresses; the purge and the refusal run
 // no code that differs by family, which this does not prove.
 func TestContainerPoolDatasetIsNotTheBoxs(t *testing.T) {
+	requireLab(t)
 	const img, pool, shared = "/var/lib/fwp7a.img", "fwp7a", "fwp7a/shared"
 	exec.Command("zpool", "destroy", "-f", pool).Run()
 	os.Remove(img)

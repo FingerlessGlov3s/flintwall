@@ -4,12 +4,13 @@ package netdev
 
 import (
 	"errors"
-	"os"
 	"slices"
 	"testing"
 
 	"github.com/mdlayher/netlink"
 	"golang.org/x/sys/unix"
+
+	"flintwall.org/flintwall/internal/testenv"
 )
 
 // linux/ethtool.h link mode bits, written out so the test doesn't use the table it checks.
@@ -117,9 +118,7 @@ func TestEEESetCarriesOnlyWhatChanged(t *testing.T) {
 // The request reaches the kernel's ethtool family. A device that isn't there is told apart from
 // one with no EEE, so the answer is the kernel's and not a failure of ours.
 func TestEEEGetAsksTheKernel(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
-	}
+	testenv.NeedRoot(t, "root is needed")
 	_, err := eeeGet("lo")
 	if !errors.Is(err, unix.EOPNOTSUPP) {
 		t.Errorf("lo has no EEE, want operation not supported: %v", err)

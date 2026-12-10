@@ -19,6 +19,7 @@ import (
 // notify user's id from the system, so a socket owned by root would read differently; the test
 // action's answer says the message was taken.
 func TestAlarmMailLeavesAsTheNotifyUser(t *testing.T) {
+	requireLab(t)
 	uidOut, err := try("id", "-u", "flintwall-notify")
 	if err != nil {
 		prereq(t, "no flintwall-notify user on this VM")
