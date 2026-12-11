@@ -87,6 +87,27 @@ jobs:
       - name: Build the site (checks the generated reference is current)
         run: sh site/build.sh
 
+  # The image's docs build (image/build/build-docs.sh) must give one result on file systems that list a directory in
+  # different orders. Needs root (loop mounts, tmpfs), so it is its own job and uses sudo on the hosted runner. The
+  # second run is the control: the same check on a build with the sorted copy removed, which must fail.
+  docs-repro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/docs-tools
+      - name: Install brotli
+        run: sudo apt-get install -y --no-install-recommends brotli
+      - name: The docs build is the same on every file system
+        run: |
+          # sudo resets PATH, and root can't read the checkout's git history (the epoch is the commit's, set here).
+          sudo env "PATH=$PATH" SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" sh test/ci/docs-fs-repro.sh "$RUNNER_TEMP/docs-repro"
+      - name: Control, the check fails on a build with the sorted copy removed
+        run: |
+          sudo env "PATH=$PATH" SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" sh test/ci/docs-fs-repro.sh --control "$RUNNER_TEMP/docs-repro-control"
+
   rust:
     runs-on: ubuntu-latest
     timeout-minutes: 20

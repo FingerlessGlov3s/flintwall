@@ -22,7 +22,7 @@ This is the design. The pipeline steps are those of [09-updates.md](../spec/09-u
    - a privileged Alpine container on the hosted Linux runner, with loop devices and the ZFS module from the runner's kernel; or
    - an Alpine builder VM under KVM (hosted Linux runners expose `/dev/kvm`), which also lets a subset of the OS tests (boot, install, update, revert) run in CI.
    A self-hosted runner is only for the case where both fail.
-3. **Verify and test.** Two independent builds must match byte for byte. The test suite and the Rust dependency audit run against that image. An advisory is fixed or answered in writing first.
+3. **Verify and test.** Two independent builds must match byte for byte. The docs build is one place they could not, as its search index followed the file system's order; `build-docs.sh` now indexes a sorted copy on a tmpfs (so it needs root and GNU tar), and the `docs-repro` job of `ci.yml` checks it on file systems with different orders. The test suite and the Rust dependency audit run against that image. An advisory is fixed or answered in writing first.
 4. **Sign, locally, on hardware keys.** The release workflow doesn't sign. A maintainer fetches the built artefacts, checks them, signs with `fw-release` using a hardware key (see below), and uploads the signed files. The release and `stable` keys never go to GitHub.
 5. **Publish, on GitHub Releases.** Everything is a release asset, so no storage credential exists:
    - a `vX.Y.Z` release carries the installer ISO and USB image, the update image (`.fwi`), manifest, SBOM, lockfile, test report and signatures, and a signed `SHA256SUMS` covering the ISO, images and packages for download tools;
