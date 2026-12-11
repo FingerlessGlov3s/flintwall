@@ -10,7 +10,9 @@
 # DOCS_TOOLS (default /var/cache/fw-docs-tools). Nothing else is fetched. The build fails closed: a different tool
 # version, a missing file, a page the box's own policy would refuse (an inline script or style, a load from another
 # host) or an address from the root of the host stops it. The same bytes come out every time: both tools are
-# deterministic, files are compressed with no name or time in them, and every file's time is the build's.
+# deterministic given the order of the files they are shown (see the search index below), files are compressed with no
+# name or time in them, and every file's time is the build's. Needs root and GNU tar, for that index (fails closed
+# without them: there is no unprivileged mode, as one would make a different index and look the same).
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -25,6 +27,11 @@ die() { supply_die "docs: $*"; }
 case "$VERSION" in
 *[!A-Za-z0-9._+-]* | "" | [!A-Za-z0-9]*) die "VERSION $VERSION is not a name the box serves its docs under" ;;
 esac
+# The search index is built on a tmpfs, in sorted order (below), which needs root and GNU tar. Not optional: an
+# index built another way is a different index, and nothing in the output would say so.
+[ "$(id -u)" = 0 ] || die "needs root (run as root, or with sudo): the search index is built on a tmpfs, as the file system's own order changes it"
+tar --version 2>/dev/null | grep -q 'GNU tar' || die "needs GNU tar (--sort=name) for the search index's order (setup-builder.sh installs it; on Alpine: apk add tar)"
+command -v mount >/dev/null 2>&1 || die "mount is not installed"
 for t in brotli gzip find sort sha256sum; do
 	command -v "$t" >/dev/null 2>&1 || die "$t is not installed (setup-builder.sh installs brotli)"
 done
@@ -67,12 +74,29 @@ get_tool pagefind "$PAGEFIND_VERSION" --version "$PAGEFIND_VERSION" "$PF_URL" "$
 
 EPOCH=${SOURCE_DATE_EPOCH:?set SOURCE_DATE_EPOCH: a file's time is the build's}
 W=$(mktemp -d)
-trap 'rm -rf "$W"' EXIT
+# (|| true: set -e is on inside the trap too, and the tmpfs is normally unmounted by then.)
+trap 'umount "$W/idx" 2>/dev/null || true; rm -rf "$W"' EXIT
 # A copy, so the build writes nothing into the tree it was given (Hugo makes resources/ and a lock file).
 mkdir -p "$W/site"
 (cd "$SITE" && tar -cf - --exclude=public --exclude=resources --exclude=.hugo_build.lock .) | tar -xf - -C "$W/site"
 HUGO_PARAMS_VERSION=$VERSION hugo --source "$W/site" --destination "$W/out" --baseURL "/docs/$VERSION/" --minify --panicOnWarning --quiet
-pagefind --site "$W/out" --quiet >/dev/null
+# The search index's order. Pagefind lays its index out in an order that follows the file system's listing of the HTML
+# files, and has no option to sort. Not observed: Pagefind's own reads were never traced, so "it follows the
+# directory listing" is the explanation that fits the results, not a measurement. The results: two builders made
+# different indexes from one commit (26 index chunks and pf_meta differed, the rest of the site was the same), and a
+# build on ext4 images made with different hash seeds, and on a tmpfs, gave other results, while a fixed order gave
+# one. ext4 lists by a hash seeded per file system; a tmpfs by creation order, which Hugo's parallel writes make racy.
+# So the site is copied, in sorted order, to a tmpfs made here, and indexed there. test/ci/docs-fs-repro.sh builds on
+# file systems with different orders and fails if the results differ.
+# docs-index-order: begin (test/ci/docs-fs-repro.sh removes this block to make its control)
+mkdir -p "$W/idx"
+mount -t tmpfs -o size=1g tmpfs "$W/idx" || die "can't mount a tmpfs for the search index"
+(cd "$W/out" && tar --sort=name --format=gnu -cf - .) | tar -xf - -C "$W/idx"
+pagefind --site "$W/idx" --quiet >/dev/null
+rm -rf "$W/out/pagefind"
+cp -a "$W/idx/pagefind" "$W/out/pagefind"
+umount "$W/idx"
+# docs-index-order: end
 [ -f "$W/out/index.html" ] && [ -f "$W/out/pagefind/pagefind-entry.json" ] || die "the build made no site or no search index"
 
 # What the box does not serve or the site does not use: the host-root files, and the indexer's other front ends (the
