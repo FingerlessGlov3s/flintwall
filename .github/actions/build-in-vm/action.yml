@@ -1,0 +1,98 @@
+# One image build in the builder VM on a hosted runner, for build-image.yml (docs/maintainers/release.md,
+# step 2). The caller has checked the repository out, and the throwaway signing key's artefact is there to
+# download. The build is from the checkout's lockfile and manifest exactly as committed: this action has no way to
+# take another, and a lockfile that has drifted from Alpine's mirror fails the build.
+name: build-in-vm
+description: Builds the image in an Alpine builder VM under KVM from the committed lockfile, and uploads what it made
+
+inputs:
+  build:
+    description: The build's name, which names its artefact (build-<name>)
+    required: true
+  copy-outputs:
+    description: Keep the built files, not only their hashes
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: The runner, before
+      shell: bash
+      run: |
+        date -u +%FT%TZ | sed 's/^/start: /'
+        df -h / /mnt /home/runner/work | sed 's/^/df: /'
+        free -m | sed 's/^/mem: /'
+        nproc | sed 's/^/cpus: /'
+        sed -n 's/^PRETTY_NAME=/image: /p' /etc/os-release
+        echo "image version: ${ImageVersion:-?}"
+    # As ci-vm: /dev/kvm is there, but only root may open it.
+    - name: Allow KVM
+      shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+        ls -l /dev/kvm
+        [ -r /dev/kvm ] && [ -w /dev/kvm ] || { echo "::error::/dev/kvm isn't usable: no KVM, and the VM never falls back to emulation"; exit 1; }
+    - name: Install QEMU
+      shell: bash
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -y -q --no-install-recommends qemu-system-x86 zstd e2fsprogs
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: throwaway-key
+        path: relbuild-key
+    # The programs the image carries are built on the runner, as the lab's binaries stage does, and given to the VM.
+    - name: Programs (Go and Rust, on the runner)
+      shell: bash
+      run: |
+        start=$(date +%s)
+        RUST_TARGET_DIR=$RUNNER_TEMP/relbuild-rust-target sh test/ci/relbuild-binaries.sh relbuild-bin
+        echo "binaries: $(($(date +%s) - start)) s"
+        (cd relbuild-bin && sha256sum -- * | sed 's/^/binary: /')
+    - name: Build the image in the VM
+      env:
+        WORK: ${{ runner.temp }}/relbuild
+        OUT: ${{ runner.temp }}/relbuild-out
+        VM_ROLE: build
+        GUEST: test/ci/vm-build-guest.sh
+        VM_DISK_GB: '60'
+        VM_TIMEOUT: '60'
+        # A guest that stalls fails the job in minutes, not at VM_TIMEOUT.
+        VM_IDLE_MINUTES: '15'
+        COPY_OUTPUTS: ${{ inputs.copy-outputs == 'true' && '1' || '0' }}
+      shell: bash
+      run: |
+        GUEST_ENV="VERSION='0.1.0'
+        SOURCE_DATE_EPOCH='$(git log -1 --format=%ct)'
+        GIT_COMMIT='$GITHUB_SHA'
+        COPY_OUTPUTS='$COPY_OUTPUTS'"
+        export GUEST_ENV
+        start=$(date +%s)
+        sh test/ci/vm-test.sh prepare
+        echo "prepare: $(($(date +%s) - start)) s"
+        df -h / | sed 's/^/df: /'
+        start=$(date +%s)
+        rc=0
+        sh test/ci/vm-test.sh run || rc=$?
+        echo "build run: $(($(date +%s) - start)) s, exit $rc"
+        exit "$rc"
+    - name: The runner, after
+      if: always()
+      shell: bash
+      run: |
+        df -h / | sed 's/^/df: /'
+        ls -la "$RUNNER_TEMP/relbuild-out" 2>/dev/null || true
+        du -sh "$RUNNER_TEMP/relbuild/vm" 2>/dev/null | sed 's/^/prepared VM: /' || true
+    - name: Hashes
+      if: always()
+      shell: bash
+      run: cat "$RUNNER_TEMP/relbuild-out/hashes.txt" "$RUNNER_TEMP/relbuild-out/summary.txt" 2>/dev/null || true
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: always()
+      with:
+        name: build-${{ inputs.build }}
+        path: ${{ runner.temp }}/relbuild-out
+        if-no-files-found: warn
+        retention-days: 3

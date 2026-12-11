@@ -1,0 +1,130 @@
+# Builds the image twice, on two hosted runners, from the lockfile as committed, and compares the two builds byte
+# for byte (docs/maintainers/release.md, step 2). Each build is an Alpine builder VM under KVM, reusing the
+# machinery of ci-vm (test/ci/vm-test.sh with VM_ROLE=build) and running test/ci/vm-build-guest.sh.
+#
+# Run by hand only. It has no secrets and a read-only token, and nothing in it can reach a real signing key: the
+# release file it makes is signed by a throwaway key made in the first job, which isn't in the image's trust
+# list, and shared by both builds because a signature depends on its key. Nothing here is a release.
+#
+# A lockfile that has drifted from Alpine's mirror stops build-rootfs.sh in both builds, and so the run. That is
+# the check, not a fault: refresh the lockfile as its own change (the flintwall-deps-update skill) and run again.
+# Neither build can resolve a lockfile of its own. Every file either fetches from an upstream host is checked
+# against the hashes committed in image/build/supply.pins and site/tools.pins.
+name: build-image
+
+on:
+  workflow_dispatch:
+    inputs:
+      copy_outputs:
+        description: Keep the built files (rootfs tar, boot menu, installer, ISO, USB image, .fwi) as artefacts, not only their hashes
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The tests of the build's own scripts, first: a broken one stops the run before two builds are spent.
+      - name: Tests of the build's scripts
+        run: |
+          set -eu
+          sh test/image/wget-shim-test.sh
+          sh test/image/relbuild-compare-test.sh
+          sh test/image/build-guest-test.sh
+      # One throwaway key for both builds: a signature depends on its key, so two builds can only be
+      # compared, the .fwi included, if they sign with the same one. Nothing trusts it.
+      - name: Throwaway release key
+        run: |
+          set -eu
+          GOTOOLCHAIN=$(sed -n 's/^toolchain //p' go.mod)
+          export GOTOOLCHAIN
+          mkdir -p "$RUNNER_TEMP/key"
+          go build -trimpath -o "$RUNNER_TEMP/fw-release" ./cmd/fw-release
+          "$RUNNER_TEMP/fw-release" keygen "$RUNNER_TEMP/key/release.key" "$RUNNER_TEMP/key/release.pub"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: throwaway-key
+          path: ${{ runner.temp }}/key
+          retention-days: 1
+
+  # Two builds on two runners, at the same time: neither depends on the other, as both build from the repository's
+  # lockfile.
+  build-a:
+    needs: key
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-in-vm
+        with:
+          build: a
+          copy-outputs: ${{ inputs.copy_outputs }}
+
+  build-b:
+    needs: key
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-in-vm
+        with:
+          build: b
+          copy-outputs: ${{ inputs.copy_outputs }}
+
+  compare:
+    needs: [build-a, build-b]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+          path: builds
+      # The comparison must be able to fail: it is shown to, on a copy of A with one hash changed, and
+      # shown to pass A against itself, before it judges the real pair.
+      - name: The comparison's own controls
+        run: |
+          set -eu
+          a=builds/build-a/hashes.txt
+          sh test/ci/relbuild-compare.sh "$a" "$a" >/dev/null
+          echo "control: A against itself is the same"
+          sed '1{s/^0/1/;t;s/^./0/}' "$a" >"$RUNNER_TEMP/perturbed.txt"
+          cmp -s "$a" "$RUNNER_TEMP/perturbed.txt" && { echo "::error::the perturbation changed nothing"; exit 1; }
+          if sh test/ci/relbuild-compare.sh "$a" "$RUNNER_TEMP/perturbed.txt" >/dev/null; then
+            echo "::error::the comparison passed a pair that differs"
+            exit 1
+          fi
+          echo "control: A against a copy with one hash changed is caught"
+      - name: Build A against build B
+        run: |
+          {
+            echo '### Build A against build B'
+            echo '```'
+            sh test/ci/relbuild-compare.sh builds/build-a/hashes.txt builds/build-b/hashes.txt || echo "(they differ)"
+            echo '```'
+            for x in a b; do
+              echo "#### Build $x: stages and disk"
+              echo '```'
+              cat "builds/build-$x/summary.txt"
+              echo '```'
+              echo "#### Build $x: our own packages (listed, not compared: abuild makes a fresh signing key on each builder)"
+              echo '```'
+              cat "builds/build-$x/ours-apks.txt"
+              echo '```'
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          sh test/ci/relbuild-compare.sh builds/build-a/hashes.txt builds/build-b/hashes.txt >/dev/null

@@ -126,6 +126,8 @@ Settings path for anything the API refuses: Settings, Actions, General.
 
 `ci.yml` runs on `pull_request`, never `pull_request_target`, with `contents: read` and no secrets, so code from a fork never meets a secret. Keep it that way.
 
+[build-image.yml](../../.github/workflows/build-image.yml) is run by hand only (`workflow_dispatch`): `gh workflow run build-image.yml`. It builds the image twice on two hosted runners from the lockfile as committed and compares the builds ([release.md](release.md#the-release-process), step 2). It has `contents: read`, no secrets and no environment, and signs with a throwaway key it makes itself, so no real key is anywhere near it. It needs the hosted runners' KVM (as `ci-vm.yml` does), uses only GitHub's own actions pinned by commit SHA, and is not a required check. It fails when the lockfile has drifted from Alpine's mirror, which is its way of saying the lockfile needs its own refresh before a release build.
+
 ## 5. Pages and the domain
 
 The site is built and deployed by [docs.yml](../../.github/workflows/docs.yml) through OIDC. It needs no secret.
@@ -161,6 +163,7 @@ gh label create enhancement    -R flintwall-org/flintwall -c a2eeef -d "A new fe
 - Open a throwaway pull request from a fork or a second account: the four checks run only after approval, and it can't merge before they pass and a review is given.
 - A direct push to `master` is refused; a force push is refused.
 - `gh workflow run deps-watch.yml` creates or updates the single "Dependency watch" issue.
+- `gh workflow run build-image.yml` runs the two builds and the comparison (the spike's serial pair took 24 minutes; the two builds now run side by side). The first run is the check that the runners have KVM; a drifted lockfile fails it by design.
 - A push to `master` runs `docs.yml` and the site appears at `https://flintwall.org/`.
 - `gh api repos/flintwall-org/flintwall --jq .security_and_analysis` shows secret scanning and push protection enabled.
 
