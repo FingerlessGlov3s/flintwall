@@ -1,3 +1,5 @@
+> **Not adopted (decision A-5769).** No Alpine package download has failed, so the project keeps no mirror for now. The inventory and findings below stay true; build the mirror only if rebuilding an old release, the GPL source obligation or an upstream outage needs it.
+
 # The project's source mirror: audit and design
 
 The design for step 1 of the release process ([docs/maintainers/release.md](../maintainers/release.md)): a copy, kept by the project, of everything the image's build downloads, so that a release build fetches nothing from any upstream host. Written before any of it is built. Nothing here is decided until the owner answers the questions at the end; once answered, each answer becomes a decision row.
